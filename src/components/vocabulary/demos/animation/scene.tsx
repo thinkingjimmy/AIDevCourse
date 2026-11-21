@@ -2,9 +2,9 @@ import { useTranslations } from 'next-intl';
 import { CheckIcon } from '@phosphor-icons/react/dist/ssr/Check';
 import { BellIcon } from '@phosphor-icons/react/dist/ssr/Bell';
 import { SparkleIcon } from '@phosphor-icons/react/dist/ssr/Sparkle';
-import type { AnimationTermId } from '@/lib/vocabulary/animation';
+import type { EntranceTermId } from '@/lib/vocabulary/animation';
 
-export function EntranceScene({ id }: { id: AnimationTermId }) {
+export function EntranceScene({ id }: { id: EntranceTermId }) {
   const t = useTranslations('AnimationVocabulary.demo');
   if (id === 'pop-in') return <div className="entrance-success" data-animation-sample>
     <span><CheckIcon size={32} weight="bold" /></span><strong>{t('complete')}</strong>

@@ -53,8 +53,20 @@ export function TintedNeutralDemo() {
   return <DemoTabs label={t('neutralTone')} value={tone} onChange={setTone}
     options={(['warm', 'cool'] as const).map(value => ({ value, label: t(value) }))}>
     <div className="color-pair">
-      <div><div className="color-disc color-pure-neutral" style={{ backgroundColor: '#808080' }} aria-hidden /><code>#808080</code></div>
-      <div><div className="color-disc color-tinted-neutral" style={{ backgroundColor: `oklch(0.6 0.025 ${hue})` }} aria-hidden /><span>{t(tone)}</span></div>
+      <div>
+        <div className="color-neutral-card" style={{ backgroundColor: '#f3f3f3', borderColor: '#d4d4d4' }} aria-hidden>
+          <div className="color-neutral-swatch color-pure-neutral" style={{ backgroundColor: '#808080' }} />
+          <div className="color-neutral-lines"><span style={{ backgroundColor: '#b3b3b3' }} /><span style={{ backgroundColor: '#d4d4d4' }} /></div>
+        </div>
+        <code>#808080</code>
+      </div>
+      <div>
+        <div className="color-neutral-card" style={{ backgroundColor: `oklch(0.96 0.008 ${hue})`, borderColor: `oklch(0.84 0.015 ${hue})` }} aria-hidden>
+          <div className="color-neutral-swatch color-tinted-neutral" style={{ backgroundColor: `oklch(0.6 0.025 ${hue})` }} />
+          <div className="color-neutral-lines"><span style={{ backgroundColor: `oklch(0.74 0.018 ${hue})` }} /><span style={{ backgroundColor: `oklch(0.86 0.014 ${hue})` }} /></div>
+        </div>
+        <span>{t(tone)}</span>
+      </div>
     </div>
   </DemoTabs>;
 }
@@ -65,7 +77,10 @@ export function SaturationDemo() {
   return <DemoFrame controls={<Range label={t('saturation')} value={saturation} min={0} max={100} unit="%" onChange={setSaturation} />} note={t('saturationNote')}>
     <div className="color-pair color-saturation-comparison">
       {[100, saturation].map((value, index) => <div key={index}>
-        <div className="color-saturation-surface" aria-hidden><span style={{ backgroundColor: `hsl(265 ${value}% 65%)` }} /></div>
+        <div className="color-saturation-surface">
+          <div className="color-saturation-lines" aria-hidden><i /><i /></div>
+          <span className="color-saturation-button" style={{ backgroundColor: `hsl(265 ${value}% 65%)` }}>{t('continue')}</span>
+        </div>
         <code>S {value}%</code>
       </div>)}
     </div>

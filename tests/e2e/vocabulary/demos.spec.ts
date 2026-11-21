@@ -206,10 +206,14 @@ test('all 21 examples change their typography through accessible controls', asyn
   const narrow = await measure(card('line-length').locator('.demo-reading'), 'width');
   await setRange(card('line-length'), 'End');
   await expect.poll(() => measure(card('line-length').locator('.demo-reading'), 'width')).toBeGreaterThan(narrow);
-  await enable('superscript');
+  const supBefore = await measure(card('superscript').locator('.script-paragraph'), 'height');
+  await enable('superscript', '调整后');
   await expect(card('superscript').locator('sup')).toHaveText('2');
-  await enable('subscript');
+  expect(await measure(card('superscript').locator('.script-paragraph'), 'height')).toBeLessThanOrEqual(supBefore);
+  const subBefore = await measure(card('subscript').locator('.script-paragraph'), 'height');
+  await enable('subscript', '调整后');
   await expect(card('subscript').locator('sub')).toHaveText('2');
+  expect(await measure(card('subscript').locator('.script-paragraph'), 'height')).toBeLessThanOrEqual(subBefore);
 
   expect(errors).toEqual([]);
   expect((await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze()).violations).toEqual([]);

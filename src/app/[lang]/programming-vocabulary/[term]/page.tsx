@@ -1,5 +1,5 @@
 import { notFound, redirect } from 'next/navigation';
-import { NextIntlClientProvider } from 'next-intl';
+import { PageMessages } from '@/components/layout/providers';
 import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
 import { isLocale } from '@/lib/i18n/config';
 import { localePath } from '@/lib/i18n/routing';
@@ -35,11 +35,11 @@ export default async function ProgrammingDictionaryTerm({ params }: Props) {
   const copy = messages.ProgrammingVocabulary as Record<string, unknown> & { terms: Record<string, { title: string; description: string }> };
   const summaries = Object.fromEntries(Object.entries(copy.terms).map(([id, term]) => [id, { title: term.title, description: term.description }]));
   const path = localePath(lang, `/programming-vocabulary/${term.id}`);
-  return <NextIntlClientProvider messages={{ ProgrammingVocabulary: { ...copy, terms: summaries }, Ui: messages.Ui, Course: messages.Course }}>
+  return <PageMessages messages={{ ProgrammingVocabulary: { ...copy, terms: summaries } }}>
     <ProgrammingReader key={`${lang}-${term.id}`} term={term} title={t(`terms.${term.id}.title`)} outline={outline} outlineLabel={course('onThisPage')}>
       {term.id === 'static-website'
         ? <StaticWebsiteArticle locale={lang} path={path} outlineLabel={course('onThisPage')} />
         : <TermArticle locale={lang} term={term} path={path} outlineLabel={course('onThisPage')} />}
     </ProgrammingReader>
-  </NextIntlClientProvider>;
+  </PageMessages>;
 }

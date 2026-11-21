@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import { NextIntlClientProvider } from 'next-intl';
+import { PageMessages } from '@/components/layout/providers';
 import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
 import { isLocale } from '@/lib/i18n/config';
 import { localePath } from '@/lib/i18n/routing';
@@ -23,7 +23,7 @@ export default async function AnimationDictionaryCategory({ params }: Props) {
   if (!isLocale(lang) || !category) notFound();
   setRequestLocale(lang);
   const messages = await getMessages();
-  return <NextIntlClientProvider messages={{ AnimationVocabulary: messages.AnimationVocabulary, Ui: messages.Ui }}>
+  return <PageMessages messages={{ AnimationVocabulary: messages.AnimationVocabulary }}>
     <VocabularyPage collection="animation" category={category} />
-  </NextIntlClientProvider>;
+  </PageMessages>;
 }

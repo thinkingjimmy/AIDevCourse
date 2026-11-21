@@ -2,6 +2,17 @@
   "title": "Diccionario de animación",
   "description": "Explora cómo aparecen y desaparecen los elementos de una interfaz. Repite seis ejemplos, reduce su velocidad y describe cada movimiento con el término adecuado.",
   "entrances-and-exits": "Entradas y salidas",
+  "sequencing-and-timing": "Secuenciación y tiempos",
+  "movement-and-transforms": "Movimiento y transformaciones",
+  "transitions-between-states": "Transiciones de estado",
+  "scroll": "Desplazamiento",
+  "feedback-and-interaction": "Respuesta e interacción",
+  "easing": "Curvas de aceleración",
+  "spring-animations": "Animaciones de resorte",
+  "looping-and-ambient-motion": "Bucles y movimiento ambiental",
+  "polish-and-effects": "Detalles y efectos",
+  "performance": "Rendimiento",
+  "principles-to-know": "Principios clave",
   "source": "Referencia de términos: animations.dev",
   "search": "Buscar términos",
   "searchPlaceholder": "Término en español o inglés",
@@ -36,10 +47,15 @@
     "justNow": "Ahora mismo"
   },
   "terms": {
-    "fade": {
-      "title": "Fundido de entrada / salida",
-      "description": "Cambia la opacidad sin mover ni redimensionar el elemento. El fundido permite mostrar u ocultar contenido de forma sutil.",
-      "note": "La tarjeta se vuelve transparente sin moverse."
+    "fade-in": {
+      "title": "Fundido de entrada",
+      "description": "Haz aparecer un elemento subiendo su opacidad de 0 a 1 sin cambiar su posición ni su tamaño.",
+      "note": "Repite para ver cómo la tarjeta aparece suavemente sin moverse."
+    },
+    "fade-out": {
+      "title": "Fundido de salida",
+      "description": "Haz desaparecer un elemento bajando su opacidad de 1 a 0 sin cambiar su posición ni su tamaño.",
+      "note": "Repite para ver cómo la tarjeta se vuelve transparente sin moverse."
     },
     "slide-in": {
       "title": "Entrada deslizante",
@@ -65,6 +81,684 @@
       "title": "Entrada / Salida",
       "description": "Anima la incorporación y la retirada de un elemento. Retíralo cuando termine su salida para mantener la continuidad.",
       "note": "Quita la notificación y vuelve a añadirla. La salida es más corta."
+    },
+    "easing": {
+      "title": "Curva de aceleración (Easing)",
+      "description": "El ritmo al que una animación acelera o frena. Ease-out desacelera al llegar y resulta natural. Ease-in empieza despacio y hace que la interfaz parezca pesada."
+    },
+    "ease-out": {
+      "title": "Ease-out",
+      "description": "Empieza rápido y frena al final. Es el valor por defecto para la mayoría de las transiciones de interfaz y sirve para lo que entra en pantalla."
+    },
+    "ease-in": {
+      "title": "Ease-in",
+      "description": "Empieza despacio y termina rápido. Úsalo para elementos que salen de pantalla. En entradas resulta reacio."
+    },
+    "ease-in-out": {
+      "title": "Ease-in-out",
+      "description": "Empieza despacio, acelera y vuelve a frenar. Encaja con elementos que se mueven de un lugar a otro en pantalla, como un interruptor o una tarjeta deslizante. Es excesivo para entradas y salidas simples."
+    },
+    "stagger": {
+      "title": "Escalonado (Stagger)",
+      "description": "Animar los elementos de una lista uno tras otro con un breve retraso entre ellos. Intervalos de 40ms crean sensación de llegada. Todos a la vez parece un destello."
+    },
+    "duration": {
+      "title": "Duración",
+      "description": "Cuánto tarda una animación. Las transiciones hover de unos 150ms se sienten nativas. 400ms hace que la interfaz parezca estar pensando. Más de 400ms sin respuesta parece roto."
+    },
+    "transition-property": {
+      "title": "Propiedad de transición",
+      "description": "Qué propiedades CSS se animan. Animar todas con all puede afectar sin querer a propiedades de maquetación y causar tirones. Opacity y transform son la pareja segura."
+    },
+    "reduced-motion": {
+      "title": "Movimiento reducido",
+      "description": "Una preferencia del usuario para limitar las animaciones. Ignorarla puede provocar síntomas vestibulares. Cualquier desplazamiento importante debe comprobarla."
+    },
+    "skeleton-shimmer": {
+      "title": "Brillo de esqueleto",
+      "description": "Un degradado en movimiento que recorre un cargador esqueleto para indicar actividad. Debe respetar la preferencia de movimiento reducido."
+    },
+    "spring": {
+      "title": "Resorte (Spring)",
+      "description": "Un modelo basado en física de resortes en lugar de una curva fija. Produce un ligero sobrepaso antes de asentarse, lo que resulta más vivo y natural que un ease-out estándar. Habitual en móvil y cada vez más común en la web."
+    },
+    "choreography": {
+      "title": "Coreografía",
+      "description": "La coordinación de varios elementos que se animan a la vez. Cuando varias piezas se mueven por separado con tiempos distintos, generan ruido visual. Una buena coreografía escalona, secuencia o agrupa el movimiento para guiar la vista."
+    },
+    "enter-vs-exit-asymmetry": {
+      "title": "Asimetría entrada / salida",
+      "description": "Las animaciones de entrada y salida no deben ser imágenes especulares. Entrar es llegar y debe desacelerar; salir es marcharse y debe acelerar. Invertir la entrada para la salida hace que parezca que el contenido entra marcha atrás."
+    },
+    "shared-axis-transition": {
+      "title": "Transición de eje compartido",
+      "description": "Al navegar entre dos vistas relacionadas, la dirección del movimiento debe reflejar su relación espacial. Avanzar anima hacia la derecha y volver hacia la izquierda. Romperlo provoca desorientación espacial."
+    },
+    "motion-as-feedback": {
+      "title": "Movimiento como respuesta",
+      "description": "Usar la animación para confirmar que ocurrió algo: un botón que se comprime al pulsar, un campo que vibra ante un error o una marca de verificación que se dibuja al acertar. El movimiento no es adorno, es la respuesta."
+    },
+    "gpu-compositing": {
+      "title": "Composición en GPU",
+      "description": "Las animaciones de opacity y transform corren en la GPU y evitan recalcular la maquetación, logrando fluidez incluso en dispositivos modestos. Animar width, height, padding o top obliga al navegador a recalcular el diseño en cada fotograma. La diferencia de rendimiento es notable."
+    },
+    "keyframes": {
+      "title": "Fotogramas clave (Keyframes)",
+      "description": "Puntos definidos en una animación (0%, 50%, 100%) entre los que el navegador calcula automáticamente los pasos intermedios."
+    },
+    "interpolation-tween": {
+      "title": "Interpolación / Tween",
+      "description": "Generar todos los fotogramas intermedios entre un valor inicial y final para lograr un movimiento continuo."
+    },
+    "orchestration": {
+      "title": "Orquestación",
+      "description": "Coordinar deliberadamente el ritmo de varias animaciones para que se sientan como un solo movimiento."
+    },
+    "delay": {
+      "title": "Retraso (Delay)",
+      "description": "El tiempo de espera antes de que comience una animación."
+    },
+    "fill-mode": {
+      "title": "Modo de relleno (Fill mode)",
+      "description": "Define si un elemento conserva los estilos del primer o último fotograma antes de empezar o al terminar (p. ej., forwards)."
+    },
+    "stepped-animation": {
+      "title": "Animación por pasos",
+      "description": "Una animación dividida en saltos discretos, como un temporizador."
+    },
+    "translate": {
+      "title": "Traslación (Translate)",
+      "description": "Mover un elemento a lo largo del eje X o Y."
+    },
+    "scale": {
+      "title": "Escala (Scale)",
+      "description": "Hacer un elemento más grande o más pequeño."
+    },
+    "rotate": {
+      "title": "Rotación (Rotate)",
+      "description": "Girar un elemento alrededor de un punto."
+    },
+    "skew": {
+      "title": "Inclinación (Skew)",
+      "description": "Inclinar un elemento en el eje X o Y deformando su forma rectangular."
+    },
+    "3d-tilt-flip": {
+      "title": "Inclinación / Giro 3D",
+      "description": "Rotar en espacio tridimensional (rotateX / rotateY) para añadir profundidad."
+    },
+    "perspective": {
+      "title": "Perspectiva",
+      "description": "Qué tan marcado es el efecto 3D: un valor más bajo exagera la profundidad, como si el espectador estuviera más cerca."
+    },
+    "transform-origin": {
+      "title": "Origen de transformación",
+      "description": "El punto de anclaje desde el que crece o gira un elemento."
+    },
+    "origin-aware-animation": {
+      "title": "Animación desde su origen",
+      "description": "Un elemento se anima desde su disparador, como un popover que nace del botón que lo abrió en lugar de su propio centro."
+    },
+    "crossfade": {
+      "title": "Fundido cruzado",
+      "description": "Un elemento se desvanece mientras otro aparece en el mismo lugar."
+    },
+    "continuity-transition": {
+      "title": "Transición de continuidad",
+      "description": "Un cambio que mantiene orientado al usuario conectando visualmente el antes y el después, como un rectángulo que cambia de tamaño."
+    },
+    "morph": {
+      "title": "Transformación de forma (Morph)",
+      "description": "Una forma que se transforma suavemente en otra, como la Dynamic Island."
+    },
+    "shared-element-transition": {
+      "title": "Transición de elemento compartido",
+      "description": "Un elemento viaja y se transforma de una posición a otra, como una miniatura que se expande en tarjeta."
+    },
+    "layout-animation": {
+      "title": "Animación de maquetación",
+      "description": "Cuando cambia el tamaño o la posición de un elemento, se anima hacia el nuevo lugar en vez de saltar de golpe."
+    },
+    "accordion-collapse": {
+      "title": "Acordeón / Plegado",
+      "description": "Una sección expande y contrae suavemente su altura para mostrar u ocultar contenido."
+    },
+    "direction-aware-transition": {
+      "title": "Transición según dirección",
+      "description": "El contenido se desliza hacia un lado al avanzar y hacia el contrario al retroceder, dando orientación espacial."
+    },
+    "scroll-reveal": {
+      "title": "Aparición al desplazar",
+      "description": "Elementos que aparecen con fundido o deslizamiento al entrar en el área visible."
+    },
+    "scroll-driven-animation": {
+      "title": "Animación ligada al scroll",
+      "description": "Una animación cuyo progreso depende directamente de la posición de desplazamiento."
+    },
+    "parallax": {
+      "title": "Paralaje (Parallax)",
+      "description": "El fondo y el primer plano se mueven a distintas velocidades al desplazarse, creando profundidad."
+    },
+    "page-transition": {
+      "title": "Transición de página",
+      "description": "Animación que se reproduce al navegar de una página o ruta a otra."
+    },
+    "view-transition": {
+      "title": "View transition",
+      "description": "El navegador transforma suavemente dos estados o páginas conectando sus elementos compartidos."
+    },
+    "hover-effect": {
+      "title": "Efecto hover",
+      "description": "Cambio visual cuando el cursor pasa sobre un elemento."
+    },
+    "press-tap-feedback": {
+      "title": "Respuesta al pulsar",
+      "description": "Una sutil reducción de escala al hacer clic para dar sensación física."
+    },
+    "hold-to-confirm": {
+      "title": "Mantener para confirmar",
+      "description": "Un indicador de progreso que se llena mientras el usuario mantiene pulsado un botón."
+    },
+    "drag": {
+      "title": "Arrastrar (Drag)",
+      "description": "Mover un elemento agarrándolo, a menudo con inercia al soltarlo."
+    },
+    "drag-to-reorder": {
+      "title": "Arrastrar para reordenar",
+      "description": "Arrastrar elementos de una lista para cambiar su orden mientras los demás dejan hueco."
+    },
+    "swipe-to-dismiss": {
+      "title": "Deslizar para cerrar",
+      "description": "Arrastrar un cajón o notificación fuera de la pantalla para descartarlo."
+    },
+    "rubber-banding": {
+      "title": "Efecto elástico",
+      "description": "Resistencia y rebote al arrastrar más allá de un límite, como el overscroll en iOS."
+    },
+    "shake-wiggle": {
+      "title": "Sacudida",
+      "description": "Una rápida vibración lateral que indica un error o entrada rechazada."
+    },
+    "ripple": {
+      "title": "Onda (Ripple)",
+      "description": "Un círculo que se expande desde el punto de toque confirmando la pulsación."
+    },
+    "linear": {
+      "title": "Lineal",
+      "description": "Velocidad constante. Evítala en UI y resérvala para indicadores rotatorios o marquesinas."
+    },
+    "cubic-bezier": {
+      "title": "Curva cúbica de Bézier",
+      "description": "Una curva de aceleración personalizada para un control preciso."
+    },
+    "asymmetric-easing": {
+      "title": "Aceleración asimétrica",
+      "description": "Una curva que acelera y frena a ritmos distintos, resultando más viva que una simétrica."
+    },
+    "stiffness-tension": {
+      "title": "Rigidez / Tensión",
+      "description": "Con cuánta fuerza tira el resorte hacia su destino: a mayor valor, más ágil se siente."
+    },
+    "damping": {
+      "title": "Amortiguación",
+      "description": "Qué tan rápido se detiene un resorte: menos amortiguación produce más rebote y oscilación."
+    },
+    "mass": {
+      "title": "Masa",
+      "description": "Qué tan pesado se siente el elemento animado: mayor masa lo vuelve más lento y pesado."
+    },
+    "bounce": {
+      "title": "Rebote",
+      "description": "Un resorte que sobrepasa ligeramente su destino y se asienta, aportando frescura."
+    },
+    "perceptual-duration": {
+      "title": "Duración percibida",
+      "description": "Cuánto tarda un resorte en parecer terminado, aunque siga asentándose de forma imperceptible."
+    },
+    "momentum": {
+      "title": "Impulso (Momentum)",
+      "description": "Movimiento que conserva inercia tras un arrastre o una interrupción."
+    },
+    "velocity": {
+      "title": "Velocidad",
+      "description": "Qué tan rápido y en qué dirección se mueve un elemento. Un resorte la hereda al interrumpirse."
+    },
+    "interruptible-animation": {
+      "title": "Animación interrumpible",
+      "description": "Una animación que puede redirigirse con suavidad a mitad de camino sin tener que terminar primero."
+    },
+    "marquee": {
+      "title": "Marquesina",
+      "description": "Texto o contenido que se desplaza en bucle de forma continua."
+    },
+    "loop": {
+      "title": "Bucle",
+      "description": "Una animación que se repite un número fijo de veces o de forma infinita."
+    },
+    "alternate-yoyo": {
+      "title": "Alterno (Yoyo)",
+      "description": "Un bucle que avanza y retrocede en cada ciclo en vez de saltar de nuevo al inicio."
+    },
+    "orbit": {
+      "title": "Órbita",
+      "description": "Un elemento que gira continuamente alrededor de otro."
+    },
+    "pulse": {
+      "title": "Pulso",
+      "description": "Un suave cambio repetido de escala u opacidad para llamar la atención."
+    },
+    "float": {
+      "title": "Flotación",
+      "description": "Un vaivén vertical suave que hace sentir ligero y vivo a un elemento estático."
+    },
+    "idle-animation": {
+      "title": "Animación en reposo",
+      "description": "Movimiento sutil que se reproduce mientras un elemento espera interacción."
+    },
+    "blur": {
+      "title": "Desenfoque (Blur)",
+      "description": "Un filtro de desenfoque para suavizar un elemento o disimular pequeñas transiciones."
+    },
+    "clip-path": {
+      "title": "Recorte (Clip-path)",
+      "description": "Recortar un elemento con una forma para revelados, máscaras y comparadores antes/después."
+    },
+    "mask": {
+      "title": "Máscara",
+      "description": "Ocultar o revelar partes de un elemento usando una forma o degradado de bordes suaves."
+    },
+    "before-after-slider": {
+      "title": "Deslizador antes / después",
+      "description": "Un divisor arrastrable que barre entre dos imágenes superpuestas para compararlas."
+    },
+    "line-drawing": {
+      "title": "Trazado de línea",
+      "description": "Un trazado SVG que se dibuja solo, como si lo siguiera una pluma invisible."
+    },
+    "text-morph": {
+      "title": "Transformación de texto",
+      "description": "Texto que se anima carácter a carácter al cambiar, dirigiendo la atención al nuevo valor."
+    },
+    "number-ticker": {
+      "title": "Contador animado",
+      "description": "Dígitos que ruedan o cuentan hasta alcanzar una cifra."
+    },
+    "tabular-numbers": {
+      "title": "Números tabulares",
+      "description": "Dígitos de ancho fijo para que los números no bailen al cambiar en contadores y relojes."
+    },
+    "typewriter": {
+      "title": "Máquina de escribir",
+      "description": "Texto que aparece letra por letra como si se estuviera tecleando."
+    },
+    "frame-rate-fps": {
+      "title": "Tasa de fotogramas (FPS)",
+      "description": "Fotogramas dibujados por segundo: 60fps es la base fluida y 120fps en pantallas modernas."
+    },
+    "jank": {
+      "title": "Tirones (Jank)",
+      "description": "Sacudidas visibles cuando el navegador pierde fotogramas por no seguir el ritmo."
+    },
+    "dropped-frame": {
+      "title": "Fotograma perdido",
+      "description": "Un fotograma que no llegó a tiempo a dibujarse y provoca un pequeño salto en el movimiento."
+    },
+    "compositing": {
+      "title": "Composición",
+      "description": "Dejar que la GPU mueva o difumine un elemento en su propia capa sin recalcular diseño ni pintado."
+    },
+    "will-change": {
+      "title": "will-change",
+      "description": "Indicación CSS que avisa al navegador de una animación próxima para preparar su capa."
+    },
+    "layout-thrashing": {
+      "title": "Recálculo continuo de diseño",
+      "description": "Animar width, height, top o left obliga a recalcular la maquetación en cada fotograma y causa tirones."
+    },
+    "purposeful-animation": {
+      "title": "Animación con propósito",
+      "description": "El movimiento debe cumplir una función — orientar, dar respuesta, mostrar relaciones —, no solo decorar."
+    },
+    "anticipation": {
+      "title": "Anticipación",
+      "description": "Un pequeño impulso en dirección opuesta antes del movimiento principal para anunciar lo que viene."
+    },
+    "follow-through": {
+      "title": "Continuación (Follow-through)",
+      "description": "Partes secundarias siguen moviéndose y se asientan ligeramente después de detenerse el cuerpo principal."
+    },
+    "squash-stretch": {
+      "title": "Aplastamiento y estiramiento",
+      "description": "Deformar un elemento en movimiento para transmitir peso, velocidad y elasticidad."
+    },
+    "perceived-performance": {
+      "title": "Rendimiento percibido",
+      "description": "La animación adecuada hace que una interfaz parezca más rápida aunque tarde lo mismo."
+    },
+    "frequency-of-use": {
+      "title": "Frecuencia de uso",
+      "description": "Cuanto más a menudo ve un usuario una animación, más breve y sutil debe ser."
+    },
+    "spatial-consistency": {
+      "title": "Coherencia espacial",
+      "description": "Mantener la identidad y posición de un elemento entre estados para no perder de vista dónde fue."
+    },
+    "hardware-acceleration": {
+      "title": "Aceleración por hardware",
+      "description": "Animar transform y opacity permite que la GPU mantenga un movimiento fluido."
     }
+  },
+  "motionPreview": {
+    "easingCurve": "Curva de aceleración",
+    "playMotion": "Repetir",
+    "easingNote": "Compara ease-out, ease-in y linear sobre la misma pista y curva.",
+    "reset": "Reiniciar",
+    "enter": "Entrar",
+    "arrivingCard": "Tarjeta entrante",
+    "easeOutNote": "Arranque rápido y frenado suave hasta su posición final.",
+    "motionContext": "Rol del movimiento",
+    "leaving": "Salida",
+    "entering": "Entrada",
+    "leavingCard": "Salida acelerada",
+    "reluctantCard": "Entrada reacia",
+    "easeInNote": "Compara ease-in al salir y al entrar: decidido al marcharse, dudoso al llegar.",
+    "togglePosition": "Cambiar posición",
+    "easeInOutNote": "Acelera y desacelera suavemente al mover un elemento entre dos puntos de la pantalla.",
+    "motionModel": "Modelo de curva",
+    "springNote": "Compara ease-out directo con un resorte que sobrepasa ligeramente y se asienta.",
+    "staggerMode": "Retraso escalonado",
+    "hideList": "Ocultar",
+    "showList": "Mostrar",
+    "listItem": "Elemento {number}",
+    "staggerNote": "Compara aparecer todo a la vez (0ms) con retrasos escalonados de 40ms.",
+    "durationSpeed": "Duración",
+    "durationNative": "150ms · Ágil y nativo",
+    "durationThinking": "400ms · Parece pensar",
+    "durationBroken": "900ms · Se siente lento",
+    "durationNote": "Repite a 150ms, 400ms y 900ms para sentir cómo cambia la velocidad percibida.",
+    "transitionProp": "Propiedad animada",
+    "toggleState": "Cambiar estado",
+    "animatedElement": "Elemento animado",
+    "neighborBelow": "Elemento vecino",
+    "reflowWarning": "Empuja al vecino (reflow)",
+    "gpuSafeLabel": "El vecino no se mueve",
+    "propertyNote": "transition: all puede animar el relleno y mover vecinos; transform mantiene estable el diseño.",
+    "motionPreference": "Preferencia",
+    "fullMotion": "Completo",
+    "reducedLabel": "Reducido",
+    "notificationCard": "Aviso de estado",
+    "reducedNote": "Con movimiento reducido, sustituye grandes desplazamientos por un suave cambio de opacidad.",
+    "skeletonMode": "Estado esqueleto",
+    "shimmerOn": "Brillo activo",
+    "skeletonNote": "El barrido sugiere actividad de carga y se pausa con movimiento reducido.",
+    "choreoMode": "Coreografía",
+    "chaotic": "Independiente",
+    "choreographed": "Coordinado",
+    "choreoHead": "Cabecera",
+    "choreoCard": "Tarjeta destacada",
+    "choreoAction": "Acción principal",
+    "choreoNote": "Compara direcciones y tiempos opuestos con un movimiento unificado y escalonado.",
+    "asymmetryMode": "Curva de salida",
+    "mirrored": "En espejo",
+    "asymmetric": "Asimétrico",
+    "exitAction": "Salir",
+    "enterAction": "Entrar",
+    "stateVisible": "Entró",
+    "stateExited": "Salió",
+    "asymmetryNote": "El modo asimétrico entra en 280ms ease-out y sale más rápido en 150ms ease-in.",
+    "axisMode": "Dirección de eje",
+    "consistentAxis": "Eje compartido",
+    "brokenAxis": "Vuelta invertida",
+    "stepBack": "Atrás",
+    "stepNext": "Siguiente",
+    "stepLabel": "Paso {step} de 3",
+    "forwardDir": "Avance",
+    "backDir": "Vuelta",
+    "sharedAxisNote": "Avanza y vuelve. Alinear la dirección con el flujo mantiene la orientación espacial.",
+    "feedbackKind": "Tipo de respuesta",
+    "fbPress": "Pulsar",
+    "fbError": "Error",
+    "fbSuccess": "Éxito",
+    "triggerFeedback": "Activar",
+    "fbPressSample": "Botón pulsado",
+    "fbErrorSample": "Código inválido",
+    "fbSuccessSample": "Guardado",
+    "feedbackNote": "Cada movimiento responde al evento: compresión, sacudida de error o trazo de confirmación.",
+    "pipelineMode": "Propiedad",
+    "gpuNote": "Animar margin-top recalcula la maquetación en cada fotograma; transform se compone en la GPU.",
+    "keyframesNote": "Recorre los puntos clave (0%, 50%, 100%) para ver cómo interpola el navegador.",
+    "interpNote": "Desliza t de 0% a 100% para inspeccionar cada posición intermedia.",
+    "orchestrationNote": "Repite para ver cómo fondo, tarjeta y botón llegan de forma coordinada.",
+    "orchBg": "1. Fondo · 0ms",
+    "orchCard": "2. Tarjeta · 80ms",
+    "orchBtn": "3. Botón · 160ms",
+    "delayNote": "Ajusta el retraso previo antes de que empiece el movimiento.",
+    "fillModeNote": "Compara none (vuelve al inicio) con forwards (mantiene el fotograma final).",
+    "keepsEndFrame": "Conserva el final (forwards)",
+    "snapsBack": "Vuelve al inicio (none)",
+    "steppedNote": "Pulsa para avanzar en pasos discretos en lugar de interpolación continua.",
+    "nextTick": "Siguiente paso",
+    "translateNote": "Desplaza el cuadro en el eje X sin alterar el diseño vecino.",
+    "scaleNote": "Agranda o encoge el elemento con suavidad en la GPU.",
+    "rotateNote": "Gira el elemento alrededor de su origen de transformación.",
+    "skewNote": "Inclina el rectángulo a lo largo del eje horizontal.",
+    "tiltFlipNote": "Voltea la tarjeta en 3D usando rotateY.",
+    "flipCard": "Voltear",
+    "frontFace": "Frente",
+    "backFace": "Dorso",
+    "perspectiveNote": "Un valor menor exagera la profundidad 3D; uno mayor la aplana.",
+    "originAnchor": "Origen",
+    "originNote": "Compara transformar desde el centro frente a la esquina superior izquierda.",
+    "popoverOrigin": "Origen del panel",
+    "fromCenter": "Su centro",
+    "fromTrigger": "Del botón",
+    "hidePanel": "Ocultar",
+    "openPanel": "Abrir",
+    "triggerBtn": "Disparador",
+    "originAwareNote": "Crecer desde el botón conecta visualmente el panel con lo que lo abrió.",
+    "crossfadeView": "Vista visible",
+    "viewA": "Vista A",
+    "viewB": "Vista B",
+    "crossfadeNote": "Una vista desaparece mientras la otra entra en el mismo espacio.",
+    "continuityNote": "Expandir el mismo contenedor orienta al usuario entre antes y después.",
+    "expand": "Expandir",
+    "shrink": "Contraer",
+    "compactCard": "Compacto",
+    "expandedCard": "Expandido",
+    "morphNote": "Una cápsula cambia suavemente ancho, alto y radio hacia otra forma.",
+    "toggleMorph": "Transformar",
+    "islandOpen": "Reproduciendo · 2:14",
+    "sharedElementNote": "La miniatura se amplía en detalle conservando el contexto visual.",
+    "openCard": "Abrir detalle",
+    "backToGrid": "Volver",
+    "sharedPhoto": "Elemento compartido",
+    "layoutAnimNote": "Al cambiar de lugar se desplaza con suavidad en vez de saltar.",
+    "accordionMotionNote": "Pulsa el encabezado para expandir y contraer suavemente la altura.",
+    "accTitle": "¿Cómo se anima la altura?",
+    "accBody": "CSS grid-template-rows transita suavemente entre 0fr y 1fr.",
+    "dirAwareNote": "Avanza y retrocede para ver la dirección alineada con la navegación.",
+    "scrollPos": "Posición scroll",
+    "scrollRevealNote": "Supera el 50% para ver cómo el elemento entra suavemente en pantalla.",
+    "inViewport": "Visible en pantalla",
+    "belowFold": "Esperando abajo",
+    "scrollDrivenNote": "El progreso sigue 1 a 1 al desplazamiento en lugar del tiempo.",
+    "parallaxNote": "El primer plano avanza más rápido que el fondo creando profundidad.",
+    "routeView": "Ruta",
+    "pageTransNote": "Cambia de ruta para previsualizar una transición limpia entre páginas.",
+    "viewTransNote": "View Transitions conecta elementos compartidos entre dos estados.",
+    "hoverEffectNote": "Pasa el cursor o pulsa la tarjeta para confirmar interactividad.",
+    "hoverCardLabel": "Tarjeta interactiva",
+    "pressTapNote": "Pulsa el botón para sentir la ligera compresión física.",
+    "pressMe": "Púlsame",
+    "holdNote": "Mantén pulsado (o haz clic) para llenar la barra antes de confirmar.",
+    "holdAction": "Mantén pulsado",
+    "confirmed": "¡Confirmado!",
+    "dragNote": "Ajusta el desplazamiento para simular arrastre directo.",
+    "dragPosition": "Desplazamiento",
+    "dragCard": "Tarjeta arrastrable",
+    "reorderNote": "Mueve el primer elemento mientras los demás se reacomodan.",
+    "reorderAction": "Mover primero",
+    "swipeNote": "Desliza la notificación para descartarla o restaurarla.",
+    "swipeOut": "Deslizar fuera",
+    "restoreCard": "Restaurar",
+    "rubberNote": "Tirar más allá del borde opone resistencia en lugar de moverse 1 a 1.",
+    "pullForce": "Tensión",
+    "pullList": "Límite alcanzado",
+    "shakeNote": "Activa la sacudida lateral que señala un error de entrada.",
+    "triggerShake": "Sacudir",
+    "rippleNote": "Pulsa el botón para emitir una onda que confirma el punto de toque.",
+    "tapSurface": "Tocar",
+    "linearNote": "Velocidad constante sin aceleración, ideal para giros o marquesinas.",
+    "bezierNote": "Ajusta x1 para moldear la curva cúbica de Bézier.",
+    "curveShape": "Simetría",
+    "symmetricCurve": "Simétrica",
+    "asymEasingNote": "Acelerar y frenar a ritmos distintos hace el movimiento más natural.",
+    "stiffnessLabel": "Rigidez",
+    "stiffnessNote": "Mayor rigidez tira con más fuerza y responde con más agilidad.",
+    "dampingLevel": "Amortiguación",
+    "lowDamping": "Baja (rebote)",
+    "highDamping": "Alta (firme)",
+    "dampingNote": "Baja amortiguación oscila; alta amortiguación se detiene enseguida.",
+    "massLevel": "Masa",
+    "massNote": "Más masa añade inercia y vuelve el movimiento más lento y pesado.",
+    "bounceLabel": "Rebote",
+    "bounceNote": "Aumenta el rebote para sobrepasar ligeramente antes de asentarse.",
+    "springPhase": "Fase",
+    "feelsDone": "Visualmente listo",
+    "microSettling": "Asentamiento final",
+    "perceptualNote": "Un resorte parece terminado mucho antes de su última micro-oscilación.",
+    "releaseMode": "Al soltar",
+    "deadStop": "Freno seco",
+    "glides": "Con impulso",
+    "flickAction": "Impulsar",
+    "momentumNote": "Mantener impulso al soltar da una sensación física natural.",
+    "initialSpeed": "Velocidad inicial",
+    "slowFlick": "Lento",
+    "fastFlick": "Rápido",
+    "velocityNote": "El resorte conserva la velocidad del gesto para llegar más rápido.",
+    "interruptibleNote": "Pulsa a mitad de trayecto: redirige suavemente sin saltos.",
+    "reverseMidFlight": "Invertir en vuelo",
+    "pause": "Pausar",
+    "resume": "Reproducir",
+    "marqueeNote": "Desplazamiento horizontal continuo, pausable en cualquier momento.",
+    "loopMode": "Repetición",
+    "loopNote": "Compara reproducir una vez frente a repetir indefinidamente.",
+    "directionMode": "Dirección",
+    "yoyoNote": "alternate va y vuelve con suavidad sin saltar al inicio.",
+    "orbitNote": "Un elemento girando de forma continua en órbita.",
+    "liveStatus": "Activo",
+    "pulseNote": "Un pulso suave llama la atención sin distraer de la lectura.",
+    "floatingLabel": "Insignia flotante",
+    "floatNote": "Un leve vaivén vertical aporta ligereza a elementos estáticos.",
+    "idleMode": "Reposo",
+    "staticState": "Quieto",
+    "idleState": "Sutil",
+    "waitingPrompt": "Listo para interactuar",
+    "idleNote": "Un movimiento sutil indica disponibilidad mientras espera acción.",
+    "blurNote": "Ajusta el radio de desenfoque para suavizar la superficie.",
+    "softCard": "Superficie suave",
+    "clipPathNote": "Desliza inset para revelar la tarjeta con un borde geométrico limpio.",
+    "revealedSurface": "Capa recortada",
+    "edgeMode": "Tipo de borde",
+    "softFadeText": "Desvanecido suave con máscara",
+    "maskNote": "La máscara difumina con degradado, frente al corte nítido de clip-path.",
+    "dividerPos": "Divisor",
+    "beforeAfterNote": "Mueve el divisor para comparar antes y después.",
+    "draw": "Trazar",
+    "erase": "Borrar",
+    "lineDrawingNote": "Animar stroke-dashoffset dibuja el trazado SVG paso a paso.",
+    "toggleText": "Cambiar texto",
+    "morphBefore": "Enviar",
+    "morphAfter": "Enviado",
+    "textMorphNote": "La transición del texto atrae la vista hacia el nuevo estado.",
+    "increment": "+137",
+    "tickerNote": "Pulsa para incrementar el contador con dígitos estables.",
+    "digitWidth": "Ancho",
+    "proportional": "Proporcional",
+    "tabularNote": "tabular-nums fija el ancho de cada dígito y evita vibración horizontal.",
+    "typewriterSample": "Prompt: animar con fluidez",
+    "characters": "Caracteres",
+    "typewriterNote": "Ajusta la cantidad de caracteres para simular escritura letra a letra.",
+    "fpsNote": "60fps da 16.7ms por fotograma; 120fps reduce el margen a 8.3ms.",
+    "smoothness": "Fluidez",
+    "janky": "Con tirones",
+    "smooth": "Fluido",
+    "jankNote": "Perder fotogramas genera pausas visibles en el movimiento.",
+    "frameBudget": "Tiempo",
+    "overBudget": "24ms (perdido)",
+    "withinBudget": "9ms (a tiempo)",
+    "droppedNote": "Superar 16.7ms incumple el refresco de pantalla y pierde el fotograma.",
+    "layerMode": "Etapas",
+    "compositingNote": "La composición en GPU evita recalcular Layout y Paint.",
+    "layerPromoted": "Capa promovida lista",
+    "layerAuto": "Capa estándar",
+    "willChangeNote": "Avisa al navegador para preparar la capa antes de animar.",
+    "animatedProp": "Propiedad",
+    "thrashingNote": "Animar height desplaza vecinos en cada fotograma; transform evita reflow.",
+    "motionPurpose": "Propósito",
+    "decorative": "Decorativo",
+    "functional": "Con propósito",
+    "purposeGood": "Guía la vista y confirma",
+    "purposeGoodSub": "Sentido claro",
+    "purposeBad": "Todo rebota sin parar",
+    "purposeBadSub": "Ruido visual",
+    "purposefulNote": "Cada animación debe orientar, dar respuesta o mostrar relaciones.",
+    "windUp": "Repetir",
+    "replayAgain": "Repetir de nuevo",
+    "jumpLabel": "Impulso → Salto",
+    "anticipationNote": "Un breve gesto inverso anuncia el movimiento principal.",
+    "followMode": "Posición",
+    "startPos": "Inicio",
+    "endPos": "Final",
+    "leadPart": "Elemento principal",
+    "trailingPart": "Detalle secundario",
+    "followThroughNote": "Las piezas secundarias llegan un instante después aportando peso.",
+    "deformation": "Forma",
+    "restState": "Reposo",
+    "squash": "Aplastar",
+    "stretch": "Estirar",
+    "squashNote": "Aplastar y estirar comunican velocidad y elasticidad.",
+    "waitExperience": "Espera de 800ms",
+    "blankWait": "Pantalla en blanco",
+    "guidedWait": "Transición guiada",
+    "feelsFaster": "Se siente ágil",
+    "feelsSlower": "Se siente lento",
+    "perceivedNote": "Una buena transición hace que la misma espera parezca mucho más corta.",
+    "usageFreq": "Frecuencia",
+    "rareUse": "Poco frecuente",
+    "frequentUse": "Todo el día",
+    "freqShort": "Breve y sutil",
+    "freqExpressive": "Más expresivo",
+    "frequencyNote": "Las acciones repetidas a diario deben mantenerse rápidas y discretas.",
+    "spatialState": "Estado",
+    "listView": "Miniatura",
+    "detailView": "Detalle",
+    "sharedItem": "Misma tarjeta",
+    "spatialNote": "Conservar la identidad del elemento entre vistas evita perderse.",
+    "accelMode": "Ruta",
+    "hwAccelNote": "transform y opacity se aceleran en GPU para mantener 60–120fps.",
+    "layoutMode": "Disposición",
+    "listLayout": "Lista 1 col.",
+    "gridLayout": "Cuadrícula 2 col.",
+    "scrollDownBtn": "Bajar scroll",
+    "scrollTopBtn": "Subir arriba",
+    "scrollHint": "Desplaza aquí",
+    "farLayer": "Fondo",
+    "nearLayer": "Frente",
+    "listPage": "Lista",
+    "detailPage": "Artículo",
+    "photoDetail": "Foto #{number}",
+    "pullEdge": "Tirar del borde",
+    "snappedBack": "Volvió a su sitio",
+    "playTyping": "Reproducir escritura",
+    "raceAgain": "Repetir carrera",
+    "jankStutter": "Se traba a mitad",
+    "smoothGlide": "Se desliza fluido",
+    "pageBaseLayer": "Página inferior",
+    "saveBtn": "Guardar",
+    "runWait": "Cargar (800ms)",
+    "waitingBlank": "Espera en blanco…",
+    "slowAnnoying": "Muy lento (700ms)",
+    "fastFrequent": "Ágil (100ms)",
+    "dailyTask": "Marcar tarea diaria"
   }
 }

@@ -5,7 +5,7 @@ import type { Locale } from '@/lib/i18n/config';
 import { cn } from '@/lib/utils';
 import { CourseFooter } from './course-footer';
 import { CourseOverviewLink, ModuleTree } from './navigation/module-tree';
-import { CourseMobileNavigation } from './navigation/mobile-navigation';
+import { ReadingMobileNavigation } from '@/components/navigation/reading-mobile-navigation';
 import { DirectoryHeader } from '@/components/navigation/directory-presentation';
 import { Sidebar, SidebarContent, SidebarInset, SidebarProvider, useSidebar } from '@/components/navigation/sidebar';
 
@@ -43,11 +43,12 @@ function CourseSidebar() {
 }
 
 export function LearnShell({ locale, children }: { locale: Locale; children: ReactNode }) {
+  const ui = useTranslations('Ui');
   const open = useSyncExternalStore(subscribeSidebar, readSidebarOpen, () => true);
   return <SidebarProvider className="bg-background text-foreground" open={open} onOpenChange={setSidebarOpen}>
     <CourseSidebar />
-    <CourseMobileNavigation locale={locale} />
-    <SidebarInset className="@container/reader min-w-0 [--lesson-footer-offset:calc(6.5rem+env(safe-area-inset-bottom))]">
+    <ReadingMobileNavigation locale={locale} title={ui('menu')}><ModuleTree staticMode /></ReadingMobileNavigation>
+    <SidebarInset className="@container/reader min-w-0">
       {children}
     </SidebarInset>
   </SidebarProvider>;

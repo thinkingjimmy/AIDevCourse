@@ -4,9 +4,11 @@
 .icon-pair { @apply text-xs text-muted-foreground; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; width: min(100%,260px); text-align: center; }
 .icon-pair > div { display: grid; justify-items: center; align-content: start; gap: 16px; min-width: 0; }
 .icon-pair svg,.icon-size-row svg { color: var(--color-brand); }
-.icon-size-row { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); align-items: end; gap: 20px; width: min(100%,260px); text-align: center; }
+.icon-size-row { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); align-items: end; gap: 16px; width: min(100%,260px); text-align: center; }
+.icon-size-row > div { display: grid; justify-items: center; gap: 2px; }
 .icon-size-row code { @apply text-xs text-muted-foreground; }
-.icon-size-cell { display: grid; place-items: center; height: 76px; margin-bottom: 12px; }
+.icon-stroke-readout { @apply font-mono text-diagram-label text-brand; }
+.icon-size-cell { display: grid; place-items: center; height: 76px; margin-bottom: 8px; }
 .icon-centre-frame { position: relative; display: grid; place-items: center; width: 72px; height: 72px; border: 1px solid var(--color-border); border-radius: 50%; }
 .icon-centre-frame::before,.icon-centre-frame::after { content: ''; position: absolute; background: var(--color-border); pointer-events: none; }
 .icon-centre-frame::before { top: 0; bottom: 0; left: 50%; width: 1px; }
@@ -20,9 +22,16 @@
 .icon-size-frame { display: grid; place-items: center; width: min(100%,88px); aspect-ratio: 1; border: 1px dashed var(--color-border); border-radius: 8px; }
 .icon-label-sample { @apply text-sm; display: inline-flex; align-items: center; justify-content: center; gap: 8px; max-width: 100%; min-height: 48px; padding: 12px; border: 1px solid var(--color-border); border-radius: 8px; color: var(--color-foreground); }
 .icon-label-sample span { min-width: 0; overflow-wrap: anywhere; }
-.icon-weight-comparison,.icon-meaning-list,.icon-toggle-list { display: grid; gap: 16px; width: min(100%,240px); }
+.icon-weight-comparison,.icon-meaning-list,.icon-toggle-list { display: grid; gap: 16px; width: min(100%,248px); }
+.icon-weight-row { justify-content: space-between; width: 100%; }
+.icon-weight-row > span { flex: 1; text-align: left; }
+.icon-weight-row code { @apply font-mono text-diagram-label font-normal text-muted-foreground; flex-shrink: 0; }
+.icon-weight-row[data-balanced=true] { border-color: var(--color-brand); }
+.icon-weight-row[data-balanced=true] code { color: var(--color-brand); }
 .icon-bold-label { @apply font-bold; }
-.icon-state-nav { display: flex; gap: 16px; padding: 12px; border: 1px solid var(--color-border); border-radius: 12px; }
+.icon-state-nav { display: flex; gap: 8px; padding: 10px; border: 1px solid var(--color-border); border-radius: 12px; }
+.icon-state-mixed { border-style: dashed; border-color: var(--color-destructive); }
+.icon-mixed-slot { display: grid; place-items: center; width: 40px; height: 40px; color: var(--color-brand); }
 .icon-state-nav button { color: var(--color-brand); }
 .icon-state-nav button[aria-pressed=true] { background: var(--color-brand-soft); }
 .icon-toggle-list button { justify-content: flex-start; gap: 8px; height: auto; min-height: 48px; white-space: normal; text-align: left; }

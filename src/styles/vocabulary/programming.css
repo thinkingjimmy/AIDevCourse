@@ -23,5 +23,15 @@
   [data-slot=site-window][data-variant=reading]:has([data-slot=programming-reading-group]) { height: auto; min-height: calc(100dvh - 2 * var(--course-window-margin)); overflow: visible; }
   [data-slot=lesson-region]:has([data-slot=programming-reading-group]) { overflow: visible; }
   [data-slot=sidebar-inset]:has([data-slot=programming-reading-group]) > [data-slot=lesson-aside] { display: none; }
-  [data-slot=programming-article-outline] { display: block; }
+  /* Keep the native section links reachable without moving the article when the list opens. */
+  [data-slot=programming-reading-group] { --outline-list-height: min(28dvh, 12rem); }
+  [data-slot=programming-article-outline] { @apply sticky top-0 z-10 block bg-background; }
+  [data-slot=programming-article-outline] nav {
+    @apply absolute inset-x-0 top-full overflow-y-auto overscroll-contain rounded-sm border border-border bg-background px-4;
+    max-height: var(--outline-list-height);
+  }
+  [data-slot=programming-article] h2[id] { scroll-margin-block-start: 4rem; }
+  [data-slot=programming-reading-group]:has([data-slot=programming-article-outline][open]) [data-slot=programming-article] h2[id] {
+    scroll-margin-block-start: calc(4rem + var(--outline-list-height));
+  }
 }

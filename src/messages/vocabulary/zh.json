@@ -1,6 +1,6 @@
 {
   "title": "设计词典",
-  "description": "通过交互案例，理解文字排版、色彩与图标设计。调整文字、混合颜色，比较图标的绘制与使用方式。",
+  "description": "通过交互案例，理解文字排版、色彩、图标设计与页面布局。调整文字、混合颜色、比较图标，并体验空间与结构如何组织页面。",
   "resources": "学习资源",
   "tool": "工具",
   "termCount": "{count} 词条",
@@ -54,7 +54,22 @@
   "baseline": "基线",
   "heightLabel": "字形高度：{value}px",
   "metricsNote": "字号相同。参考线跟随浏览器测得的 x 或 H 字形高度。",
-  "kerningNote": "只调整 AI 和 vC 这两组字偶，其余间距保持不变。",
+  "kerningNote": "只调整高亮标出的 AI 和 vC 这两组字偶，其余间距保持不变。",
+  "lineLengthZones": {
+    "narrow": "过窄",
+    "comfortable": "舒适区间（45–75ch）",
+    "wide": "过宽"
+  },
+  "scriptNote": "在 24px 行高参考线上对比默认 HTML 上下标与调整后样式。规范样式能让每行间距保持均匀。",
+  "scriptPreview": {
+    "superscript": "均匀的行高让段落读起来更顺畅。正文里出现 <formula>formula</formula> 时，也不应把前后两行撑开。",
+    "subscript": "均匀的行高让段落读起来更顺畅。正文里出现 <formula>formula</formula> 时，也不应把前后两行撑开。"
+  },
+  "variablePreview": {
+    "variable": "可变字体",
+    "static": "静态字体",
+    "note": "可变字体单个文件就能平滑过渡到任意字重；静态字体只能在 4 个离散字重文件间跳档。"
+  },
   "opticalNote": "上方保留原始间距，下方用预设演示整词的光学调整。开启后多组间距一起改变，示例放大了差异。",
   "smoothingNote": "效果取决于浏览器和屏幕；部分设备上可能看不到差别。",
   "terms": {
@@ -241,6 +256,514 @@
     "metaphor-accuracy": {
       "title": "隐喻准确性",
       "description": "图标是否真正代表它要表达的含义。例如，用软盘表示保存、电话听筒表示通话、房屋表示首页。这些隐喻一直有效，直到使用它们的一代人从未见过相应的实物。随着受众年龄变化，值得重新检查。"
+    },
+    "border-radius": {
+      "title": "圆角半径",
+      "description": "边角的圆润程度。圆角容器内部的元素需要更小的圆角，计算方式为外圆角减去内边距。内外使用相同圆角会产生明显的缝隙。"
+    },
+    "gap": {
+      "title": "间距",
+      "description": "在父容器上设置的 Flex 或 Grid 子元素之间的空间。与 margin 不同，它不会在最后一项之后留下多余空间。"
+    },
+    "negative-space": {
+      "title": "负空间",
+      "description": "元素周围与元素之间的空白区域。它界定形状、营造呼吸感，并引导视线。把元素挤在一起只会削弱清晰度，并不会增加信息量。"
+    },
+    "flexbox": {
+      "title": "弹性布局",
+      "description": "一种按行或列排列元素的 CSS 布局模型。可控制方向、对齐方式、间距，以及元素如何伸展或收缩以填满可用空间。它是大多数现代界面布局的基础。"
+    },
+    "auto-layout": {
+      "title": "自动布局",
+      "description": "Figma 对 Flexbox 的实现：元素能够自动保持间距、随内容调整尺寸，并响应方向与对齐规则。"
+    },
+    "layout-shift": {
+      "title": "布局偏移",
+      "description": "页面加载过程中元素发生意外移动，例如图片突然撑开、字体切换或内容重排。可通过在内容加载前预留空间，以及使用尺寸相近的后备字体来避免。"
+    },
+    "overflow": {
+      "title": "溢出",
+      "description": "当内容超出容器尺寸时发生的情况。hidden 会静默裁剪；scroll 会添加滚动条；auto 仅在需要时显示滚动条。hidden 还会静默破坏子元素的粘性定位。"
+    },
+    "sticky-positioning": {
+      "title": "粘性定位",
+      "description": "元素起初随页面正常滚动，到达阈值后固定在原位。它的父级不能设置 overflow: hidden，否则会静默失效。"
+    },
+    "aspect-ratio": {
+      "title": "宽高比",
+      "description": "宽度与高度之间的比例关系。为图片和嵌入内容设置宽高比，可以让浏览器在内容加载前预留合适空间，从而避免布局偏移。"
+    },
+    "viewport-units": {
+      "title": "视口单位",
+      "description": "相对于浏览器窗口尺寸的单位。vw 和 vh 是经典单位；dvh 则会考虑移动端滚动时显示与隐藏的浏览器界面栏。正因如此，在移动端全屏布局中使用 vh 经常导致溢出。"
+    },
+    "safe-area": {
+      "title": "安全区域",
+      "description": "屏幕上不被刘海或底部手势条遮挡的区域。底部固定元素需要考虑安全区域，否则会落在手势条下方。"
+    },
+    "max-width": {
+      "title": "最大宽度",
+      "description": "对容器最大宽度的限制。如果不设上限，文字在宽屏上会拉得过长而难以阅读。"
+    },
+    "breakpoint": {
+      "title": "断点",
+      "description": "布局为适应不同屏幕尺寸而发生变化的临界点。最好设在内容真正出现断裂的位置，而不是按预设的设备宽度来定。"
+    },
+    "responsive": {
+      "title": "响应式",
+      "description": "能够适应不同屏幕尺寸而非固定不变的设计。通过流式布局、弹性图片和断点实现。它是任何网页的基本预期。"
+    },
+    "grid": {
+      "title": "网格",
+      "description": "用来组织布局的列系统。12 列是常见做法，而较简单的布局用 8 列往往效果更好。"
+    },
+    "asymmetry": {
+      "title": "非对称",
+      "description": "刻意让列宽或元素大小不等的布局。它能制造张力与视觉趣味；对称虽然稳定，但很少显得有趣。"
+    },
+    "baseline-grid": {
+      "title": "基线网格",
+      "description": "基于正文行高建立的水平节律。它能让编辑类版式保持整齐一致，但在产品界面中往往显得过度设计。"
+    },
+    "z-index": {
+      "title": "层级顺序",
+      "description": "同一平面上元素的堆叠顺序。弹窗、提示框和下拉菜单需要明确的 z-index 值，否则会被本应位于下方的元素遮挡。"
+    },
+    "affordance": {
+      "title": "可供性",
+      "description": "告诉你某样东西该怎么用的视觉信号。按钮看起来可以按，链接看起来可以点。缺少可供性时，用户只能靠猜。"
+    },
+    "hover-state": {
+      "title": "悬停态",
+      "description": "光标移到可交互元素上方时的视觉变化。应通过光标变化、颜色变化或两者结合来确认可交互性。仅仅改变颜色并不够。"
+    },
+    "focus-state": {
+      "title": "焦点态",
+      "description": "表明元素正处于键盘焦点下的可见指示器。移除它属于无障碍缺陷。应该用自定义样式替换，绝不能直接删掉。"
+    },
+    "active-state": {
+      "title": "按下态",
+      "description": "元素被按下时的视觉变化。没有按下态，按钮会显得没有响应。轻微的缩放或颜色变化就足够了。"
+    },
+    "disabled-state": {
+      "title": "禁用态",
+      "description": "不可交互的元素。只靠降低不透明度并不可靠，因为在不同背景上，它可能难以预测地通过或无法通过对比度检查。使用专门的弱化色变量会更可控。"
+    },
+    "cursor": {
+      "title": "光标样式",
+      "description": "提示元素用途的指针图标。pointer 表示可点击，default 表示静态内容，text 表示可选中文本。用错光标会打破隐性约定。"
+    },
+    "pointer-events": {
+      "title": "指针事件",
+      "description": "元素是否能接收鼠标或触摸输入。设为 none 会让元素在视觉上存在但不响应交互，适合不该拦截点击的装饰图层。"
+    },
+    "optimistic-update": {
+      "title": "乐观更新",
+      "description": "在服务器确认操作之前就先更新界面。体验上几乎零延迟，但如果请求失败，就需要回滚状态。"
+    },
+    "debounce": {
+      "title": "防抖",
+      "description": "在触发函数前加入一段延迟，每次重新触发时都会重置计时。可防止搜索框每敲一个字就发一次请求。300ms 是常见阈值。"
+    },
+    "touch-target": {
+      "title": "触控目标",
+      "description": "可交互元素的可点击区域。最小应为 44×44px。视觉元素本身可以比触控目标更小。"
+    },
+    "copy-to-clipboard": {
+      "title": "复制到剪贴板",
+      "description": "用于复制文本的按钮。需要可见的确认反馈，通常是一个持续一两秒的对勾。没有反馈时，用户会以为失败而反复点击。"
+    },
+    "skip-link": {
+      "title": "跳过导航链接",
+      "description": "视觉上隐藏、用于直接跳转到主内容的链接。键盘用户聚焦到它时才会显示。没有它，每个页面都得先按 Tab 走完整个导航栏。"
+    },
+    "wcag": {
+      "title": "WCAG",
+      "description": "Web 内容无障碍指南，是大多数团队采用的颜色对比度标准。AA 级要求正文达到 4.5:1，大号文字和 UI 组件达到 3:1。"
+    },
+    "apca": {
+      "title": "APCA",
+      "description": "高级感知对比度算法，是一种会同时考虑字号和字重的新对比度模型。在真实场景下比 WCAG 更细致。两套规范有时会得出不同结论。"
+    },
+    "screen-reader": {
+      "title": "屏幕阅读器",
+      "description": "为盲人或低视力用户朗读界面内容的软件。它依据 DOM 顺序、标题结构和 ARIA 角色来导航，而不是视觉布局。最常见的是 Mac 和 iOS 上的 VoiceOver，以及 Windows 上的 NVDA 和 JAWS。"
+    },
+    "tab-order": {
+      "title": "Tab 焦点顺序",
+      "description": "按下 Tab 键时键盘焦点依次移动的顺序。应遵循符合逻辑的阅读顺序。出人意料的跳转，往往是因为 DOM 顺序与视觉顺序不同步。"
+    },
+    "prefers-color-scheme": {
+      "title": "系统配色偏好",
+      "description": "用于检测用户系统主题偏好的媒体查询。这是尊重深色模式的正确方式，无需在产品里单独设置开关。"
+    },
+    "aria-label": {
+      "title": "aria-label",
+      "description": "为没有可见文字的元素提供的无障碍名称。它应该描述操作本身，而不是元素类型。应写「搜索」，而不是「图标」。"
+    },
+    "focus-trap": {
+      "title": "焦点陷阱",
+      "description": "把键盘焦点限制在打开的弹窗或对话框内。如果没有焦点陷阱，焦点就会逃逸到遮罩下方的页面里。"
+    },
+    "dom-order": {
+      "title": "DOM 顺序",
+      "description": "元素在 HTML 中的排列顺序。屏幕阅读器遵循这个顺序，而不是视觉顺序。用 CSS 在视觉上重排却不改 DOM，会造成「看到的」与「读到的」脱节。"
+    },
+    "semantic-html": {
+      "title": "语义化 HTML",
+      "description": "为不同用途选用正确的标签。原生 button 免费自带键盘事件、焦点和角色；而用 div 假装按钮，则必须把这些能力逐一手动补回来。"
+    },
+    "label-association": {
+      "title": "标签关联",
+      "description": "通过匹配的 for 和 id 属性把标签与输入框关联起来。如果不关联，点击标签时输入框不会获得焦点。"
+    },
+    "color-only-state": {
+      "title": "仅靠颜色表达状态",
+      "description": "把颜色当作状态变化的唯一信号。仅靠红色边框提示错误，对色盲用户来说完全不可见。请始终将颜色与图标或文字搭配使用。"
+    },
+    "progressive-disclosure": {
+      "title": "渐进式披露",
+      "description": "每一步只展示当前所需的内容，随着用户深入再逐步展开复杂选项。它的反面是把所有内容一次性堆在同一页上。"
+    },
+    "navigation": {
+      "title": "导航",
+      "description": "在产品不同区域之间移动的系统。导航标签应贴合用户描述事物的方式，而不是内部术语。"
+    },
+    "mental-model": {
+      "title": "心智模型",
+      "description": "用户头脑中关于某事物如何运作的内部图景。好的信息架构会顺应它；如果背离了它，用户就会迷路并责怪自己。"
+    },
+    "hierarchy": {
+      "title": "信息层级",
+      "description": "按重要程度对元素进行排序。没有层级时，所有元素都在争夺注意力，结果谁也赢不了。"
+    },
+    "empty-state": {
+      "title": "空状态",
+      "description": "尚无内容时展示的界面。应解释为什么为空并提供下一步操作；只写「暂无数据」会让旅程戛然而止。"
+    },
+    "error-state": {
+      "title": "错误状态",
+      "description": "操作失败时界面呈现的状态。应说明哪里出了问题，并提供具体的恢复途径。"
+    },
+    "onboarding": {
+      "title": "新手引导",
+      "description": "向新用户介绍产品的过程。最好的新手引导能立刻交付价值：完成一次有意义操作的用户，比看完一轮导览弹窗的用户更有可能回来。"
+    },
+    "confirmation-dialog": {
+      "title": "确认弹窗",
+      "description": "在执行破坏性或不可逆操作前的提示框。应明确说明将失去什么，而不只是问「你确定吗？」，并让危险操作与安全操作在视觉上保持距离。"
+    },
+    "wayfinding": {
+      "title": "寻路指引",
+      "description": "帮助用户明白自己身在何处、如何来到这里以及还能去向何方的信号系统。面包屑、导航选中态、页面标题和 URL 结构都在其中发挥作用。寻路指引失效时，用户会感到迷失却说不清原因。"
+    },
+    "signpost": {
+      "title": "路标元素",
+      "description": "唯一职责就是帮用户定位的界面元素，例如分节标题、分类标签或步骤指示器。好的路标发挥作用时几乎不被察觉，只有在缺失时才显得刺眼。"
+    },
+    "labelling": {
+      "title": "命名标签",
+      "description": "用于导航项、分节标题和分类的措辞。符合用户词汇习惯的标签会被自然点击；反映内部命名习惯的标签会被忽略或绕开。站内搜索词数据往往最诚实地暴露出命名在哪里失败了。"
+    },
+    "depth": {
+      "title": "导航深度",
+      "description": "用户触达内容所必须经过的导航层级数。通常三层就是极限，再深用户就会迷失当前位置。更深的结构需要更强的寻路指引，或干脆重新压平结构。"
+    },
+    "search-as-escape-hatch": {
+      "title": "把搜索当逃生口",
+      "description": "当导航失效时，用户被迫转而使用搜索。如果本来应该靠浏览就能找到的内容却有很高的搜索量，说明需要改进的是信息架构，而不是把搜索做得更花哨。"
+    },
+    "content-inventory": {
+      "title": "内容盘点",
+      "description": "对产品或网站中所有内容的完整清单，用于在重构前识别缺口、重复内容和孤立页面。跳过盘点往往会导致改版只是把同样混乱的内容搬进了一个新容器。"
+    },
+    "card-sorting": {
+      "title": "卡片分类法",
+      "description": "让用户把主题或功能按他们觉得合理的方式归类的研究方法。常用于在开发前验证或挑战信息架构决策，能揭示设计师的命名与用户真实认知之间的差距。"
+    },
+    "microcopy": {
+      "title": "微文案",
+      "description": "界面中的简短文字，包括标签、错误提示、占位符和提示框。它对产品是否令人信赖有着远超体量的影响。"
+    },
+    "cta": {
+      "title": "行动号召",
+      "description": "Call to action，主操作按钮上的文案。「保存更改」比「提交」更能建立信任。坦然承接动作，不要像在为请求而道歉。"
+    },
+    "error-message": {
+      "title": "错误提示",
+      "description": "解释哪里出错以及如何修复的文字。「输入无效」什么也没说清，而「邮箱必须包含 @ 符号」把问题和解法都说透了。"
+    },
+    "placeholder": {
+      "title": "占位提示",
+      "description": "输入框内、用户一开始打字就会消失的提示文字。它无法替代标签——因为等用户真正需要提醒时，它已经不见了。"
+    },
+    "sentence-case": {
+      "title": "句首大写",
+      "description": "只将首词和专有名词首字母大写的英文格式，是界面标签的默认写法。每个词都首字母大写（Title Case）读起来像法律文件。"
+    },
+    "front-loading": {
+      "title": "重点前置",
+      "description": "把最重要的词放在最前面。「导出已就绪」胜过「你的导出任务已经完成，现在可供下载」，因为用户是在扫读。"
+    },
+    "inline-error": {
+      "title": "行内错误",
+      "description": "紧贴出错输入框显示的错误提示。把错误汇总在表单顶部会让用户来回寻找；行内提示则一目了然。"
+    },
+    "voice": {
+      "title": "品牌声音",
+      "description": "贯穿产品全部文案的一贯人格：正式还是轻松、专业还是平实、温暖还是中性。无论场景如何变化，品牌声音保持一致，而语气会在其中随情境调整。"
+    },
+    "tone": {
+      "title": "情境语气",
+      "description": "品牌声音随当下情境作出的调整。同一款产品可以在新手引导时鼓舞人心、在设置页保持中性、在危险操作时谨慎克制——声音不变，语态随境而变。"
+    },
+    "success-message": {
+      "title": "成功提示",
+      "description": "确认操作已完成的反馈，却常常被忽视。应当具体（写「已保存」而不是「完成」）且简短；把成功提示写成新闻通稿就偏题了。"
+    },
+    "destructive-language": {
+      "title": "破坏性措辞",
+      "description": "用于不可撤销操作的文案，如删除、移除、断开连接、吊销。必须毫不含糊；如果操作是永久性的，却用「清除」「重置」等中性词弱化它，会误导用户低估后果。"
+    },
+    "scannability": {
+      "title": "可扫读性",
+      "description": "为快速浏览而非逐字精读而写的文案：短句、主动语态、重点在前。绝大多数界面文案都不会被完整读完；为扫读而写不是降智，而是尊重用户的注意力。"
+    },
+    "truncation-strategy": {
+      "title": "截断策略",
+      "description": "决定文本超出空间时在哪里、以何种方式截断。把人名从字符中间生硬截断，远不如在词边界截断自然。标题、标签和描述各自都需要对应的截断规则。"
+    },
+    "contextual-help": {
+      "title": "上下文帮助",
+      "description": "在用户需要的那一刻，紧贴所解释对象放置的说明文字。它不同于需要悬停的提示框，也不同于需要跳转的文档。最好的上下文帮助就是一句让人不再需要发问的话。"
+    },
+    "numeric-formatting": {
+      "title": "数字格式",
+      "description": "界面中数字的书写方式，例如 1,000 与 1000、3.5k 与 3,500、$1.00 与 $1。保持统一比具体选哪一种更重要，同时应贴合用户所在地区的习惯。"
+    },
+    "design-system": {
+      "title": "设计系统",
+      "description": "一套共享的组件、设计变量、交互模式与规范指南。理想状态下它是一个持续演进的产品，而不是静态文档。系统与线上实际产物之间的落差，正是不一致滋生的地方。"
+    },
+    "source-of-truth": {
+      "title": "单一事实来源",
+      "description": "团队在设计决策上唯一听从的基准位置。传统上是一份 Figma 文件，如今越来越多团队以代码库本身为准，因为更贴近真实体验而非仿真稿。无论放在哪里，只有人人都用它才有效。"
+    },
+    "variables": {
+      "title": "变量",
+      "description": "用来存放颜色、间距或字号等数值的命名容器，可在多处复用并集中更新。修改一处变量，所有引用它的地方都会同步变化。它是任何可扩展设计系统的基石。"
+    },
+    "tokens": {
+      "title": "设计令牌",
+      "description": "以命名变量形式存储、同时供设计工具与代码引用的设计决策。像 --spacing-4 这样的令牌在 Figma 和样式表里含义完全一致，正是它让设计系统可以跨平台迁移。"
+    },
+    "visual-language": {
+      "title": "视觉语言",
+      "description": "涵盖色彩、字体、形态、动效与语气的一整套协调决策，让产品在每个触点都具备辨识度。做得好时，不用看到名字就能认出这是哪款产品。"
+    },
+    "artboard-frame": {
+      "title": "画板 / 画框",
+      "description": "设计文件中用来表示屏幕、视图或组件的命名画布。Sketch 称它为画板（Artboard），Figma 称它为画框（Frame）。画框还定义裁切、布局网格和自动布局行为，比名字听起来更具结构性。"
+    },
+    "prototype": {
+      "title": "原型",
+      "description": "在正式开发前用来测试或沟通流程的交互模型。它既可以是几张简单串联的线框页，也可以逼近真实产品。保真度应当匹配你当下要验证的问题。"
+    },
+    "handoff": {
+      "title": "设计交付",
+      "description": "设计方案移交给研发实现的环节。做得好意味着标注准确、令牌共享、设计师随时配合答疑；做得差则意味着工程师不得不自己拍板做设计决策。"
+    },
+    "redline-annotation": {
+      "title": "红线标注",
+      "description": "加在设计稿上、向研发传达意图的尺寸与说明，涵盖间距数值、颜色令牌、交互行为与边界情况。团队共享设计系统后需求会变少，但对非标准布局依然很有用。"
+    },
+    "moodboard": {
+      "title": "情绪板",
+      "description": "在敲定方向前用于探索或沟通视觉基调的参考合集，常用来与利益相关方对齐气质与审美。好的情绪板能提出清晰主张，差的只是随手拼凑的图片墙。"
+    },
+    "hidpi-retina": {
+      "title": "高清屏 / Retina",
+      "description": "像素密度达到标准屏幕两倍及以上的显示屏。未针对高清屏准备的素材看起来会发糊。图标、图片和边框都需要兼顾 2× 甚至 3× 密度。"
+    },
+    "open-graph": {
+      "title": "Open Graph",
+      "description": "控制链接被分享时预览卡片样式的元数据，包括预览图、标题和简介。它常被等到最后才补，但对许多未直接访问网站的人来说，这就是页面的第一印象。"
+    },
+    "a-b-test": {
+      "title": "A/B 测试",
+      "description": "同时运行两个设计版本以衡量哪一版表现更好。它用真实行为而非内部意见来验证决策，不过结果的可靠程度取决于你选的指标是否准确。"
+    },
+    "heatmap": {
+      "title": "热力图",
+      "description": "直观呈现用户在页面上点击、触控或滚动分布的可视化图表。能看出什么吸引了注意力、什么被忽视，适合排查可供性问题和发现没人滑到的内容。"
+    },
+    "session-recording": {
+      "title": "会话录屏",
+      "description": "记录单个用户在产品中操作全过程的回放视频。能精确看到人们在哪里犹豫、困惑或放弃，比热力图更具体，也更让人无法视而不见。"
+    },
+    "funnel": {
+      "title": "转化漏斗",
+      "description": "用户迈向转化目标（注册、购买、完成任务）所经过的路径。任何一步的流失都是设计问题；大多数漏斗都会在终点前流失掉大部分用户。"
+    },
+    "conversion": {
+      "title": "转化",
+      "description": "访客完成期望动作的那一刻。设计通过清晰度、信任感、减少摩擦以及行动号召的质量来影响转化。"
+    },
+    "bounce-rate": {
+      "title": "跳出率",
+      "description": "未采取任何操作就直接离开的访客比例。关键页面跳出率偏高，通常意味着用户预期与实际看到的内容不符。"
+    },
+    "retention": {
+      "title": "留存",
+      "description": "首次访问后再次回来的用户比例。一款产品可能拉新很强、留存却极差；设计同时影响两者，而留存是更难也更核心的课题。"
+    },
+    "churn": {
+      "title": "流失",
+      "description": "停止使用产品的用户，是留存的反面。高流失说明产品没有提供足够持续的价值来让人们回来。"
+    },
+    "nps": {
+      "title": "净推荐值（NPS）",
+      "description": "Net Promoter Score，用 0 到 10 分衡量用户向他人推荐产品的意愿。虽然是个偏粗放的工具，但被广泛用作整体满意度的粗略风向标。"
+    },
+    "scroll-depth": {
+      "title": "滚动深度",
+      "description": "用户在页面上实际向下阅读到的位置。大多数人不会滑到页面底部；埋在首屏之下的内容和按钮，实际触达人数往往远少于预期。"
+    },
+    "button": {
+      "title": "按钮",
+      "description": "最主要的动作触发器。需要清晰区分默认、悬停、按下、焦点、禁用与加载状态。同一视图中绝不要出现超过一个主按钮。"
+    },
+    "input": {
+      "title": "输入框",
+      "description": "单行文本输入控件。上方需要常驻标签，不能只靠占位符。默认、悬停、聚焦、错误、禁用等每种状态都应在视觉上清晰区分。"
+    },
+    "textarea": {
+      "title": "多行文本框",
+      "description": "用于输入多行文本的控件，需要与单行输入框同等完整的状态设计。"
+    },
+    "select": {
+      "title": "下拉选择框",
+      "description": "从列表中单选一项的下拉控件。原生 HTML 元素自带无障碍支持但难以自定义样式；自定义下拉框需要格外细致地处理键盘和焦点逻辑。"
+    },
+    "checkbox": {
+      "title": "复选框",
+      "description": "用于二元开关选择的控件。点击文字标签也应能切换选中状态，而不能只靠点小方框本身。"
+    },
+    "radio-group": {
+      "title": "单选组",
+      "description": "只能从中精确选中一项的一组选项，与允许多选的复选框不同。"
+    },
+    "switch": {
+      "title": "开关",
+      "description": "用于开启/关闭状态的切换控件，隐含「立即生效」的语义。适合无需点击保存按钮就会即时起效的设置项。"
+    },
+    "slider": {
+      "title": "滑块",
+      "description": "在连续范围内选择数值的控件。拖动过程中就应实时更新数值，而不能等到松手后才变。"
+    },
+    "modal-dialog": {
+      "title": "模态弹窗 / 对话框",
+      "description": "打断当前流程、要求用户立即处理的浮层。键盘焦点必须被限制在弹窗内部，背后页面应对屏幕阅读器处于不可交互状态。"
+    },
+    "sheet": {
+      "title": "侧边抽屉面板",
+      "description": "从屏幕边缘滑入的面板，移动端常用于次级导航或上下文操作，遵循与模态弹窗相同的焦点与关闭规则。"
+    },
+    "drawer": {
+      "title": "底部抽屉",
+      "description": "从屏幕底部向上拉起的面板，是移动端替代传统对话框的常见模式。"
+    },
+    "popover": {
+      "title": "气泡卡片",
+      "description": "锚定在某个元素旁、由点击触发的小型浮层，内部可以放置链接或按钮等交互内容；这与不能交互的文字提示框不同。"
+    },
+    "tooltip": {
+      "title": "文字提示框",
+      "description": "悬停时出现、用于解释某个元素的简短标签。内部不能放可交互内容；如果里面需要链接，应改用气泡卡片。"
+    },
+    "toast": {
+      "title": "轻提示",
+      "description": "会自动消失的临时通知。停留时长应根据阅读字数调整，而不是不管长短一律固定 2 秒。"
+    },
+    "badge": {
+      "title": "徽标",
+      "description": "附着在另一个元素上的小标记，为数字时表示计数。一旦放上「新」或状态词，它的行为就更接近标签，需要区别处理。"
+    },
+    "tag": {
+      "title": "标签",
+      "description": "用于给内容分类的独立标记，可以被选中或移除；而徽标是附着且仅作提示的。两者并不是一回事。"
+    },
+    "accordion": {
+      "title": "手风琴折叠面板",
+      "description": "上下堆叠、可展开与收起的区域，适合常见问题和次要信息。当用户需要横向对比多个板块时，它不能替代标签页。"
+    },
+    "tabs": {
+      "title": "标签页",
+      "description": "在同一空间内切换关联视图的控件。最适合按时间或分类筛选同一类内容，不适合拿来在不同无关板块间导航。"
+    },
+    "stepper": {
+      "title": "步骤条",
+      "description": "展示多步骤流程当前进度的组件。一开始就列出所有步骤能稳定预期；隐藏剩余步骤会制造焦虑。"
+    },
+    "carousel": {
+      "title": "轮播",
+      "description": "可横向滚动的一排项目。在桌面端，它往往意味着版式还没想清楚；在移动端则是自然交互。但无论在哪，第一项永远获得最多关注。"
+    },
+    "navigation-menu": {
+      "title": "导航菜单",
+      "description": "用于在主要板块之间切换的顶部或展开式菜单结构。标签应反映用户对产品的理解，而不是系统是怎么搭起来的。"
+    },
+    "sidebar": {
+      "title": "侧边栏",
+      "description": "常驻在屏幕一侧的导航区，常见于后台和工作台产品，适合用户频繁切换板块的场景。"
+    },
+    "breadcrumb": {
+      "title": "面包屑",
+      "description": "标示当前处于层级结构中哪一层的路径轨迹，让用户不必按浏览器后退键就能直达上级页面。"
+    },
+    "pagination": {
+      "title": "分页器",
+      "description": "在多页内容间切换的控件，适合完整列表太长无法一次加载完的场景。无限滚动是另一种选择，但各有取舍。"
+    },
+    "skeleton": {
+      "title": "骨架屏",
+      "description": "在内容加载时预先占住大致形状的占位组件，能保持布局稳定并预告即将出现的内容。在列表和整页加载中优于加载转圈。"
+    },
+    "spinner": {
+      "title": "加载指示器",
+      "description": "不确定时长的加载动画，适合按钮提交等短暂操作级等待。整页或列表加载时，骨架屏几乎总是更好的选择。"
+    },
+    "avatar": {
+      "title": "头像",
+      "description": "代表用户或实体的小图。图片加载失败时必须有兜底方案，通常是姓名首字母或通用图标。"
+    },
+    "card": {
+      "title": "卡片",
+      "description": "把相关内容归组在一起的容器表面。内圆角应按外圆角减去内边距计算；把整张卡片做成链接会让里面的文字无法选中。"
+    },
+    "data-table": {
+      "title": "数据表格",
+      "description": "由行和列构成的结构化网格。数字应右对齐并使用等宽数字；做好对齐本身就能达到人们常用斑马纹去补救的效果。"
+    },
+    "combobox": {
+      "title": "组合输入框",
+      "description": "边输入边筛选下拉列表的控件，结合了文本框的输入体验与下拉选择框的约束。"
+    },
+    "command-menu": {
+      "title": "命令面板",
+      "description": "由键盘快捷键唤起的搜索与操作界面，常见于效率工具，方便资深用户全程脱离鼠标完成导航和执行动作。"
+    },
+    "progress": {
+      "title": "进度条",
+      "description": "展示确定流程完成度的条形指示器。如果时长未知，应改用加载指示器。"
+    },
+    "separator": {
+      "title": "分隔线",
+      "description": "用于分隔条目或区块的视觉线条。很多时候用更好的留白间距就能达到同样效果，分隔线常常被过度使用。"
+    },
+    "empty-state-component": {
+      "title": "空状态组件",
+      "description": "视图尚无内容时呈现的界面。应解释原委并提供第一个操作入口；只写「未找到项目」什么信息也没给用户。"
     }
   },
   "scaleTitle": "标题",
@@ -314,6 +837,8 @@
     "multiply": "正片叠底",
     "screen": "滤色",
     "overlay": "叠加",
+    "p3Supported": "当前屏幕支持 Display P3",
+    "p3Fallback": "当前屏幕显示 sRGB 备用色",
     "p3Note": "P3 需要屏幕和浏览器支持。其他屏幕上的两个圆都使用 sRGB 备用色。",
     "tokenNote": "修改 --color-border-subtle，三处边框一起更新。",
     "contrastNote": "WCAG AA：正文至少 4.5:1，大号文字和 UI 组件至少 3:1。",
@@ -368,7 +893,10 @@
     "home": "首页",
     "heart": "收藏",
     "bookmark": "稍后阅读",
-    "filledNote": "选择一个导航项。选中项变为实心，其余保持描边。",
+    "filledSystem": "图标样式规则",
+    "mixedStyle": "无规则混用",
+    "systematicStyle": "清晰体系",
+    "filledNote": "随意混用实心与描边会让人分不清当前选中项。切换到清晰体系后，点击任意一项都会统一用实心表达激活状态。",
     "meaningSystem": "操作含义",
     "collision": "相同图标",
     "distinct": "不同图标",
@@ -384,5 +912,769 @@
     "save": "保存",
     "phone": "通话",
     "metaphorNote": "先说出这三个操作，再显示文字标签。符号是否熟悉，取决于你的受众认识什么。"
+  },
+  "layout": "页面布局",
+  "layoutPreview": {
+    "radiusMode": "内圆角模式",
+    "matched": "相同圆角",
+    "concentric": "外圆角 − 内边距",
+    "padding": "内边距",
+    "radiusNote": "外圆角固定为 56px。减去内边距能消除转角处的缝隙，让内外圆弧保持同心。",
+    "spacingMethod": "间距方式",
+    "spacing": "间距",
+    "gapNote": "比较子元素 margin 与父容器 gap。虚线斜纹标出了 margin 在第 3 项后多出的空隙。",
+    "breathingRoom": "留白大小",
+    "spaceBadge": "更新",
+    "spaceTitle": "版本说明",
+    "spaceBody": "内容完全相同，只改变周围与元素之间的留白。",
+    "spaceAction": "查看详情",
+    "spaceNote": "增大内边距与间距。没有新增任何信息，但卡片立刻变得清爽易读。",
+    "direction": "排列方向",
+    "row": "横向",
+    "column": "纵向",
+    "flexGrow": "元素 B 伸展",
+    "flexNote": "切换横向与纵向。元素 C 保持 grow 1，每调一档都能看到 B 与 C 按比例分配剩余空间。",
+    "itemCount": "元素数量",
+    "autoItem1": "标签",
+    "autoItem2": "编辑",
+    "autoItem3": "保存",
+    "autoNote": "选框会紧贴内容包裹（Hug），方向或数量变化时自动缩放并实时更新尺寸。",
+    "loadingStrategy": "加载占位",
+    "unreserved": "未预留空间",
+    "reserved": "预留空间",
+    "simulateLoad": "加载图片",
+    "resetLoad": "重置",
+    "reservedSlot": "预留 16:9 区域",
+    "shiftTitle": "文章标题",
+    "shiftBody": "观察图片出现时，文字与按钮是否突然下移。",
+    "shiftAction": "阅读",
+    "shiftMoved": "下移 +{px}px",
+    "shiftStable": "无偏移 · 0px",
+    "shiftNote": "在两种模式下点击加载图片。提前预留空间可避免下方文字和按钮跳动。",
+    "overflowMode": "溢出方式",
+    "contentItems": "内容条数",
+    "overflowRegion": "溢出容器示例",
+    "overflowItem": "列表项 {number}",
+    "overflowClipped": "已裁切",
+    "overflowScroll": "可滚动",
+    "overflowFits": "未溢出",
+    "overflowNote": "调整条数与模式。hidden 会直接裁切底部内容；auto 仅在内容超出时显示滚动条。",
+    "parentOverflow": "父级溢出设置",
+    "scrollPosition": "滚动位置",
+    "stickyRegion": "粘性定位滚动示例",
+    "stickyIntro": "顶部引导区",
+    "stickyHeader": "吸顶标题栏",
+    "stickyItem": "内容项 {number}",
+    "stickyNormal": "正常随流滚动",
+    "stickyPinned": "已固定顶部",
+    "stickyBroken": "overflow: hidden 导致失效",
+    "stickyNote": "当前已越过引导区。直接切换父级 overflow: hidden，就能看到吸顶栏立刻失效滚出。",
+    "ratio": "宽高比",
+    "frameWidth": "容器宽度",
+    "aspectNote": "拖动宽度或切换比例，高度会按比例同步变化，提前锁定占位形状。",
+    "viewportUnit": "视口单位",
+    "hideBar": "隐藏工具栏",
+    "showBar": "显示工具栏",
+    "continue": "继续",
+    "browserBar": "浏览器底栏",
+    "viewportNote": "移动端底栏显示时，100vh 会把按钮顶到底栏后面，100dvh 则会贴合可见区域。",
+    "safeAreaMode": "底部安全边距",
+    "ignored": "未避让",
+    "respected": "避让安全区",
+    "safeNote": "不预留底部安全边距时，固定按钮会与底部手势条重叠。",
+    "maxWidthMode": "宽度上限",
+    "uncapped": "不限宽度",
+    "screenWidth": "屏幕宽度",
+    "maxWidthSample": "限制容器最大宽度，可以让段落在大屏幕上依然保持舒适行长。",
+    "maxWidthNote": "在两种模式下加宽屏幕。设置 max-width 后，文本不会无限拉长。",
+    "containerWidth": "容器宽度",
+    "twoColumns": "2 列",
+    "oneColumn": "1 列",
+    "bpCard1": "卡片 A",
+    "bpCard2": "卡片 B",
+    "breakpointNote": "拖动滑块经过 188px。当两列显得拥挤时，布局正好切换为单列。",
+    "layoutMode": "布局方式",
+    "fixed": "固定宽度",
+    "responsive": "响应式",
+    "viewportWidth": "视口宽度",
+    "respTitle": "设计指南",
+    "respBody": "流式布局与弹性媒体",
+    "responsiveNote": "固定宽度卡片在窄屏下会被裁切；响应式卡片会重排结构并缩放媒体以贴合空间。",
+    "gridColumns": "列数",
+    "twelveCols": "12 列",
+    "eightCols": "8 列",
+    "gridHeader": "页眉",
+    "gridMain": "主内容",
+    "gridNote": "比较 12 列与 8 列网格。区域较少时，8 列往往更简洁清晰。",
+    "balanceMode": "列宽比例",
+    "symmetric": "对称",
+    "asymmetric": "非对称",
+    "asymmetryLead": "主视觉区",
+    "asymmetrySide": "说明",
+    "asymmetryNote": "等宽分栏显得稳定；刻意拉开比例能建立主次层级与视觉张力。",
+    "baselineMode": "基线对齐",
+    "freeSpacing": "未对齐",
+    "baselineAligned": "对齐基线网格",
+    "baselineHeading": "编排",
+    "baselineLeft": "正文行高与间距按统一节律排列。",
+    "baselineRight": "当标题间距匹配 20px 步长时，两栏正文落在同一水平线上。",
+    "baselineNote": "观察两栏正文是否落在 20px 水平参考线上，体会基线节律的统一感。",
+    "stackingOrder": "下拉菜单层级",
+    "zTrigger": "更多操作 ▾",
+    "zOption1": "复制副本",
+    "zOption2": "归档项目",
+    "zCard": "内容卡片",
+    "zNote": "下方卡片位于 z-index: 1。将下拉菜单设为 z-index: 10，即可浮在卡片之上。"
+  },
+  "interaction": "交互行为",
+  "interactionPreview": {
+    "affordanceMode": "视觉可供性",
+    "missing": "缺少提示",
+    "clear": "清晰提示",
+    "saveChanges": "保存",
+    "learnMore": "了解更多",
+    "affordanceNote": "没有按钮和链接样式时，两个可操作控件看起来就像普通静态文字。",
+    "hoverMode": "悬停信号",
+    "colorOnly": "仅变色",
+    "combined": "光标 + 反馈",
+    "openDetails": "查看详情",
+    "hoverOn": "悬停中",
+    "hoverRest": "默认态",
+    "hoverNote": "把 pointer 光标与清晰的表面或位移反馈配合起来，悬停才能明确传达可点击。",
+    "focusMode": "焦点外框",
+    "removed": "直接移除",
+    "custom": "自定义焦点框",
+    "cancel": "取消",
+    "focusNote": "绝不要直接删掉焦点外框；如果不喜欢默认样式，应替换为清晰可见的自定义外框。",
+    "activeMode": "按下反馈",
+    "noFeedback": "无反馈",
+    "withFeedback": "有按下反馈",
+    "pressMe": "按住试试",
+    "pressCount": "已按 {count} 次",
+    "activeNote": "在两种模式下按住按钮。轻微缩放与加深色调能让点击立刻有回应感。",
+    "disabledMode": "禁用实现方式",
+    "mutedToken": "专用弱化色",
+    "submit": "提交",
+    "disabledNote": "半透明会受底色影响而发灰发虚；专用的弱化色变量在任何背景上都稳定可控。",
+    "cursorMode": "光标约定",
+    "wrong": "错配光标",
+    "matched": "正确匹配",
+    "clickable": "可点按钮",
+    "staticText": "静态标签",
+    "selectable": "可选文本",
+    "cursorNote": "把鼠标依次移到三行上体验。pointer、default、text 各司其职才不会打破预期。",
+    "pointerMode": "装饰层事件",
+    "underlyingButton": "底层按钮",
+    "decorativeLayer": "装饰遮罩层",
+    "pointerStats": "按钮命中：{clicks} 次 · 被遮罩拦截：{blocked} 次",
+    "pointerNote": "试着点击按钮。把装饰层设为 pointer-events: none 后，点击会直接穿透到底层按钮。",
+    "targetSize": "热区尺寸",
+    "closeAction": "关闭",
+    "tapCount": "点击 {count} 次",
+    "touchNote": "× 图标视觉上仍是 18px，但虚线可点击热区扩大到了 44 × 44px 的最小标准。",
+    "skipMode": "跳过导航",
+    "noSkip": "无跳过链接",
+    "withSkip": "有跳过链接",
+    "nextTab": "按一次 Tab",
+    "skipToMain": "跳到正文",
+    "nav1": "首页",
+    "nav2": "文档",
+    "nav3": "价格",
+    "mainContent": "正文区域",
+    "skipNote": "连续点击「按一次 Tab」。有了跳过链接，键盘用户不必每次都逐个穿过导航栏。",
+    "requestOutcome": "模拟请求结果",
+    "serverOk": "请求成功",
+    "serverFail": "失败并回滚",
+    "optimisticStatus": {
+      "idle": "点击点赞",
+      "syncing": "界面已立即更新 · 同步中…",
+      "saved": "服务器已确认",
+      "rolledBack": "请求失败 · 已回滚"
+    },
+    "optimisticNote": "在两种模式下点击爱心。界面先立刻变化，等请求返回后再确认或自动回滚。",
+    "simulateTyping": "模拟连打「design」",
+    "searchInput": "防抖搜索框",
+    "typeHere": "输入关键词…",
+    "immediate": "无防抖",
+    "debounceNote": "快速打字或点击模拟连打。防抖会在停止输入 300ms 后才合并触发一次请求。",
+    "copyMode": "复制反馈",
+    "copy": "复制",
+    "copied": "已复制",
+    "copyAttempts": "点击次数：{count}",
+    "copyNote": "没有复制成功的视觉反馈时，用户无法确定是否复制成功，往往会反复连点。"
+  },
+  "accessibility": "无障碍",
+  "a11yPreview": {
+    "wcagTarget": "WCAG 检查对象",
+    "wcagBody": "正文 (4.5:1)",
+    "wcagLarge": "大字 (3:1)",
+    "foregroundGray": "文字灰度",
+    "sampleHeading": "可读对比度",
+    "pass": "通过",
+    "fail": "不足",
+    "wcagNote": "拖动灰度滑块。WCAG AA 要求正文至少 4.5:1，大号文字与 UI 组件至少 3:1。",
+    "apcaStyle": "字号与字重",
+    "apcaNote": "同样的 #757575 配白底：WCAG 两种字形都是 4.54:1，而 APCA 会区分细小字与大粗字的实际可读性。",
+    "errorCue": "错误提示方式",
+    "colorOnly": "仅靠颜色",
+    "colorPlusCue": "颜色 + 图标 + 文字",
+    "simulateGrayscale": "模拟色盲（灰度）",
+    "restoreColor": "恢复彩色",
+    "emailLabel": "邮箱地址",
+    "emailError": "邮箱必须包含 @ 符号",
+    "colorOnlyNote": "点击模拟灰度。仅靠红框提示时，去掉颜色后错误完全看不出；搭配图标和文字依然清晰。",
+    "readerView": "视图切换",
+    "visualView": "视觉界面",
+    "spokenView": "屏幕阅读器",
+    "srTitle": "账户设置",
+    "srButton": "保存",
+    "srStatus": "已保存",
+    "screenReaderNote": "切到屏幕阅读器视角，查看辅助技术如何按 DOM 角色和顺序朗读内容，而非按像素位置。",
+    "ariaQuality": "无障碍名称",
+    "ariaPoorLabel": "图标",
+    "ariaGoodLabel": "搜索",
+    "readerSays": "朗读结果",
+    "ariaNote": "纯图标按钮应命名它执行的动作（「搜索」），而不是元素类型（「图标」）。",
+    "htmlElement": "HTML 元素",
+    "keyboardEvents": "回车与空格键触发",
+    "focusable": "可被键盘聚焦",
+    "buttonRole": "自带 button 角色",
+    "semanticNote": "原生 button 元素免费提供键盘事件、焦点与语义角色；用 div 模拟则三项全缺。",
+    "labelMode": "标签关联",
+    "unlinked": "未关联",
+    "inputFocused": "输入框已聚焦：是",
+    "inputIdle": "试着点击上方标签",
+    "labelNote": "在两种模式下点击「邮箱地址」文字。只有通过 for 与 id 关联，点标签才会聚焦输入框。",
+    "tabMode": "焦点顺序",
+    "outOfSync": "视觉重排错乱",
+    "logicalOrder": "符合逻辑顺序",
+    "pressTab": "按一次 Tab",
+    "tabBrokenStatus": "焦点与视觉位置错位跳转",
+    "tabLogicalStatus": "焦点按从左到右自然推进",
+    "tabOrderNote": "连续点击「按一次 Tab」。用 CSS 改了视觉顺序却没改 DOM，会让焦点乱跳。",
+    "systemTheme": "系统主题偏好",
+    "osTheme": "系统外观",
+    "prefersNote": "使用 prefers-color-scheme 可以直接跟随用户的系统浅色/深色设置，无需额外开关。",
+    "trapMode": "弹窗焦点",
+    "noTrap": "无焦点陷阱",
+    "withTrap": "启用焦点陷阱",
+    "pageBehind": "遮罩后的页面链接",
+    "dialogTitle": "确认操作",
+    "cancelAction": "取消",
+    "confirmAction": "确认",
+    "focusTrapNote": "连续点击「按一次 Tab」。没有焦点陷阱时，焦点会逃到弹窗背后的页面链接上。",
+    "domMode": "DOM 与视觉顺序",
+    "domMatched": "顺序一致",
+    "primary": "主操作",
+    "secondary": "次操作",
+    "domOrderNote": "CSS order 只改了画面顺序、不改 HTML 顺序，导致肉眼看到的和屏幕阅读器读到的相反。"
+  },
+  "information-architecture": "信息架构",
+  "iaPreview": {
+    "disclosureMode": "披露方式",
+    "everythingShown": "全部展开",
+    "progressive": "渐进展开",
+    "exportFormat": "导出格式",
+    "showAdvanced": "高级选项 ▾",
+    "hideAdvanced": "收起高级选项 ▴",
+    "colorProfile": "色彩空间",
+    "dpiScale": "倍率",
+    "disclosureNote": "默认只保留最常用选项，点击高级选项再逐步展开次要参数。",
+    "navLabels": "导航措辞",
+    "internalTerms": "内部术语",
+    "userTerms": "用户语言",
+    "navJargon1": "CRM 运营",
+    "navJargon2": "SKU 台账",
+    "navJargon3": "应收对账",
+    "navUser1": "客户",
+    "navUser2": "商品",
+    "navUser3": "账单",
+    "navNote": "导航标签应贴合用户的自然说法，而不是公司内部部门或缩写。",
+    "modelFit": "心智匹配",
+    "systemModel": "按系统逻辑",
+    "userModel": "按用户预期",
+    "findDeleted": "误删的文件去哪找？",
+    "mentalPathBad": "设置 › 存储管理 › 待清理队列",
+    "mentalPathGood": "文件 › 回收站",
+    "mentalNote": "把功能放在用户直觉会去找的地方，才不会让人迷路后怀疑自己。",
+    "hierarchyMode": "层级处理",
+    "equalWeight": "无层级",
+    "clearHierarchy": "清晰层级",
+    "planTitle": "专业版工作区",
+    "planMeta": "无限项目与团队共享组件库",
+    "planAction": "立即升级",
+    "hierarchyNote": "没有大小、字重与颜色区分时，每行都在抢眼球，反而看不出重点。",
+    "navDepth": "导航深度",
+    "fiveLevels": "5 层嵌套",
+    "twoLevels": "2 层扁平",
+    "lvl1": "首页",
+    "lvl2": "组织",
+    "lvl3": "部门",
+    "lvl4": "小组",
+    "lvl5": "制度",
+    "clicksNeeded": "需要穿越 {count} 层",
+    "depthNote": "超过三层用户就容易忘掉自己在哪。能压平结构就不要层层嵌套。",
+    "emptyMode": "空状态设计",
+    "deadEnd": "戛然而止",
+    "guidedEmpty": "引导下一步",
+    "noData": "暂无数据",
+    "emptyHeading": "还没有项目",
+    "emptyBody": "创建第一个项目，开始整理你的文件。",
+    "emptyAction": "新建项目",
+    "emptyNote": "说明为什么为空并给出主操作按钮，而不是只丢下一句「暂无数据」。",
+    "errorMode": "错误呈现",
+    "vagueError": "只报错误码",
+    "withRecovery": "给出恢复方式",
+    "errorHeading": "草稿保存失败",
+    "errorBody": "网络连接超时，你的修改仍保留在当前页面。",
+    "retryAction": "重新保存",
+    "errorNote": "用平实语言说明出了什么问题，并提供直接可点的恢复操作。",
+    "onboardingMode": "引导方式",
+    "tourSlides": "轮播导览",
+    "firstAction": "直接动手",
+    "tourTitle": "欢迎使用！第 1 / 6 页",
+    "tourBody": "先看完 6 张功能介绍卡片再开始使用。",
+    "onboardingPrompt": "现在就写下第一条笔记",
+    "onboardingCta": "创建笔记",
+    "onboardingDone": "第一条笔记已就绪！",
+    "onboardingReset": "重置",
+    "onboardingNote": "让新用户立刻完成一次有意义的操作，比强迫看轮播介绍更能留住人。",
+    "dialogMode": "确认方式",
+    "vaguePrompt": "模糊提问",
+    "explicitPrompt": "明确后果",
+    "vagueQuestion": "你确定吗？",
+    "explicitQuestion": "要永久删除这 14 个文件吗？",
+    "explicitLoss": "删除后将无法恢复。",
+    "cancel": "取消",
+    "confirmYes": "确定",
+    "deleteForever": "永久删除",
+    "dialogNote": "写清会失去什么，并把安全的「取消」与危险按钮在视觉上拉开距离。",
+    "wayfindingMode": "寻路信号",
+    "noSignals": "缺少信号",
+    "fullSignals": "完整指引",
+    "wfNav1": "概览",
+    "wfNav2": "账单",
+    "wfNav3": "成员",
+    "wfTitle": "账单 › 发票记录",
+    "wfGeneric": "详情",
+    "wayfindingNote": "URL、导航选中态与页面标题共同协作，让用户随时清楚自己身在何处。",
+    "signpostMode": "路标元素",
+    "noSignpost": "缺少路标",
+    "withSignpost": "清晰路标",
+    "stepSignpost": "第 2 / 3 步",
+    "signpostTitle": "收货地址",
+    "field1": "详细街道地址",
+    "field2": "邮政编码",
+    "signpostNote": "步骤条和分节标题存在时毫不突兀，但一旦缺失就会让人摸不着头脑。",
+    "labelChoice": "菜单命名",
+    "internalLabel": "内部叫法",
+    "userLabel": "用户叫法",
+    "menuLabel": "菜单项",
+    "badLabel": "工作区产物",
+    "goodLabel": "已保存文件",
+    "searchQuerySignal": "用户频繁搜索「文件」",
+    "directBrowseSignal": "直接通过菜单找到",
+    "labellingNote": "当用户老是搜索菜单里没出现的词，说明分类命名偏离了用户心智。",
+    "findability": "浏览与搜索比例",
+    "buriedInNav": "藏在深处",
+    "surfacedInNav": "摆在明处",
+    "searchFallback": "被迫改用搜索的比例",
+    "escapeWarning": "架构信号：导航里找不到",
+    "escapeHealthy": "绝大多数人直接浏览到达",
+    "searchEscapeNote": "高频搜索核心页面往往不是搜索不够好，而是导航信息架构出了问题。",
+    "inventoryState": "盘点状态",
+    "beforeAudit": "盘点前",
+    "afterAudit": "盘点后",
+    "invKeep": "保留",
+    "invDuplicate": "重复",
+    "invOrphan": "孤立页",
+    "inventoryNote": "改版前先列出全部页面，才能发现重复页和孤立页，避免把混乱搬进新壳子。",
+    "sortPerspective": "归类视角",
+    "teamGrouping": "按团队分工",
+    "userGrouping": "按用户卡片分类",
+    "csTeamA": "增长组",
+    "csTeamB": "核心组",
+    "csUserA": "账户与账单",
+    "csUserB": "项目与协作",
+    "csItem1": "发票",
+    "csItem2": "升级套餐",
+    "csItem3": "文件夹",
+    "csItem4": "分享链接",
+    "cardSortNote": "卡片分类法能直观暴露「内部团队的分工」和「用户的自然归类」之间的差异。"
+  },
+  "copywriting": "界面文案",
+  "copyPreview": {
+    "microcopyMode": "微文案",
+    "bare": "无补充说明",
+    "reassuring": "带微文案",
+    "emailField": "电子邮箱",
+    "privacyMicrocopy": "仅用于发送收据，绝不对外共享。",
+    "microcopyNote": "输入框旁一句让人安心的短句，就能大幅降低填写顾虑并建立信任。",
+    "ctaMode": "按钮措辞",
+    "genericCta": "笼统动词",
+    "specificCta": "明确结果",
+    "ctaSubmit": "提交",
+    "ctaSave": "保存更改",
+    "ctaNote": "直接写出操作结果（「保存更改」），比冷冰冰的「提交」更有掌控感与信任感。",
+    "errorCopyMode": "报错措辞",
+    "vague": "笼统报错",
+    "actionable": "可操作提示",
+    "errVague": "输入无效",
+    "errSpecific": "邮箱必须包含 @ 符号",
+    "errorCopyNote": "好的错误提示同时说清「哪里错」和「怎么改」。",
+    "successMode": "成功提示",
+    "verbose": "冗长公关腔",
+    "specificBrief": "具体简短",
+    "successVerbose": "恭喜！您提交的相关操作请求现已由系统全部顺利处理完毕。",
+    "successBrief": "已保存",
+    "successNote": "用最简短、具体的词确认结果，不需要写成一篇通告。",
+    "destructiveMode": "危险操作文案",
+    "softened": "含糊弱化",
+    "unambiguous": "直白明确",
+    "softAction": "清理工作区",
+    "directAction": "永久删除工作区",
+    "softWarning": "掩盖了不可逆的数据丢失",
+    "directClear": "明确提示永久后果",
+    "destructiveNote": "涉及永久删除时，切勿用「清理」「重置」等中性词淡化风险。",
+    "placeholderMode": "提示方式",
+    "placeholderOnly": "只有占位符",
+    "labelPlusHint": "标签 + 占位符",
+    "expiryLabel": "有效期",
+    "expiryPlaceholder": "YYYY-MM",
+    "placeholderGone": "一旦输入，提示就消失了",
+    "labelRemains": "输入过程中标签始终可见",
+    "placeholderNote": "试试修改输入框内容。占位符会在打字时消失，因此不能替代固定标签。",
+    "caseStyle": "英文大小写",
+    "sentenceCaseNote": "英文界面默认使用句首大写（Sentence case），比每个词大写更自然易读。",
+    "frontLoadMode": "语序安排",
+    "buriedKey": "重点靠后",
+    "frontLoaded": "重点前置",
+    "exportBuried": "您刚才请求的导出任务已经处理完成，现在可以前往下载。",
+    "exportFront": "导出已就绪 · 立即下载",
+    "frontLoadNote": "把最关键的词放在句首，让扫读的用户一眼捕捉结果。",
+    "errorPlacement": "报错位置",
+    "topSummary": "顶部汇总",
+    "inlinePos": "紧贴字段",
+    "summaryBanner": "此表单存在 1 处填写错误",
+    "nameField": "姓名",
+    "inlineErrorNote": "把错误提示紧贴出错输入框，省去用户来回核对的麻烦。",
+    "scanMode": "文案结构",
+    "denseWall": "大段文字墙",
+    "scannable": "易扫读结构",
+    "wallCopy": "温馨提示：当您决定将当前账户的计费周期由按月付费调整为按年付费方案时，调整后的新费率将会自下一个账单周期起正式生效，并且此前尚未使用的剩余天数费用将自动折算抵扣。",
+    "scanHead": "切换为按年付费",
+    "scanBullet1": "新费率从下个账单日生效",
+    "scanBullet2": "剩余天数费用自动抵扣",
+    "scanNote": "简短标题加清晰要点，让扫读用户在两秒内读懂核心规则。",
+    "voiceStyle": "品牌声音",
+    "formalVoice": "正式严肃",
+    "plainVoice": "平实友好",
+    "ctxWelcome": "欢迎页",
+    "ctxError": "出错时",
+    "voiceFormal1": "欢迎访问企业级账户管理门户。",
+    "voiceFormal2": "系统未能核验您提交的身份凭证。",
+    "voicePlain1": "欢迎回来，接着上次的进度继续吧。",
+    "voicePlain2": "密码不太对，请再试一次。",
+    "voiceNote": "无论欢迎还是报错，整套产品的品牌声音始终保持统一的人格。",
+    "toneMoment": "当下情境",
+    "toneOnboard": "新手引导",
+    "toneSettings": "常规设置",
+    "toneDanger": "危险操作",
+    "toneRegister": {
+      "onboarding": "语气：热情鼓励",
+      "settings": "语气：平和中性",
+      "destructive": "语气：严肃谨慎"
+    },
+    "toneSample": {
+      "onboarding": "开局很棒！你的第一个项目已经上线。",
+      "settings": "每日汇总通知将在每天发送一次。",
+      "destructive": "删除此项目将永久移除其中的全部 12 个文件。"
+    },
+    "toneNote": "同一品牌声音下，根据用户所处的情境灵活切换鼓励、中性或克制的语气。",
+    "truncMode": "截断方式",
+    "midWord": "词中硬截",
+    "wordBoundary": "词边界截断",
+    "truncNote": "使用单个 Unicode 省略号（…）并在词边界截断，避免生硬切开单词。",
+    "helpMode": "帮助位置",
+    "separateDocs": "只放文档链接",
+    "contextualHelp": "上下文说明",
+    "webhookLabel": "Webhook 地址",
+    "docsLinkCopy": "前往 API 文档了解更多 ↗",
+    "inlineHelpCopy": "订单完成后，我们会向这个地址发送一条带签名的 POST 请求。",
+    "helpNote": "在控件旁放一句直击疑问的话，比让用户跳去翻文档高效得多。",
+    "numMode": "数字格式",
+    "mixedNums": "格式混乱",
+    "consistentNums": "格式统一",
+    "numUsers": "用户数",
+    "numViews": "浏览量",
+    "numPrice": "价格",
+    "numNote": "千分位与小数位应在全站保持一致，并贴合目标地区的阅读习惯。"
+  },
+  "tools": "设计工具与交付",
+  "toolsPreview": {
+    "systemMode": "组件一致性",
+    "drifted": "各自漂移",
+    "sharedSystem": "共享设计系统",
+    "save": "保存",
+    "publish": "发布",
+    "share": "分享",
+    "designSystemNote": "活的设计系统让按钮圆角、颜色与内边距在所有页面保持一致。",
+    "truthLocation": "事实来源",
+    "codebase": "代码库",
+    "canonical": "唯一事实来源",
+    "reference": "探索参考",
+    "syncedFromDesign": "按稿实现",
+    "sourceNote": "无论是 Figma 还是代码库，只有团队全员以此为准，单一事实来源才真正成立。",
+    "variableValue": "变量色值",
+    "statusNew": "新增",
+    "variablesNote": "只改一处命名变量，所有引用它的徽章、按钮与圆环都会同步更新。",
+    "tokenPlatform": "目标平台",
+    "tokensNote": "同一个 --spacing-4 令牌把 16px 这项决策无损传递到 Figma、CSS 与 iOS。",
+    "languageStyle": "视觉语言",
+    "editorial": "编排风",
+    "playful": "轻快风",
+    "brandCardTitle": "产品指南",
+    "visualLangNote": "色彩、圆角与轮廓作为一个整体协同变化，形成一眼可辨的视觉语言。",
+    "frameClip": "画框裁切",
+    "clipOff": "关闭裁切",
+    "clipOn": "开启裁切",
+    "frameContent": "卡片图层",
+    "frameNote": "画框不只是画布边界，还承担裁切超出内容、组织网格和自动布局的结构角色。",
+    "protoFidelity": "原型保真度",
+    "lowFi": "低保真线框",
+    "highFi": "高保真",
+    "switchScreen": "切换页面",
+    "protoScreen1": "第 1 步 · 选择方案",
+    "protoScreen2": "第 2 步 · 已确认",
+    "protoNext": "继续",
+    "protoDone": "完成",
+    "prototypeNote": "按验证目标选保真度：早期用低保真测流程，后期用高保真抠细节。",
+    "handoffState": "交付完整度",
+    "bareImage": "只有切图",
+    "specReady": "含规范与令牌",
+    "handoffGuess": "工程师只能凭感觉猜间距和色值",
+    "handoffClear": "内边距与变量名清晰可查",
+    "handoffNote": "清晰的标注与共享令牌能避免研发在实现阶段被迫替设计师做决定。",
+    "redlineMode": "标注叠加",
+    "cleanView": "纯净视图",
+    "redlines": "红线标注",
+    "redlineNote": "红线标注把内边距和间距直接亮出来，特别适合非标准布局的交付沟通。",
+    "moodboardMode": "参考筛选",
+    "scattered": "杂乱拼贴",
+    "cohesive": "主张明确",
+    "moodboardNote": "好的情绪板用统一的色彩和质感提出清晰审美主张，而不是随手堆图。",
+    "pixelDensity": "像素密度",
+    "hidpiNote": "对比高清屏下被放大的 1× 模糊素材与清晰的 2× Retina 素材。",
+    "ogState": "Open Graph 元数据",
+    "noOg": "未配置",
+    "withOg": "已配置卡片",
+    "ogTitle": "设计词典",
+    "ogDesc": "通过交互案例直观理解设计与界面专业术语。",
+    "ogNote": "配置 Open Graph 后，链接在聊天或社交平台分享时会自动展示精美预览卡片。"
+  },
+  "analysis": "数据分析",
+  "analysisPreview": {
+    "abVariant": "测试版本",
+    "variantACta": "提交表单",
+    "variantBCta": "免费试用",
+    "baseline": "基准版",
+    "winnerLift": "提升 +55%",
+    "abNote": "同时向真实流量投放两个版本，用行为数据而非主观争论来验证设计。",
+    "heatmapLayer": "热力图视图",
+    "clickMap": "点击热区",
+    "scrollMap": "滚动热度",
+    "heatmapNote": "点击热区暴露用户真正点在哪里，滚动图呈现页面从上到下的注意力衰减。",
+    "sessionType": "录屏片段",
+    "smoothFlow": "顺畅完成",
+    "hesitation": "反复误点",
+    "evLand": "打开价格页",
+    "evRageClick": "连点 4 次不可点按钮",
+    "evExit": "关闭标签页",
+    "evSubmit": "点击结算",
+    "evSuccess": "完成下单",
+    "sessionNote": "会话录屏能回放用户卡顿、误点甚至放弃的精准瞬间，比汇总数据更具冲击力。",
+    "funnelState": "漏斗状态",
+    "highDropoff": "流失严重",
+    "optimized": "优化后",
+    "fnVisit": "访问",
+    "fnSignup": "注册",
+    "fnCheckout": "结算",
+    "fnPaid": "付费",
+    "funnelNote": "每一步都会折损用户；跌幅最陡的那一阶就是最该优先解决的设计瓶颈。",
+    "pageDepth": "滚动位置",
+    "readersReached": "滚到 {depth}% 位置 · 仍有 {viewers}% 访客在阅读",
+    "scrollDepthNote": "大多数人不会滚到页底，关键卖点与主按钮不要埋得太深。",
+    "conversionFactors": "交互摩擦",
+    "highFriction": "高摩擦",
+    "lowFriction": "清晰低摩擦",
+    "convFrictionDesc": "4 步冗长表单 · 价格含糊",
+    "convClearDesc": "1 步直达 · 价值清晰",
+    "conversionNote": "减少步骤摩擦并打磨主按钮文案，能直接提高访客完成目标动作的比例。",
+    "expectationMatch": "预期匹配度",
+    "mismatch": "预期落空",
+    "matched": "内容吻合",
+    "bounceHighDesc": "进来就弹付费墙 · 访客秒退",
+    "bounceLowDesc": "兑现链接承诺 · 继续浏览",
+    "bounceNote": "高跳出率往往说明落地页内容与用户点进来时的预期严重不符。",
+    "retentionCurve": "留存曲线",
+    "weakRetention": "持续跌落",
+    "strongRetention": "趋于平稳",
+    "retentionNote": "健康的留存曲线会在一定天数后走平，说明产品持续创造了让人回来的价值。",
+    "monthlyChurn": "月流失率",
+    "churnRemaining": "6 个月后：最初 100 位用户仅剩 {remaining} 位",
+    "churnNote": "拖动月流失率滑块，直观感受复利流失如何在半年内掏空用户群。",
+    "npsScore": "推荐打分",
+    "npsBucket": {
+      "detractor": "0–6 分 · 贬损者",
+      "passive": "7–8 分 · 中立者",
+      "promoter": "9–10 分 · 推荐者"
+    },
+    "npsNote": "9–10 分为推荐者，7–8 分为中立者，0–6 分为贬损者；净推荐值 = 推荐者% − 贬损者%。"
+  },
+  "components": "界面组件",
+  "compPreview": {
+    "buttonState": "按钮状态",
+    "btnState": { "default": "默认", "hover": "悬停", "disabled": "禁用", "loading": "加载中" },
+    "save": "保存",
+    "saving": "保存中",
+    "cancel": "取消",
+    "buttonNote": "同一视图只保留一个主按钮，并为默认、悬停、禁用和加载提供清晰区分。",
+    "inputState": "输入框状态",
+    "fieldState": { "default": "默认", "focus": "聚焦", "error": "错误", "disabled": "禁用" },
+    "emailLabel": "电子邮箱",
+    "emailInvalid": "必须包含 @ 符号",
+    "inputNote": "输入框上方应有常驻标签，并清晰区分聚焦、错误和禁用状态。",
+    "textareaState": "多行框状态",
+    "notesLabel": "更新日志",
+    "notesSample": "新增键盘快捷键，并优化卡片间距。",
+    "notesRequired": "请至少输入一句话",
+    "textareaNote": "多行文本框需要与单行输入框保持同等完整的标签、焦点与错误反馈。",
+    "densityLabel": "列表密度",
+    "compact": "紧凑",
+    "comfortable": "舒适",
+    "spacious": "宽松",
+    "selectNote": "原生下拉选择框开箱即带完整的键盘操作与屏幕阅读器支持。",
+    "agreeTerms": "订阅每周精选",
+    "stateChecked": "已勾选",
+    "stateUnchecked": "未勾选",
+    "checkboxNote": "试着直接点击文字——整行标签都应能切换勾选状态，而不只靠点方框。",
+    "billingCycle": "计费周期",
+    "monthly": "按月付费",
+    "annual": "按年付费",
+    "radioNote": "单选组保证互斥选项中只能精确选中一项。",
+    "autoSave": "自动保存更改",
+    "switchNote": "开关代表即时生效，切换后无需再点击「保存」按钮。",
+    "volume": "音量",
+    "sliderNote": "拖动滑块，进度条与百分比会在拖动过程中实时同步更新。",
+    "close": "关闭",
+    "openModal": "打开弹窗",
+    "modalTitle": "归档此项目？",
+    "modalBody": "焦点被锁在弹窗内，背景页面暂时不可交互。",
+    "modalNote": "模态弹窗会中断当前流程、锁定焦点并压暗背景，直到用户明确关闭。",
+    "openSheet": "打开侧边面板",
+    "filters": "筛选条件",
+    "sheetNote": "侧边面板从屏幕边缘滑入承载次级操作，同样遵循弹窗的焦点和关闭规则。",
+    "openDrawer": "拉起底部抽屉",
+    "shareSheet": "分享方式",
+    "copyLink": "复制链接",
+    "drawerNote": "底部抽屉从移动端底部拉起，比居中弹窗更顺手、更贴合拇指操作区。",
+    "share": "分享",
+    "inviteLink": "邀请链接已就绪",
+    "copied": "已复制",
+    "popoverNote": "气泡卡片由点击打开，内部可以放按钮或链接，这与文字提示框截然不同。",
+    "tooltipText": "打开命令面板",
+    "tooltipNote": "文字提示框仅在悬停或聚焦时展示简短说明，内部不能放置可交互控件。",
+    "toastLength": "停留时长",
+    "toastShort": "已保存",
+    "toastLong": "报表已导出至下载目录，点击文件夹即可查看详情。",
+    "toastNote": "字数较长的轻提示需要更长的停留时间，不能一律粗暴设为 2 秒。",
+    "faqQ1": "后续可以切换套餐吗？",
+    "faqA1": "可以，新套餐将从下个账单周期生效。",
+    "faqQ2": "支持导出数据吗？",
+    "faqA2": "所有套餐均支持导出 CSV 与 PDF。",
+    "accordionNote": "手风琴适合就地展开常见问题与次要说明，不替代需横向对比的标签页。",
+    "filterTasks": "筛选任务",
+    "tab": { "all": "全部", "active": "进行中", "done": "已完成" },
+    "taskCount": "当前显示 {count} 项任务",
+    "tabsNote": "标签页适合在同一区域内按分类筛选同一组内容。",
+    "prev": "上一步",
+    "next": "下一步",
+    "step1": "账号",
+    "step2": "方案",
+    "step3": "确认",
+    "stepperNote": "提前展示全部步骤能让用户清楚进度与剩余工作量，减少焦虑。",
+    "slideLabel": "卡片 {number}",
+    "carouselNote": "轮播允许横向切换，但排在第一位的卡片永远获得最多关注。",
+    "products": "产品",
+    "pricing": "定价",
+    "docs": "文档",
+    "navSub1": "设计令牌",
+    "navSub2": "组件库",
+    "navMenuNote": "顶级导航菜单用贴合用户认知的词组来组织产品的主要区域。",
+    "sb": { "overview": "概览", "projects": "项目", "settings": "设置" },
+    "sidebarNote": "常驻侧边栏非常适合需要在不同板块间高频切换的工作台界面。",
+    "breadcrumbLabel": "面包屑导航",
+    "bc1": "首页",
+    "bc2": "文档",
+    "bc3": "界面组件",
+    "breadcrumbNote": "点击路径中的任意上级节点，无需按浏览器后退即可直达该层。",
+    "pageRange": "第 {start}–{end} 条，共 40 条",
+    "paginationNote": "分页器把长列表拆分为位置稳定、可预期的页面。",
+    "addUnread": "增加未读",
+    "inbox": "收件箱",
+    "badgeNote": "数字徽标附着在元素角落，用来传达实时的计数提示。",
+    "reset": "恢复标签",
+    "allRemoved": "已全部移除",
+    "tagNote": "点击任意标签将其移除——标签是独立且可交互的，不同于只读附着的徽标。",
+    "avatarMode": "头像状态",
+    "avatarPhoto": "正常图片",
+    "avatarFallback": "首字母兜底",
+    "avatarNote": "当头像图片加载失败时，应平滑回退到姓名首字母或通用图标。",
+    "cardRadius": "嵌套圆角",
+    "cardTitle": "设计笔记",
+    "cardNote": "内圆角设为外圆角减内边距，圆弧贴合更顺眼，同时保留卡片内文字可选中。",
+    "tableAlign": "数字对齐",
+    "leftPlain": "左对齐 · 比例数字",
+    "rightTabular": "右对齐 · 等宽数字",
+    "itemCol": "方案",
+    "amountCol": "金额",
+    "tableNote": "数字右对齐并开启等宽数字，小数点自然成列，不必靠斑马纹硬撑可读性。",
+    "dividerMode": "分隔方式",
+    "manyLines": "每行加线",
+    "spacingInstead": "留白分隔",
+    "sepItem1": "个人资料",
+    "sepItem2": "通知偏好",
+    "sepItem3": "账单记录",
+    "separatorNote": "很多时候增大留白就能自然分组，不必在每一行之间都画分隔线。",
+    "loadState": "加载阶段",
+    "skeletonState": "骨架屏",
+    "loadedState": "已加载",
+    "roleLabel": "产品设计师",
+    "skeletonNote": "骨架屏提前占住真实内容的轮廓，数据到达时画面平稳无跳动。",
+    "spinnerContext": "适用场景",
+    "actionWait": "短暂操作",
+    "pageWait": "整页加载",
+    "loadingPage": "正在加载页面…",
+    "spinnerGood": "适合按钮级短暂等待",
+    "spinnerUseSkeleton": "整页或列表建议改用骨架屏",
+    "spinnerNote": "短暂动作等待用加载转圈，整页或列表加载优先用骨架屏。",
+    "filterOptions": "筛选框架",
+    "comboboxNote": "输入关键词实时过滤列表并点选，兼具自由输入与受控选择的优点。",
+    "cmdPlaceholder": "输入命令…",
+    "cmdNew": "新建文件",
+    "cmdTheme": "切换主题",
+    "cmdExport": "导出 PDF",
+    "cmdRan": "已执行：{action}",
+    "commandNote": "快捷键唤起的命令面板让高频用户不碰鼠标就能快速执行操作。",
+    "completion": "上传进度",
+    "progressNote": "明确知道完成百分比时用进度条；时长未知时改用加载指示器。",
+    "emptyCompMode": "空状态设计",
+    "blankEmpty": "冷冰冰提示",
+    "guidedEmpty": "引导首步操作",
+    "noItemsFound": "未找到任何项目。",
+    "emptyCompTitle": "还没有发票记录",
+    "emptyCompBody": "创建第一张发票，开始追踪收款进度。",
+    "emptyCompCta": "新建发票",
+    "emptyCompNote": "解释为空原因并给出第一步主按钮，而不是只写「未找到任何项目」。"
   }
 }

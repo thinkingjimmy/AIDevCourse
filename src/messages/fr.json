@@ -446,7 +446,6 @@
     "reference": "Référence : 4 N / 2 kg",
     "yourSettings": "Vos réglages",
     "speed": "Vitesse",
-    "formula": "Accélération = force résultante ÷ masse",
     "equationExact": "L’accélération vaut {force} newtons divisés par {mass} kilogrammes, soit {acceleration} mètres par seconde au carré",
     "equationApproximate": "L’accélération vaut {force} newtons divisés par {mass} kilogrammes, soit environ {acceleration} mètres par seconde au carré",
     "setup": "Départ simultané à l’arrêt, force appliquée pendant 2 secondes",

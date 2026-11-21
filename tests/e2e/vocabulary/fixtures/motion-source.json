@@ -1,0 +1,66 @@
+{
+  "url": "https://index.how/to/articulate#motion",
+  "checked": "2026-11-21",
+  "terms": {
+    "easing": {
+      "title": "Easing",
+      "sha256": "2275fa42a3f3b019d53dc02f0aea9ba5f0b2ed2cca390af785dad3f99b236df0"
+    },
+    "ease-out": {
+      "title": "Ease-out",
+      "sha256": "809aa75a02e94d204a46bc53c68ec86b8e329735e670e54d814db97954773095"
+    },
+    "ease-in": {
+      "title": "Ease-in",
+      "sha256": "5ff7f9f4c16e79ae5b28eb7366bb6e2b7c3fdc2cdf358bdc454cd858fbeef586"
+    },
+    "ease-in-out": {
+      "title": "Ease-in-out",
+      "sha256": "8ad4059e384e383e40b9d5626b1a894bdf380c2a427e58b3b51568e3a731d1b4"
+    },
+    "stagger": {
+      "title": "Stagger",
+      "sha256": "8db0c561e470a889fd3f552c4a170c9d550987fdee3c318b35483cf1c33a4813"
+    },
+    "duration": {
+      "title": "Duration",
+      "sha256": "f7ff62843c52d0c0ee3669aa4ed6c226149968a6870a869ea7bc62f31a5ab3c3"
+    },
+    "transition-property": {
+      "title": "Transition property",
+      "sha256": "1b09dc1e54c98b7a65e16081f0c6e0e6d85a611848efc523d40a3fdba3406711"
+    },
+    "reduced-motion": {
+      "title": "Reduced motion",
+      "sha256": "ef235ff220684e3299cfd28875329dc4bdf6c4a833aa6f6d35f71c462d3d28a2"
+    },
+    "skeleton-shimmer": {
+      "title": "Skeleton shimmer",
+      "sha256": "9609c159d534be946eed0a613a57b0bc4b74e1eaa67290326a5ef13bb2f99bfe"
+    },
+    "spring": {
+      "title": "Spring",
+      "sha256": "874be4b4f9bc5137cf5c7d0910153e97f5eddc5ecc6a481eefbf11cb3cea6903"
+    },
+    "choreography": {
+      "title": "Choreography",
+      "sha256": "2e073784a1f5fea705e20857cc24ff40a27ebe46017250b5b9670b235fff8512"
+    },
+    "enter-vs-exit-asymmetry": {
+      "title": "Enter vs exit asymmetry",
+      "sha256": "a823ebdbcb540f92088aefed30873a7da6f383f6b6573e43d84e737f023fe717"
+    },
+    "shared-axis-transition": {
+      "title": "Shared axis transition",
+      "sha256": "32878fe4e4e98c817295cbaf0d38b35a66283fb16d4d3fb6b919f6182099826b"
+    },
+    "motion-as-feedback": {
+      "title": "Motion as feedback",
+      "sha256": "fdea2dbf9ad08dff102b1bdc2a1db877859a3fc563f726c2e63b15a2993a60ae"
+    },
+    "gpu-compositing": {
+      "title": "GPU compositing",
+      "sha256": "07fa705051a4a90fcaec84cd1c5841b328c49e6bf7bf0fefac068716a880710d"
+    }
+  }
+}

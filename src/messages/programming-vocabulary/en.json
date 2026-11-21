@@ -1,6 +1,6 @@
 {
   "title": "Programming glossary",
-  "description": "Understand common programming terms through clear explanations and examples. Start with static websites, then meet Git, Node.js, Next.js, and the services that ship them.",
+  "description": "Understand common programming terms through everyday examples and hands-on demos. Start with static websites, then meet Git, Node.js, Next.js, and the services that put sites online.",
   "web-foundations": "Web foundations",
   "version-control": "Version control",
   "runtime-and-framework": "Runtime and framework",
@@ -15,229 +15,229 @@
   "openDirectory": "Open dictionary navigation",
   "closeDirectory": "Collapse dictionary navigation",
   "demo": {
-    "server": "Static server",
-    "prepared": "Files prepared before the visit",
-    "deliveryCount": "HTML responses: {count}",
+    "server": "Server",
+    "prepared": "Page files made ahead of time",
+    "deliveryCount": "Server sent page: {count}",
     "browser": "Browser",
-    "pageMessage": "This page comes from a prepared HTML file.",
-    "click": "Click the page button",
-    "clickCount": "Browser count: {count}",
-    "visit": "Visit again",
-    "reset": "Reset demo",
-    "status": "HTML responses: {deliveries}. Browser count: {clicks}.",
-    "note": "Click the page button: only the browser count changes. Visit again to receive the same HTML and restart the browser count at zero.",
-    "noJs": "The definition and diagram work without JavaScript. Enable JavaScript to try the buttons.",
-    "caveat": "This is a simplified local demonstration. It sends no network requests. Real visits can reuse browser or CDN caches."
+    "pageMessage": "This page was made ahead of time and saved as files.",
+    "click": "Click the button",
+    "clickCount": "Number on page: {count}",
+    "visit": "Open page again",
+    "reset": "Start over",
+    "status": "Server sent page {deliveries} times. Number on page: {clicks}.",
+    "note": "When you click the button, only the number on the page changes. Choosing “Open page again” fetches the same ready-made file, so the number resets to 0.",
+    "noJs": "JavaScript is turned off right now, so the button is hidden. You can still read the text and diagram. Turn on JavaScript to try the buttons.",
+    "caveat": "This is a tiny local demo—it does not really go online. On the real web, your browser or a CDN may save a copy of the page to reuse next time. A CDN is like local branch shops that keep copies closer to you."
   },
   "terms": {
     "static-website": {
       "title": "Static website",
-      "description": "A website whose HTML is prepared before a visit and delivered as page files.",
+      "description": "A website whose pages are built ahead of time, so when someone visits, the server simply hands over ready-made files.",
       "article": {
         "meaning": {
-          "heading": "What static means",
-          "definition": "A static website serves prepared <code>HTML</code> pages and related files, including styles, images, and JavaScript. The server does not need to assemble new HTML for that visit.",
-          "analogy": "Consider a personal introduction. You put your name, experience, and work into page files, then publish them online. When a reader opens that address, the server delivers the page you already published.",
-          "keyPoint": "<strong>The key question is when the HTML is generated, rather than whether the page has animations, buttons, or interactions.</strong>"
+          "heading": "What does “static” mean?",
+          "definition": "A static website is made ahead of time. <code>HTML</code> is the file that holds a page’s content so a browser can read it. When someone visits the address, the server sends that ready-made file straight over instead of building a fresh page on the spot. A server is simply a computer that stays on to store files and hand them out.",
+          "analogy": "Imagine making a class poster ahead of time and leaving a stack of copies by the door. Whoever walks by grabs an identical copy. A static website works the same way.",
+          "keyPoint": "<strong>Whether a site is static depends on whether the page is made ahead of time—not on whether it has buttons or animations.</strong>"
         },
         "how-it-works": {
-          "heading": "What happens when you open the site",
-          "intro": "Start with a common case: the browser needs to fetch the page and has no cached response it can reuse.",
-          "prepare": "Prepare the files. An author writes HTML or a build tool generates it in advance, before a reader visits.",
-          "deploy": "Publish the files. Put HTML, CSS, JavaScript, and images on a server that can deliver them.",
-          "request": "Request the page. A reader opens a URL. The browser requests its HTML, and the server returns the prepared file.",
-          "render": "Display the page. The browser reads the HTML, loads the styles, images, and scripts it needs, then displays the result and runs interactions.",
-          "cache": "A real visit does not always download every file again. Browser caches and a CDN can reuse content. A CDN is a service with servers in different places that can deliver content nearby; using one does not determine whether a website is static."
+          "heading": "What happens when you open a static website?",
+          "intro": "Start with the simplest case: your browser has not saved a copy of this page yet. A browser is the app you use to view websites, like Chrome, Safari, or Edge.",
+          "prepare": "Make the pages ahead of time: the author writes the files, or a tool generates them before anyone visits.",
+          "deploy": "Put the files on a server: upload the HTML, styles, pictures, and scripts to a server—a computer that stays on to hand out files.",
+          "request": "Ask for the page: someone opens the web address, and their browser asks the server, “Please send me this page.”",
+          "render": "Receive and draw the page: the server sends back the ready-made HTML file as is. The browser reads it, fetches the style files, pictures, and scripts it needs, and shows the finished page.",
+          "cache": "Sometimes your browser or a CDN saves a copy of the page so the next visit can reuse it without asking the server again. A CDN is like local branch shops that keep files closer to you. Using a CDN or not does not decide whether a website is static."
         },
         "example": {
-          "heading": "A small website example",
-          "intro": "A simple portfolio can consist of these files. You do not need to memorize the code; first understand each file’s job.",
-          "html": "<code>index.html</code> contains the structure and initial content, such as a title, introduction, and button.",
-          "css": "<code>style.css</code> controls fonts, colors, spacing, and layouts for different screens.",
-          "js": "<code>script.js</code> runs in the browser, for example to count button clicks.",
-          "codeIntro": "The HTML can prepare a heading and counter button, then load a script:",
-          "scriptIntro": "The script can update the number on the button inside the browser:",
-          "change": "Clicking the button updates the current page in the browser. It does not rewrite the server’s HTML file, so the website can still be served statically.",
-          "generated": "Static pages do not all need to be written by hand. A static site generator can turn articles and templates into HTML in advance, then publish the generated files."
+          "heading": "Look at a tiny website",
+          "intro": "A simple personal site only needs three files. You do not need to memorize the code—just notice each file’s job.",
+          "html": "<code>index.html</code>: the skeleton of the page, holding the title, text, and button.",
+          "css": "<code>style.css</code>: the clothes of the page, setting colors, text sizes, and layout.",
+          "js": "<code>script.js</code>: the tiny brain of the page, making the button react when clicked.",
+          "codeIntro": "Here is a super simple web page. Even if code looks new, you can spot one big heading, one button, and a line that connects script.js:",
+          "scriptIntro": "This short script adds 1 to the number on the button every time you click it:",
+          "change": "When you click the button, only the number inside your browser changes. The HTML file sitting on the server never changes, so the site is still static.",
+          "generated": "Static pages do not have to be written one by one by hand. A tool can combine articles and templates ahead of time to build many pages at once, like stamping out greeting cards from one mold."
         },
         "interaction": {
-          "heading": "Try an interactive static page",
-          "intro": "Click the page button and compare the browser count with the HTML response count. Then choose “Visit again” and see which number changes.",
-          "explanation": "The first click changes a number in browser memory. “Visit again” simulates receiving the initial HTML again, so this example starts the count at zero. A real site can also save state in the browser and restore it on a later visit."
+          "heading": "Try it: a static page can still be clickable",
+          "intro": "Click the button on the page and watch “Number on page” go up. Then click “Open page again” and see which number changes.",
+          "explanation": "Clicking the button only changes the number inside your browser; the server does not send a new page. Clicking “Open page again” is like grabbing a fresh copy of the original file, so the count goes back to 0. Real websites can also save that number in your browser to pick up where you left off."
         },
         "comparison": {
-          "heading": "Static and dynamic websites",
-          "intro": "This comparison concerns how the server supplies HTML. Whether a page can change in the browser is a separate question.",
-          "aspect": "Aspect",
-          "static": "Serve prepared HTML",
-          "dynamic": "Generate HTML for a request",
+          "heading": "How are static and dynamic websites different?",
+          "intro": "This table compares how the server hands you the page when you open a link. A database is like a giant, neatly organized warehouse for storing data.",
+          "aspect": "Compare",
+          "static": "Static website (made ahead of time)",
+          "dynamic": "Dynamic website (made on the spot)",
           "rows": {
             "timing": {
-              "label": "Generation time",
-              "static": "Before publication",
-              "dynamic": "While handling the request"
+              "label": "When the page is made",
+              "static": "Before anyone visits",
+              "dynamic": "Right when someone opens the link"
             },
             "work": {
-              "label": "Server work",
-              "static": "Find and return an existing file",
-              "dynamic": "Run application logic and produce a response"
+              "label": "What the server does",
+              "static": "Finds the ready-made file and sends it",
+              "dynamic": "Runs a program to assemble the page and sends it"
             },
             "data": {
-              "label": "Data in the HTML",
-              "static": "Usually added during authoring or a build",
-              "dynamic": "Can be read from a database or another source for the request"
+              "label": "Where the content comes from",
+              "static": "Written in when the page was built",
+              "dynamic": "Looked up from a database or another service during the visit"
             },
             "updates": {
-              "label": "Updating published text",
-              "static": "Edit files, or rebuild and publish",
-              "dynamic": "Generate a page from updated data"
+              "label": "How to update content",
+              "static": "Edit or rebuild the files, then upload them again",
+              "dynamic": "Change the data in the database, and the next visit shows it"
             }
           },
-          "mixed": "One product can use both approaches: prepare public introduction pages in advance and generate account pages for each request. A static page can also call an API after loading to show current data. A button or screenshot alone cannot tell you how the initial HTML was supplied."
+          "mixed": "One website can mix both: public intro pages can be made ahead of time, while personal account pages are built on the spot after you sign in. A static page can also fetch fresh data (like today’s weather) after opening—like holding a printed class schedule and checking the board for today’s changes."
         },
         "uses": {
-          "heading": "When a static website fits",
-          "intro": "Consider a static website when the main task is publishing content and most readers can receive the same initial page.",
-          "portfolio": "Personal sites and portfolios: introduce yourself, show projects, and share contact details.",
-          "publishing": "Blogs, tutorials, and product documentation: authors publish content that readers browse as pages.",
-          "marketing": "Product and event pages: display public information, with browser scripts for animation or a calculator.",
-          "benefits": "Prepared files are often straightforward to cache and distribute. They can also reduce the server logic needed to generate pages. Actual speed and cost still depend on images, scripts, traffic, and hosting.",
-          "limits": "Login, shared comments, payments, live inventory, and stored submissions require the appropriate services and interfaces. The frontend can still be served statically, but public HTML files alone do not implement those functions."
+          "heading": "When is a static website a good fit?",
+          "intro": "If a site is mainly for reading and most visitors see the same first screen, a static website is a great fit.",
+          "portfolio": "Personal sites and portfolios: introduce yourself, show off projects, and share contact info.",
+          "publishing": "Blogs, tutorials, and guides: the author writes pages ahead of time for everyone to read.",
+          "marketing": "Product and event pages: share public info, with optional animations or mini-tools.",
+          "benefits": "Ready-made files are easy to store and deliver everywhere, so a crowd of visitors will not easily slow them down. Real speed and cost still depend on image sizes, scripts, and how many people visit.",
+          "limits": "Signing in, posting comments, paying for items, checking live stock counts, or saving forms all need backend programs and a database. Static HTML files alone cannot do those jobs."
         },
         "misconceptions": {
-          "heading": "Common points of confusion",
+          "heading": "Common things people get wrong",
           "frozen": {
-            "title": "Does static mean the content never changes?",
-            "body": "No. Authors can edit and republish files. Static describes how HTML is supplied for a visit, rather than how often the site is updated."
+            "title": "Does “static” mean the website can never change?",
+            "body": "No. The author can edit the files and upload them again anytime. “Static” describes how the server hands out a ready-made file—not that it never updates. Think of a bulletin board you can redraw whenever you like."
           },
           "server": {
-            "title": "Does a static website have no server?",
-            "body": "An online visit still needs a server or CDN to deliver files. You may not need to maintain an application that generates HTML, but the files still need hosting and delivery."
+            "title": "Does a static website need no server at all?",
+            "body": "It still needs one. The files need a place to live and something to hand them out—a server or CDN. It just skips cooking fresh pages on the spot, like a convenience store clerk handing you a snack off the shelf."
           },
           "database": {
-            "title": "Can a static site use a database?",
-            "body": "A build can read a database or content management system. The browser can also fetch data through an API. Supplying the initial HTML and fetching later data are separate steps."
+            "title": "Can a static website never use a database?",
+            "body": "It can. A database is a warehouse for information. Your build tool can read from it when creating the pages ahead of time, and after the page opens, the browser can also ask another service for fresh data. Keep “getting the initial page” and “fetching fresh data later” separate."
           },
           "security": {
-            "title": "Can frontend files store a secret API key?",
-            "body": "Do not put secret keys in public HTML or JavaScript. Readers can inspect files delivered to their browser. Operations that need secrets should use an appropriate server-side interface."
+            "title": "Can you put passwords or secret keys inside web page files?",
+            "body": "Never. Anyone can inspect the files sent to their browser—that would be like taping your house key to the front door. Anything secret must stay on a server."
           }
         },
         "recap": {
-          "heading": "Check your understanding",
-          "question": "A portfolio generates all its HTML in advance. It has animations, filter buttons, and a weather API call. Can it still be a static website?",
+          "heading": "Quick quiz",
+          "question": "A portfolio site builds all its HTML pages ahead of time. Once opened, it shows animations, filter buttons, and today’s weather. Is it still a static website?",
           "answer": "Yes.",
-          "reason": "Its initial HTML exists before the visit. Animations, filtering, and later API requests run in the browser; they do not turn the initial HTML into a response generated for that request.",
-          "remember": "Ask this question: <strong>When someone opens the page, does the server return existing HTML or generate HTML for that request?</strong>"
+          "reason": "When someone opens the link, the server sends a page that was already built. The animations, filters, and weather lookup happen inside the browser afterward.",
+          "remember": "Remember this question: <strong>When someone opens the page, does the server send a ready-made file or assemble a new one on the spot?</strong>"
         },
         "references": {
           "heading": "Read further",
-          "intro": "These official guides explain static content, file hosting, browser interactions, and caching.",
-          "clientServer": "MDN: client-server interactions and static versus dynamic sites",
-          "server": "MDN: what a web server does",
-          "pages": "GitHub Docs: publishing and building static pages",
-          "javascript": "MDN: what JavaScript does on the web",
-          "caching": "MDN: HTTP caching"
+          "intro": "These official guides are great if you want to learn more.",
+          "clientServer": "MDN: How browsers and servers work together, and static vs. dynamic sites",
+          "server": "MDN: What is a web server?",
+          "pages": "GitHub Docs: Publishing static websites with GitHub Pages",
+          "javascript": "MDN: What JavaScript does on the web",
+          "caching": "MDN: Browser caching"
         }
       }
     },
     "git": {
       "title": "Git",
-      "description": "A version control tool that records every change to your code, so you can return to earlier versions and work on the same project with others.",
+      "description": "A save-point tool for code and files. It lets you go back to older versions anytime and work with teammates without overwriting each other.",
       "article": {
         "meaning": {
           "heading": "What is Git?",
-          "definition": "Git is a <strong>version control tool</strong>. It saves the project's files as a snapshot at each stage, along with who changed what and when. Think of it as a photo album you can flip backward: every photo is a version.",
-          "analogy": "It works like save points in a game: save at each level, and if things go wrong later, load an earlier save. Git stores code and files rather than game progress.",
-          "keyPoint": "<strong>Git manages the version history. GitHub is just a website that hosts Git repositories.</strong>"
+          "definition": "Git is a <strong>version control tool</strong>—basically a notebook that tracks every change to your files. Whenever you finish a small step, Git takes a “snapshot” of your project folder and writes down who changed what and when.",
+          "analogy": "Think of save points in a video game: you save after each level, and if you mess up later, you reload an earlier save. Git saves your code and files instead of game progress.",
+          "keyPoint": "<strong>Git is the save-point tool on your computer. GitHub is just a website that stores Git repositories online.</strong>"
         },
         "how-it-works": {
-          "heading": "What does one commit do?",
-          "intro": "Start with the four steps you will use most. These commands run on your own computer and need no network.",
+          "heading": "What does saving a version in Git look like?",
+          "intro": "Most of the time you use these four simple steps. They all happen on your own computer—even without internet.",
           "steps": {
-            "init": "Run <code>git init</code> in the project folder. Git creates a repository and starts tracking changes there.",
-            "stage": "Use <code>git add</code> to choose the changes for this snapshot. Anything you leave out waits for next time.",
-            "commit": "Run <code>git commit</code>. Git stores the chosen changes as a snapshot with a message, an author, and a time.",
-            "branch": "Later you can return to an old version, or create a branch, work on a separate line, and merge it back."
+            "init": "Start tracking: run <code>git init</code> inside your project folder to turn it into a “Git repository” (a folder with save-point superpowers).",
+            "stage": "Pick what to save: use <code>git add</code> to choose the changed files for this save point. Unfinished changes can wait for next time.",
+            "commit": "Make the save point: run <code>git commit</code> to store those chosen changes as a snapshot, along with a short note, your name, and the time.",
+            "branch": "Rewind or try ideas safely: later you can jump back to any old save, or open a “branch”—like copying your homework onto scratch paper to test an idea, then merging it back if it works."
           },
-          "note": "Commits happen locally. You only need the network for <code>git push</code> or when fetching from a remote."
+          "note": "A <code>commit</code> only saves on your own computer. You only need internet when you send saves online with <code>git push</code> or pull teammates’ updates."
         },
         "example": {
-          "heading": "A real commit, step by step",
-          "intro": "Suppose you have just written a homepage and want to record it in the version history.",
+          "heading": "See one real save point",
+          "intro": "Suppose you just wrote a homepage file named <code>index.html</code> and want to save your very first version.",
           "points": {
-            "repo": "<code>git init</code>: turns the current folder into a Git repository and adds a hidden <code>.git</code> directory.",
-            "snapshot": "<code>git add</code> and <code>git commit</code>: choose the changes, then store them as a snapshot with a message.",
-            "history": "<code>git log</code>: lists every commit, each with its own ID called a commit hash."
+            "repo": "<code>git init</code>: turns the current folder into a Git repository and creates a hidden <code>.git</code> folder to store all saves.",
+            "snapshot": "<code>git add</code> and <code>git commit</code>: pick <code>index.html</code>, then save it as a snapshot with the note <code>Add homepage</code>.",
+            "history": "After saving, you can run <code>git log</code> to see every past save. Each one has a unique ID (like a package tracking number, called a “commit hash”)."
           },
-          "codeIntro": "Three commands: create the repository, choose the changes, and store the snapshot.",
-          "afterCode": "The first version of <code>index.html</code> is now saved. Every later change and commit adds another page to the history."
+          "codeIntro": "These three commands create the repository, pick the file, and save the snapshot:",
+          "afterCode": "The first version of <code>index.html</code> is now safely stored. Each time you edit and commit again, a new page is added to your project’s photo album."
         },
         "comparison": {
-          "heading": "How is Git different from copying a folder?",
-          "intro": "Manual backups also keep old versions, but the method is very different.",
+          "heading": "How is Git different from copying folders?",
+          "intro": "Many people save backups as “essay-1”, “essay-final”, and “essay-really-final”. That manual trick is very different from Git.",
           "columns": {
             "aspect": "Compare",
-            "left": "Git",
-            "right": "Copying a folder"
+            "left": "Using Git",
+            "right": "Copying folders by hand"
           },
           "rows": {
             "stores": {
-              "label": "What is kept",
-              "left": "The full history of every commit",
-              "right": "Only the current copy"
+              "label": "What gets saved",
+              "left": "A neat timeline of every save, showing exactly which lines changed",
+              "right": "Whole duplicate folders piling up, with no clue what changed inside"
             },
             "restore": {
-              "label": "Finding an old version",
-              "left": "Check out any commit at any time",
-              "right": "Search backup folders and hope you pick the right one"
+              "label": "Going back to an older version",
+              "left": "Pick any save point and jump right back",
+              "right": "Dig through confusing folder names and hope you grab the right one"
             },
             "team": {
-              "label": "Working with others",
-              "left": "Each person uses a branch, then merges",
-              "right": "Changes overwrite each other, and nobody knows who changed what"
+              "label": "Working with teammates",
+              "left": "Everyone works on their own branch, then Git helps merge the work",
+              "right": "People overwrite each other’s files and lose changes"
             }
           },
-          "mixed": "Git also works with cloud storage or GitHub: commit locally as usual, then sync the repository so others can see and pull it."
+          "mixed": "Git pairs best with code-hosting websites like GitHub, GitLab, or Gitee: you commit on your computer, then push your repository online so teammates can see and pull it. Avoid syncing a Git folder directly inside a regular cloud drive (like Dropbox or OneDrive), because that can corrupt its save data."
         },
         "uses": {
           "heading": "When should you use Git?",
-          "intro": "Any project that keeps changing is worth tracking, especially when several people work on it.",
+          "intro": "Whenever a project will change over time—especially with more than one person—Git is worth using.",
           "items": {
-            "personal": "Personal projects: undo a bad change and try new ideas on a branch.",
-            "team": "Team work: everyone changes their own branch, then merges into the main one.",
-            "open-source": "Open source: fork a repository, make changes, then open a merge request."
+            "personal": "Solo projects: undo mistakes anytime, and test wild ideas on a branch without breaking your working copy.",
+            "team": "Team projects: everyone builds on their own branch without stepping on toes, then merges into the main branch.",
+            "open-source": "Open-source projects: make your own copy of someone’s public project (called a fork), improve it, and ask the author to merge your changes."
           },
-          "benefits": "Branches are cheap in Git, so creating one takes almost no time. The full history makes every change traceable.",
-          "limits": "Git is not good at storing large binary files, and it is not automatic backup. If the repository is lost and was never synced, its history is lost too."
+          "benefits": "Creating a branch takes almost zero space and finishes in a split second, and the full history shows exactly who changed what.",
+          "limits": "Git is great for text and code, not for huge videos, giant photos, or installers. Also, Git is not automatic cloud backup—if your computer breaks and you never pushed online, local saves are lost too."
         },
         "misconceptions": {
-          "heading": "Common points of confusion",
+          "heading": "Common things people get wrong",
           "items": {
             "github": {
               "title": "Are Git and GitHub the same thing?",
-              "body": "No. Git is a tool on your computer; GitHub is a website that hosts Git repositories. You can also use GitLab, Gitea, or just Git on your own machine."
+              "body": "No. Git is the save-point tool on your computer; GitHub is a website that stores Git repositories online (like a cloud album for code). You can also use GitLab, Gitea, or use Git offline on your own computer."
             },
             "upload": {
-              "title": "Does commit mean upload?",
-              "body": "No. A commit saves changes to the local repository. Uploading needs another step, <code>git push</code>, which sends local commits to a remote."
+              "title": "Does commit mean uploading online?",
+              "body": "No. <code>git commit</code> only saves changes on your own computer. To send them online, you run another command: <code>git push</code>."
             },
             "branch-weight": {
-              "title": "Are branches expensive?",
-              "body": "No. A Git branch is just a label pointing at a commit, so creating one is nearly free. Make as many as you need."
+              "title": "Does creating a branch copy the whole project and fill up my disk?",
+              "body": "No. A Git branch is just a tiny movable bookmark (pointer) aimed at a save point—it does not copy all your files. Making branches is nearly instant, so feel free to use them."
             }
           }
         },
         "recap": {
-          "heading": "Check your understanding",
-          "question": "You broke the code, but you committed earlier. How do you get back to the previous commit?",
-          "answer": "You can go back.",
-          "reason": "The previous commit is still complete in the repository. You can check it out to look, or make a new commit that restores the files to that state.",
-          "remember": "Remember: <strong>Git stores a chain of commits, not just the latest file.</strong>"
+          "heading": "Quick quiz",
+          "question": "You messed up your code, but you already made a Git commit (save point) before editing. Can you get back to how it looked before?",
+          "answer": "Yes.",
+          "reason": "Your earlier commit is still safely stored in the repository. You can switch back to inspect it, or restore your files to that exact state and make a fresh commit.",
+          "remember": "Remember this: <strong>Git does not store only the newest file—it keeps a whole chain of save points you can always return to.</strong>"
         },
         "references": {
           "heading": "Read further",
-          "intro": "These references are a good next step.",
+          "intro": "These official guides are a great next step.",
           "links": {
             "book": "Pro Git: What is Git?",
             "docs": "Git command reference",
@@ -249,39 +249,39 @@
     },
     "node-js": {
       "title": "Node.js",
-      "description": "A runtime that lets JavaScript run outside the browser, often used for web backends, command-line tools, and developer tooling.",
+      "description": "A workshop that lets JavaScript run outside the browser—directly on your computer or a server—for web backends and handy tools.",
       "article": {
         "meaning": {
           "heading": "What is Node.js?",
-          "definition": "Node.js is a <strong>JavaScript runtime</strong>. JavaScript used to run only in browsers; Node.js lets it run on your own computer or on a server.",
-          "analogy": "A browser is one home for JavaScript; Node.js is another. The language stays the same, but the furniture is different.",
-          "keyPoint": "<strong>JavaScript is the language. Node.js is the environment that runs it.</strong>"
+          "definition": "Node.js is a <strong>JavaScript runtime</strong>—think of it as a workshop where JavaScript can run. JavaScript used to live only inside web browsers to make pages interactive; Node.js lets it run directly on your computer or on a server too.",
+          "analogy": "A browser is JavaScript’s first home, and Node.js is its second home. It speaks the exact same language in both places, but each home has different tools: browsers draw pages, while Node.js handles files and runs servers.",
+          "keyPoint": "<strong>JavaScript is the programming language. Node.js is the environment that runs it outside the browser.</strong>"
         },
         "how-it-works": {
-          "heading": "How does a program run?",
-          "intro": "Write some JavaScript, hand it to Node.js, and it can read files, open a server, and more.",
+          "heading": "How does a Node.js program run?",
+          "intro": "You write JavaScript code and hand it to Node.js. It can run automatic tasks on your computer or start a server that answers visitors.",
           "steps": {
-            "write": "Write a .js or .mjs file containing the program you want to run.",
-            "run": "Run <code>node filename</code> in the terminal. Node.js reads and executes the file.",
-            "capabilities": "The program can read and write files, make network requests, and connect to databases, which browsers normally cannot do.",
-            "serve": "It can also start a server that waits for requests, such as a website backend API."
+            "write": "Write a code file: create a <code>.js</code> or <code>.mjs</code> file with the steps you want the computer to follow.",
+            "run": "Run it in the terminal: open your computer’s terminal (the text window for typing commands) and run <code>node filename</code> so Node.js executes your file.",
+            "capabilities": "Use computer and server tools: while running, it can read and write files on disk, connect to databases, and run servers—things a normal web page in a browser is not allowed to do freely.",
+            "serve": "Stay open for visitors: if you wrote a web backend, it stays awake waiting for browsers to ask for or send data."
           },
-          "note": "Node.js runs JavaScript and provides these capabilities. It does not dictate how you organize the project."
+          "note": "Node.js simply runs your JavaScript and gives it tools like files and networking. It does not force you to organize your folders in any one way."
         },
         "example": {
-          "heading": "A tiny Node.js server",
-          "intro": "This program starts a server and answers each visit with a short message.",
+          "heading": "Start a tiny server with Node.js",
+          "intro": "These few lines start a mini web server that sends a short greeting whenever someone visits.",
           "points": {
-            "file": "Save it as <code>server.mjs</code>. <code>node:http</code> ships with Node.js, so there is nothing to install.",
-            "run": "Run <code>node server.mjs</code> in the terminal.",
-            "result": "Open http://localhost:3000 and you should see Hello from Node.js."
+            "file": "Save the code as <code>server.mjs</code>. The <code>node:http</code> part comes built into Node.js, so nothing extra needs installing.",
+            "run": "Type <code>node server.mjs</code> in your terminal and press Enter.",
+            "result": "Open <code>http://localhost:3000</code> (a local address pointing to your own computer) in a browser, and you will see <code>Hello from Node.js</code>."
           },
-          "codeIntro": "The code uses only modules that ship with Node.js.",
-          "afterCode": "The server keeps running until you press Ctrl+C in the terminal."
+          "codeIntro": "This code uses only what already ships inside Node.js:",
+          "afterCode": "The server keeps running and listening until you press <code>Ctrl+C</code> in the terminal to stop it."
         },
         "comparison": {
-          "heading": "How is Node.js different from JavaScript in a browser?",
-          "intro": "The language is the same, but each environment can do different things.",
+          "heading": "How is Node.js different from browser JavaScript?",
+          "intro": "It is the exact same language, but running in two different places gives it different powers.",
           "columns": {
             "aspect": "Compare",
             "left": "Node.js",
@@ -290,60 +290,60 @@
           "rows": {
             "where": {
               "label": "Where it runs",
-              "left": "On your computer or a server",
-              "right": "In the browser showing the page"
+              "left": "On your own computer or a remote server",
+              "right": "Inside the web browser showing a page"
             },
             "can": {
-              "label": "What it can do",
-              "left": "Read files, run servers, connect to databases",
-              "right": "Update the page, respond to clicks, make network requests"
+              "label": "What it is great at",
+              "left": "Reading/writing disk files, running servers, talking to databases",
+              "right": "Updating page visuals, reacting to clicks, asking servers for data"
             },
             "cannot": {
               "label": "What it cannot do",
-              "left": "Manipulate a page's DOM directly",
-              "right": "Freely read and write files on the user's computer"
+              "left": "Edit buttons or text on a web page directly (there is no page DOM)",
+              "right": "Freely read or edit files on your computer (for your safety)"
             }
           },
-          "mixed": "You can use one language for frontend and backend, but the code runs in different places and has different powers."
+          "mixed": "Because browsers and Node.js both speak JavaScript, learning one language lets you build both the front and back of a website—just remember where each piece runs."
         },
         "uses": {
           "heading": "When is Node.js a good fit?",
-          "intro": "Node.js is a good fit whenever something should happen outside the browser.",
+          "intro": "Anytime you want JavaScript to do automatic work outside a web browser, Node.js fits well.",
           "items": {
-            "backend": "Web backends: receive requests, query a database, and return data.",
-            "cli": "Command-line tools: batch-edit files, generate projects, and run scripts.",
-            "tooling": "Developer tooling: many build tools and dev servers run on Node.js themselves."
+            "backend": "Web backends: receive requests from web pages, look up data in a database, and send answers back.",
+            "cli": "Handy command-line tools: rename hundreds of photos at once or generate starter files automatically.",
+            "tooling": "Website builder tools: many modern frontend bundlers and local dev servers run on Node.js themselves."
           },
-          "benefits": "One language for frontend and backend lowers switching costs, and npm has a huge collection of ready-made packages.",
-          "limits": "It handles one thing at a time by default, so heavy computation can block other requests. You also have to deploy and maintain the server."
+          "benefits": "Using one language everywhere means less mental switching, and <code>npm</code> acts like a giant free parts store packed with ready-made packages from developers worldwide.",
+          "limits": "By default, Node.js uses one main brain for JavaScript code. It is super fast at juggling lots of waiting tasks (like fetching data or sending files), but heavy number-crunching (like video editing) can make other visitors wait in line. You also still need to host and maintain the server."
         },
         "misconceptions": {
-          "heading": "Common points of confusion",
+          "heading": "Common things people get wrong",
           "items": {
             "language": {
-              "title": "Is Node.js a programming language?",
-              "body": "No. The language is JavaScript; Node.js is the environment that runs JavaScript."
+              "title": "Is Node.js a new programming language?",
+              "body": "No. The language is JavaScript. Node.js is the environment that runs JavaScript."
             },
             "browser": {
-              "title": "Can Node.js only run on servers?",
-              "body": "No. You can use it on your own computer for scripts and file work, with no network and no deployment."
+              "title": "Can Node.js only be used on servers?",
+              "body": "No. You can run it right on your own laptop to organize files or run small scripts—no internet or server needed."
             },
             "framework": {
               "title": "Is Node.js a framework?",
-              "body": "No. It does not prescribe routes, pages, or folder structure. Express and Next.js are frameworks."
+              "body": "No. A framework (like Express or Next.js) is like ruled notebook paper that sets rules for folders and URLs. Node.js just gives you the workshop and basic tools."
             }
           }
         },
         "recap": {
-          "heading": "Check your understanding",
-          "question": "Can you call document.querySelector in Node.js to manipulate a page?",
+          "heading": "Quick quiz",
+          "question": "Inside Node.js, can you directly change a button’s text on a web page (for example using the browser’s <code>document.querySelector</code>)?",
           "answer": "No.",
-          "reason": "Node.js has no page and no browser DOM. It works with files, networks, and servers instead.",
-          "remember": "Remember: <strong>JavaScript is the language; Node.js lets it run outside the browser.</strong>"
+          "reason": "Node.js runs on your computer or server, where there is no open web page and no browser DOM. It works with files, networks, and servers instead.",
+          "remember": "Remember this: <strong>JavaScript is the language; Node.js is the workshop that lets it run outside the browser.</strong>"
         },
         "references": {
           "heading": "Read further",
-          "intro": "These references are a good next step.",
+          "intro": "These official guides are a great next step.",
           "links": {
             "intro": "Node.js: Introduction",
             "about": "Node.js: About",
@@ -355,39 +355,39 @@
     },
     "next-js": {
       "title": "Next.js",
-      "description": "A full-stack web framework built on React that brings routing, rendering, data fetching, and build tooling together.",
+      "description": "An all-in-one website toolkit built on React that wires up URLs, page rendering, data loading, and publishing for you.",
       "article": {
         "meaning": {
           "heading": "What is Next.js?",
-          "definition": "Next.js is a web framework built on top of <strong>React</strong>. React turns a page into components; Next.js adds routing, rendering modes, data fetching, and a production build.",
-          "analogy": "If React is a box of building blocks, Next.js is the instructions, the toolbox, and the assembly line: same blocks, but a consistent way to assemble and ship them.",
-          "keyPoint": "<strong>Next.js is not a new language or a replacement for React. It is a set of conventions on top of React.</strong>"
+          "definition": "Next.js is a website framework built on top of <strong>React</strong>. React helps you build pages out of reusable blocks (called “components”, like buttons and cards). Next.js adds the rest of what a full website needs: matching URLs to pages (routing), deciding where pages are built (rendering), loading data, and packing everything to go live.",
+          "analogy": "If React is a big box of LEGO bricks, Next.js is the instruction manual, baseplate, and assembly line: same bricks, but you get clear rules for snapping them into a finished website.",
+          "keyPoint": "<strong>Next.js is not a new language and does not replace React—it is a set of helpful tools and conventions built on top of React.</strong>"
         },
         "how-it-works": {
-          "heading": "From a new project to a live site",
-          "intro": "Next.js has an established path for the usual steps from a new project to a live site.",
+          "heading": "How do you go from a new project to a live site?",
+          "intro": "Next.js maps out the four main steps from starting a project to putting it online.",
           "steps": {
-            "create": "Create the project with create-next-app. The folder structure, configuration, and dev server are ready at once.",
-            "page": "Add page files in the app directory. The file path becomes the URL.",
-            "render": "Choose server rendering, browser rendering, or a page generated ahead of time, depending on the page.",
-            "build": "Run the build command. Next.js bundles and optimizes the assets, then a hosting platform publishes them."
+            "create": "Set up the starter box: run <code>create-next-app</code> to get folders, settings, and a local preview server in one go.",
+            "page": "Drop pages into folders: put page files inside the <code>app</code> folder, and each file’s folder path automatically becomes its web address.",
+            "render": "Pick how each page is made: choose ahead-of-time static pages, server-built pages, or browser-drawn pages depending on what each page needs.",
+            "build": "Pack and publish: run the build command so Next.js bundles and shrinks your files, then put them on a hosting platform or your own server."
           },
-          "note": "These conventions remove a lot of configuration, but the project has to follow the framework's rules."
+          "note": "Following these built-in rules saves tons of setup work, though it also means your project needs to follow Next.js’s folder habits."
         },
         "example": {
-          "heading": "The smallest page",
-          "intro": "A minimal Next.js page is a file that exports a React component.",
+          "heading": "Look at the tiniest page",
+          "intro": "The smallest Next.js page is just one file that hands back a React block (component).",
           "points": {
-            "file": "The file goes at <code>app/page.tsx</code> and exports a default component.",
-            "route": "<code>app/page.tsx</code> is the home page /; add <code>app/about/page.tsx</code> and you get /about.",
-            "result": "Start the dev server and open the home page to see the heading."
+            "file": "Put the file at <code>app/page.tsx</code> (a code file for writing page blocks), and whatever it returns appears on that page.",
+            "route": "<code>app/page.tsx</code> becomes the home page <code>/</code>. Add <code>app/about/page.tsx</code> and your site automatically gets an <code>/about</code> page.",
+            "result": "Start the local dev server and open the home page to see that big heading."
           },
-          "codeIntro": "The file is both the page and the route.",
-          "afterCode": "There is no separate route table: the file's location decides the URL."
+          "codeIntro": "Even if the code is new to you, these three lines do just one thing—show the heading <code>Hello, Next.js!</code> on the home page:",
+          "afterCode": "You never have to write a separate list matching URLs to files: where you place the file decides the web address."
         },
         "comparison": {
-          "heading": "How is Next.js different from React alone?",
-          "intro": "React handles the interface. Next.js turns that interface into a site you can ship.",
+          "heading": "How is Next.js different from using React alone?",
+          "intro": "React draws the interface; Next.js turns that interface into a complete, ready-to-launch website.",
           "columns": {
             "aspect": "Compare",
             "left": "Next.js",
@@ -395,65 +395,65 @@
           },
           "rows": {
             "routing": {
-              "label": "Page routing",
-              "left": "Generated from file paths",
-              "right": "Choose and configure a router yourself"
+              "label": "Matching URLs to pages (routing)",
+              "left": "Automatic from folder paths—add a file, get a URL",
+              "right": "Pick a separate routing library and wire it up yourself"
             },
             "rendering": {
-              "label": "Rendering",
-              "left": "Server rendering, static generation, or client rendering",
-              "right": "Browser rendering by default"
+              "label": "How pages are built (rendering)",
+              "left": "Choose static ahead-of-time, server-built, or browser-drawn",
+              "right": "Drawn in the visitor’s browser by default"
             },
             "build": {
-              "label": "Build and deploy",
-              "left": "Bundling, optimization, and deploy conventions included",
-              "right": "Assemble your own build pipeline"
+              "label": "Packing and publishing",
+              "left": "Bundling, image optimization, and launch habits built in",
+              "right": "Choose and connect your own build tools step by step"
             }
           },
-          "mixed": "You can build a complete site with React alone, but routing, rendering, and bundling are yours to wire up. Next.js makes those common choices up front."
+          "mixed": "Using React alone is like picking individual computer parts to assemble yourself; Next.js is like buying a ready-to-use computer with the common essentials already connected."
         },
         "uses": {
           "heading": "When is Next.js a good fit?",
-          "intro": "Next.js fits sites that need pages and backend endpoints, or that care about first paint and search indexing.",
+          "intro": "Next.js shines when your site needs both pages and small backend features, or cares about fast first impressions and search engines.",
           "items": {
-            "content": "Content sites: blogs, docs, and courses whose pages can be generated ahead of time.",
-            "seo": "Pages that search engines must read: server rendering puts the content in the initial HTML.",
-            "fullstack": "Full-stack apps for small teams: pages and endpoints live in one project."
+            "content": "Content sites: blogs, tutorials, and docs whose pages can be built ahead of time for speedy loading.",
+            "seo": "Pages meant for search engines: building pages ahead of time or on the server puts real text in the initial HTML so Google can read it right away.",
+            "fullstack": "Small-team full-stack apps: web pages and backend data endpoints live neatly inside one project."
           },
-          "benefits": "Clear conventions, batteries included, and static pages and dynamic endpoints can coexist.",
-          "limits": "The framework has its own rules and version changes. For a handful of static pages, it can feel heavy."
+          "benefits": "Clear rules, everything ready out of the box, and static pages can sit right next to dynamic backend endpoints.",
+          "limits": "You have to follow the framework’s rules and keep up with version updates. For just two or three super-simple static pages, Next.js can feel like using a delivery truck to carry one book."
         },
         "misconceptions": {
-          "heading": "Common points of confusion",
+          "heading": "Common things people get wrong",
           "items": {
             "react-replacement": {
-              "title": "Does Next.js replace React?",
-              "body": "No. Next.js uses React internally, and you still need React to write pages."
+              "title": "Does Next.js mean I do not need to learn React?",
+              "body": "No. Next.js uses React bricks under the hood, so you still write pages using React."
             },
             "always-fast": {
-              "title": "Is a Next.js site always fast?",
-              "body": "No. Image size, data requests, and rendering choices all affect speed. The framework only provides the tools."
+              "title": "Is every Next.js website automatically fast?",
+              "body": "No. Huge images, slow data lookups, or the wrong rendering choice can still make a site slow. Next.js gives you great tools, not magic."
             },
             "vercel-only": {
-              "title": "Can Next.js only deploy to Vercel?",
-              "body": "No. Vercel is the platform from the same company and the least effort, but Next.js can also run in other Node.js environments."
+              "title": "Can Next.js only be hosted on Vercel?",
+              "body": "No. Vercel is made by the same company so setup is effortless, but you can also run Next.js on other Node.js servers, in Docker containers, or even export it as a static website."
             }
           }
         },
         "recap": {
-          "heading": "Check your understanding",
-          "question": "What do you usually do to add an /about page in Next.js?",
-          "answer": "Add a file.",
-          "reason": "Put a component-exporting file at <code>app/about/page.tsx</code> and the route exists. No separate registration is needed.",
-          "remember": "Remember: <strong>Next.js maps file paths to URLs and uses conventions to cut configuration.</strong>"
+          "heading": "Quick quiz",
+          "question": "In Next.js, what do you usually do to add a new <code>/about</code> page?",
+          "answer": "Add one file.",
+          "reason": "Place a file that exports a page component at <code>app/about/page.tsx</code>, and the <code>/about</code> address starts working automatically—no extra registration needed.",
+          "remember": "Remember this: <strong>Next.js uses folder paths as web addresses and bundles common website setup into clear conventions.</strong>"
         },
         "references": {
           "heading": "Read further",
-          "intro": "These references are a good next step.",
+          "intro": "These official guides are a great next step.",
           "links": {
             "docs": "Next.js docs",
             "learn": "Next.js official tutorial",
-            "rendering": "Next.js: Rendering",
+            "rendering": "Next.js: Server and Client Components",
             "react": "React: Learn React"
           }
         }
@@ -461,101 +461,101 @@
     },
     "vercel": {
       "title": "Vercel",
-      "description": "A hosting platform for frontends and Next.js. Push code to a Git repository, and it builds and publishes the site to a global network.",
+      "description": "A hosting platform that automatically turns your website code into a live site. Connect a Git repo, push code, and your site updates online.",
       "article": {
         "meaning": {
           "heading": "What is Vercel?",
-          "definition": "Vercel is a <strong>hosting platform</strong>. You put the site's code in a Git repository, and Vercel builds it, publishes it, and serves pages from locations close to visitors.",
-          "analogy": "It is like handing finished pages to a delivery chain: you drop them at the depot, and it copies and distributes them to local shops.",
-          "keyPoint": "<strong>Vercel runs and delivers your site. It does not write the code for you.</strong>"
+          "definition": "Vercel is a <strong>hosting platform</strong> that puts your website on the internet for everyone to open. You put your code in a Git repository, and Vercel automatically builds it, publishes it, and serves it from locations close to each visitor.",
+          "analogy": "Think of an automatic factory combined with local chain stores: you hand in your blueprints (code), it builds the finished pages for you, and sends copies to shops around the world.",
+          "keyPoint": "<strong>Vercel builds, runs, and delivers your website—it does not write the code for you.</strong>"
         },
         "how-it-works": {
           "heading": "What happens when you push code?",
-          "intro": "The common setup connects a Git repository so every push publishes automatically.",
+          "intro": "The easiest workflow is connecting Vercel to your Git repository (such as GitHub). After that, every update goes through four automatic steps.",
           "steps": {
-            "connect": "Connect a Git repository in Vercel and choose the project to deploy.",
-            "push": "Each push notifies Vercel, which starts a new build.",
-            "build": "Vercel installs dependencies and runs the build command to produce the deployable files.",
-            "serve": "A successful build is published, and every push also gets a preview URL."
+            "connect": "Connect your Git repo: pick your project repository inside Vercel and confirm basic settings.",
+            "push": "Push your changes: whenever you push new code, Vercel gets notified right away.",
+            "build": "Auto-build: Vercel installs the helper packages your project needs and runs the build command to make ready-to-serve files.",
+            "serve": "Go live or preview: if the build succeeds, pushing to your main branch updates the live site; pushing to another branch creates a temporary preview link to test first."
           },
-          "note": "A failed build does not replace the live version. You can read the logs and decide whether to retry."
+          "note": "If a build fails, Vercel leaves your working live site untouched. You can read the error diary (logs), fix the bug, and try again."
         },
         "example": {
-          "heading": "Publish from the command line",
-          "intro": "You can also publish a project manually from the terminal.",
+          "heading": "Publish from the command line too",
+          "intro": "Besides automatic Git deploys, you can also publish straight from your computer’s terminal.",
           "points": {
-            "install": "Install the Vercel command-line tool first.",
-            "preview": "Run <code>vercel</code>, sign in, confirm the settings, and you get a preview URL.",
-            "production": "Run <code>vercel --prod</code> to publish this build to the production domain."
+            "install": "First, install Vercel’s command-line tool (this needs Node.js on your computer).",
+            "preview": "Run <code>vercel</code>, sign in, and confirm the settings to get a temporary preview link.",
+            "production": "Once it looks good, run <code>vercel --prod</code> to publish that version to your main public address."
           },
-          "codeIntro": "Three commands: install, preview, and publish to production.",
-          "afterCode": "The first run asks a few questions, such as the project name and framework. After that, you can publish repeatedly."
+          "codeIntro": "Three commands for installing, previewing, and going live:",
+          "afterCode": "The first run asks a few questions like your project name and framework. After that, re-publishing takes just one command."
         },
         "comparison": {
-          "heading": "How is Vercel different from renting a server?",
-          "intro": "Both put a site online. The difference is who manages the machines.",
+          "heading": "How is Vercel different from renting your own server?",
+          "intro": "Both put your website online. The big difference is who takes care of the server computer.",
           "columns": {
             "aspect": "Compare",
-            "left": "Vercel",
-            "right": "Your own server"
+            "left": "Using Vercel",
+            "right": "Renting your own server"
           },
           "rows": {
             "deploy": {
-              "label": "How you publish",
-              "left": "Push code and the build deploys itself",
-              "right": "Log in, pull the code, and restart the service"
+              "label": "How you publish updates",
+              "left": "Push code to Git and it builds and launches itself",
+              "right": "Log into the server, pull code, and restart the app by hand"
             },
             "ops": {
-              "label": "Who maintains the machine",
-              "left": "The platform",
-              "right": "You handle the OS, security, and scaling"
+              "label": "Who cares for the machine",
+              "left": "Vercel handles it for you",
+              "right": "You handle updates, security, and adding power when traffic spikes"
             },
             "control": {
-              "label": "How much control",
-              "left": "Follow the platform's rules; less work, fewer options",
-              "right": "Change anything, but build everything yourself"
+              "label": "How much control you have",
+              "left": "Follow platform rules—super easy, fewer deep tweaks",
+              "right": "Change anything you want, but build everything yourself"
             }
           },
-          "mixed": "You can also use Vercel only for the frontend and keep the API and database elsewhere. The whole project does not have to live on the platform."
+          "mixed": "You can also host just your website frontend on Vercel while keeping your database or heavy backend somewhere else—not everything has to live on one platform."
         },
         "uses": {
           "heading": "When is Vercel a good fit?",
-          "intro": "Vercel fits frontend-heavy projects where a push should be enough to go live.",
+          "intro": "Vercel is a great match when your project is mostly web pages and you want a quick push-to-publish flow.",
           "items": {
-            "nextjs": "Next.js projects: platform and framework come from the same company, so setup is minimal.",
-            "preview": "Team review: every branch or push can produce a preview URL.",
-            "static": "Static sites and docs: build once and distribute to nodes around the world."
+            "nextjs": "Next.js sites: Vercel and Next.js come from the same company, so setup is almost zero.",
+            "preview": "Sharing drafts with teammates: every branch automatically gets a preview link anyone can click and review.",
+            "static": "Static websites and docs: build once and deliver fast from locations around the world."
           },
-          "benefits": "Automatic builds, preview URLs, and global delivery remove a lot of server work.",
-          "limits": "Free quotas are limited and costs rise with usage. The platform has its own limits, so complex backends usually belong elsewhere."
+          "benefits": "Automatic builds, preview links, and global delivery remove most of the boring server chores.",
+          "limits": "Free plans have limits and costs grow with heavy traffic. Platforms also have runtime limits, so complex, long-running backend jobs often fit better on a dedicated server."
         },
         "misconceptions": {
-          "heading": "Common points of confusion",
+          "heading": "Common things people get wrong",
           "items": {
             "next-only": {
-              "title": "Can Vercel only deploy Next.js?",
-              "body": "No. It supports many frontend frameworks and static sites, though its Next.js support is the most complete."
+              "title": "Can Vercel only host Next.js websites?",
+              "body": "No. It supports many tools like Astro, Vue, React, and plain static sites, though Next.js gets the tightest integration."
             },
             "git-host": {
-              "title": "Is Vercel a code host like GitHub?",
-              "body": "No. The code still lives in a Git repository. Vercel reads that repository and handles the build and publish."
+              "title": "Does Vercel store my Git code like GitHub?",
+              "body": "No. Your code still lives in a Git host like GitHub. Vercel simply reads that repo to build and publish your site."
             },
             "secrets": {
-              "title": "Is it safe to put keys in the code and deploy?",
-              "body": "No. Keep secrets in environment variables. Do not commit them to the repository or expose them in browser code."
+              "title": "Is it safe to write passwords or secret keys into my code before deploying?",
+              "body": "Never! Put secrets in Vercel’s “environment variables”—a private safe box in the dashboard. Do not commit secret keys into Git, and never expose them in browser code."
             }
           }
         },
         "recap": {
-          "heading": "Check your understanding",
-          "question": "What does Vercel do every time you push code to the Git repository?",
-          "answer": "It builds and publishes again.",
-          "reason": "It receives the push, installs dependencies, and runs the build. On success it publishes and creates a preview URL.",
-          "remember": "Remember: <strong>Vercel turns a code push into an automatic release.</strong>"
+          "heading": "Quick quiz",
+          "question": "Once your Git repository is connected to Vercel, what happens automatically every time you push new code?",
+          "answer": "It rebuilds and publishes automatically.",
+          "reason": "Vercel receives the push, installs packages, and builds the site. If it succeeds, other branches get a preview link, and your main branch updates the live website.",
+          "remember": "Remember this: <strong>Vercel turns “push code” into “publish online automatically.”</strong>"
         },
         "references": {
           "heading": "Read further",
-          "intro": "These references are a good next step.",
+          "intro": "These official guides are a great next step.",
           "links": {
             "docs": "Vercel docs",
             "deployments": "Vercel: Deployments overview",
@@ -567,101 +567,101 @@
     },
     "cloudflare": {
       "title": "Cloudflare",
-      "description": "A global network service for CDN, DNS, protection, and edge computing that makes sites faster and safer.",
+      "description": "A worldwide “security guard + local parcel locker” that sits in front of your site to give directions (DNS), cache files nearby (CDN), and block attacks.",
       "article": {
         "meaning": {
           "heading": "What is Cloudflare?",
-          "definition": "Cloudflare is a <strong>global network service</strong>. Once a site's domain is managed by Cloudflare, visitor requests reach a nearby Cloudflare node first, which either returns a cached copy or forwards the request to your server.",
-          "analogy": "Think of the guard and parcel locker at a building entrance: visitors are checked at the door, and frequently used items are kept nearby instead of fetched from far away.",
-          "keyPoint": "<strong>Cloudflare sits in front of your server and handles caching, acceleration, and filtering.</strong>"
+          "definition": "Cloudflare is a <strong>global network service</strong> with stations (edge nodes) all over the world. When your domain is routed through Cloudflare, visitors hit the nearest Cloudflare station first: if it already has a saved copy, it hands it over right away; otherwise it asks your main server.",
+          "analogy": "Think of a guard booth plus parcel lockers at a neighborhood gate: the guard stops troublemakers at the door, and the lockers keep popular items nearby so nobody has to travel to a faraway warehouse.",
+          "keyPoint": "<strong>In its most common role, Cloudflare stands in front of your server to direct traffic, speed up delivery, and block attacks.</strong>"
         },
         "how-it-works": {
-          "heading": "Where does a request go?",
-          "intro": "Take the most common case, speeding up a website. A request goes through these steps.",
+          "heading": "Where does a visitor’s request travel?",
+          "intro": "In the most common setup—making a site faster and safer—a visit passes through four steps.",
           "steps": {
-            "nameserver": "Point the domain's DNS servers at Cloudflare, which then handles name resolution.",
-            "edge": "The visitor's request reaches the Cloudflare node closest to them.",
-            "cache": "If that node has a usable cached copy, it answers directly; otherwise it fetches one from your origin.",
-            "protect": "Along the way, Cloudflare filters malicious traffic, provides HTTPS, and records request details."
+            "nameserver": "Hand over directions: point your domain’s DNS (the internet’s phonebook that turns web names into server addresses) to Cloudflare and turn on its proxy switch.",
+            "edge": "Arrive at the closest station: when someone opens your site, their request goes to the Cloudflare station nearest to them.",
+            "cache": "Serve saved copies first: if that station already cached the image or file, it sends it immediately; if not, it fetches one from your “origin” (your real main server).",
+            "protect": "Check and lock along the way: Cloudflare filters out bad attack traffic, adds the browser safety lock (HTTPS), and logs what happened."
           },
-          "note": "The origin is the server that actually holds your site. Cloudflare does not store your code; it handles requests that pass through it."
+          "note": "Your “origin” is the main server that actually holds your site. In this classic setup, Cloudflare does not store your source code—it just checks and caches requests passing through."
         },
         "example": {
-          "heading": "Read the cache from a response header",
-          "intro": "A response header shows whether Cloudflare handled the request.",
+          "heading": "Read a response header to spot caching",
+          "intro": "Every web response arrives with an invisible “shipping label” called response headers. Reading it shows whether Cloudflare handled the visit and whether a cached copy was used.",
           "points": {
-            "dns": "First confirm the domain is on Cloudflare and the proxy is enabled.",
-            "headers": "Use curl to inspect the response headers and find server and cf-cache-status.",
-            "cache": "<code>cf-cache-status</code> of HIT means the cached copy was used; MISS means the origin was asked for fresh content."
+            "dns": "First confirm the domain is connected to Cloudflare with the proxy switch turned on.",
+            "headers": "Run <code>curl -I</code> in the terminal (which grabs only the shipping label, not the full page) and look for <code>server</code> and <code>cf-cache-status</code>.",
+            "cache": "<code>cf-cache-status</code> showing <code>HIT</code> means the nearby locker already had a copy; <code>MISS</code> means it had to fetch a fresh copy from your main server."
           },
-          "codeIntro": "This command only sends one request. It changes nothing.",
-          "afterCode": "Headers vary between sites, but server: cloudflare usually means the request passed through Cloudflare."
+          "codeIntro": "This command only asks for the label—it changes nothing on the website:",
+          "afterCode": "Labels differ from site to site, but seeing <code>server: cloudflare</code> usually means the visit passed through Cloudflare."
         },
         "comparison": {
-          "heading": "How is it different from connecting directly to a server?",
-          "intro": "Adding a network layer changes the path a request takes.",
+          "heading": "Going through Cloudflare vs. connecting straight to your server",
+          "intro": "Placing Cloudflare in front of your server changes both the route a visit takes and how protected you are.",
           "columns": {
             "aspect": "Compare",
             "left": "Through Cloudflare",
-            "right": "Direct to the origin"
+            "right": "Straight to your origin"
           },
           "rows": {
             "distance": {
-              "label": "Distance to the visitor",
-              "left": "Reaches the nearest node first",
-              "right": "Connects to wherever the origin is"
+              "label": "How far the visitor reaches",
+              "left": "Reaches the closest station first—a shorter trip",
+              "right": "Travels all the way to wherever your main server lives"
             },
             "protection": {
-              "label": "Protection",
-              "left": "Can block attacks and hide the origin address",
-              "right": "The origin is exposed and must protect itself"
+              "label": "Safety shield",
+              "left": "Blocks many attacks and hides your origin’s real address",
+              "right": "Your server is out in the open and must defend itself"
             },
             "cache": {
               "label": "Caching",
-              "left": "Static assets can live on nodes worldwide",
-              "right": "Every request goes to the origin"
+              "left": "Images, styles, and scripts can be kept at stations worldwide",
+              "right": "Every visit goes all the way back to your main server"
             }
           },
-          "mixed": "Dynamic content should not be cached for long. You can cache only images, styles, and scripts while pages still come from the origin."
+          "mixed": "Personal or fast-changing content (like a shopping cart) should not sit in cache for long. You can cache only images, styles, and scripts while letting changing pages come straight from your origin."
         },
         "uses": {
           "heading": "When is Cloudflare a good fit?",
-          "intro": "Add Cloudflare when a site needs to be faster, more resilient, or safer.",
+          "intro": "Add Cloudflare whenever you want your site to feel faster, handle traffic spikes better, or stay safer from online troublemakers.",
           "items": {
-            "cdn": "Static asset delivery: images, styles, and scripts cached on nodes worldwide.",
-            "dns": "DNS and HTTPS: manage records in one place and issue certificates automatically.",
-            "protection": "Protection: block malicious traffic and common web attacks."
+            "cdn": "Speeding up files (CDN): keep copies of images, styles, and scripts on stations around the world.",
+            "dns": "Domain directions and safety locks (DNS & HTTPS): manage domain records in one place and get free automatic HTTPS locks.",
+            "protection": "Blocking attacks: stop fake flood traffic and common web attacks before they reach your server."
           },
-          "benefits": "Many global nodes, a usable free plan, and onboarding that often only needs a DNS change.",
-          "limits": "Cache rules must match the content, and a wrong rule shows visitors an old page. Dynamic requests gain little if the origin itself is slow."
+          "benefits": "Lots of worldwide stations, a generous free plan, and setup often takes nothing more than updating your domain’s DNS settings.",
+          "limits": "Cache rules must be set carefully—a wrong rule can show visitors an outdated page. Also, if your main server itself is slow at dynamic work, Cloudflare cannot speed that up much."
         },
         "misconceptions": {
-          "heading": "Common points of confusion",
+          "heading": "Common things people get wrong",
           "items": {
             "hosting": {
-              "title": "Is Cloudflare web hosting?",
-              "body": "Not exactly. It mainly handles DNS, caching, protection, and edge logic. The site's files usually stay on your own server or another hosting platform."
+              "title": "Is Cloudflare a website hosting platform?",
+              "body": "Its most famous job is acting as a speed booster and security guard in front of an existing server (DNS, caching, protection), where your files live elsewhere. That said, Cloudflare now also offers Cloudflare Pages and Workers, which can host websites directly."
             },
             "always-fast": {
-              "title": "Is a site always faster with Cloudflare?",
-              "body": "No. Static assets speed up when the cache hits. If the origin is slow or caching is not configured, the gain can be small."
+              "title": "Does adding Cloudflare always make a site fast?",
+              "body": "Not automatically. Files load noticeably faster when they hit a nearby cache; if every visit must wait on a slow origin server, the speedup is small."
             },
             "replace-server": {
-              "title": "Does Cloudflare mean you can drop your server?",
-              "body": "Usually not. It forwards requests to you, and the origin still generates the pages. Products such as Workers can run code at the edge, but that is a separate job."
+              "title": "If I use Cloudflare, can I get rid of my server?",
+              "body": "Not in the usual caching-and-protection setup—you still need your origin server to build pages. To skip a traditional server, you would specifically host your site or code on Cloudflare Pages or Workers."
             }
           }
         },
         "recap": {
-          "heading": "Check your understanding",
-          "question": "A visitor requests an image, and the Cloudflare node has it cached. What happens?",
-          "answer": "The cached copy is returned.",
-          "reason": "The request never reaches the origin, so the visitor gets the image sooner and the origin does less work.",
-          "remember": "Remember: <strong>Cloudflare stands in front of the origin: cache and check first, then decide whether to go back.</strong>"
+          "heading": "Quick quiz",
+          "question": "A visitor asks for an image on your site, and the nearest Cloudflare station already has it cached. What happens next?",
+          "answer": "Cloudflare sends the cached image right away.",
+          "reason": "The request never has to travel back to your origin server, so the visitor sees the image sooner and your server does less work.",
+          "remember": "Remember this: <strong>Cloudflare stands in front of your origin: check for danger and saved copies first, and only go back to the origin when needed.</strong>"
         },
         "references": {
           "heading": "Read further",
-          "intro": "These references are a good next step.",
+          "intro": "These official guides are a great next step.",
           "links": {
             "how": "Cloudflare: How it works",
             "dns": "Cloudflare DNS docs",
@@ -673,101 +673,101 @@
     },
     "supabase": {
       "title": "Supabase",
-      "description": "An open-source backend platform built on PostgreSQL that provides a database, authentication, file storage, and realtime subscriptions.",
+      "description": "An open-source all-in-one backend toolbox built on PostgreSQL, giving you a database, user sign-in, file storage, and live updates out of the box.",
       "article": {
         "meaning": {
           "heading": "What is Supabase?",
-          "definition": "Supabase is a <strong>backend platform</strong>. It packages a database, authentication, file storage, and realtime updates so a frontend can call them directly instead of building a backend from scratch.",
-          "analogy": "It is like a fitted kitchen: the stove, fridge, and plumbing are already connected, so you can start cooking with your ingredients.",
-          "keyPoint": "<strong>PostgreSQL is at the core of Supabase. The other features are built around it.</strong>"
+          "definition": "Supabase is an open-source <strong>backend platform</strong> (“open-source” means its code is public so anyone can inspect or run it without getting locked in). It bundles a database (data warehouse), user sign-in, file storage, and live updates so your web pages can use them right away without building a backend from scratch.",
+          "analogy": "Think of a fully equipped kitchen: the stove, fridge, water, and electricity are already hooked up, so you just bring ingredients and start cooking.",
+          "keyPoint": "<strong>A PostgreSQL database sits at the heart of Supabase—sign-in, storage, and live updates are all built around it.</strong>"
         },
         "how-it-works": {
-          "heading": "From an empty project to live data",
-          "intro": "Getting from an empty project to a frontend that reads and writes data usually takes these steps.",
+          "heading": "From an empty project to reading and saving data",
+          "intro": "Going from zero to a web page that safely reads and saves data usually takes four steps.",
           "steps": {
-            "project": "Create a Supabase project and get its URL and a publishable API key.",
-            "schema": "Create tables in the database and define what each column stores.",
-            "query": "The frontend queries or writes through the official SDK, which calls generated APIs.",
-            "auth": "Turn on authentication and set row-level security (RLS) to decide who may read and write."
+            "project": "Create a project: start a project in Supabase to get its web address and a publishable pass (API key).",
+            "schema": "Make tables: create tables in the database (just like spreadsheets) and name each column, such as title, content, and author.",
+            "query": "Read and write with the toolkit: add Supabase’s official SDK (a ready-made code helper) to your frontend to fetch or save data in a few lines.",
+            "auth": "Turn on sign-in and door locks: enable accounts and write “row-level security (RLS)” rules—locks inside the database that decide who can view, add, edit, or delete each row."
           },
-          "note": "Row-level security is a database rule, not a hidden frontend button. Hiding a button still leaves the API callable."
+          "note": "Row-level security is a real lock inside the database, not just hiding a button on the web page. If you only hide a button, someone can still call the API directly."
         },
         "example": {
-          "heading": "Query the notes table",
-          "intro": "This code reads every row from the notes table.",
+          "heading": "Read the notes table",
+          "intro": "This code reads the rows you are allowed to see from a table called <code>notes</code>.",
           "points": {
-            "client": "Create a client with the project URL and the publishable key.",
-            "query": "<code>from('notes').select('*')</code> asks for every column in the notes table.",
-            "result": "data holds the rows and error holds any failure. Handle both."
+            "client": "Connect to your Supabase project using its URL and publishable key.",
+            "query": "<code>from('notes').select('*')</code> means: look in the <code>notes</code> table and return every column (<code>*</code> means all) for each allowed row.",
+            "result": "The rows come back in <code>data</code>, and any problem comes back in <code>error</code>—your code should check both."
           },
-          "codeIntro": "This query also runs in the browser.",
-          "afterCode": "With RLS enabled, the signed-in user and the rules decide which rows come back. The key can be public, but the rules cannot be skipped."
+          "codeIntro": "This snippet can even run directly inside a web browser:",
+          "afterCode": "With row-level security (RLS) turned on, the signed-in user and your rules decide which notes come back. The publishable key can be public, but never skip the rules."
         },
         "comparison": {
-          "heading": "How is Supabase different from building a backend?",
-          "intro": "Both can serve data. The difference is who builds the infrastructure.",
+          "heading": "Using Supabase vs. building a backend from scratch",
+          "intro": "Both let you store data and sign users in. The difference is who builds and takes care of the plumbing.",
           "columns": {
             "aspect": "Compare",
-            "left": "Supabase",
-            "right": "Your own backend"
+            "left": "Using Supabase",
+            "right": "Building your own backend"
           },
           "rows": {
             "database": {
               "label": "Database",
-              "left": "PostgreSQL comes with the project",
-              "right": "Install, back up, and maintain it yourself"
+              "left": "PostgreSQL is ready the moment you create a project",
+              "right": "You install it, back it up, and fix it yourself"
             },
             "auth": {
-              "label": "Authentication",
-              "left": "Accounts, social sign-in, and permissions built in",
-              "right": "Build it or connect another service"
+              "label": "Sign-in",
+              "left": "Email accounts, social sign-in, and permissions are built in",
+              "right": "You code it yourself or wire up another service"
             },
             "ops": {
-              "label": "Operations",
-              "left": "The platform handles upgrades and availability",
-              "right": "You watch the server and scale it"
+              "label": "Upkeep (operations)",
+              "left": "The platform handles upgrades and keeps it running",
+              "right": "You watch the server and add capacity as traffic grows"
             }
           },
-          "mixed": "Supabase can also be self-hosted. When the business logic gets complex, you can still write your own server code and connect it to the same database."
+          "mixed": "Because Supabase is open-source, you can also run it on your own server (self-host). If your rules later get complex (like discounts or payments), you can write your own server code and connect it to the exact same database."
         },
         "uses": {
           "heading": "When is Supabase a good fit?",
-          "intro": "Supabase fits apps that need sign-in and stored data without a from-scratch backend.",
+          "intro": "Supabase shines when you want an app with sign-in and saved data quickly, without spending weeks building backend plumbing first.",
           "items": {
-            "prototype": "Prototypes and MVPs: get the main flow working before building a full backend.",
-            "team": "Small teams: database, authentication, and file storage in one setup.",
-            "realtime": "Realtime collaboration: changes can be pushed to the page someone is viewing."
+            "prototype": "Early drafts and MVPs: test your main idea with real users right away.",
+            "team": "Solo builders and small teams: database, sign-in, and file storage all set up in one place.",
+            "realtime": "Live apps: like a chat room or shared to-do list, where changes pop up on everyone’s screen without refreshing."
           },
-          "benefits": "Ready to use, built on standard PostgreSQL, and your data can be exported at any time.",
-          "limits": "The platform hides some details, while complex permissions and business logic are still your design. Free projects also have limited resources."
+          "benefits": "Ready in minutes, powered by standard PostgreSQL, and you can export your data anytime without getting trapped.",
+          "limits": "Even with the heavy lifting done for you, you still need to design clear permission rules and app logic. Free plans also have storage and usage limits."
         },
         "misconceptions": {
-          "heading": "Common points of confusion",
+          "heading": "Common things people get wrong",
           "items": {
             "just-database": {
-              "title": "Is Supabase just a database?",
-              "body": "No. The database is the core, but authentication, storage, realtime, and APIs come with it."
+              "title": "Is Supabase only a database?",
+              "body": "No. The database is its core, but it also packs in user sign-in, file storage, live updates, and auto-generated APIs."
             },
             "anon-key": {
               "title": "Is it safe to put the publishable API key in a web page?",
-              "body": "The key itself can be public, but it must be paired with RLS. Without rules, people may read data they should not see."
+              "body": "Yes—that publishable key is designed to be used in web pages, as long as row-level security (RLS) locks are set up so people only see their own data. Watch out, though: Supabase also has a super-powered “secret key” that bypasses all locks—NEVER put that secret key in browser code!"
             },
             "small-only": {
-              "title": "Is Supabase only for small projects?",
-              "body": "No. You can pay for more capacity or self-host, but at larger scale you still need to understand databases and permissions."
+              "title": "Is Supabase only for tiny toy projects?",
+              "body": "No. You can upgrade for more power or self-host it as you grow. Still, bigger apps require really understanding databases and permissions rather than treating them like a black box."
             }
           }
         },
         "recap": {
-          "heading": "Check your understanding",
-          "question": "If the frontend queries Supabase directly, how do you stop one user from seeing another user's data?",
-          "answer": "With row-level security.",
-          "reason": "Rules in the database are tied to the signed-in user, so a query returns only allowed rows instead of relying on hidden frontend controls.",
-          "remember": "Remember: <strong>Supabase packages the backend, but you still define the permission rules.</strong>"
+          "heading": "Quick quiz",
+          "question": "When a web page queries Supabase directly, how do you stop Alex from reading Maya’s private notes?",
+          "answer": "Turn on row-level security (RLS) in the database.",
+          "reason": "Write a database rule such as “only return rows whose author matches the signed-in user.” That way, the database itself blocks unauthorized reads instead of relying on hidden page buttons.",
+          "remember": "Remember this: <strong>Supabase builds the backend for you, but you still set the permission rules for who can see which rows.</strong>"
         },
         "references": {
           "heading": "Read further",
-          "intro": "These references are a good next step.",
+          "intro": "These official guides are a great next step.",
           "links": {
             "docs": "Supabase docs",
             "database": "Supabase: Database",

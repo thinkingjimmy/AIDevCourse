@@ -1,0 +1,50 @@
+{
+  "url": "https://index.how/to/articulate#accessibility",
+  "checked": "2026-11-21",
+  "terms": {
+    "wcag": {
+      "title": "WCAG",
+      "sha256": "31925265a940613f734bf451be2b41c4858d9d8d6869723c205485ea75138e30"
+    },
+    "apca": {
+      "title": "APCA",
+      "sha256": "20d07d32c14ec34687a280186874598e06708a083b130faac06f37f38ee824d1"
+    },
+    "screen-reader": {
+      "title": "Screen reader",
+      "sha256": "8e031ddf8f4e893b8e1ecbc1152cb3e3878e86e3f0931a655f4776eb5eb6cd08"
+    },
+    "tab-order": {
+      "title": "Tab order",
+      "sha256": "5d9099923c265056e2efe446d467101b11e2e9244541ba72d4c769d874ab7651"
+    },
+    "prefers-color-scheme": {
+      "title": "Prefers color scheme",
+      "sha256": "0cc24a345aff699fb2085629b7f42e6ad26ec1b669b3fba836f6d42cd62d765e"
+    },
+    "aria-label": {
+      "title": "aria-label",
+      "sha256": "58d1c3324ce42391717520ba799262c3d30e56ddb1ed388baa384a9ccc6a169c"
+    },
+    "focus-trap": {
+      "title": "Focus trap",
+      "sha256": "e9a8a697ab1a7e169fc083f495c3a7f6f3352029816fdb37a9a05239c8b99673"
+    },
+    "dom-order": {
+      "title": "DOM order",
+      "sha256": "b561b6b7f0f6b062a8bdf19d2227091abc390d001795edbc5ea18742ebb03280"
+    },
+    "semantic-html": {
+      "title": "Semantic HTML",
+      "sha256": "a262d401f9398ea56a91dd37026279aade99c3e0d162ed0d47f13b330e4f547b"
+    },
+    "label-association": {
+      "title": "Label association",
+      "sha256": "e18a472e434324b3616f5ee098cc8cbc35de254f08d73d71757e775205aaea3a"
+    },
+    "color-only-state": {
+      "title": "Color-only state",
+      "sha256": "a518da99041f4fe1211989552a1e865c4171169096a7d03225620db4e4c0abcd"
+    }
+  }
+}

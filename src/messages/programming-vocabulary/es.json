@@ -1,6 +1,6 @@
 {
   "title": "Glosario de programación",
-  "description": "Términos de programación habituales, explicados con claridad y ejemplos. El recorrido empieza por los sitios web estáticos y sigue con Git, Node.js, Next.js y los servicios que los publican.",
+  "description": "Entiende palabras habituales de programación con ejemplos de la vida diaria y demos interactivas. Empieza por los sitios web estáticos y sigue con Git, Node.js, Next.js y los servicios que los publican.",
   "web-foundations": "Fundamentos de la web",
   "version-control": "Control de versiones",
   "runtime-and-framework": "Entorno de ejecución y framework",
@@ -15,229 +15,229 @@
   "openDirectory": "Abrir el índice del glosario",
   "closeDirectory": "Cerrar el índice del glosario",
   "demo": {
-    "server": "Servidor estático",
-    "prepared": "Archivos preparados antes de la visita",
-    "deliveryCount": "Respuestas HTML: {count}",
+    "server": "Servidor",
+    "prepared": "Archivos de página hechos de antemano",
+    "deliveryCount": "Página enviada por el servidor: {count}",
     "browser": "Navegador",
-    "pageMessage": "Esta página procede de un archivo HTML ya preparado.",
-    "click": "Pulsar el botón de la página",
-    "clickCount": "Contador del navegador: {count}",
-    "visit": "Visitar de nuevo",
-    "reset": "Reiniciar demo",
-    "status": "Respuestas HTML: {deliveries}. Contador del navegador: {clicks}.",
-    "note": "Pulsa el botón de la página: solo cambia el contador del navegador. Una nueva visita recibe el mismo HTML y reinicia ese contador a cero.",
-    "noJs": "La definición y el diagrama se pueden leer sin JavaScript. Activa JavaScript para probar los botones.",
-    "caveat": "Esta demostración simplificada es local y no envía solicitudes de red. Una visita real puede reutilizar la caché del navegador o de una CDN."
+    "pageMessage": "Esta página se preparó de antemano y se guardó como archivos.",
+    "click": "Pulsar el botón",
+    "clickCount": "Número en la página: {count}",
+    "visit": "Volver a abrir la página",
+    "reset": "Empezar de nuevo",
+    "status": "Página enviada {deliveries} veces. Número en la página: {clicks}.",
+    "note": "Al pulsar el botón, solo cambia el número en la página. Al elegir «Volver a abrir la página», recibes de nuevo el mismo archivo ya hecho y el número vuelve a 0.",
+    "noJs": "JavaScript está apagado ahora mismo, así que el botón está oculto. Puedes seguir leyendo el texto y el diagrama. Activa JavaScript para probar los botones.",
+    "caveat": "Esto es una pequeña demo local que no sale a Internet de verdad. En la web real, tu navegador o una CDN pueden guardar una copia para la próxima vez. Una CDN es como tiendas de barrio que guardan copias más cerca de ti."
   },
   "terms": {
     "static-website": {
       "title": "Sitio web estático",
-      "description": "Un sitio cuyo HTML se prepara antes de la visita y se entrega al navegador como archivos.",
+      "description": "Un sitio cuyas páginas se preparan de antemano: cuando alguien lo abre, el servidor entrega directamente los archivos ya hechos.",
       "article": {
         "meaning": {
-          "heading": "Qué significa «estático»",
-          "definition": "Un sitio estático entrega páginas <code>HTML</code> ya preparadas y archivos relacionados, como estilos, imágenes y JavaScript. El servidor no necesita componer HTML nuevo para cada visita.",
-          "analogy": "Piensa en una presentación personal. Escribes tu nombre, experiencia y proyectos en los archivos de la página y los publicas. Cuando alguien abre esa dirección, el servidor entrega la página que ya publicaste.",
-          "keyPoint": "<strong>La clave es cuándo se genera el HTML, y no si la página tiene animaciones, botones o interacciones.</strong>"
+          "heading": "¿Qué significa «estático»?",
+          "definition": "Un sitio estático se prepara de antemano. <code>HTML</code> es el archivo donde se escribe el contenido de la página para que el navegador pueda leerlo. Cuando alguien abre la dirección, el servidor envía ese archivo ya listo en lugar de construir una página nueva al momento. Un servidor es simplemente un ordenador siempre encendido que guarda archivos y los reparte.",
+          "analogy": "Imagina hacer un mural para clase de antemano y dejar un montón de fotocopias junto a la puerta. Quien pase coge una hoja igual. Un sitio estático funciona exactamente así.",
+          "keyPoint": "<strong>Saber si un sitio es estático depende de si la página ya estaba hecha de antemano, no de si tiene botones o animaciones.</strong>"
         },
         "how-it-works": {
-          "heading": "Qué ocurre al abrir el sitio",
-          "intro": "Empecemos con un caso habitual: el navegador necesita obtener la página y no tiene una respuesta en caché que pueda reutilizar.",
-          "prepare": "Preparar los archivos. El autor escribe HTML o una herramienta lo genera de antemano, antes de que llegue un lector.",
-          "deploy": "Publicar los archivos. El HTML, el CSS, el JavaScript y las imágenes se colocan en un servidor que pueda entregarlos.",
-          "request": "Solicitar la página. El lector abre una URL. El navegador solicita el HTML y el servidor devuelve el archivo preparado.",
-          "render": "Mostrar la página. El navegador lee el HTML, carga los estilos, las imágenes y los scripts necesarios, muestra el resultado y ejecuta las interacciones.",
-          "cache": "Una visita real no siempre descarga todos los archivos de nuevo. El navegador y una CDN pueden reutilizar contenido. Una CDN distribuye servidores en distintos lugares para entregar contenido cercano; usarla no determina si el sitio es estático."
+          "heading": "¿Qué pasa cuando abres un sitio estático?",
+          "intro": "Empecemos por el caso más sencillo: tu navegador todavía no ha guardado una copia de esta página. Un navegador es la aplicación que usas para ver webs, como Chrome, Safari o Edge.",
+          "prepare": "Preparar las páginas de antemano: el autor escribe los archivos o una herramienta los genera antes de que llegue nadie.",
+          "deploy": "Subir los archivos a un servidor: colocas el HTML, los estilos, las fotos y los scripts en un servidor (el ordenador siempre encendido que reparte archivos).",
+          "request": "Pedir la página: alguien abre la dirección y su navegador le dice al servidor: «Pásame esta página, por favor.»",
+          "render": "Recibir y dibujar la página: el servidor devuelve el archivo HTML ya listo tal cual. El navegador lo lee, trae los archivos de estilo, las fotos y los scripts, y muestra la página terminada.",
+          "cache": "A veces el navegador o una CDN guardan una copia para reutilizarla en la siguiente visita sin preguntar otra vez al servidor. Una CDN es como tiendas repartidas por el mundo que acercan los archivos a ti. Usar CDN o no, no decide si un sitio es estático."
         },
         "example": {
-          "heading": "Un ejemplo de sitio pequeño",
-          "intro": "Un portafolio sencillo puede estar formado por estos archivos. No hace falta memorizar el código: primero entiende qué hace cada uno.",
-          "html": "<code>index.html</code> contiene la estructura y el contenido inicial, como el título, la presentación y un botón.",
-          "css": "<code>style.css</code> define las fuentes, los colores, los espacios y la distribución en distintas pantallas.",
-          "js": "<code>script.js</code> se ejecuta en el navegador, por ejemplo para contar los clics de un botón.",
-          "codeIntro": "El HTML puede preparar un título y un botón contador, y después cargar un script:",
-          "scriptIntro": "El script puede cambiar el número del botón dentro del navegador:",
-          "change": "Al pulsar el botón, el navegador actualiza la página actual. No reescribe el archivo HTML del servidor, así que el sitio puede seguir entregándose de forma estática.",
-          "generated": "No es necesario escribir a mano cada página estática. Un generador puede convertir artículos y plantillas en HTML de antemano y publicar los archivos resultantes."
+          "heading": "Mira un sitio web pequeñito",
+          "intro": "Una web personal sencilla solo necesita tres archivos. No hace falta memorizar el código: fíjate solo en el trabajo de cada archivo.",
+          "html": "<code>index.html</code>: el esqueleto de la página, con el título, el texto y el botón.",
+          "css": "<code>style.css</code>: la ropa de la página, que decide colores, tamaños de letra y orden.",
+          "js": "<code>script.js</code>: el pequeño cerebro de la página, que hace que el botón reaccione al pulsarlo.",
+          "codeIntro": "Aquí tienes una página muy sencilla. Aunque el código sea nuevo para ti, verás un título grande, un botón y una línea que conecta script.js:",
+          "scriptIntro": "Este pequeño script suma 1 al número del botón cada vez que haces clic:",
+          "change": "Cuando pulsas el botón, solo cambia el número dentro de tu navegador. El archivo HTML guardado en el servidor no cambia nada, así que el sitio sigue siendo estático.",
+          "generated": "Tampoco hace falta escribir cada página a mano. Una herramienta puede unir artículos y plantillas de antemano para crear muchas páginas a la vez, como hacer tarjetas con un mismo molde."
         },
         "interaction": {
-          "heading": "Prueba una página estática interactiva",
-          "intro": "Pulsa el botón de la página y compara el contador del navegador con las respuestas HTML. Después selecciona «Visitar de nuevo» y observa qué número cambia.",
-          "explanation": "El primer clic solo cambia un número en la memoria del navegador. «Visitar de nuevo» simula recibir otra vez el HTML inicial, por lo que el contador vuelve a cero. Un sitio real también puede guardar el estado en el navegador y recuperarlo en una visita posterior."
+          "heading": "Pruébalo: una página estática también se puede pulsar",
+          "intro": "Pulsa el botón de la página y mira cómo sube «Número en la página». Después pulsa «Volver a abrir la página» y fíjate en cuál de los dos números cambia.",
+          "explanation": "Al pulsar el botón solo cambia un número dentro de tu navegador; el servidor no vuelve a mandar la página. «Volver a abrir la página» es como recibir otra vez el archivo inicial, así que el contador vuelve a 0. Una web real también puede guardar ese número en tu navegador para seguir luego."
         },
         "comparison": {
-          "heading": "Sitios estáticos y dinámicos",
-          "intro": "Esta comparación trata de cómo el servidor entrega el HTML. Que la página cambie dentro del navegador es otra cuestión.",
-          "aspect": "Aspecto",
-          "static": "Entregar HTML preparado",
-          "dynamic": "Generar HTML para la solicitud",
+          "heading": "¿En qué se diferencian un sitio estático y uno dinámico?",
+          "intro": "Esta tabla compara cómo te entrega la página el servidor cuando abres un enlace. Una base de datos es como un enorme almacén muy ordenado para guardar información.",
+          "aspect": "Comparar",
+          "static": "Sitio estático (hecho de antemano)",
+          "dynamic": "Sitio dinámico (hecho al momento)",
           "rows": {
             "timing": {
-              "label": "Momento de generación",
-              "static": "Antes de publicarlo",
-              "dynamic": "Al procesar la solicitud"
+              "label": "Cuándo se hace la página",
+              "static": "Antes de que nadie entre",
+              "dynamic": "Justo cuando alguien abre el enlace"
             },
             "work": {
-              "label": "Trabajo del servidor",
-              "static": "Buscar y devolver un archivo existente",
-              "dynamic": "Ejecutar la lógica de la aplicación y producir una respuesta"
+              "label": "Qué hace el servidor",
+              "static": "Busca el archivo ya hecho y lo envía",
+              "dynamic": "Ejecuta un programa para armar la página y la envía"
             },
             "data": {
-              "label": "Datos del HTML",
-              "static": "Normalmente añadidos al escribir o compilar",
-              "dynamic": "Pueden consultarse en una base de datos u otra fuente para la solicitud"
+              "label": "De dónde sale el contenido",
+              "static": "Se escribió cuando se preparó la página",
+              "dynamic": "Se busca en una base de datos u otro sitio durante la visita"
             },
             "updates": {
-              "label": "Actualizar el texto publicado",
-              "static": "Editar archivos, o compilar de nuevo y publicar",
-              "dynamic": "Generar una página con los datos actualizados"
+              "label": "Cómo cambiar el contenido",
+              "static": "Editar o volver a generar los archivos y subirlos de nuevo",
+              "dynamic": "Cambiar la base de datos y la próxima visita ya verá el cambio"
             }
           },
-          "mixed": "Un producto puede combinar ambos métodos: preparar las páginas públicas y generar las páginas de cuenta para cada solicitud. Una página estática también puede llamar a una API tras cargarse para mostrar datos actuales. Un botón o una captura no bastan para saber cómo se obtuvo el HTML inicial."
+          "mixed": "Un mismo sitio puede mezclar ambos métodos: preparar de antemano las páginas públicas iguales para todos, y crear al momento las páginas privadas al iniciar sesión. Una página estática también puede pedir datos nuevos (como el tiempo de hoy) tras abrirse, como tener un horario impreso y mirar la pizarra por si hubo cambios hoy."
         },
         "uses": {
-          "heading": "Cuándo encaja un sitio estático",
-          "intro": "Puede ser adecuado si el trabajo principal es publicar contenido y la mayoría de los lectores pueden recibir la misma página inicial.",
-          "portfolio": "Sitios personales y portafolios: presentarte, mostrar proyectos y compartir datos de contacto.",
-          "publishing": "Blogs, tutoriales y documentación: los autores publican contenido que los lectores recorren por páginas.",
-          "marketing": "Páginas de productos y eventos: mostrar información pública y usar scripts para animaciones o una calculadora.",
-          "benefits": "Los archivos preparados suelen ser fáciles de almacenar en caché y distribuir. También pueden reducir la lógica del servidor que genera páginas. La velocidad y el coste reales dependen de las imágenes, los scripts, el tráfico y el alojamiento.",
-          "limits": "El inicio de sesión, los comentarios compartidos, los pagos, las existencias en tiempo real y guardar formularios requieren servicios e interfaces adecuados. El frontend puede seguir siendo estático, pero los archivos HTML públicos no realizan solos esas funciones."
+          "heading": "¿Cuándo encaja bien un sitio estático?",
+          "intro": "Si la web sirve sobre todo para leer contenido y casi todos ven la misma pantalla inicial, un sitio estático es ideal.",
+          "portfolio": "Webs personales y portafolios: presentarte, enseñar tus proyectos y compartir tu contacto.",
+          "publishing": "Blogs, tutoriales y guías: el autor prepara las páginas para que todo el mundo las lea.",
+          "marketing": "Páginas de productos y eventos: mostrar información pública, con animaciones o pequeñas calculadoras si quieres.",
+          "benefits": "Los archivos ya preparados son fáciles de guardar y repartir, así que muchas visitas no los frenan fácilmente. La velocidad y el coste reales siguen dependiendo de las imágenes, los scripts y cuánta gente entre.",
+          "limits": "Iniciar sesión, comentar, pagar, ver cuántas unidades quedan en directo o guardar formularios necesita programas en el servidor y una base de datos. Con archivos HTML estáticos solos no basta."
         },
         "misconceptions": {
-          "heading": "Confusiones frecuentes",
+          "heading": "Errores muy comunes",
           "frozen": {
-            "title": "¿Estático significa que el contenido nunca cambia?",
-            "body": "No. El autor puede editar los archivos y publicarlos de nuevo. Estático describe cómo se entrega el HTML en una visita, no la frecuencia de actualización."
+            "title": "¿«Estático» significa que la web no se puede cambiar nunca?",
+            "body": "No. El autor puede editar los archivos y volver a subirlos cuando quiera. «Estático» habla de entregar un archivo ya preparado, no de quedarse congelado para siempre. Es como un tablón de clase que puedes volver a dibujar cuando quieras."
           },
           "server": {
-            "title": "¿Un sitio estático no tiene servidor?",
-            "body": "Una visita en línea sigue necesitando un servidor o una CDN para entregar archivos. Puedes evitar mantener una aplicación que genere HTML, pero los archivos todavía necesitan alojamiento y distribución."
+            "title": "¿Un sitio estático no necesita servidor?",
+            "body": "Sí necesita. Los archivos deben guardarse y entregarse desde algún sitio: un servidor o una CDN. Simplemente no cocina páginas al instante, como el dependiente de una tienda que te pasa un paquete ya listo del estante."
           },
           "database": {
-            "title": "¿Un sitio estático puede usar una base de datos?",
-            "body": "La compilación puede leer una base de datos o un gestor de contenidos. El navegador también puede obtener datos mediante una API. Entregar el HTML inicial y obtener datos después son pasos diferentes."
+            "title": "¿Un sitio estático nunca puede usar una base de datos?",
+            "body": "Sí puede. La herramienta que construye las páginas puede leer una base de datos de antemano, y una vez abierta la página, el navegador también puede pedir datos frescos a otro servicio. Basta con separar la página inicial de los datos que se piden después."
           },
           "security": {
-            "title": "¿Se puede guardar una clave API secreta en el frontend?",
-            "body": "No pongas claves secretas en HTML o JavaScript públicos. Los lectores pueden inspeccionar los archivos que recibe su navegador. Las operaciones que necesitan secretos deben usar una interfaz de servidor adecuada."
+            "title": "¿Se pueden poner contraseñas o claves secretas dentro de los archivos de la página?",
+            "body": "Nunca. Cualquiera puede mirar los archivos que llegan a su navegador: sería como pegar la llave de tu casa en la puerta por fuera. Todo lo secreto debe quedarse en un servidor."
           }
         },
         "recap": {
-          "heading": "Comprueba lo que has entendido",
-          "question": "Un portafolio genera todo su HTML de antemano. Tiene animaciones, filtros y una consulta a una API del tiempo. ¿Puede seguir siendo un sitio estático?",
+          "heading": "Mini prueba",
+          "question": "Un portafolio prepara todo su HTML de antemano. Al abrirlo, muestra animaciones, botones de filtro y el tiempo de hoy. ¿Sigue siendo un sitio estático?",
           "answer": "Sí.",
-          "reason": "Su HTML inicial existe antes de la visita. Las animaciones, los filtros y las consultas posteriores a la API ocurren en el navegador; no convierten el HTML inicial en una respuesta generada para esa solicitud.",
-          "remember": "Hazte esta pregunta: <strong>al abrir la página, ¿el servidor devuelve HTML existente o genera HTML para esa solicitud?</strong>"
+          "reason": "Al abrir el enlace, el servidor entrega un archivo HTML que ya estaba listo. Las animaciones, los filtros y la consulta del tiempo ocurren después dentro del navegador.",
+          "remember": "Recuerda esta pregunta: <strong>cuando alguien abre la página, ¿el servidor envía un archivo ya listo o construye uno nuevo al momento?</strong>"
         },
         "references": {
           "heading": "Para seguir leyendo",
-          "intro": "Estas guías oficiales explican el contenido estático, el alojamiento, las interacciones del navegador y la caché.",
-          "clientServer": "MDN: comunicación cliente-servidor y sitios estáticos y dinámicos",
-          "server": "MDN: qué hace un servidor web",
-          "pages": "GitHub Docs: publicación y compilación de páginas estáticas",
-          "javascript": "MDN: el papel de JavaScript en la web",
+          "intro": "Estas guías oficiales son geniales si quieres profundizar.",
+          "clientServer": "MDN: cómo colaboran navegador y servidor, y sitios estáticos frente a dinámicos",
+          "server": "MDN: qué es un servidor web",
+          "pages": "GitHub Docs: publicar sitios estáticos con GitHub Pages",
+          "javascript": "MDN: qué hace JavaScript en la web",
           "caching": "MDN: caché HTTP"
         }
       }
     },
     "git": {
       "title": "Git",
-      "description": "Una herramienta de control de versiones que registra cada cambio en el código, de modo que es posible volver a versiones anteriores y trabajar en el mismo proyecto con otras personas.",
+      "description": "Una herramienta de puntos de guardado para código y archivos. Permite volver a versiones anteriores en cualquier momento y trabajar en equipo sin pisarse los cambios.",
       "article": {
         "meaning": {
           "heading": "¿Qué es Git?",
-          "definition": "Git es una <strong>herramienta de control de versiones</strong>. Guarda los archivos del proyecto como una instantánea en cada etapa, junto con quién cambió qué y cuándo. Es como un álbum de fotos que se puede hojear hacia atrás: cada foto es una versión.",
-          "analogy": "Funciona como los puntos de guardado de un videojuego: se guarda en cada nivel y, si algo sale mal después, se carga una partida anterior. Git almacena código y archivos, no el progreso del juego.",
-          "keyPoint": "<strong>Git gestiona el historial de versiones. GitHub es solo un sitio web que aloja repositorios de Git.</strong>"
+          "definition": "Git es una <strong>herramienta de control de versiones</strong>, es decir, un cuaderno que apunta cada cambio que haces en tus archivos. Cada vez que terminas un pequeño paso, saca una «foto» (instantánea) de tu carpeta y anota quién cambió qué y cuándo.",
+          "analogy": "Es como los puntos de guardado de un videojuego: guardas al pasar cada nivel y, si luego te equivocas, cargas una partida anterior. Git guarda código y archivos en vez de partidas.",
+          "keyPoint": "<strong>Git es la herramienta de guardado en tu ordenador. GitHub es solo una web para guardar repositorios de Git en Internet.</strong>"
         },
         "how-it-works": {
-          "heading": "¿Qué hace un commit?",
-          "intro": "Conviene empezar por los cuatro pasos que más se usan. Estos comandos se ejecutan en el propio ordenador y no necesitan red.",
+          "heading": "¿Qué hace Git cuando guardas una versión?",
+          "intro": "Lo más habitual son estos cuatro pasos. Todos ocurren en tu propio ordenador, incluso sin Internet.",
           "steps": {
-            "init": "Ejecutar <code>git init</code> en la carpeta del proyecto. Git crea un repositorio y empieza a registrar los cambios.",
-            "stage": "Usar <code>git add</code> para elegir los cambios de esta instantánea. Lo que se deja fuera queda para la próxima vez.",
-            "commit": "Ejecutar <code>git commit</code>. Git guarda los cambios elegidos como una instantánea con un mensaje, un autor y una hora.",
-            "branch": "Más adelante se puede volver a una versión antigua, o crear una rama, trabajar en una línea aparte y fusionarla de nuevo."
+            "init": "Empezar el cuaderno: ejecuta <code>git init</code> dentro de la carpeta del proyecto para convertirla en un «repositorio de Git» (una carpeta con superpoder de guardado).",
+            "stage": "Elegir qué guardar: usa <code>git add</code> para marcar los archivos que entrarán en este guardado. Lo que falte por terminar puede esperar.",
+            "commit": "Hacer el punto de guardado: ejecuta <code>git commit</code> para guardar esos cambios como una instantánea con una nota, tu nombre y la hora.",
+            "branch": "Volver atrás o probar en borrador: más adelante puedes volver a un guardado antiguo o abrir una «rama», como copiar tu trabajo en papel en sucio para probar una idea y luego fusionarla si funciona."
           },
-          "note": "Los commits ocurren en local. La red solo hace falta para <code>git push</code> o para traer cambios de un remoto."
+          "note": "Un <code>commit</code> solo guarda en tu ordenador. Solo necesitas Internet para subir tus guardados con <code>git push</code> o traer cambios de otras personas."
         },
         "example": {
-          "heading": "Un commit real, paso a paso",
-          "intro": "Un caso típico: se acaba de escribir una página de inicio y se quiere registrar en el historial de versiones.",
+          "heading": "Mira un guardado real",
+          "intro": "Imagina que acabas de escribir tu página de inicio <code>index.html</code> y quieres guardar la primera versión.",
           "points": {
-            "repo": "<code>git init</code>: convierte la carpeta actual en un repositorio de Git y añade un directorio oculto <code>.git</code>.",
-            "snapshot": "<code>git add</code> y <code>git commit</code>: primero se eligen los cambios y después se guardan como una instantánea con un mensaje.",
-            "history": "<code>git log</code>: enumera todos los commits, cada uno con su propio identificador llamado hash de commit."
+            "repo": "<code>git init</code>: convierte la carpeta actual en repositorio de Git y crea una carpeta oculta <code>.git</code> donde guarda todo el historial.",
+            "snapshot": "<code>git add</code> y <code>git commit</code>: eligen <code>index.html</code> y lo guardan con la nota <code>Add homepage</code>.",
+            "history": "Después de guardar, <code>git log</code> muestra todos los guardados anteriores. Cada uno tiene un código único (como un número de seguimiento de paquete, llamado «hash de commit»)."
           },
-          "codeIntro": "Tres comandos: crear el repositorio, elegir los cambios y guardar la instantánea.",
-          "afterCode": "La primera versión de <code>index.html</code> ya está guardada. Con cada cambio posterior y cada commit posterior se añade otra página al historial."
+          "codeIntro": "Estos tres comandos crean el repositorio, eligen el archivo y guardan la instantánea:",
+          "afterCode": "La primera versión de <code>index.html</code> ya está a salvo. Cada vez que edites y vuelvas a guardar, se añadirá otra página al álbum del proyecto."
         },
         "comparison": {
-          "heading": "¿En qué se diferencia Git de copiar una carpeta?",
-          "intro": "Las copias de seguridad manuales también conservan versiones antiguas, pero el método es muy distinto.",
+          "heading": "¿En qué se diferencia Git de copiar carpetas a mano?",
+          "intro": "Mucha gente guarda copias como «trabajo-1», «trabajo-final» y «trabajo-final-de-verdad». Git es mucho más ordenado.",
           "columns": {
-            "aspect": "Aspecto",
-            "left": "Git",
-            "right": "Copiar una carpeta"
+            "aspect": "Comparar",
+            "left": "Con Git",
+            "right": "Copiar carpetas a mano"
           },
           "rows": {
             "stores": {
-              "label": "Qué se conserva",
-              "left": "El historial completo de cada commit",
-              "right": "Solo la copia actual"
+              "label": "Qué se guarda",
+              "left": "Todo el historial ordenado, viendo exactamente qué líneas cambiaron",
+              "right": "Carpetas enteras duplicadas que se amontonan sin decir qué cambió dentro"
             },
             "restore": {
-              "label": "Recuperar una versión antigua",
-              "left": "Cambiar a cualquier commit en cualquier momento",
-              "right": "Buscar en carpetas de copia de seguridad y confiar en acertar con la correcta"
+              "label": "Volver a una versión vieja",
+              "left": "Eliges el punto de guardado y vuelves al instante",
+              "right": "Rebuscas entre carpetas con nombres casi iguales rezando por acertar"
             },
             "team": {
-              "label": "Trabajo con otras personas",
-              "left": "Cada persona usa una rama y después la fusiona",
-              "right": "Los cambios se sobrescriben y nadie sabe quién cambió qué"
+              "label": "Trabajar en equipo",
+              "left": "Cada persona trabaja en su rama y luego Git ayuda a juntar los cambios",
+              "right": "Unos archivos pisan a otros y se pierde el trabajo de los demás"
             }
           },
-          "mixed": "Git también funciona con almacenamiento en la nube o con GitHub: se hace el commit en local como siempre y después se sincroniza el repositorio para que otras personas puedan verlo y obtenerlo."
+          "mixed": "Git funciona genial junto a webs de código como GitHub, GitLab o Gitee: guardas en tu ordenador y luego subes el repositorio para que tu equipo lo vea y lo descargue. Evita sincronizar una carpeta Git dentro de una nube normal (como Dropbox o OneDrive), porque puede estropear sus archivos de guardado."
         },
         "uses": {
           "heading": "¿Cuándo conviene usar Git?",
-          "intro": "Todo proyecto que cambia con frecuencia merece un seguimiento, sobre todo cuando varias personas trabajan en él.",
+          "intro": "Siempre que un proyecto vaya a cambiar varias veces —sobre todo si participa más de una persona— vale la pena usar Git.",
           "items": {
-            "personal": "Proyectos personales: deshacer un cambio erróneo y probar ideas nuevas en una rama.",
-            "team": "Trabajo en equipo: cada persona modifica su propia rama y después la fusiona con la principal.",
-            "open-source": "Código abierto: hacer un fork de un repositorio, introducir cambios y después abrir una solicitud de fusión."
+            "personal": "Proyectos en solitario: deshacer fallos en cualquier momento y probar ideas arriesgadas en una rama aparte.",
+            "team": "Trabajo en equipo: cada persona avanza en su propia rama sin molestar y luego fusiona con la rama principal.",
+            "open-source": "Código abierto: copiar un proyecto público en tu cuenta (fork), mejorarlo y pedir al autor que lo fusione."
           },
-          "benefits": "Las ramas son baratas en Git, así que crear una apenas requiere tiempo. El historial completo permite rastrear cada cambio.",
-          "limits": "Git no es bueno para almacenar archivos binarios grandes y no es una copia de seguridad automática. Si el repositorio se pierde y nunca se sincronizó, su historial también se pierde."
+          "benefits": "Crear una rama apenas ocupa espacio ni tiempo, y el historial completo deja claro quién cambió cada cosa.",
+          "limits": "Git es ideal para texto y código, no para vídeos enormes, fotos pesadísimas ni instaladores. Además no es una copia automática en la nube: si se rompe tu ordenador sin haber subido a Internet, los guardados locales se pierden."
         },
         "misconceptions": {
-          "heading": "Confusiones frecuentes",
+          "heading": "Errores muy comunes",
           "items": {
             "github": {
               "title": "¿Git y GitHub son lo mismo?",
-              "body": "No. Git es una herramienta que se ejecuta en el propio ordenador; GitHub es un sitio web que aloja repositorios de Git. También se puede usar GitLab, Gitea o solo Git en la propia máquina."
+              "body": "No. Git es la herramienta de guardado en tu ordenador; GitHub es una web que guarda repositorios de Git en línea (como un álbum en la nube para código). También existen GitLab, Gitea, o usar Git sin Internet."
             },
             "upload": {
-              "title": "¿Un commit significa subir el código?",
-              "body": "No. Un commit guarda los cambios en el repositorio local. Subirlos requiere otro paso, <code>git push</code>, que envía los commits locales a un remoto."
+              "title": "¿Hacer commit ya lo sube a Internet?",
+              "body": "No. <code>git commit</code> solo guarda en tu ordenador. Para enviarlo a Internet hace falta otro paso: <code>git push</code>."
             },
             "branch-weight": {
-              "title": "¿Las ramas son costosas?",
-              "body": "No. Una rama de Git es solo una etiqueta que apunta a un commit, así que crearla es casi gratis. Se pueden crear tantas como hagan falta."
+              "title": "¿Crear una rama copia todo el proyecto y llena el disco?",
+              "body": "No. Una rama de Git es solo un pequeño marcapáginas móvil (puntero) que señala a un guardado; no duplica tus archivos. Crearla es casi instantáneo."
             }
           }
         },
         "recap": {
-          "heading": "Comprueba lo que has entendido",
-          "question": "El código se ha roto, pero antes se hizo un commit. ¿Cómo se vuelve al commit anterior?",
-          "answer": "Se puede volver.",
-          "reason": "El commit anterior sigue completo en el repositorio. Se puede consultar para revisarlo o crear un commit nuevo que devuelva los archivos a ese estado.",
-          "remember": "En resumen: <strong>Git guarda una cadena de commits, no solo el último archivo.</strong>"
+          "heading": "Mini prueba",
+          "question": "Has estropeado el código, pero justo antes habías hecho un commit (guardado) con Git. ¿Puedes volver a como estaba antes?",
+          "answer": "Sí.",
+          "reason": "El guardado anterior sigue intacto dentro del repositorio. Puedes volver a él para mirarlo o restaurar tus archivos a ese estado exacto y hacer un nuevo commit.",
+          "remember": "Recuerda esto: <strong>Git no guarda solo el último archivo, sino toda una cadena de puntos de guardado a los que siempre puedes volver.</strong>"
         },
         "references": {
           "heading": "Para seguir leyendo",
-          "intro": "Estas referencias son una buena forma de continuar.",
+          "intro": "Estas guías oficiales son un buen siguiente paso.",
           "links": {
             "book": "Pro Git: qué es Git",
             "docs": "Referencia de comandos de Git",
@@ -249,101 +249,101 @@
     },
     "node-js": {
       "title": "Node.js",
-      "description": "Un entorno de ejecución que permite ejecutar JavaScript fuera del navegador; se usa a menudo para backends web, herramientas de línea de comandos y herramientas de desarrollo.",
+      "description": "Un taller que deja ejecutar JavaScript fuera del navegador —en tu propio ordenador o en un servidor— para backends web y herramientas útiles.",
       "article": {
         "meaning": {
           "heading": "¿Qué es Node.js?",
-          "definition": "Node.js es un <strong>entorno de ejecución de JavaScript</strong>. Antes, JavaScript solo se ejecutaba en navegadores; Node.js permite ejecutarlo en el propio ordenador o en un servidor.",
-          "analogy": "Un navegador es un hogar para JavaScript; Node.js es otro. El lenguaje es el mismo, pero el mobiliario es distinto.",
-          "keyPoint": "<strong>JavaScript es el lenguaje. Node.js es el entorno que lo ejecuta.</strong>"
+          "definition": "Node.js es un <strong>entorno de ejecución de JavaScript</strong>, como un taller donde JavaScript puede trabajar. Antes JavaScript solo vivía dentro de los navegadores para dar vida a las páginas web; con Node.js también funciona directamente en tu ordenador o en un servidor.",
+          "analogy": "El navegador es la primera casa de JavaScript y Node.js es su segunda casa. Habla exactamente el mismo idioma en ambas, pero cada casa tiene herramientas distintas: el navegador dibuja páginas, mientras Node.js maneja archivos y servidores.",
+          "keyPoint": "<strong>JavaScript es el lenguaje de programación. Node.js es el entorno que lo ejecuta fuera del navegador.</strong>"
         },
         "how-it-works": {
-          "heading": "¿Cómo se ejecuta un programa?",
-          "intro": "Se escribe JavaScript, se entrega a Node.js y este puede leer archivos, abrir un servidor y mucho más.",
+          "heading": "¿Cómo se ejecuta un programa de Node.js?",
+          "intro": "Escribes código JavaScript y se lo entregas a Node.js: puede automatizar tareas en tu ordenador o abrir un servidor para responder visitas.",
           "steps": {
-            "write": "Escribir un archivo .js o .mjs con el programa que se quiere ejecutar.",
-            "run": "Ejecutar <code>node filename</code> en la terminal. Node.js lee y ejecuta el archivo.",
-            "capabilities": "El programa puede leer y escribir archivos, hacer solicitudes de red y conectarse a bases de datos, cosas que los navegadores normalmente no pueden hacer.",
-            "serve": "También puede iniciar un servidor que espera solicitudes, como una API de backend de un sitio web."
+            "write": "Escribir un archivo de código: crea un archivo <code>.js</code> o <code>.mjs</code> con los pasos que quieres ejecutar.",
+            "run": "Ejecutarlo en la terminal: abre la terminal (la ventana donde se escriben comandos) y escribe <code>node archivo</code> para que Node.js lo lea y lo ponga en marcha.",
+            "capabilities": "Usar herramientas del ordenador y servidor: mientras corre, puede leer y escribir archivos del disco, conectarse a bases de datos y abrir servidores, cosas que una web normal en un navegador no puede hacer libremente.",
+            "serve": "Quedarse esperando visitas: si es el backend de un sitio, permanece encendido atendiendo peticiones de los navegadores."
           },
-          "note": "Node.js ejecuta JavaScript y ofrece estas capacidades. No impone cómo se organiza el proyecto."
+          "note": "Node.js solo ejecuta tu JavaScript y le ofrece herramientas básicas como archivos y red. No te obliga a ordenar las carpetas de una única forma."
         },
         "example": {
-          "heading": "Un pequeño servidor de Node.js",
-          "intro": "Este programa inicia un servidor y responde a cada visita con un mensaje breve.",
+          "heading": "Arranca un pequeño servidor con Node.js",
+          "intro": "Estas pocas líneas ponen en marcha un miniservidor que responde con un saludo cada vez que entra alguien.",
           "points": {
-            "file": "Guardarlo como <code>server.mjs</code>. <code>node:http</code> viene incluido con Node.js, así que no hay nada que instalar.",
-            "run": "Ejecutar <code>node server.mjs</code> en la terminal.",
-            "result": "Al abrir http://localhost:3000 debería aparecer Hello from Node.js."
+            "file": "Guarda el código como <code>server.mjs</code>. La pieza <code>node:http</code> ya viene dentro de Node.js, así que no hay que instalar nada.",
+            "run": "Escribe <code>node server.mjs</code> en la terminal y pulsa Intro.",
+            "result": "Abre <code>http://localhost:3000</code> (la dirección local que apunta a tu propio ordenador) en un navegador y verás <code>Hello from Node.js</code>."
           },
-          "codeIntro": "El código solo usa módulos incluidos con Node.js.",
-          "afterCode": "El servidor sigue en ejecución hasta que se pulsa Ctrl+C en la terminal."
+          "codeIntro": "Este código usa solo lo que ya trae Node.js de serie:",
+          "afterCode": "El servidor seguirá funcionando hasta que pulses <code>Ctrl+C</code> en la terminal para detenerlo."
         },
         "comparison": {
           "heading": "¿En qué se diferencia Node.js de JavaScript en un navegador?",
-          "intro": "El lenguaje es el mismo, pero cada entorno puede hacer cosas distintas.",
+          "intro": "Es el mismo idioma, pero al correr en dos lugares distintos tiene poderes diferentes.",
           "columns": {
-            "aspect": "Aspecto",
+            "aspect": "Comparar",
             "left": "Node.js",
             "right": "Navegador"
           },
           "rows": {
             "where": {
-              "label": "Dónde se ejecuta",
-              "left": "En el ordenador o en un servidor",
-              "right": "En el navegador que muestra la página"
+              "label": "Dónde funciona",
+              "left": "En tu ordenador o en un servidor lejano",
+              "right": "Dentro del navegador que muestra una página"
             },
             "can": {
-              "label": "Qué puede hacer",
-              "left": "Leer archivos, ejecutar servidores y conectarse a bases de datos",
-              "right": "Actualizar la página, responder a clics y hacer solicitudes de red"
+              "label": "Qué se le da genial",
+              "left": "Leer y escribir archivos del disco, abrir servidores, hablar con bases de datos",
+              "right": "Cambiar lo que se ve en la página, responder a clics, pedir datos a un servidor"
             },
             "cannot": {
               "label": "Qué no puede hacer",
-              "left": "Manipular directamente el DOM de una página",
-              "right": "Leer y escribir archivos libremente en el ordenador del usuario"
+              "left": "Cambiar directamente botones o textos de una página web (no hay DOM)",
+              "right": "Leer o borrar archivos libremente en tu ordenador (por tu seguridad)"
             }
           },
-          "mixed": "Se puede usar un mismo lenguaje para el frontend y el backend, pero el código se ejecuta en lugares distintos y tiene capacidades distintas."
+          "mixed": "Como ambos hablan JavaScript, aprender un solo lenguaje te sirve tanto para la pantalla (navegador) como para el servidor: solo recuerda dónde corre cada parte."
         },
         "uses": {
-          "heading": "¿Cuándo encaja Node.js?",
-          "intro": "Node.js encaja cuando algo debe ocurrir fuera del navegador.",
+          "heading": "¿Cuándo encaja bien Node.js?",
+          "intro": "Siempre que quieras que JavaScript haga trabajo automático fuera del navegador, Node.js viene genial.",
           "items": {
-            "backend": "Backends web: recibir solicitudes, consultar una base de datos y devolver datos.",
-            "cli": "Herramientas de línea de comandos: editar archivos por lotes, generar proyectos y ejecutar scripts.",
-            "tooling": "Herramientas de desarrollo: muchas herramientas de compilación y servidores de desarrollo se ejecutan sobre Node.js."
+            "backend": "Backends web: recibir peticiones de las páginas, buscar datos en una base de datos y devolver resultados.",
+            "cli": "Herramientas rápidas de terminal: cambiar el nombre a cientos de fotos de golpe o crear archivos iniciales automáticamente.",
+            "tooling": "Herramientas para crear webs: muchos empaquetadores y servidores de desarrollo funcionan sobre Node.js."
           },
-          "benefits": "Un solo lenguaje para el frontend y el backend reduce el coste de cambiar de contexto, y npm tiene una enorme colección de paquetes listos para usar.",
-          "limits": "Procesa una cosa a la vez de forma predeterminada, así que un cálculo pesado puede bloquear otras solicitudes. Además, hay que desplegar y mantener el servidor."
+          "benefits": "Usar un solo lenguaje evita cambiar de chip, y <code>npm</code> funciona como una gigantesca tienda gratis de piezas listas para usar.",
+          "limits": "Por defecto, Node.js usa un solo «cerebro principal» para el JavaScript. Atiende rapidísimo muchas tareas de espera (pedir datos, enviar archivos), pero un cálculo muy pesado (como editar vídeo) puede hacer esperar al resto de visitantes. También tendrás que alojar y mantener el servidor."
         },
         "misconceptions": {
-          "heading": "Confusiones frecuentes",
+          "heading": "Errores muy comunes",
           "items": {
             "language": {
-              "title": "¿Node.js es un lenguaje de programación?",
-              "body": "No. El lenguaje es JavaScript; Node.js es el entorno que ejecuta JavaScript."
+              "title": "¿Node.js es un lenguaje de programación nuevo?",
+              "body": "No. El lenguaje es JavaScript; Node.js es el entorno que lo ejecuta."
             },
             "browser": {
-              "title": "¿Node.js solo puede ejecutarse en servidores?",
-              "body": "No. También se puede usar en el propio ordenador para scripts y tareas con archivos, sin red y sin despliegue."
+              "title": "¿Node.js solo sirve en servidores?",
+              "body": "No. Puedes usarlo en tu propio ordenador para ordenar archivos o ejecutar pequeños scripts, sin Internet ni servidor."
             },
             "framework": {
               "title": "¿Node.js es un framework?",
-              "body": "No. No impone rutas, páginas ni una estructura de carpetas. Express y Next.js son frameworks."
+              "body": "No. Un framework (como Express o Next.js) es como un cuaderno pautado que marca reglas para carpetas y URL. Node.js solo ofrece el taller y las herramientas básicas."
             }
           }
         },
         "recap": {
-          "heading": "Comprueba lo que has entendido",
-          "question": "¿Se puede llamar a document.querySelector en Node.js para manipular una página?",
+          "heading": "Mini prueba",
+          "question": "Dentro de Node.js, ¿puedes cambiar directamente el texto de un botón en una página web (por ejemplo usando <code>document.querySelector</code> del navegador)?",
           "answer": "No.",
-          "reason": "Node.js no tiene páginas ni un DOM de navegador. En su lugar, trabaja con archivos, redes y servidores.",
-          "remember": "En resumen: <strong>JavaScript es el lenguaje; Node.js permite ejecutarlo fuera del navegador.</strong>"
+          "reason": "Node.js funciona en el ordenador o servidor, donde no hay ninguna página abierta ni DOM de navegador. Allí trabaja con archivos, red y servidores.",
+          "remember": "Recuerda esto: <strong>JavaScript es el lenguaje; Node.js es el taller que le permite funcionar fuera del navegador.</strong>"
         },
         "references": {
           "heading": "Para seguir leyendo",
-          "intro": "Estas referencias son una buena forma de continuar.",
+          "intro": "Estas guías oficiales son un buen siguiente paso.",
           "links": {
             "intro": "Node.js: introducción",
             "about": "Node.js: acerca de",
@@ -355,105 +355,105 @@
     },
     "next-js": {
       "title": "Next.js",
-      "description": "Un framework web full-stack construido sobre React que reúne enrutamiento, renderizado, obtención de datos y herramientas de compilación.",
+      "description": "Una caja de herramientas todo en uno sobre React que conecta las URL, la creación de páginas, los datos y la publicación por ti.",
       "article": {
         "meaning": {
           "heading": "¿Qué es Next.js?",
-          "definition": "Next.js es un framework web construido sobre <strong>React</strong>. React convierte una página en componentes; Next.js añade enrutamiento, modos de renderizado, obtención de datos y una compilación de producción.",
-          "analogy": "Si React es una caja de bloques de construcción, Next.js son las instrucciones, la caja de herramientas y la línea de montaje: los mismos bloques, pero una forma coherente de ensamblarlos y publicarlos.",
-          "keyPoint": "<strong>Next.js no es un lenguaje nuevo ni un sustituto de React. Es un conjunto de convenciones sobre React.</strong>"
+          "definition": "Next.js es un framework web construido sobre <strong>React</strong>. React te ayuda a construir páginas con piezas reutilizables (llamadas «componentes», como botones o tarjetas). Next.js añade todo lo demás para hacer una web completa: unir direcciones URL con páginas (enrutamiento), elegir cómo se fabrican las páginas (renderizado), traer datos y empaquetarlo todo para publicar.",
+          "analogy": "Si React es una gran caja de bloques LEGO, Next.js es el manual de instrucciones, la base y la cadena de montaje: los mismos bloques, pero con reglas claras para armar un sitio completo sin empezar de cero.",
+          "keyPoint": "<strong>Next.js no es un lenguaje nuevo ni sustituye a React: es un conjunto de herramientas y reglas prácticas sobre React.</strong>"
         },
         "how-it-works": {
-          "heading": "De un proyecto nuevo a un sitio en línea",
-          "intro": "Next.js tiene un camino establecido para los pasos habituales desde un proyecto nuevo hasta un sitio en línea.",
+          "heading": "¿Cómo se pasa de un proyecto nuevo a un sitio en línea?",
+          "intro": "Next.js organiza los cuatro pasos habituales desde crear el proyecto hasta publicarlo.",
           "steps": {
-            "create": "Crear el proyecto con create-next-app. La estructura de carpetas, la configuración y el servidor de desarrollo quedan listos de inmediato.",
-            "page": "Añadir archivos de página en el directorio app. La ruta del archivo se convierte en la URL.",
-            "render": "Elegir renderizado en el servidor, renderizado en el navegador o una página generada de antemano, según la página.",
-            "build": "Ejecutar el comando de compilación. Next.js empaqueta y optimiza los recursos, y después una plataforma de alojamiento los publica."
+            "create": "Crear la caja inicial: ejecuta <code>create-next-app</code> para tener carpetas, configuración y servidor local de una sola vez.",
+            "page": "Poner páginas en carpetas: mete archivos de página en la carpeta <code>app</code> y la ruta de cada archivo se convierte automáticamente en su dirección web.",
+            "render": "Elegir cómo se hace cada página: estática de antemano, hecha en el servidor o dibujada en el navegador, según necesite cada página.",
+            "build": "Empaquetar y publicar: ejecuta el comando de compilación para optimizar los archivos y súbelos a una plataforma de alojamiento o a tu propio servidor."
           },
-          "note": "Estas convenciones eliminan mucha configuración, pero el proyecto debe seguir las reglas del framework."
+          "note": "Seguir estas reglas ahorra muchísima configuración, aunque a cambio el proyecto debe respetar el orden de carpetas de Next.js."
         },
         "example": {
-          "heading": "La página más pequeña",
-          "intro": "Una página mínima de Next.js es un archivo que exporta un componente de React.",
+          "heading": "Mira la página más pequeña",
+          "intro": "Una página mínima de Next.js es un solo archivo que devuelve una pieza (componente) de React.",
           "points": {
-            "file": "El archivo se coloca en <code>app/page.tsx</code> y exporta un componente predeterminado.",
-            "route": "<code>app/page.tsx</code> es la página de inicio /; al añadir <code>app/about/page.tsx</code> se obtiene /about.",
-            "result": "Iniciar el servidor de desarrollo y abrir la página de inicio para ver el encabezado."
+            "file": "Coloca el archivo en <code>app/page.tsx</code> (un archivo de código para escribir piezas de página), y lo que devuelva aparecerá en esa página.",
+            "route": "<code>app/page.tsx</code> es la portada <code>/</code>. Si añades <code>app/about/page.tsx</code>, tu web gana automáticamente la página <code>/about</code>.",
+            "result": "Arranca el servidor local y abre la portada para ver ese título grande."
           },
-          "codeIntro": "El archivo es a la vez la página y la ruta.",
-          "afterCode": "No hay una tabla de rutas aparte: la ubicación del archivo decide la URL."
+          "codeIntro": "Aunque no sepas programar, estas tres líneas solo hacen una cosa: mostrar el título <code>Hello, Next.js!</code> en la portada:",
+          "afterCode": "No tienes que escribir una tabla de rutas aparte: el lugar donde pongas el archivo decide la dirección web."
         },
         "comparison": {
-          "heading": "¿En qué se diferencia Next.js de React por sí solo?",
-          "intro": "React se encarga de la interfaz. Next.js convierte esa interfaz en un sitio que se puede publicar.",
+          "heading": "¿En qué se diferencia Next.js de usar solo React?",
+          "intro": "React dibuja la pantalla; Next.js convierte esa pantalla en un sitio completo listo para salir a Internet.",
           "columns": {
-            "aspect": "Aspecto",
+            "aspect": "Comparar",
             "left": "Next.js",
-            "right": "React por sí solo"
+            "right": "Solo React"
           },
           "rows": {
             "routing": {
-              "label": "Enrutamiento de páginas",
-              "left": "Se genera a partir de las rutas de archivos",
-              "right": "Hay que elegir y configurar un enrutador"
+              "label": "Unir URL y páginas (enrutamiento)",
+              "left": "Automático por carpetas: pones un archivo y ya tienes URL",
+              "right": "Elegir una librería de rutas aparte y configurarla tú"
             },
             "rendering": {
-              "label": "Renderizado",
-              "left": "Renderizado en el servidor, generación estática o renderizado en el cliente",
-              "right": "Renderizado en el navegador de forma predeterminada"
+              "label": "Cómo se crean las páginas (renderizado)",
+              "left": "Puedes elegir estática, en servidor o en navegador",
+              "right": "Por defecto se dibuja en el navegador del visitante"
             },
             "build": {
-              "label": "Compilación y despliegue",
-              "left": "Incluye empaquetado, optimización y convenciones de despliegue",
-              "right": "Hay que montar el propio proceso de compilación"
+              "label": "Empaquetar y publicar",
+              "left": "Empaquetado, optimización de imágenes y publicación ya integrados",
+              "right": "Elegir y conectar tus propias herramientas paso a paso"
             }
           },
-          "mixed": "Con React por sí solo se puede construir un sitio completo, pero el enrutamiento, el renderizado y el empaquetado quedan a cargo de quien lo desarrolla. Next.js toma esas decisiones habituales desde el principio."
+          "mixed": "Usar solo React es como comprar piezas sueltas para montar tu ordenador; Next.js es como comprar un ordenador ya montado con lo habitual listo para usar."
         },
         "uses": {
-          "heading": "¿Cuándo encaja Next.js?",
-          "intro": "Next.js encaja en sitios que necesitan páginas y endpoints de backend, o que se preocupan por el primer renderizado y la indexación en buscadores.",
+          "heading": "¿Cuándo encaja bien Next.js?",
+          "intro": "Next.js destaca cuando tu web necesita páginas y pequeñas funciones de servidor, o cuando importan la rapidez inicial y los buscadores.",
           "items": {
-            "content": "Sitios de contenido: blogs, documentación y cursos cuyas páginas se pueden generar de antemano.",
-            "seo": "Páginas que los buscadores deben leer: el renderizado en el servidor coloca el contenido en el HTML inicial.",
-            "fullstack": "Aplicaciones full-stack para equipos pequeños: las páginas y los endpoints conviven en un mismo proyecto."
+            "content": "Sitios de contenido: blogs, tutoriales y guías con páginas preparadas de antemano para abrir volando.",
+            "seo": "Páginas pensadas para buscadores: crearlas de antemano o en el servidor mete el texto en el HTML inicial para que Google lo lea al instante.",
+            "fullstack": "Apps completas para equipos pequeños: páginas y pequeñas API de servidor conviven en un mismo proyecto."
           },
-          "benefits": "Convenciones claras, muchas herramientas ya incluidas y la posibilidad de que páginas estáticas y endpoints dinámicos coexistan.",
-          "limits": "El framework tiene sus propias reglas y cambios de versión. Para unas pocas páginas estáticas, puede resultar pesado."
+          "benefits": "Reglas claras, todo listo desde el principio y páginas estáticas junto a funciones dinámicas en el mismo sitio.",
+          "limits": "Tiene sus propias reglas y cambios de versión. Para solo dos o tres páginas estáticas súper simples, Next.js puede ser como usar un camión enorme para llevar un libro."
         },
         "misconceptions": {
-          "heading": "Confusiones frecuentes",
+          "heading": "Errores muy comunes",
           "items": {
             "react-replacement": {
-              "title": "¿Next.js sustituye a React?",
-              "body": "No. Next.js usa React internamente, y React sigue siendo necesario para escribir páginas."
+              "title": "¿Si uso Next.js ya no hace falta aprender React?",
+              "body": "No. Next.js funciona con piezas de React por dentro, así que sigues escribiendo tus páginas con React."
             },
             "always-fast": {
-              "title": "¿Un sitio de Next.js es siempre rápido?",
-              "body": "No. El tamaño de las imágenes, las solicitudes de datos y las decisiones de renderizado afectan a la velocidad. El framework solo proporciona las herramientas."
+              "title": "¿Todo sitio hecho con Next.js es rápido automáticamente?",
+              "body": "No. Imágenes gigantes, consultas lentas o un mal modo de renderizado lo harán lento igual. El framework da buenas herramientas, no magia."
             },
             "vercel-only": {
-              "title": "¿Next.js solo se puede desplegar en Vercel?",
-              "body": "No. Vercel es la plataforma de la misma empresa y la que menos esfuerzo requiere, pero Next.js también puede ejecutarse en otros entornos de Node.js."
+              "title": "¿Next.js solo se puede publicar en Vercel?",
+              "body": "No. Vercel es de la misma empresa y resulta muy cómodo, pero también puedes ejecutar Next.js en otros servidores Node.js, en Docker o exportarlo como sitio estático."
             }
           }
         },
         "recap": {
-          "heading": "Comprueba lo que has entendido",
-          "question": "¿Qué se suele hacer para añadir una página /about en Next.js?",
+          "heading": "Mini prueba",
+          "question": "En Next.js, ¿qué sueles hacer para añadir una nueva página <code>/about</code>?",
           "answer": "Añadir un archivo.",
-          "reason": "Basta con colocar un archivo que exporte un componente en <code>app/about/page.tsx</code> y la ruta ya existe. No hace falta registrarla aparte.",
-          "remember": "En resumen: <strong>Next.js asigna rutas de archivos a URL y usa convenciones para reducir la configuración.</strong>"
+          "reason": "Basta con poner un archivo que exporte un componente en <code>app/about/page.tsx</code> y la dirección <code>/about</code> empieza a funcionar sola, sin registrarla en otro sitio.",
+          "remember": "Recuerda esto: <strong>Next.js usa las rutas de carpetas como direcciones web y agrupa la configuración habitual en reglas sencillas.</strong>"
         },
         "references": {
           "heading": "Para seguir leyendo",
-          "intro": "Estas referencias son una buena forma de continuar.",
+          "intro": "Estas guías oficiales son un buen siguiente paso.",
           "links": {
             "docs": "Documentación de Next.js",
             "learn": "Tutorial oficial de Next.js",
-            "rendering": "Next.js: renderizado",
+            "rendering": "Next.js: componentes de servidor y cliente",
             "react": "React: aprender React"
           }
         }
@@ -461,101 +461,101 @@
     },
     "vercel": {
       "title": "Vercel",
-      "description": "Una plataforma de alojamiento para frontends y Next.js. Al enviar código a un repositorio de Git, la plataforma compila y publica el sitio en una red global.",
+      "description": "Una plataforma de alojamiento que convierte tu código automáticamente en una web en línea. Conectas tu repositorio Git, empujas el código y tu sitio se actualiza solo.",
       "article": {
         "meaning": {
           "heading": "¿Qué es Vercel?",
-          "definition": "Vercel es una <strong>plataforma de alojamiento</strong>. El código del sitio se guarda en un repositorio de Git, y Vercel lo compila, lo publica y sirve las páginas desde ubicaciones cercanas a los visitantes.",
-          "analogy": "Es como entregar páginas terminadas a una cadena de reparto: se dejan en el almacén y la cadena las copia y las distribuye a las tiendas locales.",
-          "keyPoint": "<strong>Vercel ejecuta y entrega el sitio. No escribe el código.</strong>"
+          "definition": "Vercel es una <strong>plataforma de alojamiento</strong> que pone tu sitio en Internet para que cualquiera pueda abrirlo. Dejas tu código en un repositorio Git y Vercel lo construye, lo publica y lo reparte desde puntos cercanos a cada visitante.",
+          "analogy": "Imagina una fábrica automática unida a tiendas por todo el mundo: tú entregas los planos (el código), ella fabrica las páginas listas y manda copias a las tiendas más cercanas a cada persona.",
+          "keyPoint": "<strong>Vercel construye, ejecuta y entrega tu web, pero no escribe el código por ti.</strong>"
         },
         "how-it-works": {
-          "heading": "¿Qué ocurre al enviar código?",
-          "intro": "La configuración habitual conecta un repositorio de Git para que cada envío se publique automáticamente.",
+          "heading": "¿Qué pasa cuando subes código?",
+          "intro": "Lo más cómodo es conectar Vercel a tu repositorio Git (como GitHub). Después, cada cambio sigue automáticamente cuatro pasos.",
           "steps": {
-            "connect": "Conectar un repositorio de Git en Vercel y elegir el proyecto que se va a desplegar.",
-            "push": "Cada envío avisa a Vercel, que inicia una compilación nueva.",
-            "build": "Vercel instala las dependencias y ejecuta el comando de compilación para generar los archivos desplegables.",
-            "serve": "Una compilación correcta se publica, y cada envío obtiene además una URL de vista previa."
+            "connect": "Conectar el repositorio Git: eliges tu proyecto dentro de Vercel y confirmas los ajustes básicos.",
+            "push": "Recibir el aviso: cada vez que subes código nuevo, Vercel se entera al instante.",
+            "build": "Construir automáticamente: instala los paquetes que necesita el proyecto y compila los archivos listos para Internet.",
+            "serve": "Publicar o previsualizar: si todo sale bien, subir a la rama principal actualiza la web oficial; subir a otra rama te da un enlace temporal de vista previa para revisarlo antes."
           },
-          "note": "Una compilación fallida no sustituye la versión activa. Se pueden leer los registros y decidir si conviene reintentar."
+          "note": "Si la compilación falla, tu web oficial sigue funcionando intacta. Puedes leer el diario de errores (registros), arreglarlo y volver a intentarlo."
         },
         "example": {
-          "heading": "Publicar desde la línea de comandos",
-          "intro": "También se puede publicar un proyecto manualmente desde la terminal.",
+          "heading": "También puedes publicar desde la terminal",
+          "intro": "Además del despliegue automático con Git, puedes publicar directamente escribiendo comandos en tu terminal.",
           "points": {
-            "install": "Instalar primero la herramienta de línea de comandos de Vercel.",
-            "preview": "Ejecutar <code>vercel</code>, iniciar sesión y confirmar la configuración; así se obtiene una URL de vista previa.",
-            "production": "Ejecutar <code>vercel --prod</code> para publicar esta compilación en el dominio de producción."
+            "install": "Primero instala la herramienta de terminal de Vercel (necesitas Node.js en tu ordenador).",
+            "preview": "Ejecuta <code>vercel</code>, inicia sesión y confirma los ajustes para recibir un enlace temporal de prueba.",
+            "production": "Cuando se vea bien, ejecuta <code>vercel --prod</code> para publicar esa versión en tu dirección oficial."
           },
-          "codeIntro": "Tres comandos: instalar, previsualizar y publicar en producción.",
-          "afterCode": "La primera ejecución hace algunas preguntas, como el nombre del proyecto y el framework. Después, se puede publicar repetidamente."
+          "codeIntro": "Tres comandos para instalar, probar y publicar oficialmente:",
+          "afterCode": "La primera vez te hará un par de preguntas como el nombre del proyecto y el framework. Después podrás volver a publicar con un solo comando."
         },
         "comparison": {
-          "heading": "¿En qué se diferencia Vercel de alquilar un servidor?",
-          "intro": "Ambas opciones ponen un sitio en línea. La diferencia está en quién gestiona las máquinas.",
+          "heading": "¿En qué se diferencia Vercel de alquilar tu propio servidor?",
+          "intro": "Ambos ponen tu sitio en Internet. La gran diferencia es quién cuida del ordenador servidor.",
           "columns": {
-            "aspect": "Aspecto",
-            "left": "Vercel",
-            "right": "Servidor propio"
+            "aspect": "Comparar",
+            "left": "Con Vercel",
+            "right": "Alquilar tu propio servidor"
           },
           "rows": {
             "deploy": {
-              "label": "Cómo se publica",
-              "left": "Se envía el código y la compilación se despliega sola",
-              "right": "Hay que iniciar sesión, traer el código y reiniciar el servicio"
+              "label": "Cómo actualizas la web",
+              "left": "Subes el código a Git y se compila y publica solo",
+              "right": "Entras al servidor, bajas el código y reinicias el programa a mano"
             },
             "ops": {
-              "label": "Quién mantiene la máquina",
-              "left": "La plataforma",
-              "right": "Hay que ocuparse del sistema operativo, la seguridad y el escalado"
+              "label": "Quién cuida la máquina",
+              "left": "Vercel se encarga de todo",
+              "right": "Tú cuidas actualizaciones, seguridad y ampliar potencia si entra mucha gente"
             },
             "control": {
-              "label": "Cuánto control",
-              "left": "Hay que seguir las reglas de la plataforma: menos trabajo y menos opciones",
-              "right": "Se puede cambiar todo, pero hay que construirlo todo"
+              "label": "Cuánta libertad tienes",
+              "left": "Sigues las reglas de la plataforma: muy cómodo, menos ajustes profundos",
+              "right": "Puedes cambiarlo todo, pero tienes que montarlo todo tú"
             }
           },
-          "mixed": "También se puede usar Vercel solo para el frontend y mantener la API y la base de datos en otro lugar. El proyecto completo no tiene que estar en la plataforma."
+          "mixed": "También puedes alojar solo la parte visual de tu web en Vercel y dejar la base de datos o un backend pesado en otro servicio."
         },
         "uses": {
-          "heading": "¿Cuándo encaja Vercel?",
-          "intro": "Vercel encaja en proyectos con mucho frontend en los que un envío debería bastar para publicar.",
+          "heading": "¿Cuándo encaja bien Vercel?",
+          "intro": "Vercel encaja genial en proyectos muy centrados en páginas web donde quieres publicar en minutos con un push.",
           "items": {
-            "nextjs": "Proyectos de Next.js: la plataforma y el framework son de la misma empresa, así que la configuración es mínima.",
-            "preview": "Revisión en equipo: cada rama o envío puede generar una URL de vista previa.",
-            "static": "Sitios estáticos y documentación: compilar una vez y distribuir a nodos de todo el mundo."
+            "nextjs": "Sitios Next.js: son de la misma empresa, así que casi no hace falta configurar nada.",
+            "preview": "Enseñar borradores al equipo: cada rama recibe un enlace de vista previa fácil de compartir.",
+            "static": "Sitios estáticos y guías: se compilan una vez y se entregan rápido en todo el mundo."
           },
-          "benefits": "Las compilaciones automáticas, las URL de vista previa y la entrega global eliminan mucho trabajo de servidor.",
-          "limits": "Las cuotas gratuitas son limitadas y los costes aumentan con el uso. La plataforma tiene sus propios límites, así que los backends complejos suelen ir en otro lugar."
+          "benefits": "Compilaciones automáticas, enlaces de vista previa y reparto mundial te ahorran casi todo el trabajo de servidor.",
+          "limits": "El plan gratuito tiene topes y el precio sube con mucho tráfico. Para programas de servidor complejos que corren sin parar, un servidor dedicado suele encajar mejor."
         },
         "misconceptions": {
-          "heading": "Confusiones frecuentes",
+          "heading": "Errores muy comunes",
           "items": {
             "next-only": {
-              "title": "¿Vercel solo puede desplegar Next.js?",
-              "body": "No. Admite muchos frameworks de frontend y sitios estáticos, aunque su compatibilidad con Next.js es la más completa."
+              "title": "¿Vercel solo puede publicar Next.js?",
+              "body": "No. Admite herramientas como Astro, Vue, React y sitios estáticos sencillos, aunque Next.js es el que mejor encaja."
             },
             "git-host": {
-              "title": "¿Vercel es un alojamiento de código como GitHub?",
-              "body": "No. El código sigue viviendo en un repositorio de Git. Vercel lee ese repositorio y se encarga de la compilación y la publicación."
+              "title": "¿Vercel guarda mi código Git igual que GitHub?",
+              "body": "No. Tu código sigue viviendo en un servicio Git como GitHub. Vercel solo lee ese repositorio para construir y publicar tu web."
             },
             "secrets": {
-              "title": "¿Es seguro incluir claves en el código y desplegar?",
-              "body": "No. Los secretos deben guardarse en variables de entorno. No hay que incluirlos en el repositorio ni exponerlos en el código del navegador."
+              "title": "¿Es seguro escribir contraseñas o claves secretas en el código antes de publicar?",
+              "body": "¡Nunca! Guarda los secretos en las «variables de entorno» de Vercel, que son una caja fuerte privada en su panel. No las subas a Git ni las pongas en código que vea el navegador."
             }
           }
         },
         "recap": {
-          "heading": "Comprueba lo que has entendido",
-          "question": "¿Qué hace Vercel cada vez que se envía código al repositorio de Git?",
-          "answer": "Vuelve a compilar y publicar.",
-          "reason": "Recibe el envío, instala las dependencias y ejecuta la compilación. Si todo va bien, publica y crea una URL de vista previa.",
-          "remember": "En resumen: <strong>Vercel convierte un envío de código en una publicación automática.</strong>"
+          "heading": "Mini prueba",
+          "question": "Una vez conectado tu repositorio Git a Vercel, ¿qué hace automáticamente cada vez que subes código nuevo?",
+          "answer": "Vuelve a compilar y publicar automáticamente.",
+          "reason": "Recibe el aviso, instala paquetes y compila la web. Si sale bien, otras ramas reciben un enlace de vista previa y la rama principal actualiza la web oficial.",
+          "remember": "Recuerda esto: <strong>Vercel convierte «subir código» en «publicar en Internet automáticamente».</strong>"
         },
         "references": {
           "heading": "Para seguir leyendo",
-          "intro": "Estas referencias son una buena forma de continuar.",
+          "intro": "Estas guías oficiales son un buen siguiente paso.",
           "links": {
             "docs": "Documentación de Vercel",
             "deployments": "Vercel: descripción general de los despliegues",
@@ -567,101 +567,101 @@
     },
     "cloudflare": {
       "title": "Cloudflare",
-      "description": "Un servicio de red global para CDN, DNS, protección y computación en el borde que hace que los sitios sean más rápidos y seguros.",
+      "description": "Un «guardia de seguridad + taquillas de paquetes mundiales» delante de tu web para dar direcciones (DNS), guardar copias cerca (CDN) y frenar ataques.",
       "article": {
         "meaning": {
           "heading": "¿Qué es Cloudflare?",
-          "definition": "Cloudflare es un <strong>servicio de red global</strong>. Cuando el dominio de un sitio se gestiona con Cloudflare, las solicitudes de los visitantes llegan primero a un nodo cercano de Cloudflare, que devuelve una copia en caché o reenvía la solicitud al servidor.",
-          "analogy": "Es como el guardia y los casilleros de paquetes en la entrada de un edificio: los visitantes se revisan en la puerta y los objetos de uso frecuente se guardan cerca en lugar de traerlos desde lejos.",
-          "keyPoint": "<strong>Cloudflare se sitúa delante del servidor y gestiona la caché, la aceleración y el filtrado.</strong>"
+          "definition": "Cloudflare es un <strong>servicio de red global</strong> con estaciones (nodos en el borde) repartidas por todo el mundo. Cuando tu dominio pasa por Cloudflare, las visitas llegan primero a la estación más cercana: si ya tiene una copia guardada, la entrega al momento; si no, se la pide a tu servidor real.",
+          "analogy": "Piensa en la caseta del guardia y las taquillas de paquetes en la entrada de una urbanización: el guardia frena a los alborotadores y las taquillas guardan lo más usado a dos pasos en vez de ir a un almacén lejano.",
+          "keyPoint": "<strong>En su papel más habitual, Cloudflare se coloca delante de tu servidor para guiar, acelerar y proteger las visitas.</strong>"
         },
         "how-it-works": {
-          "heading": "¿Adónde va una solicitud?",
-          "intro": "Un caso habitual es acelerar un sitio web. Una solicitud pasa por estos pasos.",
+          "heading": "¿Por dónde viaja la petición de un visitante?",
+          "intro": "En el uso más común —hacer un sitio más rápido y seguro— una visita pasa por cuatro pasos.",
           "steps": {
-            "nameserver": "Apuntar los servidores DNS del dominio a Cloudflare, que pasa a encargarse de la resolución de nombres.",
-            "edge": "La solicitud del visitante llega al nodo de Cloudflare más cercano.",
-            "cache": "Si ese nodo tiene una copia en caché utilizable, responde directamente; si no, la obtiene del origen.",
-            "protect": "Durante el recorrido, Cloudflare filtra el tráfico malicioso, ofrece HTTPS y registra los detalles de la solicitud."
+            "nameserver": "Confiar las direcciones: apunta el DNS de tu dominio (la agenda de Internet que traduce nombres web en direcciones de servidor) hacia Cloudflare y enciende el proxy.",
+            "edge": "Llegar a la estación más cercana: cuando alguien abre tu web, su petición va a la estación de Cloudflare más cerca de él.",
+            "cache": "Entregar copias guardadas primero: si esa estación ya tiene en caché la imagen o archivo, lo devuelve al instante; si no, lo pide a tu «origen» (tu servidor principal real).",
+            "protect": "Revisar y poner candado de paso: Cloudflare frena ataques, añade el candado de seguridad (HTTPS) y registra lo ocurrido."
           },
-          "note": "El origen es el servidor que realmente aloja el sitio. Cloudflare no almacena el código; gestiona las solicitudes que pasan por él."
+          "note": "El «origen» es el servidor principal que guarda de verdad tu web. En este uso clásico, Cloudflare no guarda tu código fuente: solo revisa y guarda en caché las visitas que pasan."
         },
         "example": {
-          "heading": "Leer la caché en una cabecera de respuesta",
-          "intro": "Una cabecera de respuesta indica si Cloudflare gestionó la solicitud.",
+          "heading": "Mira una cabecera de respuesta para ver la caché",
+          "intro": "Cada respuesta web trae una «etiqueta de envío» invisible llamada cabecera de respuesta. Leerla te dice si pasó por Cloudflare y si salió de la caché cercana.",
           "points": {
-            "dns": "Primero, confirmar que el dominio está en Cloudflare y que el proxy está activado.",
-            "headers": "Usar curl para inspeccionar las cabeceras de respuesta y encontrar server y cf-cache-status.",
-            "cache": "Un valor HIT en <code>cf-cache-status</code> significa que se usó la copia en caché; MISS significa que se pidió contenido nuevo al origen."
+            "dns": "Primero confirma que el dominio usa Cloudflare y tiene encendido el proxy.",
+            "headers": "Ejecuta <code>curl -I</code> en la terminal (solo pide la etiqueta, no toda la página) y busca <code>server</code> y <code>cf-cache-status</code>.",
+            "cache": "Si <code>cf-cache-status</code> dice <code>HIT</code>, la taquilla cercana ya tenía copia; <code>MISS</code> significa que tuvo que pedir una copia nueva a tu servidor principal."
           },
-          "codeIntro": "Este comando solo envía una solicitud. No cambia nada.",
-          "afterCode": "Las cabeceras varían entre sitios, pero server: cloudflare normalmente significa que la solicitud pasó por Cloudflare."
+          "codeIntro": "Este comando solo lee la etiqueta y no cambia nada en la web:",
+          "afterCode": "Cada sitio muestra líneas distintas, pero ver <code>server: cloudflare</code> suele confirmar que la visita pasó por Cloudflare."
         },
         "comparison": {
-          "heading": "¿En qué se diferencia de conectarse directamente a un servidor?",
-          "intro": "Añadir una capa de red cambia el camino que sigue una solicitud.",
+          "heading": "¿Pasar por Cloudflare o ir directo a tu servidor?",
+          "intro": "Poner Cloudflare delante de tu servidor cambia el camino de cada visita y cuánto protegido estás.",
           "columns": {
-            "aspect": "Aspecto",
+            "aspect": "Comparar",
             "left": "A través de Cloudflare",
-            "right": "Directo al origen"
+            "right": "Directo a tu origen"
           },
           "rows": {
             "distance": {
               "label": "Distancia al visitante",
-              "left": "Llega primero al nodo más cercano",
-              "right": "Se conecta al lugar donde esté el origen"
+              "left": "Llega primero a la estación más cercana: viaje más corto",
+              "right": "Viaja hasta el lugar donde esté tu servidor principal"
             },
             "protection": {
-              "label": "Protección",
-              "left": "Puede bloquear ataques y ocultar la dirección del origen",
-              "right": "El origen queda expuesto y debe protegerse por sí mismo"
+              "label": "Escudo de seguridad",
+              "left": "Frena muchos ataques y oculta la dirección real del origen",
+              "right": "Tu servidor queda a la vista y debe defenderse solo"
             },
             "cache": {
               "label": "Caché",
-              "left": "Los recursos estáticos pueden residir en nodos de todo el mundo",
-              "right": "Todas las solicitudes llegan al origen"
+              "left": "Imágenes, estilos y scripts pueden guardarse en estaciones mundiales",
+              "right": "Cada visita vuelve hasta tu servidor principal"
             }
           },
-          "mixed": "El contenido dinámico no debería almacenarse en caché durante mucho tiempo. Se pueden almacenar solo imágenes, estilos y scripts mientras las páginas siguen viniendo del origen."
+          "mixed": "El contenido que cambia todo el tiempo (como un carrito de compra) no conviene guardarlo mucho en caché. Puedes guardar solo imágenes, estilos y scripts mientras las páginas cambiantes siguen viniendo del origen."
         },
         "uses": {
-          "heading": "¿Cuándo encaja Cloudflare?",
-          "intro": "Cloudflare encaja cuando un sitio necesita ser más rápido, más resistente o más seguro.",
+          "heading": "¿Cuándo encaja bien Cloudflare?",
+          "intro": "Añade Cloudflare cuando quieras una web más rápida, más resistente a picos de visitas o más segura frente a ataques.",
           "items": {
-            "cdn": "Entrega de recursos estáticos: imágenes, estilos y scripts almacenados en caché en nodos de todo el mundo.",
-            "dns": "DNS y HTTPS: gestionar los registros en un solo lugar y emitir certificados automáticamente.",
-            "protection": "Protección: bloquear el tráfico malicioso y los ataques web habituales."
+            "cdn": "Acelerar archivos (CDN): guardar copias de imágenes, estilos y scripts cerca de los visitantes por todo el mundo.",
+            "dns": "Direcciones y candado (DNS y HTTPS): gestionar tus registros de dominio en un solo lugar con candados HTTPS gratis y automáticos.",
+            "protection": "Frenar ataques: detener avalanchas de visitas falsas y ataques web comunes antes de que lleguen a tu servidor."
           },
-          "benefits": "Muchos nodos globales, un plan gratuito utilizable y una incorporación que a menudo solo requiere un cambio de DNS.",
-          "limits": "Las reglas de caché deben ajustarse al contenido, y una regla incorrecta muestra a los visitantes una página antigua. Las solicitudes dinámicas mejoran poco si el origen es lento."
+          "benefits": "Muchas estaciones en todo el mundo, un plan gratuito muy capaz y una activación que suele bastar con cambiar el DNS.",
+          "limits": "Hay que configurar bien la caché, porque una mala regla puede enseñar páginas viejas. Además, si tu servidor principal tarda mucho en tareas dinámicas, Cloudflare no podrá acelerarlo mucho."
         },
         "misconceptions": {
-          "heading": "Confusiones frecuentes",
+          "heading": "Errores muy comunes",
           "items": {
             "hosting": {
               "title": "¿Cloudflare es un servicio de alojamiento web?",
-              "body": "No exactamente. Se encarga principalmente de DNS, caché, protección y lógica en el borde. Los archivos del sitio suelen permanecer en el servidor propio o en otra plataforma de alojamiento."
+              "body": "Su papel más famoso es acelerar y proteger un servidor que ya tienes (DNS, caché y seguridad), dejando los archivos en otro sitio. Aun así, Cloudflare hoy también ofrece Cloudflare Pages y Workers para alojar sitios directamente."
             },
             "always-fast": {
-              "title": "¿Un sitio es siempre más rápido con Cloudflare?",
-              "body": "No. Los recursos estáticos se aceleran cuando la caché acierta. Si el origen es lento o la caché no está configurada, la mejora puede ser pequeña."
+              "title": "¿Con Cloudflare una web es siempre rápida?",
+              "body": "No automáticamente. Los archivos vuelan cuando aciertan en la caché cercana; si cada visita espera a un origen lento, la mejora será pequeña."
             },
             "replace-server": {
-              "title": "¿Cloudflare permite prescindir del servidor?",
-              "body": "Normalmente no. Reenvía las solicitudes al origen, y el origen sigue generando las páginas. Productos como Workers pueden ejecutar código en el borde, pero esa es una tarea aparte."
+              "title": "¿Si uso Cloudflare puedo quitar mi servidor?",
+              "body": "No en el uso habitual de caché y protección, donde tu servidor principal sigue construyendo las páginas. Para prescindir de un servidor clásico tendrías que alojar tu sitio o código en Cloudflare Pages o Workers."
             }
           }
         },
         "recap": {
-          "heading": "Comprueba lo que has entendido",
-          "question": "Un visitante solicita una imagen y el nodo de Cloudflare la tiene en caché. ¿Qué ocurre?",
-          "answer": "Se devuelve la copia en caché.",
-          "reason": "La solicitud nunca llega al origen, así que el visitante recibe la imagen antes y el origen trabaja menos.",
-          "remember": "En resumen: <strong>Cloudflare se sitúa delante del origen: primero guarda en caché y comprueba, y después decide si hay que volver a él.</strong>"
+          "heading": "Mini prueba",
+          "question": "Un visitante pide una imagen de tu web y la estación más cercana de Cloudflare ya la tiene en caché. ¿Qué pasa?",
+          "answer": "Cloudflare devuelve al instante la imagen guardada.",
+          "reason": "La petición ni siquiera tiene que viajar hasta tu servidor principal: el visitante la ve antes y tu servidor trabaja menos.",
+          "remember": "Recuerda esto: <strong>Cloudflare se coloca delante de tu origen: primero revisa seguridad y caché, y solo va al origen si hace falta.</strong>"
         },
         "references": {
           "heading": "Para seguir leyendo",
-          "intro": "Estas referencias son una buena forma de continuar.",
+          "intro": "Estas guías oficiales son un buen siguiente paso.",
           "links": {
             "how": "Cloudflare: cómo funciona",
             "dns": "Documentación de DNS de Cloudflare",
@@ -673,101 +673,101 @@
     },
     "supabase": {
       "title": "Supabase",
-      "description": "Una plataforma de backend de código abierto construida sobre PostgreSQL que ofrece base de datos, autenticación, almacenamiento de archivos y suscripciones en tiempo real.",
+      "description": "Una caja de herramientas backend de código abierto construida sobre PostgreSQL, con base de datos, inicio de sesión, archivos y avisos en tiempo real ya listos.",
       "article": {
         "meaning": {
           "heading": "¿Qué es Supabase?",
-          "definition": "Supabase es una <strong>plataforma de backend</strong>. Empaqueta una base de datos, autenticación, almacenamiento de archivos y actualizaciones en tiempo real para que un frontend pueda usarlos directamente en lugar de construir un backend desde cero.",
-          "analogy": "Es como una cocina equipada: los fogones, la nevera y la fontanería ya están conectados, así que se puede empezar a cocinar con los propios ingredientes.",
-          "keyPoint": "<strong>PostgreSQL es el núcleo de Supabase. Las demás funciones se construyen alrededor de él.</strong>"
+          "definition": "Supabase es una <strong>plataforma de backend</strong> de código abierto («código abierto» significa que su código es público y cualquiera puede revisarlo o usarlo sin quedar atrapado). Reúne base de datos (almacén de datos), cuentas de usuario, almacenamiento de archivos y actualizaciones en vivo, listos para que tu web los use sin construir un backend desde cero.",
+          "analogy": "Es como una cocina ya montada: los fogones, la nevera, el agua y la luz ya están conectados; solo traes tus ingredientes y te pones a cocinar.",
+          "keyPoint": "<strong>Una base de datos PostgreSQL es el corazón de Supabase: las cuentas, los archivos y el tiempo real giran a su alrededor.</strong>"
         },
         "how-it-works": {
-          "heading": "De un proyecto vacío a datos en vivo",
-          "intro": "Pasar de un proyecto vacío a un frontend que lee y escribe datos suele requerir estos pasos.",
+          "heading": "De un proyecto vacío a leer y guardar datos",
+          "intro": "Pasar de cero a una web que lee y guarda datos de forma segura suele llevar cuatro pasos.",
           "steps": {
-            "project": "Crear un proyecto de Supabase y obtener su URL y una clave de API publicable.",
-            "schema": "Crear tablas en la base de datos y definir qué guarda cada columna.",
-            "query": "El frontend consulta o escribe mediante el SDK oficial, que llama a las API generadas.",
-            "auth": "Activar la autenticación y configurar la seguridad a nivel de fila (RLS) para decidir quién puede leer y escribir."
+            "project": "Crear un proyecto: abre un proyecto en Supabase y obtén su dirección web y un pase publicable (clave API).",
+            "schema": "Crear tablas: añade tablas en la base (como hojas de cálculo) y define cada columna, como título, contenido y autor.",
+            "query": "Leer y escribir con el kit: usa el SDK oficial (un paquete de código ya hecho) en tu web para leer o guardar datos en pocas líneas.",
+            "auth": "Activar cuentas y cerraduras: enciende el inicio de sesión y escribe reglas de «seguridad a nivel de fila (RLS)», cerraduras en la base que deciden quién puede ver, crear, editar o borrar cada fila."
           },
-          "note": "La seguridad a nivel de fila es una regla de la base de datos, no un botón oculto del frontend. Ocultar un botón deja la API accesible igualmente."
+          "note": "La seguridad a nivel de fila es una cerradura real dentro de la base de datos, no solo esconder un botón en la pantalla. Si solo escondes un botón, cualquiera puede llamar a la API igualmente."
         },
         "example": {
-          "heading": "Consultar la tabla notes",
-          "intro": "Este código lee todas las filas de la tabla notes.",
+          "heading": "Leer la tabla notes",
+          "intro": "Este código lee de la tabla <code>notes</code> las filas que la persona tiene permiso para ver.",
           "points": {
-            "client": "Crear un cliente con la URL del proyecto y la clave publicable.",
-            "query": "<code>from('notes').select('*')</code> solicita todas las columnas de la tabla notes.",
-            "result": "data contiene las filas y error contiene cualquier fallo. Hay que gestionar ambos."
+            "client": "Conéctate a tu proyecto Supabase usando su dirección y su clave publicable.",
+            "query": "<code>from('notes').select('*')</code> significa: busca en la tabla <code>notes</code> y devuelve todas las columnas (<code>*</code> significa todo) de cada fila permitida.",
+            "result": "Las filas llegan en <code>data</code> y cualquier error llega en <code>error</code>: conviene revisar ambos."
           },
-          "codeIntro": "Esta consulta también se ejecuta en el navegador.",
-          "afterCode": "Con RLS activado, el usuario que ha iniciado sesión y las reglas deciden qué filas se devuelven. La clave puede ser pública, pero las reglas no se pueden omitir."
+          "codeIntro": "Este código puede ejecutarse incluso directamente dentro del navegador:",
+          "afterCode": "Con RLS activado, el usuario conectado y tus reglas deciden qué notas se devuelven. La clave publicable puede ser visible, pero nunca te saltes las reglas."
         },
         "comparison": {
-          "heading": "¿En qué se diferencia Supabase de construir un backend?",
-          "intro": "Ambas opciones pueden servir datos. La diferencia está en quién construye la infraestructura.",
+          "heading": "¿Supabase o construir tu propio backend desde cero?",
+          "intro": "Ambos guardan datos y gestionan cuentas. La diferencia es quién monta y cuida toda la instalación.",
           "columns": {
-            "aspect": "Aspecto",
-            "left": "Supabase",
-            "right": "Backend propio"
+            "aspect": "Comparar",
+            "left": "Con Supabase",
+            "right": "Construir tu propio backend"
           },
           "rows": {
             "database": {
               "label": "Base de datos",
-              "left": "PostgreSQL viene incluido con el proyecto",
-              "right": "Hay que instalarlo, hacer copias de seguridad y mantenerlo"
+              "left": "PostgreSQL viene listo en cuanto creas el proyecto",
+              "right": "Tienes que instalarlo, hacer copias y repararlo tú"
             },
             "auth": {
-              "label": "Autenticación",
-              "left": "Cuentas, inicio de sesión social y permisos incluidos",
-              "right": "Hay que construirlo o conectar otro servicio"
+              "label": "Inicio de sesión",
+              "left": "Cuentas de correo, acceso social y permisos ya integrados",
+              "right": "Lo programas tú o conectas otro servicio"
             },
             "ops": {
-              "label": "Operaciones",
-              "left": "La plataforma gestiona las actualizaciones y la disponibilidad",
-              "right": "Hay que vigilar el servidor y escalarlo"
+              "label": "Cuidado diario",
+              "left": "La plataforma actualiza y mantiene todo funcionando",
+              "right": "Vigilas el servidor y amplías capacidad cuando crece el uso"
             }
           },
-          "mixed": "Supabase también puede autoalojarse. Cuando la lógica de negocio se vuelve compleja, todavía se puede escribir código de servidor propio y conectarlo a la misma base de datos."
+          "mixed": "Como Supabase es de código abierto, también puedes instalarlo en tu propio servidor (autoalojarlo). Si luego tus reglas se complican (descuentos, pagos), puedes escribir tu propio código de servidor conectado a la misma base."
         },
         "uses": {
-          "heading": "¿Cuándo encaja Supabase?",
-          "intro": "Supabase encaja en aplicaciones que necesitan inicio de sesión y datos almacenados sin construir un backend desde cero.",
+          "heading": "¿Cuándo encaja bien Supabase?",
+          "intro": "Supabase brilla cuando quieres crear rápido una app con cuentas y datos guardados sin pasar semanas montando el backend.",
           "items": {
-            "prototype": "Prototipos y MVP: hacer funcionar el flujo principal antes de construir un backend completo.",
-            "team": "Equipos pequeños: base de datos, autenticación y almacenamiento de archivos en una sola configuración.",
-            "realtime": "Colaboración en tiempo real: los cambios pueden llegar a la página que alguien está viendo."
+            "prototype": "Borradores iniciales y MVP: probar tu idea principal con gente real en muy poco tiempo.",
+            "team": "Creadores en solitario y equipos pequeños: base de datos, cuentas y archivos en un solo lugar.",
+            "realtime": "Apps en directo: como un chat o una lista compartida donde los cambios aparecen al instante sin recargar la página."
           },
-          "benefits": "Listo para usar, construido sobre PostgreSQL estándar y con la posibilidad de exportar los datos en cualquier momento.",
-          "limits": "La plataforma oculta algunos detalles, y los permisos complejos y la lógica de negocio siguen siendo responsabilidad de quien desarrolla. Los proyectos gratuitos también tienen recursos limitados."
+          "benefits": "Listo en minutos, impulsado por PostgreSQL estándar y puedes exportar todos tus datos cuando quieras.",
+          "limits": "Aunque te ahorre el trabajo pesado, las reglas de permisos y la lógica de tu app las sigues diseñando tú. El plan gratuito también tiene topes de espacio y uso."
         },
         "misconceptions": {
-          "heading": "Confusiones frecuentes",
+          "heading": "Errores muy comunes",
           "items": {
             "just-database": {
               "title": "¿Supabase es solo una base de datos?",
-              "body": "No. La base de datos es el núcleo, pero la autenticación, el almacenamiento, el tiempo real y las API vienen incluidos."
+              "body": "No. La base de datos es el núcleo, pero también incluye cuentas de usuario, almacenamiento de archivos, tiempo real y API automáticas."
             },
             "anon-key": {
-              "title": "¿Es seguro incluir la clave de API publicable en una página web?",
-              "body": "La clave en sí puede ser pública, pero debe combinarse con RLS. Sin reglas, algunas personas podrían leer datos que no deberían ver."
+              "title": "¿Es seguro poner la clave de API publicable en una página web?",
+              "body": "Sí: esa clave publicable está pensada para el navegador, siempre que actives reglas RLS para proteger cada fila. ¡Pero ojo! Supabase también tiene una «clave secreta» con plenos poderes que se salta todas las cerraduras: ¡NUNCA la pongas en el código del navegador!"
             },
             "small-only": {
-              "title": "¿Supabase es solo para proyectos pequeños?",
-              "body": "No. Se puede pagar por más capacidad o autoalojar la plataforma, pero a mayor escala sigue siendo necesario entender las bases de datos y los permisos."
+              "title": "¿Supabase sirve solo para proyectos pequeñitos?",
+              "body": "No. Puedes pagar por más capacidad o autoalojarlo al crecer. Eso sí, en proyectos grandes sigue siendo imprescindible entender bien las bases de datos y los permisos."
             }
           }
         },
         "recap": {
-          "heading": "Comprueba lo que has entendido",
-          "question": "Si el frontend consulta Supabase directamente, ¿cómo se impide que un usuario vea los datos de otro?",
-          "answer": "Con la seguridad a nivel de fila.",
-          "reason": "Las reglas de la base de datos están ligadas al usuario que ha iniciado sesión, así que una consulta devuelve solo las filas permitidas en lugar de depender de controles ocultos del frontend.",
-          "remember": "En resumen: <strong>Supabase empaqueta el backend, pero las reglas de permisos se siguen definiendo aparte.</strong>"
+          "heading": "Mini prueba",
+          "question": "Si la página consulta Supabase directamente, ¿cómo impides que Hugo lea las notas privadas de Sofía?",
+          "answer": "Activando la seguridad a nivel de fila (RLS) en la base de datos.",
+          "reason": "Escribes una regla en la base como «devolver solo las filas cuyo autor sea el usuario conectado». Así la propia base frena el acceso no permitido en lugar de fiarse de botones ocultos.",
+          "remember": "Recuerda esto: <strong>Supabase te prepara el backend, pero tú sigues decidiendo las reglas de quién puede ver cada fila.</strong>"
         },
         "references": {
           "heading": "Para seguir leyendo",
-          "intro": "Estas referencias son una buena forma de continuar.",
+          "intro": "Estas guías oficiales son un buen siguiente paso.",
           "links": {
             "docs": "Documentación de Supabase",
             "database": "Supabase: base de datos",

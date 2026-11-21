@@ -12,6 +12,7 @@ const duration = 2;
 const initialForce = 4;
 const initialMass = 2;
 const referenceAcceleration = initialForce / initialMass;
+const readoutFormat = { minimumFractionDigits: 1, maximumFractionDigits: 1 };
 const subscribeToHydration = () => () => {};
 
 function useNumberFormat() {
@@ -19,18 +20,29 @@ function useNumberFormat() {
   return (value: number) => formatter.number(value, { maximumFractionDigits: 2 });
 }
 
-function CartTrack({ force, mass, time, reference = false }: { force: number; mass: number; time: number; reference?: boolean }) {
+function CartTrack({ force, mass, time, readoutTime, reference = false }: {
+  force: number;
+  mass: number;
+  time: number;
+  readoutTime: number;
+  reference?: boolean;
+}) {
   const t = useTranslations('Newton');
-  const format = useNumberFormat();
+  const formatter = useFormatter();
   const acceleration = force / mass;
   const x = 32 + 0.5 * acceleration * time ** 2 * 26;
   const arrowEnd = x + 58 + force * 5;
   const name = reference ? 'reference' : 'current';
 
   return <div>
-    <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 text-sm leading-body">
+    <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm leading-body">
       <span className={reference ? 'text-muted-foreground' : 'font-medium'}>{t(reference ? 'reference' : 'yourSettings')}</span>
-      <span className="text-reading">{t('speed')} <span data-newton-speed={name} className="tabular-nums">{format(acceleration * time)} m/s</span></span>
+      <span className="ms-auto whitespace-nowrap text-reading">
+        {t('speed')}{' '}
+        <span data-newton-speed={name}>
+          <span className="inline-block [inline-size:4ch] text-end font-mono">{formatter.number(acceleration * readoutTime, readoutFormat)}</span> m/s
+        </span>
+      </span>
     </div>
     <svg viewBox="0 0 560 76" aria-hidden focusable="false" className="block h-auto w-full">
       <path d="M 32 64 H 548" className="stroke-border" />
@@ -62,6 +74,7 @@ export function NewtonSecondLawDemo() {
   const massId = useId();
   const explanationId = useId();
   const acceleration = force / mass;
+  const readoutTime = Math.floor(time * 10) / 10;
   const state = playing ? 'playing' : time === duration ? 'complete' : time > 0 ? 'paused' : 'ready';
   const rounded = Number(acceleration.toFixed(2)) !== acceleration;
 
@@ -151,10 +164,7 @@ export function NewtonSecondLawDemo() {
   return <figure ref={root} aria-label={t('label')} lang={htmlLanguages[isLocale(locale) ? locale : 'en']} data-newton-demo data-ready={ready} data-state={state} data-time={time.toFixed(3)}
     className="quote-frame not-prose relative my-8 px-4 pt-7 pb-5 text-foreground sm:px-6 sm:pb-6">
     <figcaption className="absolute start-2.5 top-0 max-w-[calc(100%-1.25rem)] -translate-y-1/2 bg-background px-1.5 text-sm leading-copy font-medium sm:start-3.5">{t('title')}</figcaption>
-    <div className="flex flex-wrap items-baseline justify-between gap-x-5 gap-y-2">
-      <p className="font-mono text-3xl leading-heading font-medium">F = ma</p>
-      <p className="text-sm leading-body text-reading">{t('formula')}</p>
-    </div>
+    <p className="font-mono text-3xl leading-heading font-medium">F = ma</p>
     <p data-newton-equation className="mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-1 font-mono text-base leading-body" aria-label={t(rounded ? 'equationApproximate' : 'equationExact', { force, mass, acceleration: format(acceleration) })}>
       <span className="whitespace-nowrap">a = {force} N ÷ {mass} kg</span>
       <span className="inline-flex items-baseline gap-2">{rounded ? '≈' : '='}<strong data-newton-acceleration className="text-2xl font-medium tabular-nums">{format(acceleration)} m/s²</strong></span>
@@ -163,10 +173,10 @@ export function NewtonSecondLawDemo() {
     <div className="mt-5 rounded-sm bg-surface px-3 pt-3 pb-2 sm:px-4">
       <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 text-caption leading-body text-muted-foreground">
         <span>{t('setup')}</span>
-        <span aria-hidden className="tabular-nums">t = {formatter.number(time, { minimumFractionDigits: 1, maximumFractionDigits: 1 })} s</span>
+        <span aria-hidden className="tabular-nums">t = {formatter.number(readoutTime, readoutFormat)} s</span>
       </div>
-      <CartTrack force={force} mass={mass} time={time} />
-      <div className="mt-3"><CartTrack force={initialForce} mass={initialMass} time={time} reference /></div>
+      <CartTrack force={force} mass={mass} time={time} readoutTime={readoutTime} />
+      <div className="mt-3"><CartTrack force={initialForce} mass={initialMass} time={time} readoutTime={readoutTime} reference /></div>
     </div>
 
     <div className="mt-4 [@media(scripting:none)]:hidden">
@@ -194,7 +204,7 @@ export function NewtonSecondLawDemo() {
       <p data-newton-insight className="text-reading">{insight}</p>
       <p className="mt-2 text-caption text-muted-foreground">{t('assumptions')}</p>
     </div>
-    <p role="status" aria-live="polite" className="sr-only">{t(`status.${state}`, { force, mass, acceleration: format(acceleration), speed: format(acceleration * duration) })}</p>
+    <p role="status" aria-live="polite" className="sr-only">{t(`status.${state}`, { force, mass, acceleration: format(acceleration), speed: formatter.number(acceleration * duration, readoutFormat) })}</p>
     <p className="mt-3 hidden text-sm leading-body text-reading [@media(scripting:none)]:block">{t('static')}</p>
   </figure>;
 }

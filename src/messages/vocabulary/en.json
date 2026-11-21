@@ -1,6 +1,6 @@
 {
   "title": "Design dictionary",
-  "description": "Explore typography, color and iconography through interactive examples. Adjust type, mix colors and compare how icons are drawn and used.",
+  "description": "Explore typography, color, iconography and layout through interactive examples. Adjust type, mix colors, compare icons and test how space structures a page.",
   "resources": "Learning resources",
   "tool": "Tool",
   "termCount": "{count} terms",
@@ -54,7 +54,22 @@
   "baseline": "Baseline",
   "heightLabel": "Glyph height: {value}px",
   "metricsNote": "Same font size. The guides follow the measured x or H glyph in your browser.",
-  "kerningNote": "Only AI and vC move; the other gaps stay the same.",
+  "kerningNote": "Only the highlighted AI and vC pairs move; the other gaps stay the same.",
+  "lineLengthZones": {
+    "narrow": "Too narrow",
+    "comfortable": "Comfortable (45–75ch)",
+    "wide": "Too wide"
+  },
+  "scriptNote": "Compare default HTML sup/sub against line-safe styling on a 24px grid. Adjusted marks keep every line evenly spaced.",
+  "scriptPreview": {
+    "superscript": "Even line rhythm helps paragraphs read smoothly. Famous formulas like <formula>formula</formula> should sit cleanly without pushing lines apart.",
+    "subscript": "Even line rhythm helps paragraphs read smoothly. Chemical notation like <formula>formula</formula> should sit cleanly without pushing lines apart."
+  },
+  "variablePreview": {
+    "variable": "Variable",
+    "static": "Static",
+    "note": "Variable mode glides to any weight from one file; static mode snaps between four discrete font files."
+  },
   "opticalNote": "The upper row is the reference. One toggle applies the whole-word optical preset below; multiple gaps change together, with exaggerated differences.",
   "smoothingNote": "The effect depends on your browser and display. Some systems show no visible change.",
   "terms": {
@@ -241,6 +256,514 @@
     "metaphor-accuracy": {
       "title": "Metaphor accuracy",
       "description": "Whether the icon actually represents what it’s supposed to. A floppy disk for save, a phone handset for call, a house for home. These work until the generation using them has never seen the physical object. Worth auditing as your audience ages."
+    },
+    "border-radius": {
+      "title": "Border radius",
+      "description": "The rounding on a corner. An inner element inside a rounded container needs a smaller radius, calculated as outer radius minus padding. Matching both creates a visible gap."
+    },
+    "gap": {
+      "title": "Gap",
+      "description": "Space between flex or grid children, set on the parent. Unlike margin, it leaves no trailing space after the last item."
+    },
+    "negative-space": {
+      "title": "Negative space",
+      "description": "The empty area around and between elements. It defines shape, creates breathing room, and guides the eye. Crowding elements together removes clarity, it doesn’t add information."
+    },
+    "flexbox": {
+      "title": "Flexbox",
+      "description": "A CSS layout model for arranging elements in a row or column. Controls direction, alignment, spacing, and how items grow or shrink to fill available space. The foundation of most modern UI layout."
+    },
+    "auto-layout": {
+      "title": "Auto layout",
+      "description": "Figma’s implementation of flexbox: elements that space themselves, resize with their content, and respond to direction and alignment rules."
+    },
+    "layout-shift": {
+      "title": "Layout shift",
+      "description": "When elements move unexpectedly as a page loads: images popping in, fonts swapping, content reordering. Avoided by reserving space before content loads and using size-matched font fallbacks."
+    },
+    "overflow": {
+      "title": "Overflow",
+      "description": "What happens when content is larger than its container. Hidden clips silently. Scroll adds a scrollbar. Auto only shows one when needed. Hidden also silently breaks sticky positioning on child elements."
+    },
+    "sticky-positioning": {
+      "title": "Sticky positioning",
+      "description": "An element that scrolls normally until it hits a threshold, then fixes in place. Requires a parent that is not set to overflow hidden, which silently breaks it."
+    },
+    "aspect-ratio": {
+      "title": "Aspect ratio",
+      "description": "The proportional relationship between width and height. Setting it on images and embeds lets the browser reserve the right space before the content loads, preventing layout shift."
+    },
+    "viewport-units": {
+      "title": "Viewport units",
+      "description": "Units relative to the browser window. vw and vh are the classics. dvh accounts for the mobile browser chrome that shows and hides on scroll. Using vh for full-screen mobile layouts often causes overflow because of this."
+    },
+    "safe-area": {
+      "title": "Safe area",
+      "description": "The part of a screen not obscured by notches or home indicators. Fixed bottom elements need to account for this or they sit underneath the home indicator."
+    },
+    "max-width": {
+      "title": "Max-width",
+      "description": "A cap on how wide a container gets. Without one, text lines stretch to unreadable lengths on wide screens."
+    },
+    "breakpoint": {
+      "title": "Breakpoint",
+      "description": "The point at which a layout changes to suit a different screen size. Best set where the content actually breaks, not at assumed device widths."
+    },
+    "responsive": {
+      "title": "Responsive",
+      "description": "A design that adapts to different screen sizes rather than being fixed. Achieved through fluid layouts, flexible images, and breakpoints. The baseline expectation for anything on the web."
+    },
+    "grid": {
+      "title": "Grid",
+      "description": "A system of columns that organises layout. 12 columns is conventional. 8 often works better for simpler layouts."
+    },
+    "asymmetry": {
+      "title": "Asymmetry",
+      "description": "A layout where columns or elements are intentionally unequal. Creates tension and visual interest. Symmetry is stable but rarely interesting."
+    },
+    "baseline-grid": {
+      "title": "Baseline grid",
+      "description": "A horizontal rhythm built from the line-height of body text. Creates consistency in editorial layouts. Often overkill in product UI."
+    },
+    "z-index": {
+      "title": "Z-index",
+      "description": "The stacking order of elements on the same plane. Modals, tooltips, and dropdowns need explicit z-index values or they clip behind things they should sit above."
+    },
+    "affordance": {
+      "title": "Affordance",
+      "description": "The visual signal that tells you how something can be used. A button looks pressable. A link looks clickable. When affordance is missing, users guess."
+    },
+    "hover-state": {
+      "title": "Hover state",
+      "description": "The visual change when a cursor moves over an interactive element. Should confirm interactivity through cursor change, color shift, or both. Color alone is not enough."
+    },
+    "focus-state": {
+      "title": "Focus state",
+      "description": "The visible indicator that an element is keyboard-focused. Removing it is an accessibility failure. Replace it with a custom style, never just delete it."
+    },
+    "active-state": {
+      "title": "Active state",
+      "description": "The visual change when an element is pressed. Without it, buttons feel unresponsive. A small scale or color shift is enough."
+    },
+    "disabled-state": {
+      "title": "Disabled state",
+      "description": "A non-interactive element. Using opacity alone is unreliable since it can pass or fail contrast checks unpredictably depending on the background. A specific muted token is more predictable."
+    },
+    "cursor": {
+      "title": "Cursor",
+      "description": "The pointer icon that signals what an element does. Pointer means clickable. Default means static. Text means selectable. The wrong cursor breaks the implicit contract."
+    },
+    "pointer-events": {
+      "title": "Pointer events",
+      "description": "Whether an element can receive mouse or touch input. Setting to none makes an element visually present but non-interactive, useful for decorative layers that should not intercept clicks."
+    },
+    "optimistic-update": {
+      "title": "Optimistic update",
+      "description": "Updating the UI before the server confirms the action. Feels instant. Requires a rollback if the request fails."
+    },
+    "debounce": {
+      "title": "Debounce",
+      "description": "A delay before firing a function, reset each time it is triggered. Stops a search input making a request on every keystroke. 300ms is a common threshold."
+    },
+    "touch-target": {
+      "title": "Touch target",
+      "description": "The tappable area of an interactive element. The minimum is 44x44px. The visual element can be smaller than the touch target."
+    },
+    "copy-to-clipboard": {
+      "title": "Copy to clipboard",
+      "description": "A button that copies text. Needs visible confirmation, typically a checkmark for a second or two. Without it, users click it repeatedly thinking it failed."
+    },
+    "skip-link": {
+      "title": "Skip link",
+      "description": "A visually hidden link that jumps to the main content. Appears on focus for keyboard users. Without it, every page requires tabbing through the full navigation first."
+    },
+    "wcag": {
+      "title": "WCAG",
+      "description": "Web Content Accessibility Guidelines. The standard most teams use for color contrast. AA requires 4.5:1 for body text, 3:1 for large text and UI components."
+    },
+    "apca": {
+      "title": "APCA",
+      "description": "Advanced Perceptual Contrast Algorithm. A newer contrast model that accounts for font size and weight. More nuanced than WCAG for real-world conditions. The two specs sometimes disagree."
+    },
+    "screen-reader": {
+      "title": "Screen reader",
+      "description": "Software that reads interface content aloud for blind or low-vision users. Navigates by DOM order, heading structure, and ARIA roles, not visual layout. VoiceOver on Mac and iOS, NVDA and JAWS on Windows are the most common."
+    },
+    "tab-order": {
+      "title": "Tab order",
+      "description": "The sequence keyboard focus moves through when pressing Tab. Should follow a logical reading order. Unexpected jumps are often caused by DOM and visual order being out of sync."
+    },
+    "prefers-color-scheme": {
+      "title": "Prefers color scheme",
+      "description": "A media query that detects the user’s system theme preference. The right way to honour dark mode without requiring a separate in-product setting."
+    },
+    "aria-label": {
+      "title": "aria-label",
+      "description": "An accessible name for an element with no visible text. Should describe the action, not the element type. Search, not icon."
+    },
+    "focus-trap": {
+      "title": "Focus trap",
+      "description": "Keeping keyboard focus inside an open modal or dialog. Without it, focus escapes to the page behind the overlay."
+    },
+    "dom-order": {
+      "title": "DOM order",
+      "description": "The sequence of elements in the HTML. Screen readers follow this, not visual order. Reordering visually with CSS while leaving the DOM unchanged creates a disconnect between what is seen and what is read."
+    },
+    "semantic-html": {
+      "title": "Semantic HTML",
+      "description": "Using the right element for the job. A button handles keyboard events, focus, and role for free. A div styled as a button needs all of that added back manually."
+    },
+    "label-association": {
+      "title": "Label association",
+      "description": "Linking a label to its input via matching for and id attributes. Without it, clicking the label does not focus the field."
+    },
+    "color-only-state": {
+      "title": "Color-only state",
+      "description": "Using color as the sole signal for a state change. An error shown only by a red border is invisible to colorblind users. Always pair color with an icon or text."
+    },
+    "progressive-disclosure": {
+      "title": "Progressive disclosure",
+      "description": "Showing only what is needed at each step, revealing complexity as the user goes deeper. The opposite is putting everything on one page."
+    },
+    "navigation": {
+      "title": "Navigation",
+      "description": "The system for moving between areas of a product. Labels should match how users describe things, not internal terminology."
+    },
+    "mental-model": {
+      "title": "Mental model",
+      "description": "The user’s internal picture of how something works. Good IA matches it. When it does not, users get lost and blame themselves."
+    },
+    "hierarchy": {
+      "title": "Hierarchy",
+      "description": "The ranking of elements by importance. Without it, everything competes and nothing wins."
+    },
+    "empty-state": {
+      "title": "Empty state",
+      "description": "The view when there is no content yet. Should explain why and offer a next step. No data ends the journey."
+    },
+    "error-state": {
+      "title": "Error state",
+      "description": "What the UI shows when something fails. Should say what went wrong and offer a specific way to recover."
+    },
+    "onboarding": {
+      "title": "Onboarding",
+      "description": "Introducing a new user to a product. The best onboarding delivers value immediately. A user who completes one meaningful action is more likely to return than one who watched a tour."
+    },
+    "confirmation-dialog": {
+      "title": "Confirmation dialog",
+      "description": "A prompt before a destructive or irreversible action. Should describe what will be lost, not just ask are you sure. Keep the destructive and safe actions visually far apart."
+    },
+    "wayfinding": {
+      "title": "Wayfinding",
+      "description": "The system of signals that help users understand where they are, how they got there, and where they can go. Breadcrumbs, active states in navigation, page titles, and URL structure all contribute. When wayfinding breaks down, users feel lost without being able to say why."
+    },
+    "signpost": {
+      "title": "Signpost",
+      "description": "A UI element whose only job is to orient the user: a section header, a category label, a step indicator. Good signposts are invisible when working. They only become noticeable when missing."
+    },
+    "labelling": {
+      "title": "Labelling",
+      "description": "The words used for navigation items, section headers, and categories. Labels that match user vocabulary get used. Labels that reflect internal naming conventions get ignored or searched around. Search query data is often the most honest signal of where labelling has failed."
+    },
+    "depth": {
+      "title": "Depth",
+      "description": "How many levels of navigation a user must traverse to reach content. Three levels is generally the limit before users lose track of where they are. Deeper structures need better wayfinding, or a flatter rethink."
+    },
+    "search-as-escape-hatch": {
+      "title": "Search as escape hatch",
+      "description": "When users resort to search because navigation has failed them. High search volume for things that should be findable by browsing is a signal the IA needs work, not that search needs to be better."
+    },
+    "content-inventory": {
+      "title": "Content inventory",
+      "description": "A complete list of everything in a product or site, used to identify gaps, duplicates, and orphaned pages before restructuring. Skipping it leads to redesigns that move the same broken content into a new container."
+    },
+    "card-sorting": {
+      "title": "Card sorting",
+      "description": "A research method where users group topics or features into categories that make sense to them. Used to validate or challenge IA decisions before building. Reveals the gap between how designers label things and how users think about them."
+    },
+    "microcopy": {
+      "title": "Microcopy",
+      "description": "Short UI text: labels, error messages, placeholders, tooltips. Has an outsized effect on how trustworthy a product feels."
+    },
+    "cta": {
+      "title": "CTA",
+      "description": "Call to action. The label on the primary action. Save changes builds more trust than Submit. Own the action, do not apologise for asking."
+    },
+    "error-message": {
+      "title": "Error message",
+      "description": "Text explaining what went wrong and how to fix it. Invalid input names nothing. Your email must include an @ symbol names everything."
+    },
+    "placeholder": {
+      "title": "Placeholder",
+      "description": "Hint text inside an input that disappears when the user starts typing. Cannot replace a label. By the time they need the reminder, it is gone."
+    },
+    "sentence-case": {
+      "title": "Sentence case",
+      "description": "Capitalising only the first word and proper nouns. The default for UI labels. Title Case On Everything reads like a legal document."
+    },
+    "front-loading": {
+      "title": "Front-loading",
+      "description": "Putting the most important word first. Export ready beats Your export is complete and available for download. Users scan."
+    },
+    "inline-error": {
+      "title": "Inline error",
+      "description": "An error message next to the field that caused it. A summary at the top of a form makes users hunt. Inline is unambiguous."
+    },
+    "voice": {
+      "title": "Voice",
+      "description": "The consistent personality behind all the words in a product. Formal or casual, technical or plain, warm or neutral. Voice stays the same regardless of context. Tone shifts within it depending on the situation."
+    },
+    "tone": {
+      "title": "Tone",
+      "description": "How the voice adapts to the moment. The same product can be encouraging during onboarding, neutral in settings, and careful around destructive actions. Same voice, different register."
+    },
+    "success-message": {
+      "title": "Success message",
+      "description": "Confirmation that an action completed. Often neglected. Should be specific (Saved, not Done), and brief. A success message that reads like a press release has missed the point."
+    },
+    "destructive-language": {
+      "title": "Destructive language",
+      "description": "The copy on actions that cannot be undone. Delete, remove, disconnect, revoke. Should be unambiguous. Softening it with neutral language like clear or reset when the action is permanent misleads users about the consequences."
+    },
+    "scannability": {
+      "title": "Scannability",
+      "description": "Text written to be read quickly rather than thoroughly. Short sentences, active voice, key information first. Most UI copy is never fully read. Writing for scanning is not dumbing down, it is respecting the user’s attention."
+    },
+    "truncation-strategy": {
+      "title": "Truncation strategy",
+      "description": "Deciding where and how text gets cut when it overflows. A name truncated mid-character is worse than one cut at a word boundary. Titles, labels, and descriptions each need their own truncation logic."
+    },
+    "contextual-help": {
+      "title": "Contextual help",
+      "description": "Explanatory text placed close to the thing it explains, at the moment the user needs it. Different from a tooltip, which requires hover, and from documentation, which requires navigation. The best contextual help is a single sentence that removes the need to ask."
+    },
+    "numeric-formatting": {
+      "title": "Numeric formatting",
+      "description": "How numbers are written in the interface. 1,000 vs 1000. 3.5k vs 3,500. $1.00 vs $1. Consistency matters more than the specific convention, but the convention should match the user’s locale."
+    },
+    "design-system": {
+      "title": "Design system",
+      "description": "A shared set of components, tokens, patterns, and guidelines. At its best a living product, not a static document. The gap between the system and what ships is where inconsistency lives."
+    },
+    "source-of-truth": {
+      "title": "Source of truth",
+      "description": "The single place a team defers to for design decisions. Traditionally a Figma file, but increasingly the codebase itself as teams work closer to the real experience than a facsimile of it. Wherever it lives, it only works if everyone uses it."
+    },
+    "variables": {
+      "title": "Variables",
+      "description": "Named containers for values like colors, spacing, or type sizes that can be reused and updated from one place. Change the variable and everything referencing it updates. The foundation of any scalable design system."
+    },
+    "tokens": {
+      "title": "Tokens",
+      "description": "Design decisions stored as named variables that both design tools and code can reference. A token like --spacing-4 means the same thing in Figma and in a stylesheet. Tokens are what make a design system portable across platforms."
+    },
+    "visual-language": {
+      "title": "Visual language",
+      "description": "The cohesive set of decisions covering color, type, shape, motion, and tone that makes a product recognisable across every touchpoint. When it’s working, you know the product without seeing its name."
+    },
+    "artboard-frame": {
+      "title": "Artboard / Frame",
+      "description": "A named canvas in a design file representing a screen, view, or component. In Sketch they’re artboards, in Figma they’re frames. Frames also define clipping, layout grids, and auto layout behaviour, making them more structural than their name suggests."
+    },
+    "prototype": {
+      "title": "Prototype",
+      "description": "An interactive mockup used to test or communicate a flow before it’s built. Can range from a few linked screens to something nearly indistinguishable from the real product. The fidelity should match the question being asked."
+    },
+    "handoff": {
+      "title": "Handoff",
+      "description": "The moment design moves to engineering. Done well, it means accurate specs, shared tokens, and a designer who stays available for questions. Done poorly, it means developers making design decisions on their own."
+    },
+    "redline-annotation": {
+      "title": "Redline / annotation",
+      "description": "Measurements and notes added to designs to communicate intent to developers: spacing values, color tokens, interaction behaviour, edge cases. Less necessary when teams share a design system, but still useful for anything non-standard."
+    },
+    "moodboard": {
+      "title": "Moodboard",
+      "description": "A collection of visual references to explore or communicate a direction before committing. Used to align stakeholders on tone and aesthetic. The best ones make an argument. The worst are just Pinterest boards."
+    },
+    "hidpi-retina": {
+      "title": "HiDPI / Retina",
+      "description": "Screens with twice or more the pixel density of a standard display. Assets not prepared for it look blurry. Icons, images, and borders all need to account for 2x and sometimes 3x densities."
+    },
+    "open-graph": {
+      "title": "Open Graph",
+      "description": "The metadata controlling how a link previews when shared: the image, title, and description. Often an afterthought, but the first impression of a page for most people who don’t visit it directly."
+    },
+    "a-b-test": {
+      "title": "A/B test",
+      "description": "Two design variants running simultaneously to measure which performs better. Validates decisions with real behaviour rather than internal opinion. Results are only as good as the metric being measured."
+    },
+    "heatmap": {
+      "title": "Heatmap",
+      "description": "A visualisation of where users click, tap, or scroll on a page. Shows what draws attention and what gets ignored. Useful for spotting affordance problems and finding content nobody reaches."
+    },
+    "session-recording": {
+      "title": "Session recording",
+      "description": "Video of individual user sessions through a product. Shows exactly where people hesitate, get confused, or give up. More specific than a heatmap, and harder to ignore."
+    },
+    "funnel": {
+      "title": "Funnel",
+      "description": "The path users take toward a conversion goal: signing up, purchasing, completing a task. Drop-off at any step is a design problem. Most funnels lose the majority of users before the end."
+    },
+    "conversion": {
+      "title": "Conversion",
+      "description": "The moment a visitor takes the desired action. Design affects it through clarity, trust, friction reduction, and the quality of the CTA."
+    },
+    "bounce-rate": {
+      "title": "Bounce rate",
+      "description": "The percentage of visitors who leave without taking any action. High bounce rates on key pages often point to a mismatch between what users expected and what they found."
+    },
+    "retention": {
+      "title": "Retention",
+      "description": "How many users come back after their first visit. A product can have strong acquisition and terrible retention. Design affects both, but retention is the harder and more important problem."
+    },
+    "churn": {
+      "title": "Churn",
+      "description": "Users who stop using the product. The inverse of retention. High churn means the product is not delivering enough value to keep people coming back."
+    },
+    "nps": {
+      "title": "NPS",
+      "description": "Net Promoter Score. A measure of how likely users are to recommend a product, on a scale of 0 to 10. A blunt instrument, but widely used as a rough signal of overall satisfaction."
+    },
+    "scroll-depth": {
+      "title": "Scroll depth",
+      "description": "How far down a page users actually read. Most don’t get to the bottom. Content and CTAs buried below the fold may be seen by far fewer people than assumed."
+    },
+    "button": {
+      "title": "Button",
+      "description": "The primary action trigger. Needs distinct default, hover, active, focus, disabled, and loading states. Never more than one primary button in the same view."
+    },
+    "input": {
+      "title": "Input",
+      "description": "A text entry field. Needs a persistent label above it, not just a placeholder. Each state (default, hover, focus, error, disabled) should be visually distinct."
+    },
+    "textarea": {
+      "title": "Textarea",
+      "description": "A multi-line input. Needs the same state treatment as a single-line input."
+    },
+    "select": {
+      "title": "Select",
+      "description": "A dropdown for choosing one option from a list. The native HTML element is accessible but hard to style. Custom selects need careful keyboard and focus handling."
+    },
+    "checkbox": {
+      "title": "Checkbox",
+      "description": "A toggle for a binary choice. Clicking the label should toggle it, not just clicking the box itself."
+    },
+    "radio-group": {
+      "title": "Radio group",
+      "description": "A set of options where exactly one can be selected. Distinct from checkboxes, which allow multiple."
+    },
+    "switch": {
+      "title": "Switch",
+      "description": "A toggle for an on/off state. Implies an immediate effect. Use for settings that take effect without a save action."
+    },
+    "slider": {
+      "title": "Slider",
+      "description": "A control for selecting a value within a range. Should update the value live on drag, not only on release."
+    },
+    "modal-dialog": {
+      "title": "Modal / Dialog",
+      "description": "An overlay that interrupts the current flow to require attention. Focus must be trapped inside it and the background should be inert to screen readers."
+    },
+    "sheet": {
+      "title": "Sheet",
+      "description": "A panel that slides in from the screen edge. Common on mobile for secondary navigation or contextual actions. Same focus and dismissal rules as a modal."
+    },
+    "drawer": {
+      "title": "Drawer",
+      "description": "A bottom sheet that pulls up from the base of the screen. A common mobile replacement for a dialog."
+    },
+    "popover": {
+      "title": "Popover",
+      "description": "A small overlay anchored to an element, triggered by click. Can contain interactive content like links or buttons. Different from a tooltip, which cannot."
+    },
+    "tooltip": {
+      "title": "Tooltip",
+      "description": "A small label on hover that explains an element. Cannot contain interactive content. If you need a link inside it, use a popover."
+    },
+    "toast": {
+      "title": "Toast",
+      "description": "A temporary notification that auto-dismisses. Duration should reflect reading time, not a flat 2 seconds regardless of length."
+    },
+    "badge": {
+      "title": "Badge",
+      "description": "A small label attached to another element. Implies a count when numeric. When it carries a word like New or a status label, it behaves more like a tag and needs different treatment."
+    },
+    "tag": {
+      "title": "Tag",
+      "description": "A label that categorises content. Tags are standalone, selectable, or removable. Badges are attached and informational. They are not the same thing."
+    },
+    "accordion": {
+      "title": "Accordion",
+      "description": "Stacked sections that expand and collapse. Good for FAQs and secondary content. Not a substitute for tabs when users need to compare across sections."
+    },
+    "tabs": {
+      "title": "Tabs",
+      "description": "Switches between related views in the same space. Best for filtering the same content by time or category. Not for navigating unrelated sections."
+    },
+    "stepper": {
+      "title": "Stepper",
+      "description": "A multi-step flow that shows progress through a sequence. Showing all steps upfront sets expectations. Hiding them creates anxiety."
+    },
+    "carousel": {
+      "title": "Carousel",
+      "description": "A horizontally scrollable row of items. On desktop, often a sign the layout hasn’t been solved. On mobile, a natural pattern. Either way, the first item gets most of the attention."
+    },
+    "navigation-menu": {
+      "title": "Navigation menu",
+      "description": "A top-level or flyout structure for moving between major sections. Labels should reflect how users think about the product, not how it was built."
+    },
+    "sidebar": {
+      "title": "Sidebar",
+      "description": "Persistent navigation anchored to an edge. Common in dashboards. Works well when users move between sections frequently."
+    },
+    "breadcrumb": {
+      "title": "Breadcrumb",
+      "description": "A trail showing location within a hierarchy. Lets users navigate back at depth without using the browser’s back button."
+    },
+    "pagination": {
+      "title": "Pagination",
+      "description": "Controls for moving between pages of content. Use when the full list is too long to load at once. Infinite scroll is an alternative with different tradeoffs."
+    },
+    "skeleton": {
+      "title": "Skeleton",
+      "description": "A placeholder that holds the shape of content while it loads. Keeps the layout stable and signals what’s coming. Better than a spinner for list and page loads."
+    },
+    "spinner": {
+      "title": "Spinner",
+      "description": "An indeterminate loading indicator. Good for short action-level waits. For page or list loads, a skeleton is almost always better."
+    },
+    "avatar": {
+      "title": "Avatar",
+      "description": "A small image representing a user or entity. Needs a fallback when the image fails, usually initials or a generic icon."
+    },
+    "card": {
+      "title": "Card",
+      "description": "A contained surface grouping related content. The inner radius should be smaller than the outer, calculated from the padding. Making the full surface a link makes text selection impossible."
+    },
+    "data-table": {
+      "title": "Data table",
+      "description": "A structured grid of rows and columns. Numbers should be right-aligned with tabular nums. Proper alignment does the work zebra striping is often used to compensate for."
+    },
+    "combobox": {
+      "title": "Combobox",
+      "description": "An input that filters a dropdown as you type. Combines the feel of a text field with the constraints of a select."
+    },
+    "command-menu": {
+      "title": "Command menu",
+      "description": "A keyboard-triggered search interface for navigating or executing actions. Common in tools where power users want to avoid the mouse."
+    },
+    "progress": {
+      "title": "Progress",
+      "description": "A bar showing completion through a determinate process. For unknown durations, use a spinner instead."
+    },
+    "separator": {
+      "title": "Separator",
+      "description": "A visual divider between items or sections. Often overused when better spacing would do the same job."
+    },
+    "empty-state-component": {
+      "title": "Empty state",
+      "description": "What a view shows when there is no content yet. Should explain why and offer a first action. No items found tells the user nothing."
     }
   },
   "scaleTitle": "Title",
@@ -314,6 +837,8 @@
     "multiply": "Multiply",
     "screen": "Screen",
     "overlay": "Overlay",
+    "p3Supported": "This display supports Display P3",
+    "p3Fallback": "Showing sRGB fallback on this display",
     "p3Note": "P3 needs a compatible display and browser. Other screens show the sRGB fallback in both circles.",
     "tokenNote": "Change --color-border-subtle to update all three borders together.",
     "contrastNote": "WCAG AA: 4.5:1 for body text; 3:1 for large text and UI components.",
@@ -368,7 +893,10 @@
     "home": "Home",
     "heart": "Favourites",
     "bookmark": "Save for later",
-    "filledNote": "Choose a destination. Its icon fills; the others stay outlined.",
+    "filledSystem": "Icon style rule",
+    "mixedStyle": "Mixed noise",
+    "systematicStyle": "Clear system",
+    "filledNote": "Mixed filled and outlined icons hide which item is active. Switch to a clear system where only the selected icon fills.",
     "meaningSystem": "Action meanings",
     "collision": "Same icon",
     "distinct": "Distinct icons",
@@ -384,5 +912,769 @@
     "save": "Save",
     "phone": "Call",
     "metaphorNote": "Name the three actions, then reveal their labels. Familiar symbols depend on what your audience recognises."
+  },
+  "layout": "Layout",
+  "layoutPreview": {
+    "radiusMode": "Inner corner radius",
+    "matched": "Same radius",
+    "concentric": "Outer − padding",
+    "padding": "Padding",
+    "radiusNote": "The outer corner stays 56px. Subtracting padding removes the corner bulge so both curves stay concentric.",
+    "spacingMethod": "Spacing method",
+    "spacing": "Space",
+    "gapNote": "Compare child margin with parent gap. The dashed highlight shows the extra trailing margin after item 3.",
+    "breathingRoom": "Breathing room",
+    "spaceBadge": "Update",
+    "spaceTitle": "Release notes",
+    "spaceBody": "Same content; only the empty space around and between elements changes.",
+    "spaceAction": "Read more",
+    "spaceNote": "Increase padding and spacing. Nothing is added, yet the card becomes easier to scan.",
+    "direction": "Direction",
+    "row": "Row",
+    "column": "Column",
+    "flexGrow": "Item B grow",
+    "flexNote": "Switch between row and column. Item C stays at grow 1 so each step changes how B and C share free space.",
+    "itemCount": "Items",
+    "autoItem1": "Tag",
+    "autoItem2": "Edit",
+    "autoItem3": "Save",
+    "autoNote": "The frame hugs its items and updates its live dimensions when direction or count changes.",
+    "loadingStrategy": "Loading space",
+    "unreserved": "No reserved space",
+    "reserved": "Space reserved",
+    "simulateLoad": "Load image",
+    "resetLoad": "Reset",
+    "reservedSlot": "Reserved 16:9 slot",
+    "shiftTitle": "Article title",
+    "shiftBody": "Watch whether this text and button jump down.",
+    "shiftAction": "Read",
+    "shiftMoved": "Shifted +{px}px",
+    "shiftStable": "No shift · 0px",
+    "shiftNote": "Load the image in both modes. Reserving space stops the text and button below from jumping.",
+    "overflowMode": "Overflow behavior",
+    "contentItems": "Items",
+    "overflowRegion": "Overflow container preview",
+    "overflowItem": "Row {number}",
+    "overflowClipped": "Clipped",
+    "overflowScroll": "Scrollable",
+    "overflowFits": "Fits",
+    "overflowNote": "Change item count and mode. Hidden slices off extra rows; auto shows a scrollbar only when needed.",
+    "parentOverflow": "Parent overflow",
+    "scrollPosition": "Scroll position",
+    "stickyRegion": "Sticky header scroll preview",
+    "stickyIntro": "Intro area",
+    "stickyHeader": "Sticky bar",
+    "stickyItem": "Item {number}",
+    "stickyNormal": "Scrolling in flow",
+    "stickyPinned": "Stuck at top",
+    "stickyBroken": "Broken by overflow: hidden",
+    "stickyNote": "Toggle parent overflow while scrolled past the intro. Setting overflow: hidden silently breaks sticky positioning.",
+    "ratio": "Aspect ratio",
+    "frameWidth": "Width",
+    "aspectNote": "Resize the width or switch ratios. Height updates proportionally to reserve the same shape.",
+    "viewportUnit": "Viewport unit",
+    "hideBar": "Hide browser bar",
+    "showBar": "Show browser bar",
+    "continue": "Continue",
+    "browserBar": "Browser bar",
+    "viewportNote": "With the mobile browser bar visible, 100vh pushes the button behind it while 100dvh fits above it.",
+    "safeAreaMode": "Bottom inset",
+    "ignored": "No safe area",
+    "respected": "Safe area",
+    "safeNote": "Without bottom safe-area padding, the fixed button sits underneath the home indicator.",
+    "maxWidthMode": "Container cap",
+    "uncapped": "No limit",
+    "screenWidth": "Screen width",
+    "maxWidthSample": "Capping line width keeps paragraphs comfortable as screens get wider.",
+    "maxWidthNote": "Widen the screen in both modes. Max-width stops lines from stretching edge to edge.",
+    "containerWidth": "Container width",
+    "twoColumns": "2 columns",
+    "oneColumn": "1 column",
+    "bpCard1": "Card A",
+    "bpCard2": "Card B",
+    "breakpointNote": "Drag across 188px. The cards stack right where two columns become too narrow.",
+    "layoutMode": "Layout mode",
+    "fixed": "Fixed",
+    "responsive": "Responsive",
+    "viewportWidth": "Viewport width",
+    "respTitle": "Field guide",
+    "respBody": "Fluid media and layout",
+    "responsiveNote": "A fixed card clips on narrow screens. The responsive card reflows and resizes its media to fit.",
+    "gridColumns": "Column count",
+    "twelveCols": "12 columns",
+    "eightCols": "8 columns",
+    "gridHeader": "Header",
+    "gridMain": "Main",
+    "gridNote": "Compare 12-column and 8-column structures. Fewer columns simplify layouts with fewer regions.",
+    "balanceMode": "Column balance",
+    "symmetric": "Symmetric",
+    "asymmetric": "Asymmetric",
+    "asymmetryLead": "Lead visual",
+    "asymmetrySide": "Notes",
+    "asymmetryNote": "Equal halves feel steady. Unequal columns establish hierarchy and visual tension.",
+    "baselineMode": "Baseline alignment",
+    "freeSpacing": "Off grid",
+    "baselineAligned": "Baseline grid",
+    "baselineHeading": "Editorial",
+    "baselineLeft": "Body lines follow the same horizontal rhythm across columns.",
+    "baselineRight": "Adjacent text shares every 20px line step when margins match the grid.",
+    "baselineNote": "Compare how both columns sit on the 20px guides when heading spacing matches the line rhythm.",
+    "stackingOrder": "Dropdown z-index",
+    "zTrigger": "Options ▾",
+    "zOption1": "Duplicate",
+    "zOption2": "Archive",
+    "zCard": "Content card",
+    "zNote": "The card below sits at z-index: 1. Raising the dropdown to z-index: 10 lifts it above the card."
+  },
+  "interaction": "Interaction",
+  "interactionPreview": {
+    "affordanceMode": "Visual affordance",
+    "missing": "Missing cues",
+    "clear": "Clear cues",
+    "saveChanges": "Save",
+    "learnMore": "Learn more",
+    "affordanceNote": "Without button and link styling, both controls look like static text.",
+    "hoverMode": "Hover cue",
+    "colorOnly": "Color only",
+    "combined": "Cursor + shift",
+    "openDetails": "Open details",
+    "hoverOn": "Hovered",
+    "hoverRest": "Idle",
+    "hoverNote": "Pair a pointer cursor with a clear surface or motion cue so hover unmistakably signals interactivity.",
+    "focusMode": "Focus ring",
+    "removed": "Removed",
+    "custom": "Custom ring",
+    "cancel": "Cancel",
+    "focusNote": "Never delete the focus outline without providing a visible custom replacement.",
+    "activeMode": "Press feedback",
+    "noFeedback": "No feedback",
+    "withFeedback": "With feedback",
+    "pressMe": "Press and hold",
+    "pressCount": "{count} presses",
+    "activeNote": "Press the button in both modes. A slight scale and tone shift makes taps feel immediate.",
+    "disabledMode": "Disabled styling",
+    "mutedToken": "Muted token",
+    "submit": "Submit",
+    "disabledNote": "Opacity blends unpredictably on tinted surfaces; a dedicated muted token stays consistent.",
+    "cursorMode": "Cursor contract",
+    "wrong": "Mismatched",
+    "matched": "Matched",
+    "clickable": "Button",
+    "staticText": "Static label",
+    "selectable": "Editable text",
+    "cursorNote": "Hover each row in both modes. Matching pointer, default, and text cursors honors user expectations.",
+    "pointerMode": "Overlay pointer-events",
+    "underlyingButton": "Click target",
+    "decorativeLayer": "Decorative badge",
+    "pointerStats": "Button clicks: {clicks} · Blocked: {blocked}",
+    "pointerNote": "Try clicking the button. Setting pointer-events: none lets clicks pass straight through the decorative layer.",
+    "targetSize": "Touch target size",
+    "closeAction": "Close",
+    "tapCount": "{count} taps",
+    "touchNote": "The × icon stays 18px while the dotted tappable hit area grows to the 44 × 44px minimum.",
+    "skipMode": "Skip link",
+    "noSkip": "No skip link",
+    "withSkip": "With skip link",
+    "nextTab": "Press Tab",
+    "skipToMain": "Skip to main",
+    "nav1": "Home",
+    "nav2": "Docs",
+    "nav3": "Pricing",
+    "mainContent": "Main content",
+    "skipNote": "Step through Tab order. A skip link jumps past repeated navigation straight to the main content.",
+    "requestOutcome": "Server outcome",
+    "serverOk": "Succeeds",
+    "serverFail": "Fails & rolls back",
+    "optimisticStatus": {
+      "idle": "Click to like",
+      "syncing": "Updated instantly · Syncing…",
+      "saved": "Confirmed by server",
+      "rolledBack": "Request failed · Rolled back"
+    },
+    "optimisticNote": "Click the heart in both modes. The UI updates immediately, then confirms or rolls back on failure.",
+    "simulateTyping": "Type “design”",
+    "searchInput": "Debounced search input",
+    "typeHere": "Type here…",
+    "immediate": "Immediate",
+    "debounceNote": "Type quickly or click the burst button. Debounce waits 300ms after typing stops before firing once.",
+    "copyMode": "Copy confirmation",
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyAttempts": "Clicks: {count}",
+    "copyNote": "Without visible confirmation, users cannot tell whether copying succeeded and click repeatedly."
+  },
+  "accessibility": "Accessibility",
+  "a11yPreview": {
+    "wcagTarget": "WCAG target",
+    "wcagBody": "Body (4.5:1)",
+    "wcagLarge": "Large (3:1)",
+    "foregroundGray": "Text gray",
+    "sampleHeading": "Readable contrast",
+    "pass": "Pass",
+    "fail": "Fail",
+    "wcagNote": "Adjust the gray value. Body text needs 4.5:1 for AA; large text and UI components need 3:1.",
+    "apcaStyle": "Font size & weight",
+    "apcaNote": "Same #757575 ink on white: WCAG stays 4.54:1 for both, while APCA distinguishes thin 14px from bold 24px.",
+    "errorCue": "Error indicator",
+    "colorOnly": "Color only",
+    "colorPlusCue": "Color + icon + text",
+    "simulateGrayscale": "Simulate colorblind",
+    "restoreColor": "Restore color",
+    "emailLabel": "Email address",
+    "emailError": "Include an @ symbol",
+    "colorOnlyNote": "Toggle grayscale. A red border alone disappears without color, while an icon and message remain clear.",
+    "readerView": "Representation",
+    "visualView": "Visual layout",
+    "spokenView": "Screen reader",
+    "srTitle": "Account settings",
+    "srButton": "Save",
+    "srStatus": "Saved",
+    "screenReaderNote": "Switch to screen reader view to see how assistive tech reads DOM roles and structure rather than pixels.",
+    "ariaQuality": "Accessible name",
+    "ariaPoorLabel": "icon",
+    "ariaGoodLabel": "Search",
+    "readerSays": "Announced as",
+    "ariaNote": "Name icon-only controls by the action they perform (“Search”), not the element type (“icon”).",
+    "htmlElement": "HTML element",
+    "keyboardEvents": "Enter & Space keys",
+    "focusable": "Keyboard focusable",
+    "buttonRole": "Button role",
+    "semanticNote": "A native button element gives keyboard support, focus, and role for free; a div starts with none.",
+    "labelMode": "Label link",
+    "unlinked": "Unlinked",
+    "inputFocused": "Input focused: Yes",
+    "inputIdle": "Click the label above",
+    "labelNote": "Click the “Email address” label in both modes. Only a linked for/id label moves focus into the input.",
+    "tabMode": "Tab sequence",
+    "outOfSync": "Visual reorder",
+    "logicalOrder": "Logical order",
+    "pressTab": "Press Tab",
+    "tabBrokenStatus": "Focus jumps out of visual order",
+    "tabLogicalStatus": "Focus follows reading order",
+    "tabOrderNote": "Step with Press Tab. Reordering via CSS while leaving DOM order intact causes jarring focus jumps.",
+    "systemTheme": "OS preference",
+    "osTheme": "System theme",
+    "prefersNote": "Honoring prefers-color-scheme adapts the interface automatically to the user’s OS setting.",
+    "trapMode": "Dialog focus",
+    "noTrap": "No focus trap",
+    "withTrap": "Focus trapped",
+    "pageBehind": "Background link",
+    "dialogTitle": "Confirm action",
+    "cancelAction": "Cancel",
+    "confirmAction": "Confirm",
+    "focusTrapNote": "Step with Press Tab. Without a focus trap, keyboard focus escapes onto the page behind the dialog.",
+    "domMode": "DOM vs visual order",
+    "domMatched": "Matched order",
+    "primary": "Primary",
+    "secondary": "Secondary",
+    "domOrderNote": "CSS order changes what is seen without changing HTML order, creating a mismatch for screen readers."
+  },
+  "information-architecture": "Information Architecture",
+  "iaPreview": {
+    "disclosureMode": "Disclosure strategy",
+    "everythingShown": "All at once",
+    "progressive": "Progressive",
+    "exportFormat": "Format",
+    "showAdvanced": "Advanced options ▾",
+    "hideAdvanced": "Hide advanced ▴",
+    "colorProfile": "Color space",
+    "dpiScale": "Scale",
+    "disclosureNote": "Keep the default choice simple and reveal secondary controls only when needed.",
+    "navLabels": "Navigation labels",
+    "internalTerms": "Internal jargon",
+    "userTerms": "User words",
+    "navJargon1": "CRM Ops",
+    "navJargon2": "SKU Ledger",
+    "navJargon3": "AR Sync",
+    "navUser1": "Customers",
+    "navUser2": "Products",
+    "navUser3": "Invoices",
+    "navNote": "Match navigation labels to how users talk, not internal department names.",
+    "modelFit": "Mental model fit",
+    "systemModel": "System logic",
+    "userModel": "User model",
+    "findDeleted": "Where is a deleted file?",
+    "mentalPathBad": "Settings › Storage › Purge queue",
+    "mentalPathGood": "Files › Trash",
+    "mentalNote": "Place features where users naturally look for them so they never blame themselves for getting lost.",
+    "hierarchyMode": "Visual ranking",
+    "equalWeight": "No hierarchy",
+    "clearHierarchy": "Clear hierarchy",
+    "planTitle": "Pro Workspace",
+    "planMeta": "Unlimited projects and shared libraries",
+    "planAction": "Upgrade",
+    "hierarchyNote": "Without visual weight and contrast, every line competes equally and nothing stands out.",
+    "navDepth": "Navigation depth",
+    "fiveLevels": "5 levels",
+    "twoLevels": "2 levels",
+    "lvl1": "Home",
+    "lvl2": "Org",
+    "lvl3": "Dept",
+    "lvl4": "Team",
+    "lvl5": "Policy",
+    "clicksNeeded": "{count} levels deep",
+    "depthNote": "Beyond three levels, users lose track of where they are. Flatten structure whenever possible.",
+    "emptyMode": "Empty view",
+    "deadEnd": "Dead end",
+    "guidedEmpty": "Guided next step",
+    "noData": "No data",
+    "emptyHeading": "No projects yet",
+    "emptyBody": "Create your first project to start organizing files.",
+    "emptyAction": "New project",
+    "emptyNote": "Explain why the view is empty and provide a clear next action instead of stopping at “No data”.",
+    "errorMode": "Error presentation",
+    "vagueError": "Error code only",
+    "withRecovery": "Clear recovery",
+    "errorHeading": "Could not save draft",
+    "errorBody": "Connection timed out. Your edits are still on this page.",
+    "retryAction": "Retry save",
+    "errorNote": "Explain what happened in plain language and offer a direct recovery action.",
+    "onboardingMode": "Onboarding flow",
+    "tourSlides": "Feature tour",
+    "firstAction": "Immediate value",
+    "tourTitle": "Welcome! Step 1 of 6",
+    "tourBody": "Read six slides before trying the app.",
+    "onboardingPrompt": "Create your first note",
+    "onboardingCta": "Create note",
+    "onboardingDone": "First note ready!",
+    "onboardingReset": "Reset",
+    "onboardingNote": "Completing one meaningful action immediately builds stronger retention than watching a passive tour.",
+    "dialogMode": "Confirmation style",
+    "vaguePrompt": "Vague",
+    "explicitPrompt": "Explicit",
+    "vagueQuestion": "Are you sure?",
+    "explicitQuestion": "Delete 14 files permanently?",
+    "explicitLoss": "They cannot be recovered after deletion.",
+    "cancel": "Cancel",
+    "confirmYes": "Yes",
+    "deleteForever": "Delete forever",
+    "dialogNote": "Name exactly what will be lost and separate safe and destructive buttons visually.",
+    "wayfindingMode": "Wayfinding cues",
+    "noSignals": "No signals",
+    "fullSignals": "Clear signals",
+    "wfNav1": "Overview",
+    "wfNav2": "Billing",
+    "wfNav3": "Team",
+    "wfTitle": "Billing › Invoices",
+    "wfGeneric": "Details",
+    "wayfindingNote": "URLs, active navigation states, and page titles work together so users always know where they are.",
+    "signpostMode": "Signposts",
+    "noSignpost": "Missing",
+    "withSignpost": "Clear signposts",
+    "stepSignpost": "Step 2 of 3",
+    "signpostTitle": "Shipping address",
+    "field1": "Street address",
+    "field2": "Postal code",
+    "signpostNote": "Section headers and step indicators silently orient users; you feel their absence immediately.",
+    "labelChoice": "Category label",
+    "internalLabel": "Internal name",
+    "userLabel": "User term",
+    "menuLabel": "Menu item",
+    "badLabel": "Workspace Artifacts",
+    "goodLabel": "Saved files",
+    "searchQuerySignal": "Users keep searching “files”",
+    "directBrowseSignal": "Found directly via navigation",
+    "labellingNote": "When users search for words that differ from your menu labels, the labelling needs revision.",
+    "findability": "Browse vs search",
+    "buriedInNav": "Buried item",
+    "surfacedInNav": "Clear nav",
+    "searchFallback": "Users falling back to search",
+    "escapeWarning": "IA signal: users cannot browse here",
+    "escapeHealthy": "Most users browse directly",
+    "searchEscapeNote": "High search volume for core pages signals a navigation problem, not a search problem.",
+    "inventoryState": "Inventory audit",
+    "beforeAudit": "Before audit",
+    "afterAudit": "After audit",
+    "invKeep": "Keep",
+    "invDuplicate": "Duplicate",
+    "invOrphan": "Orphan",
+    "inventoryNote": "Listing every page exposes duplicate and orphaned routes before you start a redesign.",
+    "sortPerspective": "Grouping perspective",
+    "teamGrouping": "Team org chart",
+    "userGrouping": "User card sort",
+    "csTeamA": "Growth team",
+    "csTeamB": "Core team",
+    "csUserA": "Account & billing",
+    "csUserB": "Projects & sharing",
+    "csItem1": "Invoices",
+    "csItem2": "Plan upgrade",
+    "csItem3": "Folders",
+    "csItem4": "Share link",
+    "cardSortNote": "Card sorting reveals how users naturally group features versus how internal teams are organized."
+  },
+  "copywriting": "Copywriting",
+  "copyPreview": {
+    "microcopyMode": "Microcopy",
+    "bare": "Bare field",
+    "reassuring": "With microcopy",
+    "emailField": "Email",
+    "privacyMicrocopy": "Used only for receipts. Never shared.",
+    "microcopyNote": "One reassuring line beside an input lowers hesitation and builds immediate trust.",
+    "ctaMode": "CTA wording",
+    "genericCta": "Generic",
+    "specificCta": "Specific",
+    "ctaSubmit": "Submit",
+    "ctaSave": "Save changes",
+    "ctaNote": "Name the exact outcome (“Save changes”) instead of a vague system verb (“Submit”).",
+    "errorCopyMode": "Error copy",
+    "vague": "Vague",
+    "actionable": "Actionable",
+    "errVague": "Invalid input",
+    "errSpecific": "Your email must include an @ symbol",
+    "errorCopyNote": "Tell the user both what went wrong and exactly how to fix it.",
+    "successMode": "Success copy",
+    "verbose": "Press release",
+    "specificBrief": "Specific & brief",
+    "successVerbose": "Congratulations! Your operation has been successfully processed and completed.",
+    "successBrief": "Saved",
+    "successNote": "Confirm the exact completed action in as few words as possible.",
+    "destructiveMode": "Action wording",
+    "softened": "Softened",
+    "unambiguous": "Direct",
+    "softAction": "Clear workspace",
+    "directAction": "Delete workspace permanently",
+    "softWarning": "Hides permanent data loss",
+    "directClear": "States irreversible impact",
+    "destructiveNote": "Never disguise permanent deletion with soft verbs like “clear” or “reset”.",
+    "placeholderMode": "Input hint",
+    "placeholderOnly": "Placeholder only",
+    "labelPlusHint": "Label + placeholder",
+    "expiryLabel": "Expiry date",
+    "expiryPlaceholder": "YYYY-MM",
+    "placeholderGone": "Hint disappeared once typed",
+    "labelRemains": "Label stays visible while typing",
+    "placeholderNote": "Type or clear the field. A placeholder vanishes as soon as users start typing, so it cannot replace a label.",
+    "caseStyle": "Capitalisation",
+    "sentenceCaseNote": "Sentence case reads naturally and keeps UI labels scannable compared to Title Case.",
+    "frontLoadMode": "Word order",
+    "buriedKey": "Buried key word",
+    "frontLoaded": "Front-loaded",
+    "exportBuried": "Your export is complete and available for download.",
+    "exportFront": "Export ready · Download now",
+    "frontLoadNote": "Put the key outcome in the first two words so scanning readers catch it instantly.",
+    "errorPlacement": "Error location",
+    "topSummary": "Top summary",
+    "inlinePos": "Inline",
+    "summaryBanner": "1 error found in this form",
+    "nameField": "Full name",
+    "inlineErrorNote": "Place the error directly beside the field that caused it so users never have to hunt.",
+    "scanMode": "Text structure",
+    "denseWall": "Wall of text",
+    "scannable": "Scannable",
+    "wallCopy": "Please be advised that when you decide to change your billing cycle from monthly to annual, the updated rate will be applied starting on your next invoice date and unused days are credited.",
+    "scanHead": "Switching to annual billing",
+    "scanBullet1": "New rate starts next invoice",
+    "scanBullet2": "Unused days are credited automatically",
+    "scanNote": "Short headings and active bullets let busy users extract the rules in two seconds.",
+    "voiceStyle": "Brand voice",
+    "formalVoice": "Formal voice",
+    "plainVoice": "Plain voice",
+    "ctxWelcome": "Welcome",
+    "ctxError": "Error",
+    "voiceFormal1": "Welcome to your enterprise account portal.",
+    "voiceFormal2": "Authentication credentials could not be verified.",
+    "voicePlain1": "Welcome back. Ready to pick up where you left off?",
+    "voicePlain2": "That password does not match. Try again.",
+    "voiceNote": "Voice stays consistent across every screen, whether greeting users or explaining an error.",
+    "toneMoment": "UI moment",
+    "toneOnboard": "Onboarding",
+    "toneSettings": "Settings",
+    "toneDanger": "Destructive",
+    "toneRegister": {
+      "onboarding": "Register: Encouraging",
+      "settings": "Register: Neutral",
+      "destructive": "Register: Careful"
+    },
+    "toneSample": {
+      "onboarding": "Great start — your first project is live!",
+      "settings": "Notifications are sent once per day.",
+      "destructive": "Deleting this project permanently removes all 12 files."
+    },
+    "toneNote": "Same product voice, shifting register to fit encouragement, routine settings, or high-stakes deletion.",
+    "truncMode": "Truncation method",
+    "midWord": "Mid-word",
+    "wordBoundary": "Word boundary",
+    "truncNote": "Use the single unicode ellipsis (…) and cut at a clean boundary rather than mid-word.",
+    "helpMode": "Help placement",
+    "separateDocs": "Docs link only",
+    "contextualHelp": "Contextual help",
+    "webhookLabel": "Webhook URL",
+    "docsLinkCopy": "Learn more in our API documentation ↗",
+    "inlineHelpCopy": "We send a signed POST request here whenever an order completes.",
+    "helpNote": "One concise sentence beside the control answers the question without pulling users away.",
+    "numMode": "Number style",
+    "mixedNums": "Inconsistent",
+    "consistentNums": "Consistent",
+    "numUsers": "Users",
+    "numViews": "Views",
+    "numPrice": "Price",
+    "numNote": "Pick one locale-appropriate formatting convention for separators and decimals and apply it everywhere."
+  },
+  "tools": "Tools",
+  "toolsPreview": {
+    "systemMode": "Component alignment",
+    "drifted": "Drifted UI",
+    "sharedSystem": "Design system",
+    "save": "Save",
+    "publish": "Publish",
+    "share": "Share",
+    "designSystemNote": "A living design system keeps buttons, radii, and spacing unified across what ships.",
+    "truthLocation": "Source of truth",
+    "codebase": "Codebase",
+    "canonical": "Source of truth",
+    "reference": "Exploration",
+    "syncedFromDesign": "Implements spec",
+    "sourceNote": "Whether in Figma or code, the source of truth only works when the whole team defers to it.",
+    "variableValue": "Variable value",
+    "statusNew": "New",
+    "variablesNote": "Updating one named variable propagates instantly to every badge, button, and ring referencing it.",
+    "tokenPlatform": "Target platform",
+    "tokensNote": "The same --spacing-4 token carries the exact 16px decision from Figma to CSS and iOS.",
+    "languageStyle": "Visual language",
+    "editorial": "Editorial",
+    "playful": "Playful",
+    "brandCardTitle": "Product guide",
+    "visualLangNote": "Color, border radius, and shape shift together as one recognisable visual language.",
+    "frameClip": "Frame clipping",
+    "clipOff": "Clip off",
+    "clipOn": "Clip content",
+    "frameContent": "Card layer",
+    "frameNote": "Frames act as structural containers that control clipping, grids, and layout behavior.",
+    "protoFidelity": "Fidelity",
+    "lowFi": "Low-fi",
+    "highFi": "High-fi",
+    "switchScreen": "Next screen",
+    "protoScreen1": "Step 1 · Select plan",
+    "protoScreen2": "Step 2 · Confirmed",
+    "protoNext": "Continue",
+    "protoDone": "Done",
+    "prototypeNote": "Match prototype fidelity to the question: test flow early in low-fi, polish details in high-fi.",
+    "handoffState": "Handoff quality",
+    "bareImage": "Image only",
+    "specReady": "Shared specs",
+    "handoffGuess": "Developer has to guess spacing & tokens",
+    "handoffClear": "Exact padding and token names documented",
+    "handoffNote": "Clear specs and shared tokens prevent engineering from having to guess design intent.",
+    "redlineMode": "Spec overlay",
+    "cleanView": "Clean UI",
+    "redlines": "Redlines",
+    "redlineNote": "Redlines expose exact padding and spacing measurements for non-standard layouts.",
+    "moodboardMode": "Reference curation",
+    "scattered": "Random pins",
+    "cohesive": "Clear direction",
+    "moodboardNote": "A good moodboard argues for one cohesive palette and tone rather than collecting random images.",
+    "pixelDensity": "Asset density",
+    "hidpiNote": "Compare a 1× asset scaled up on a high-DPI display with a crisp 2× Retina asset.",
+    "ogState": "Open Graph tags",
+    "noOg": "No OG tags",
+    "withOg": "With OG card",
+    "ogTitle": "Design Dictionary",
+    "ogDesc": "Interactive visual guide to UI and design vocabulary.",
+    "ogNote": "Open Graph metadata turns a bare URL into a clear preview card whenever links are shared."
+  },
+  "analysis": "Analysis",
+  "analysisPreview": {
+    "abVariant": "Test variant",
+    "variantACta": "Submit form",
+    "variantBCta": "Start free trial",
+    "baseline": "Baseline",
+    "winnerLift": "+55% lift",
+    "abNote": "Run two variants simultaneously against real traffic to validate copy and layout with behavior.",
+    "heatmapLayer": "Heatmap view",
+    "clickMap": "Clicks",
+    "scrollMap": "Scroll attention",
+    "heatmapNote": "Click hotspots reveal where users tap; scroll maps show how attention cools down the page.",
+    "sessionType": "Recorded session",
+    "smoothFlow": "Smooth session",
+    "hesitation": "Rage clicks",
+    "evLand": "Opened pricing",
+    "evRageClick": "4× clicks on disabled button",
+    "evExit": "Closed tab",
+    "evSubmit": "Clicked checkout",
+    "evSuccess": "Completed order",
+    "sessionNote": "Individual session replays expose exact moments of hesitation or repeated frustration clicks.",
+    "funnelState": "Funnel health",
+    "highDropoff": "Leaky funnel",
+    "optimized": "Improved",
+    "fnVisit": "Visit",
+    "fnSignup": "Sign up",
+    "fnCheckout": "Checkout",
+    "fnPaid": "Paid",
+    "funnelNote": "Each step loses users; the sharpest drop points directly to where design friction lives.",
+    "pageDepth": "Scroll depth",
+    "readersReached": "At {depth}% depth · {viewers}% of visitors still reading",
+    "scrollDepthNote": "Most visitors never reach the bottom; keep critical messages and CTAs above deep drop-off zones.",
+    "conversionFactors": "Experience friction",
+    "highFriction": "High friction",
+    "lowFriction": "Clear & low friction",
+    "convFrictionDesc": "4-step form · Unclear pricing",
+    "convClearDesc": "1-step action · Clear value",
+    "conversionNote": "Reducing friction and clarifying the CTA directly raises the share of visitors who act.",
+    "expectationMatch": "Landing page match",
+    "mismatch": "Expectation mismatch",
+    "matched": "Clear match",
+    "bounceHighDesc": "Immediate paywall · Visitors leave",
+    "bounceLowDesc": "Matches promise · Visitors explore",
+    "bounceNote": "High bounce rates often signal that the landing page did not match what the link promised.",
+    "retentionCurve": "Cohort retention",
+    "weakRetention": "Drops to zero",
+    "strongRetention": "Flattens healthy",
+    "retentionNote": "A healthy retention curve flattens out over time as users keep returning for real value.",
+    "monthlyChurn": "Monthly churn",
+    "churnRemaining": "After 6 months: {remaining} of 100 users remain",
+    "churnNote": "Adjust monthly churn to see how quickly compounding drop-off erodes a 100-user cohort.",
+    "npsScore": "User rating",
+    "npsBucket": {
+      "detractor": "0–6 · Detractor",
+      "passive": "7–8 · Passive",
+      "promoter": "9–10 · Promoter"
+    },
+    "npsNote": "Scores 9–10 count as Promoters, 7–8 as Passives, and 0–6 as Detractors."
+  },
+  "components": "Components",
+  "compPreview": {
+    "buttonState": "Button state",
+    "btnState": { "default": "Default", "hover": "Hover", "disabled": "Disabled", "loading": "Loading" },
+    "save": "Save",
+    "saving": "Saving",
+    "cancel": "Cancel",
+    "buttonNote": "Keep one primary button per view and give every interaction state a distinct treatment.",
+    "inputState": "Input state",
+    "fieldState": { "default": "Default", "focus": "Focus", "error": "Error", "disabled": "Disabled" },
+    "emailLabel": "Email address",
+    "emailInvalid": "Include an @ symbol",
+    "inputNote": "Pair every input with a persistent label above it and clear focus, error, and disabled states.",
+    "textareaState": "Textarea state",
+    "notesLabel": "Release notes",
+    "notesSample": "Added keyboard shortcuts and improved spacing.",
+    "notesRequired": "Enter at least one sentence",
+    "textareaNote": "Multi-line inputs need the same label, focus ring, and error feedback as single-line fields.",
+    "densityLabel": "List density",
+    "compact": "Compact",
+    "comfortable": "Comfortable",
+    "spacious": "Spacious",
+    "selectNote": "Native selects provide keyboard navigation and accessibility out of the box.",
+    "agreeTerms": "Send weekly digest",
+    "stateChecked": "Checked",
+    "stateUnchecked": "Unchecked",
+    "checkboxNote": "Click the text label itself — the whole label toggles the checkbox, not just the square.",
+    "billingCycle": "Billing cycle",
+    "monthly": "Monthly",
+    "annual": "Annual",
+    "radioNote": "Radio buttons enforce a single choice from mutually exclusive options.",
+    "autoSave": "Auto-save changes",
+    "switchNote": "A switch applies immediately without requiring an extra Save button.",
+    "volume": "Volume",
+    "sliderNote": "Drag the slider — the meter and readout update continuously while dragging.",
+    "close": "Close",
+    "openModal": "Open dialog",
+    "modalTitle": "Archive project?",
+    "modalBody": "Focus stays trapped inside while the page behind is inert.",
+    "modalNote": "Modals interrupt the flow, trap keyboard focus, and dim the background until dismissed.",
+    "openSheet": "Open sheet",
+    "filters": "Filters",
+    "sheetNote": "Sheets slide in from a screen edge for secondary controls while keeping modal dismissal rules.",
+    "openDrawer": "Open drawer",
+    "shareSheet": "Share options",
+    "copyLink": "Copy link",
+    "drawerNote": "Drawers rise from the bottom edge of mobile screens as a thumb-friendly alternative to modals.",
+    "share": "Share",
+    "inviteLink": "Invite link ready",
+    "copied": "Copied",
+    "popoverNote": "Unlike tooltips, popovers open on click and can hold interactive buttons or links.",
+    "tooltipText": "Open command menu",
+    "tooltipNote": "Tooltips provide short non-interactive explanations on hover or focus.",
+    "toastLength": "Toast duration",
+    "toastShort": "Saved",
+    "toastLong": "Report exported to Downloads — open folder to review.",
+    "toastNote": "Longer toast messages need more reading time than a fixed two-second timer.",
+    "faqQ1": "Can I switch plans later?",
+    "faqA1": "Yes, changes apply on your next billing cycle.",
+    "faqQ2": "Are exports included?",
+    "faqA2": "All plans include CSV and PDF exports.",
+    "accordionNote": "Accordions expand and collapse secondary sections without leaving the page.",
+    "filterTasks": "Filter tasks",
+    "tab": { "all": "All", "active": "Active", "done": "Done" },
+    "taskCount": "{count} tasks shown",
+    "tabsNote": "Tabs filter related views within the same container rather than navigating unrelated pages.",
+    "prev": "Back",
+    "next": "Next",
+    "step1": "Account",
+    "step2": "Plan",
+    "step3": "Confirm",
+    "stepperNote": "Showing all steps upfront lets users see progress and how much remains.",
+    "slideLabel": "Card {number}",
+    "carouselNote": "Carousels scroll horizontally; the first visible item always captures the most attention.",
+    "products": "Products",
+    "pricing": "Pricing",
+    "docs": "Docs",
+    "navSub1": "Design tokens",
+    "navSub2": "Component kit",
+    "navMenuNote": "Top-level navigation menus organize major areas using clear user-centered labels.",
+    "sb": { "overview": "Overview", "projects": "Projects", "settings": "Settings" },
+    "sidebarNote": "A persistent sidebar shines in dashboards where users switch sections frequently.",
+    "breadcrumbLabel": "Breadcrumb trail",
+    "bc1": "Home",
+    "bc2": "Docs",
+    "bc3": "Components",
+    "breadcrumbNote": "Click any ancestor in the trail to jump straight up the hierarchy.",
+    "pageRange": "Showing {start}–{end} of 40",
+    "paginationNote": "Pagination breaks long lists into predictable pages with stable positions.",
+    "addUnread": "Add unread",
+    "inbox": "Inbox",
+    "badgeNote": "A numeric badge attaches directly to an element to signal a live count.",
+    "reset": "Reset tags",
+    "allRemoved": "All tags removed",
+    "tagNote": "Click any tag to remove it — tags are standalone and interactive, unlike attached badges.",
+    "avatarMode": "Avatar state",
+    "avatarPhoto": "Image",
+    "avatarFallback": "Initials fallback",
+    "avatarNote": "Always provide a clean initials or icon fallback in case the profile image fails to load.",
+    "cardRadius": "Nested radius",
+    "cardTitle": "Design notes",
+    "cardNote": "Calculate inner radius as outer minus padding so the card corners nest smoothly.",
+    "tableAlign": "Number alignment",
+    "leftPlain": "Left · proportional",
+    "rightTabular": "Right · tabular",
+    "itemCol": "Plan",
+    "amountCol": "Amount",
+    "tableNote": "Right-aligned tabular numerals keep decimal points lined up without needing zebra stripes.",
+    "dividerMode": "Separation",
+    "manyLines": "Lines everywhere",
+    "spacingInstead": "Clean spacing",
+    "sepItem1": "Profile",
+    "sepItem2": "Notifications",
+    "sepItem3": "Billing",
+    "separatorNote": "Generous spacing often separates list items more cleanly than adding a border between every row.",
+    "loadState": "Loading phase",
+    "skeletonState": "Skeleton",
+    "loadedState": "Loaded",
+    "roleLabel": "Product designer",
+    "skeletonNote": "A skeleton reserves the exact content footprint so nothing shifts once data arrives.",
+    "spinnerContext": "Spinner usage",
+    "actionWait": "Short action",
+    "pageWait": "Full page",
+    "loadingPage": "Loading page…",
+    "spinnerGood": "Good for brief button waits",
+    "spinnerUseSkeleton": "Prefer a skeleton for page loads",
+    "spinnerNote": "Use spinners for short action-level waits and skeletons for page or list loads.",
+    "filterOptions": "Filter frameworks",
+    "comboboxNote": "Type to filter the list, then pick an option — combining free typing with constrained choices.",
+    "cmdPlaceholder": "Type a command…",
+    "cmdNew": "New file",
+    "cmdTheme": "Toggle theme",
+    "cmdExport": "Export PDF",
+    "cmdRan": "Ran: {action}",
+    "commandNote": "Keyboard-first command menus let power users trigger actions quickly without touching the mouse.",
+    "completion": "Upload progress",
+    "progressNote": "Use a progress bar when completion percentage is known; use a spinner for unknown durations.",
+    "emptyCompMode": "Empty view",
+    "blankEmpty": "Dead end",
+    "guidedEmpty": "First action",
+    "noItemsFound": "No items found.",
+    "emptyCompTitle": "No invoices yet",
+    "emptyCompBody": "Create your first invoice to start tracking payments.",
+    "emptyCompCta": "Create invoice",
+    "emptyCompNote": "Explain why nothing appears and offer a clear first action instead of “No items found”."
   }
 }

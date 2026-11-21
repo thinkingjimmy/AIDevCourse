@@ -8,6 +8,13 @@
 .color-disc { width: 100%; max-width: 100px; aspect-ratio: 1; border-radius: 50%; box-shadow: inset 0 0 0 1px oklch(0 0 0 / 0.06); }
 .color-p3-standard,.color-p3-wide { background: var(--sample-srgb); }
 @media (color-gamut: p3) { .color-p3-wide { background: var(--sample-p3); } }
+.color-p3-status { @apply font-mono text-diagram-label text-muted-foreground; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--color-border); background: var(--color-surface); }
+.color-p3-status[data-supported=true] { border-color: var(--color-brand); background: var(--color-brand-soft); color: var(--color-brand); }
+.color-neutral-card { display: grid; gap: 10px; width: 100%; padding: 10px; border: 1.5px solid; border-radius: 10px; }
+.color-neutral-swatch { width: 100%; height: 54px; border-radius: 6px; }
+.color-neutral-lines { display: grid; gap: 5px; }
+.color-neutral-lines span { display: block; height: 5px; border-radius: 3px; }
+.color-neutral-lines span:last-child { width: 65%; }
 .color-lightness-comparison { display: grid; gap: 24px; width: min(100%,260px); }
 .color-lightness-comparison code { @apply text-xs text-muted-foreground; display: block; margin-bottom: 10px; }
 .color-palette { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 6px; }
@@ -29,8 +36,13 @@
 .color-contrast-component { @apply text-2xl; display: grid; place-items: center; width: 36px; height: 36px; border: 2px solid currentColor; border-radius: 6px; }
 .color-contrast-ratio { @apply font-mono text-xl font-medium; }
 .color-contrast-results { @apply text-xs text-muted-foreground; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; text-align: center; }
-.color-saturation-surface,.color-chroma-surface { display: grid; place-items: center; width: 100%; height: 128px; padding: 16px; border-radius: 12px; background: oklch(0.18 0.008 250); }
-.color-saturation-surface span,.color-chroma-surface span { width: 100%; aspect-ratio: 1; border-radius: 50%; }
+.color-saturation-surface,.color-chroma-surface { display: grid; place-items: center; width: 100%; height: 128px; padding: 14px 12px; border-radius: 12px; background: oklch(0.18 0.008 250); }
+.color-saturation-surface { align-content: space-between; justify-items: stretch; }
+.color-saturation-lines { display: grid; gap: 6px; }
+.color-saturation-lines i { display: block; height: 6px; border-radius: 3px; background: oklch(0.32 0.01 250); font-style: normal; }
+.color-saturation-lines i:last-child { width: 65%; }
+.color-saturation-button { @apply text-xs font-semibold; display: grid; place-items: center; width: 100%; padding: 8px 6px; border-radius: 8px; color: #09090b; text-align: center; }
+.color-chroma-surface span { width: 100%; aspect-ratio: 1; border-radius: 50%; }
 .color-chroma-surface { background: oklch(0.7 0 0); }
 .color-chroma-comparison > div { gap: 8px; }
 .color-gradient { width: 100%; height: 112px; border-radius: 12px; }

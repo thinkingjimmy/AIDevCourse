@@ -14,6 +14,12 @@
 @import './macintosh/scrollbars.css';
 @import './macintosh/missing.css';
 @import './vocabulary/layout.css';
+@import './vocabulary/layout-demos.css';
+@import './vocabulary/interaction-a11y.css';
+@import './vocabulary/practice/ia-copy.css';
+@import './vocabulary/practice/tools-analysis.css';
+@import './vocabulary/practice/components.css';
+@import './vocabulary/practice/motion-extended.css';
 @import './vocabulary/demos.css';
 @import './vocabulary/color.css';
 @import './vocabulary/iconography.css';

@@ -19,12 +19,11 @@ export function SiteFrame({ lessonPaths, header, shortcut, footer, errorPage, ch
   const reading = lesson || Boolean(vocabulary);
   const open = page === '/';
   const blog = lesson && page.startsWith(`${blogRoot}/`);
-  const ps2Theme = blog || vocabulary;
 
   const recovery = open ? <>{header}{errorPage}</> : reading ? <>{errorPage}{footer}</> : errorPage;
   return <ErrorPageContext value={recovery}>
     <HomeDestinationContext value={blog ? 'resources' : 'courses'}>
-      <SiteShell variant={reading ? 'reading' : course ? 'course' : open ? 'open' : 'framed'} data-site-theme={ps2Theme ? 'ps2' : undefined}>
+      <SiteShell variant={reading ? 'reading' : course ? 'course' : open ? 'open' : 'framed'} data-site-theme={blog ? 'ps2' : undefined}>
         {!open && header}
         {!vocabulary && shortcut}
         {course ? <div data-slot="course-overview-body" className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain">{children}{footer}</div>

@@ -2,6 +2,17 @@
   "title": "Animation vocabulary",
   "description": "Explore how interfaces appear and disappear. Replay six examples, compare their motion, and describe an animation with the right term.",
   "entrances-and-exits": "Entrances & Exits",
+  "sequencing-and-timing": "Sequencing & Timing",
+  "movement-and-transforms": "Movement & Transforms",
+  "transitions-between-states": "Transitions Between States",
+  "scroll": "Scroll",
+  "feedback-and-interaction": "Feedback & Interaction",
+  "easing": "Easing",
+  "spring-animations": "Spring Animations",
+  "looping-and-ambient-motion": "Looping & Ambient Motion",
+  "polish-and-effects": "Polish & Effects",
+  "performance": "Performance",
+  "principles-to-know": "Principles to Know",
   "source": "Term reference: animations.dev",
   "search": "Search terms",
   "searchPlaceholder": "Search terms or English names",
@@ -36,10 +47,15 @@
     "justNow": "Just now"
   },
   "terms": {
-    "fade": {
-      "title": "Fade in / Fade out",
-      "description": "Keep the same position and size while changing opacity. Try both directions to see the difference between appearing and disappearing.",
-      "note": "Watch the card become transparent without moving."
+    "fade-in": {
+      "title": "Fade in",
+      "description": "Appear smoothly by raising opacity from 0 to 1 while keeping the same position and size.",
+      "note": "Replay to watch the card fade into view without moving."
+    },
+    "fade-out": {
+      "title": "Fade out",
+      "description": "Disappear smoothly by lowering opacity from 1 to 0 while keeping the same position and size.",
+      "note": "Replay to watch the card become transparent without moving."
     },
     "slide-in": {
       "title": "Slide in",
@@ -65,6 +81,684 @@
       "title": "Enter / Exit",
       "description": "Animate the arrival and removal of an item. Keep it visible during its exit, then remove it when that motion finishes.",
       "note": "Remove the notification, then add it again. The exit is shorter."
+    },
+    "easing": {
+      "title": "Easing",
+      "description": "The rate at which an animation speeds up or slows down. Ease-out decelerates into place and feels natural. Ease-in starts slow and makes the interface feel like it’s dragging."
+    },
+    "ease-out": {
+      "title": "Ease-out",
+      "description": "Starts fast, slows down. The default for most UI transitions. Use for things entering the screen."
+    },
+    "ease-in": {
+      "title": "Ease-in",
+      "description": "Starts slow, ends fast. Use for things leaving the screen. On entrances, it feels reluctant."
+    },
+    "ease-in-out": {
+      "title": "Ease-in-out",
+      "description": "Starts slow, speeds up, then slows down again. Suits elements that move from one place to another on screen, like a toggle or a card sliding across. Overkill for simple enter and exit transitions."
+    },
+    "stagger": {
+      "title": "Stagger",
+      "description": "Animating list items one after another with a small delay between each. 40ms intervals create a sense of arrival. All at once feels like a flash."
+    },
+    "duration": {
+      "title": "Duration",
+      "description": "How long an animation takes. Hover transitions around 150ms feel native. 400ms feels like the UI is thinking. Over 400ms with no feedback looks broken."
+    },
+    "transition-property": {
+      "title": "Transition property",
+      "description": "Which CSS properties animate. Animating all properties can accidentally catch layout ones and cause jank. Opacity and transform are the safe pair."
+    },
+    "reduced-motion": {
+      "title": "Reduced motion",
+      "description": "A user preference for less animation. Ignoring it can trigger vestibular symptoms. Any significant movement should check for it."
+    },
+    "skeleton-shimmer": {
+      "title": "Skeleton shimmer",
+      "description": "A moving gradient that sweeps across a skeleton loader to suggest activity. Should respect reduced motion preferences."
+    },
+    "spring": {
+      "title": "Spring",
+      "description": "An easing model based on physical spring physics rather than a fixed curve. Produces motion that overshoots slightly and settles, which reads as more alive and natural than a standard ease-out. Common in mobile interfaces and increasingly in web UI."
+    },
+    "choreography": {
+      "title": "Choreography",
+      "description": "The coordination of multiple elements animating at the same time. When several things move independently and at different timings, the result is visual noise. Good choreography staggers, sequences, or groups motion so the eye knows where to look."
+    },
+    "enter-vs-exit-asymmetry": {
+      "title": "Enter vs exit asymmetry",
+      "description": "Entering and exiting animations should not be mirror images of each other. Enter is an arrival and should decelerate into place. Exit is a departure and should accelerate away. Reversing the enter animation for the exit makes it feel like content is arriving backwards."
+    },
+    "shared-axis-transition": {
+      "title": "Shared axis transition",
+      "description": "When navigating between two related views, the motion direction should reflect the spatial relationship between them. Moving forward through a flow animates right. Going back animates left. Violating this creates a sense of spatial disorientation."
+    },
+    "motion-as-feedback": {
+      "title": "Motion as feedback",
+      "description": "Using animation to confirm that something happened: a button that compresses on press, a form field that shakes on invalid input, a checkmark that draws itself on success. The motion is not decoration, it is the response."
+    },
+    "gpu-compositing": {
+      "title": "GPU compositing",
+      "description": "Opacity and transform animations run on the GPU and avoid triggering layout recalculation, making them smooth even on lower-end devices. Animating properties like width, height, padding, or top forces the browser to recalculate layout on every frame. The performance difference is significant."
+    },
+    "keyframes": {
+      "title": "Keyframes",
+      "description": "Defined points in an animation (0%, 50%, 100%) that the browser fills the gaps between."
+    },
+    "interpolation-tween": {
+      "title": "Interpolation / Tween",
+      "description": "Generating all the in-between frames between a start and end value, so motion is continuous."
+    },
+    "orchestration": {
+      "title": "Orchestration",
+      "description": "Deliberately timing multiple animations so they feel like one coordinated motion."
+    },
+    "delay": {
+      "title": "Delay",
+      "description": "Time before an animation starts."
+    },
+    "fill-mode": {
+      "title": "Fill mode",
+      "description": "Whether an element keeps its first or last frame's styles before the animation starts or after it ends (e.g. forwards)."
+    },
+    "stepped-animation": {
+      "title": "Stepped animation",
+      "description": "An animation that is divided into discrete steps, like a countdown timer."
+    },
+    "translate": {
+      "title": "Translate",
+      "description": "Move an element along the X or Y axis."
+    },
+    "scale": {
+      "title": "Scale",
+      "description": "Make an element bigger or smaller."
+    },
+    "rotate": {
+      "title": "Rotate",
+      "description": "Spin an element around a point."
+    },
+    "skew": {
+      "title": "Skew",
+      "description": "Slant an element along the X or Y axis, shearing it out of its rectangular shape."
+    },
+    "3d-tilt-flip": {
+      "title": "3D tilt / Flip",
+      "description": "Rotate in 3D space (rotateX / rotateY) to add depth."
+    },
+    "perspective": {
+      "title": "Perspective",
+      "description": "How strong the 3D effect looks — a lower value exaggerates depth, like the viewer is closer."
+    },
+    "transform-origin": {
+      "title": "Transform origin",
+      "description": "The anchor point a scale or rotation grows or spins from."
+    },
+    "origin-aware-animation": {
+      "title": "Origin-aware animation",
+      "description": "An element animates out of its trigger, like a popover growing from the button that opened it instead of from its own center which is the default in CSS."
+    },
+    "crossfade": {
+      "title": "Crossfade",
+      "description": "One element fades out as another fades in, in the same spot."
+    },
+    "continuity-transition": {
+      "title": "Continuity transition",
+      "description": "A change that keeps the user oriented by visually connecting before and after. For example, making the same rectangle bigger and smaller."
+    },
+    "morph": {
+      "title": "Morph",
+      "description": "One shape smoothly turns into another shape, e.g. Dynamic Island."
+    },
+    "shared-element-transition": {
+      "title": "Shared element transition",
+      "description": "An element travels and transforms from one position into another, like a thumbnail expanding into a card."
+    },
+    "layout-animation": {
+      "title": "Layout animation",
+      "description": "When an element’s size or position changes, it animates to the new spot instead of snapping."
+    },
+    "accordion-collapse": {
+      "title": "Accordion / Collapse",
+      "description": "A section smoothly expands and collapses its height to show or hide content."
+    },
+    "direction-aware-transition": {
+      "title": "Direction-aware transition",
+      "description": "Content slides one way going forward and the opposite way going back, so navigation has a sense of direction."
+    },
+    "scroll-reveal": {
+      "title": "Scroll reveal",
+      "description": "Elements fade or slide into place as they enter the viewport."
+    },
+    "scroll-driven-animation": {
+      "title": "Scroll-driven animation",
+      "description": "An animation whose progress is tied directly to scroll position."
+    },
+    "parallax": {
+      "title": "Parallax",
+      "description": "Background and foreground move at different speeds while scrolling, creating depth."
+    },
+    "page-transition": {
+      "title": "Page transition",
+      "description": "An animation that plays when navigating from one page or route to another."
+    },
+    "view-transition": {
+      "title": "View transition",
+      "description": "The browser morphs between two states or pages, connecting shared elements."
+    },
+    "hover-effect": {
+      "title": "Hover effect",
+      "description": "Visual change when the cursor moves over an element."
+    },
+    "press-tap-feedback": {
+      "title": "Press / Tap feedback",
+      "description": "A subtle scale-down when an element is clicked, so it feels physical."
+    },
+    "hold-to-confirm": {
+      "title": "Hold to confirm",
+      "description": "A progress effect that fills up while the user holds a button."
+    },
+    "drag": {
+      "title": "Drag",
+      "description": "Moving an element by grabbing it, often with momentum when released."
+    },
+    "drag-to-reorder": {
+      "title": "Drag to reorder",
+      "description": "Dragging items in a list to rearrange them, while the others shift to make room."
+    },
+    "swipe-to-dismiss": {
+      "title": "Swipe to dismiss",
+      "description": "Dragging an element off-screen to close it, like a drawer or toast."
+    },
+    "rubber-banding": {
+      "title": "Rubber-banding",
+      "description": "Resistance and snap-back when you drag past a boundary (the iOS overscroll feel)."
+    },
+    "shake-wiggle": {
+      "title": "Shake / Wiggle",
+      "description": "A quick side-to-side jitter signaling an error or rejected input."
+    },
+    "ripple": {
+      "title": "Ripple",
+      "description": "A circle expanding from the point of a tap, confirming the press."
+    },
+    "linear": {
+      "title": "Linear",
+      "description": "Constant speed. Avoid for UI; reserve for spinners or marquees."
+    },
+    "cubic-bezier": {
+      "title": "Cubic-bezier",
+      "description": "A custom easing curve you define for precise control."
+    },
+    "asymmetric-easing": {
+      "title": "Asymmetric easing",
+      "description": "A curve that accelerates and decelerates at different rates. Feels more alive than a symmetric one."
+    },
+    "stiffness-tension": {
+      "title": "Stiffness / Tension",
+      "description": "How strongly the spring pulls toward its target. Higher feels snappier."
+    },
+    "damping": {
+      "title": "Damping",
+      "description": "How quickly a spring settles. Lower damping means more bounce and oscillation."
+    },
+    "mass": {
+      "title": "Mass",
+      "description": "How heavy the animated element feels. More mass makes it slower and more sluggish."
+    },
+    "bounce": {
+      "title": "Bounce",
+      "description": "A spring that overshoots and settles, adding playfulness."
+    },
+    "perceptual-duration": {
+      "title": "Perceptual duration",
+      "description": "How long a spring feels finished, even though it keeps micro-settling underneath."
+    },
+    "momentum": {
+      "title": "Momentum",
+      "description": "Motion that carries velocity, especially after a drag or interruption."
+    },
+    "velocity": {
+      "title": "Velocity",
+      "description": "How fast and in which direction an element is moving. A spring carries it into the next animation when interrupted, so a flicked element keeps its speed."
+    },
+    "interruptible-animation": {
+      "title": "Interruptible animation",
+      "description": "An animation that can be smoothly redirected mid-flight instead of finishing first."
+    },
+    "marquee": {
+      "title": "Marquee",
+      "description": "Text or content that scrolls continuously in a loop."
+    },
+    "loop": {
+      "title": "Loop",
+      "description": "An animation that repeats, a set number of times or infinitely."
+    },
+    "alternate-yoyo": {
+      "title": "Alternate (yoyo)",
+      "description": "A loop that plays forward then reverses each iteration, instead of jumping back to the start."
+    },
+    "orbit": {
+      "title": "Orbit",
+      "description": "An element circling around another in a continuous path."
+    },
+    "pulse": {
+      "title": "Pulse",
+      "description": "A gentle repeating scale or opacity change to draw attention."
+    },
+    "float": {
+      "title": "Float",
+      "description": "A gentle, continuous up-and-down drift that makes a static element feel alive and weightless."
+    },
+    "idle-animation": {
+      "title": "Idle animation",
+      "description": "Subtle motion that plays while an element is just sitting there, waiting to be interacted with."
+    },
+    "blur": {
+      "title": "Blur",
+      "description": "A blur filter used to soften an element or mask tiny imperfections."
+    },
+    "clip-path": {
+      "title": "Clip-path",
+      "description": "Clipping an element to a shape, used for reveals, masks, and before/after sliders."
+    },
+    "mask": {
+      "title": "Mask",
+      "description": "Hiding or revealing parts of an element using a shape or gradient — like clip-path, but with soft, fadeable edges."
+    },
+    "before-after-slider": {
+      "title": "Before / after slider",
+      "description": "A draggable divider that wipes between two overlaid images to compare them."
+    },
+    "line-drawing": {
+      "title": "Line drawing",
+      "description": "An SVG path that draws itself in, like an invisible pen tracing it."
+    },
+    "text-morph": {
+      "title": "Text morph",
+      "description": "Text that animates character by character when it changes, drawing attention to the new value."
+    },
+    "number-ticker": {
+      "title": "Number ticker",
+      "description": "Digits rolling or counting up to a value."
+    },
+    "tabular-numbers": {
+      "title": "Tabular numbers",
+      "description": "Fixed-width digits so numbers don’t shift around as they change. Essential for tickers, timers, and counters."
+    },
+    "typewriter": {
+      "title": "Typewriter",
+      "description": "Text appearing one character at a time, as if being typed."
+    },
+    "frame-rate-fps": {
+      "title": "Frame rate (FPS)",
+      "description": "Frames drawn per second. 60fps is the baseline for smooth motion; 120fps on newer displays."
+    },
+    "jank": {
+      "title": "Jank",
+      "description": "Visible stutter when the browser drops frames because it can't keep up with the animation."
+    },
+    "dropped-frame": {
+      "title": "Dropped frame",
+      "description": "A frame the browser missed its deadline to draw, causing a tiny hitch in motion."
+    },
+    "compositing": {
+      "title": "Compositing",
+      "description": "Letting the GPU move or fade an element on its own layer without redoing layout or paint."
+    },
+    "will-change": {
+      "title": "will-change",
+      "description": "A CSS hint that an element is about to animate, so the browser can promote it to its own layer ahead of time."
+    },
+    "layout-thrashing": {
+      "title": "Layout thrashing",
+      "description": "Animating properties like width, height, top, or left that force the browser to recalculate layout every frame, causing jank."
+    },
+    "purposeful-animation": {
+      "title": "Purposeful animation",
+      "description": "Motion should serve a function — orient, give feedback, show relationships — not just decorate."
+    },
+    "anticipation": {
+      "title": "Anticipation",
+      "description": "A small wind-up in the opposite direction before a move, hinting at what's about to happen."
+    },
+    "follow-through": {
+      "title": "Follow-through",
+      "description": "Parts of an element keep moving and settle slightly after the main motion stops, adding weight."
+    },
+    "squash-stretch": {
+      "title": "Squash & stretch",
+      "description": "Deforming an element as it moves to convey weight, speed, and flexibility."
+    },
+    "perceived-performance": {
+      "title": "Perceived performance",
+      "description": "The right animation makes an interface feel faster, even when it isn’t."
+    },
+    "frequency-of-use": {
+      "title": "Frequency of use",
+      "description": "The more often a user sees an animation, the shorter and subtler it should be."
+    },
+    "spatial-consistency": {
+      "title": "Spatial consistency",
+      "description": "Animating so an element keeps its identity and position across states, so users never lose track of where things went."
+    },
+    "hardware-acceleration": {
+      "title": "Hardware acceleration",
+      "description": "Animating transform and opacity lets the GPU keep motion smooth."
     }
+  },
+  "motionPreview": {
+    "easingCurve": "Easing curve",
+    "playMotion": "Replay",
+    "easingNote": "Compare ease-out, ease-in, and linear on the same track and curve.",
+    "reset": "Reset",
+    "enter": "Enter",
+    "arrivingCard": "Arriving card",
+    "easeOutNote": "Fast departure, gentle deceleration into its final resting position.",
+    "motionContext": "Motion role",
+    "leaving": "Exit",
+    "entering": "Entrance",
+    "leavingCard": "Accelerating away",
+    "reluctantCard": "Reluctant entrance",
+    "easeInNote": "Compare ease-in on an exit versus an entrance. It feels decisive leaving, hesitant arriving.",
+    "togglePosition": "Toggle position",
+    "easeInOutNote": "Smoothly accelerates and decelerates when moving an element between two places on screen.",
+    "motionModel": "Motion model",
+    "springNote": "Compare ease-out stopping cleanly with a spring that overshoots slightly and settles.",
+    "staggerMode": "Stagger delay",
+    "hideList": "Hide list",
+    "showList": "Show list",
+    "listItem": "Item {number}",
+    "staggerNote": "Compare 0ms all-at-once with 40ms staggered delays between consecutive list rows.",
+    "durationSpeed": "Animation duration",
+    "durationNative": "150ms · Crisp & native",
+    "durationThinking": "400ms · Feels like thinking",
+    "durationBroken": "900ms · Feels sluggish",
+    "durationNote": "Replay at 150ms, 400ms, and 900ms to feel how duration shapes perceived speed.",
+    "transitionProp": "Transition property",
+    "toggleState": "Toggle state",
+    "animatedElement": "Animated item",
+    "neighborBelow": "Neighbor below",
+    "reflowWarning": "Shifts neighbor (layout reflow)",
+    "gpuSafeLabel": "Neighbor stays still",
+    "propertyNote": "Animating all properties can catch padding and push neighbors; transform keeps layout stable.",
+    "motionPreference": "Motion preference",
+    "fullMotion": "Full motion",
+    "reducedLabel": "Reduced motion",
+    "notificationCard": "Status notice",
+    "reducedNote": "When reduced motion is preferred, replace large travel and scaling with a subtle opacity change.",
+    "skeletonMode": "Skeleton state",
+    "shimmerOn": "Shimmer",
+    "skeletonNote": "The sweeping shimmer suggests loading activity and pauses cleanly for reduced motion.",
+    "choreoMode": "Choreography",
+    "chaotic": "Independent",
+    "choreographed": "Coordinated",
+    "choreoHead": "Header",
+    "choreoCard": "Featured card",
+    "choreoAction": "Primary action",
+    "choreoNote": "Compare conflicting directions and timings with one shared direction and staggered sequence.",
+    "asymmetryMode": "Exit curve",
+    "mirrored": "Mirrored",
+    "asymmetric": "Asymmetric",
+    "exitAction": "Exit",
+    "enterAction": "Enter",
+    "stateVisible": "Entered",
+    "stateExited": "Exited",
+    "asymmetryNote": "Asymmetric mode enters slower with ease-out and exits faster with ease-in.",
+    "axisMode": "Axis direction",
+    "consistentAxis": "Shared axis",
+    "brokenAxis": "Reversed back",
+    "stepBack": "Back",
+    "stepNext": "Next",
+    "stepLabel": "Step {step} of 3",
+    "forwardDir": "Forward",
+    "backDir": "Back",
+    "sharedAxisNote": "Step forward and back. Matching motion direction to flow keeps users oriented.",
+    "feedbackKind": "Feedback type",
+    "fbPress": "Press",
+    "fbError": "Error",
+    "fbSuccess": "Success",
+    "triggerFeedback": "Trigger",
+    "fbPressSample": "Button pressed",
+    "fbErrorSample": "Invalid code",
+    "fbSuccessSample": "Saved",
+    "feedbackNote": "Each motion directly communicates what happened: press compression, error shake, or success checkmark.",
+    "pipelineMode": "Animated property",
+    "gpuNote": "Animating margin-top pushes layout every frame; transform runs on the GPU without moving neighbors.",
+    "keyframesNote": "Scrub keyframe stops (0%, 50%, 100%) to see how the browser interpolates between defined points.",
+    "interpNote": "Slide progress t from 0% to 100% to inspect every interpolated position between start and end.",
+    "orchestrationNote": "Replay to watch background, card, and button arrive in one coordinated sequence.",
+    "orchBg": "1. Surface · 0ms",
+    "orchCard": "2. Card · 80ms",
+    "orchBtn": "3. Action · 160ms",
+    "delayNote": "Adjust delay before playback begins; higher values hold the element still before moving.",
+    "fillModeNote": "Compare none (snaps back to start) with forwards (keeps the ending frame).",
+    "keepsEndFrame": "Keeps final frame (forwards)",
+    "snapsBack": "Resets to start (none)",
+    "steppedNote": "Click next tick to advance through discrete frames rather than continuous interpolation.",
+    "nextTick": "Next step",
+    "translateNote": "Slide translateX to shift the box without affecting surrounding layout flow.",
+    "scaleNote": "Scale grows or shrinks the element cleanly on the GPU.",
+    "rotateNote": "Rotate spins the element smoothly around its transform origin.",
+    "skewNote": "Skew slants the rectangle along the horizontal axis.",
+    "tiltFlipNote": "Flip the card in 3D space using rotateY and backface-visibility.",
+    "flipCard": "Flip card",
+    "frontFace": "Front",
+    "backFace": "Back",
+    "perspectiveNote": "Lower perspective exaggerates 3D depth; higher perspective flattens it.",
+    "originAnchor": "Transform origin",
+    "originNote": "Compare scaling and rotating around the center versus the top-left corner.",
+    "popoverOrigin": "Popover origin",
+    "fromCenter": "Own center",
+    "fromTrigger": "From trigger",
+    "hidePanel": "Hide",
+    "openPanel": "Open",
+    "triggerBtn": "Trigger",
+    "originAwareNote": "Growing out of the trigger button connects the popover visually to what opened it.",
+    "crossfadeView": "Visible layer",
+    "viewA": "View A",
+    "viewB": "View B",
+    "crossfadeNote": "One view fades out as the other fades in on the exact same footprint.",
+    "continuityNote": "Expanding the same container keeps users oriented between before and after.",
+    "expand": "Expand",
+    "shrink": "Collapse",
+    "compactCard": "Compact",
+    "expandedCard": "Expanded",
+    "morphNote": "One pill smoothly morphs its width, height, and radius into a new shape.",
+    "toggleMorph": "Morph shape",
+    "islandOpen": "Now playing · 2:14",
+    "sharedElementNote": "A thumbnail expands directly into the detail view so the user never loses context.",
+    "openCard": "Open detail",
+    "backToGrid": "Back to thumb",
+    "sharedPhoto": "Shared element",
+    "layoutAnimNote": "Instead of snapping to a new position, layout animation interpolates smoothly.",
+    "accordionMotionNote": "Click the header to smoothly expand and collapse the panel height.",
+    "accTitle": "How does height animate?",
+    "accBody": "CSS grid-template-rows transitions smoothly between 0fr and 1fr.",
+    "dirAwareNote": "Step forward and back to see motion mirror navigation direction.",
+    "scrollPos": "Scroll position",
+    "scrollRevealNote": "Scroll down past 50% to watch the element fade and rise into the viewport.",
+    "inViewport": "Entered viewport",
+    "belowFold": "Waiting below fold",
+    "scrollDrivenNote": "Animation progress maps 1-to-1 to scroll position instead of wall-clock time.",
+    "parallaxNote": "Foreground moves faster than background as you scroll, creating layered depth.",
+    "routeView": "Route",
+    "pageTransNote": "Switch routes to preview a clean transition between pages.",
+    "viewTransNote": "View transitions connect shared elements across states with a single browser API.",
+    "hoverEffectNote": "Hover or click the card for a subtle lift and highlight confirming interactivity.",
+    "hoverCardLabel": "Interactive card",
+    "pressTapNote": "Press the button to feel the quick physical scale-down response.",
+    "pressMe": "Press me",
+    "holdNote": "Press and hold (or click) to fill the confirmation bar before committing.",
+    "holdAction": "Hold to confirm",
+    "confirmed": "Confirmed!",
+    "dragNote": "Adjust drag offset to see direct manipulation tracking pointer position.",
+    "dragPosition": "Drag offset",
+    "dragCard": "Draggable card",
+    "reorderNote": "Move the top item down as siblings smoothly shift to make room.",
+    "reorderAction": "Move top item",
+    "swipeNote": "Swipe the notification away or restore it to preview dismissal motion.",
+    "swipeOut": "Swipe away",
+    "restoreCard": "Restore",
+    "rubberNote": "Pulling past the edge resists proportionally instead of moving 1-to-1.",
+    "pullForce": "Overscroll pull",
+    "pullList": "Boundary reached",
+    "shakeNote": "Trigger the horizontal shake used to signal an error or rejected input.",
+    "triggerShake": "Trigger shake",
+    "rippleNote": "Tap the button to emit an expanding ripple confirming the press point.",
+    "tapSurface": "Tap for ripple",
+    "linearNote": "Constant speed with zero acceleration — best reserved for spinners and marquees.",
+    "bezierNote": "Adjust control point x1 to reshape the custom cubic-bezier curve.",
+    "curveShape": "Curve symmetry",
+    "symmetricCurve": "Symmetric",
+    "asymEasingNote": "Asymmetric curves accelerate and decelerate at different rates for livelier motion.",
+    "stiffnessLabel": "Stiffness",
+    "stiffnessNote": "Higher stiffness pulls faster toward the target and feels snappier.",
+    "dampingLevel": "Damping",
+    "lowDamping": "Low (bouncy)",
+    "highDamping": "High (crisp)",
+    "dampingNote": "Lower damping oscillates and bounces; higher damping settles quickly.",
+    "massLevel": "Mass",
+    "massNote": "Higher mass adds inertia, making the motion feel heavier and slower.",
+    "bounceLabel": "Bounce",
+    "bounceNote": "Increase bounce to overshoot slightly past the target before settling.",
+    "springPhase": "Spring phase",
+    "feelsDone": "Visually settled",
+    "microSettling": "Sub-pixel tail settling",
+    "perceptualNote": "Springs feel done well before their tiny mathematical tail reaches zero.",
+    "releaseMode": "Release behavior",
+    "deadStop": "Abrupt stop",
+    "glides": "Momentum glide",
+    "flickAction": "Flick",
+    "momentumNote": "Carrying momentum after release makes gestures feel physical rather than sticky.",
+    "initialSpeed": "Flick speed",
+    "slowFlick": "Slow flick",
+    "fastFlick": "Fast flick",
+    "velocityNote": "Springs preserve initial velocity so a fast flick arrives faster than a slow drag.",
+    "interruptibleNote": "Click repeatedly mid-flight — interruptible motion smoothly redirects without snapping.",
+    "reverseMidFlight": "Reverse mid-flight",
+    "pause": "Pause",
+    "resume": "Play",
+    "marqueeNote": "Continuous horizontal scrolling loop, pauseable on demand.",
+    "loopMode": "Iteration count",
+    "loopNote": "Compare playing once versus repeating infinitely.",
+    "directionMode": "Loop direction",
+    "yoyoNote": "Alternate reverses smoothly back and forth instead of snapping to the start.",
+    "orbitNote": "An element revolving continuously around a center point.",
+    "liveStatus": "Live indicator",
+    "pulseNote": "A gentle repeating scale draws attention without disrupting reading.",
+    "floatingLabel": "Weightless badge",
+    "floatNote": "A subtle vertical drift adds ambient life to featured illustrations.",
+    "idleMode": "Idle state",
+    "staticState": "Static",
+    "idleState": "Subtle idle",
+    "waitingPrompt": "Ready to interact",
+    "idleNote": "Subtle ambient motion signals readiness while waiting for user input.",
+    "blurNote": "Adjust blur radius to soften backgrounds or hide harsh transitions.",
+    "softCard": "Softened surface",
+    "clipPathNote": "Slide inset to reveal or conceal the card using a sharp clip-path boundary.",
+    "revealedSurface": "Clipped layer",
+    "edgeMode": "Edge type",
+    "softFadeText": "Soft gradient mask fade",
+    "maskNote": "Masks fade softly with gradients, unlike clip-path’s crisp geometric edge.",
+    "dividerPos": "Divider",
+    "beforeAfterNote": "Slide the divider to wipe smoothly between before and after states.",
+    "draw": "Draw path",
+    "erase": "Erase",
+    "lineDrawingNote": "Animating stroke-dashoffset traces an SVG path like an invisible pen.",
+    "toggleText": "Morph text",
+    "morphBefore": "Send message",
+    "morphAfter": "Message sent",
+    "textMorphNote": "Transitioning text draws attention cleanly to the updated state.",
+    "increment": "+137",
+    "tickerNote": "Click to step the counter with steady tabular digits.",
+    "digitWidth": "Digit spacing",
+    "proportional": "Proportional",
+    "tabularNote": "Fixed-width tabular digits prevent horizontal jitter as numbers update.",
+    "typewriterSample": "Prompt: animate smoothly",
+    "characters": "Characters",
+    "typewriterNote": "Scrub character count to preview progressive character-by-character typing.",
+    "fpsNote": "60fps budgets 16.7ms per frame; 120fps displays halve the budget to 8.3ms.",
+    "smoothness": "Playback quality",
+    "janky": "Janky",
+    "smooth": "Smooth",
+    "jankNote": "Missing frames creates visible stuttering jumps in otherwise smooth motion.",
+    "frameBudget": "Frame time",
+    "overBudget": "24ms (dropped)",
+    "withinBudget": "9ms (on time)",
+    "droppedNote": "Exceeding the 16.7ms budget misses the display refresh deadline and drops a frame.",
+    "layerMode": "Render stages",
+    "compositingNote": "GPU compositing moves and fades layers without re-running Layout or Paint.",
+    "layerPromoted": "Promoted layer ready",
+    "layerAuto": "Standard layer",
+    "willChangeNote": "Hints to the browser to promote an element before animation begins.",
+    "animatedProp": "Property",
+    "thrashingNote": "Animating height pushes neighbors every frame; transform avoids layout recalculation.",
+    "motionPurpose": "Role",
+    "decorative": "Pure decoration",
+    "functional": "Purposeful",
+    "purposeGood": "Guides eye & confirms action",
+    "purposeGoodSub": "Clear meaning",
+    "purposeBad": "Bouncing everything constantly",
+    "purposeBadSub": "Visual distraction",
+    "purposefulNote": "Every animation should orient, give feedback, or show spatial relationships.",
+    "windUp": "Replay anticipation",
+    "replayAgain": "Replay again",
+    "jumpLabel": "Wind-up → Jump",
+    "anticipationNote": "A brief dip downward before rising signals intent and makes motion feel physical.",
+    "followMode": "Motion position",
+    "startPos": "Start",
+    "endPos": "End",
+    "leadPart": "Primary element",
+    "trailingPart": "Trailing detail",
+    "followThroughNote": "Secondary pieces lag slightly behind and settle after the main body stops.",
+    "deformation": "Shape",
+    "restState": "Rest",
+    "squash": "Squash",
+    "stretch": "Stretch",
+    "squashNote": "Squashing on impact and stretching mid-air communicates speed and elasticity.",
+    "waitExperience": "800ms wait",
+    "blankWait": "Blank screen",
+    "guidedWait": "Progressive transition",
+    "feelsFaster": "Feels responsive",
+    "feelsSlower": "Feels stalled",
+    "perceivedNote": "Well-timed feedback and skeletons make identical wait times feel much shorter.",
+    "usageFreq": "Interaction frequency",
+    "rareUse": "Rare moment",
+    "frequentUse": "Repeated all day",
+    "freqShort": "Short & subtle",
+    "freqExpressive": "Expressive moment",
+    "frequencyNote": "Actions triggered dozens of times a day must stay fast and unobtrusive.",
+    "spatialState": "View state",
+    "listView": "Grid item",
+    "detailView": "Detail view",
+    "sharedItem": "Same card identity",
+    "spatialNote": "Keeping an element’s identity across states helps users track where everything went.",
+    "accelMode": "Execution path",
+    "hwAccelNote": "Transform and opacity run on the GPU compositor for consistent 60–120fps smoothness.",
+    "layoutMode": "Layout arrangement",
+    "listLayout": "1-column list",
+    "gridLayout": "2-column grid",
+    "scrollDownBtn": "Scroll down",
+    "scrollTopBtn": "Back to top",
+    "scrollHint": "Scroll here",
+    "farLayer": "Background",
+    "nearLayer": "Foreground",
+    "listPage": "Home list",
+    "detailPage": "Article page",
+    "photoDetail": "Photo #{number}",
+    "pullEdge": "Pull past edge",
+    "snappedBack": "Snapped back",
+    "playTyping": "Play typing",
+    "raceAgain": "Race again",
+    "jankStutter": "Stutters mid-way",
+    "smoothGlide": "Glides smoothly",
+    "pageBaseLayer": "Page underneath",
+    "saveBtn": "Save",
+    "runWait": "Load (800ms)",
+    "waitingBlank": "Blank wait…",
+    "slowAnnoying": "Too slow (700ms)",
+    "fastFrequent": "Crisp (100ms)",
+    "dailyTask": "Check off daily task"
   }
 }

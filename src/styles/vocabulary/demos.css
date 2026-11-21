@@ -5,7 +5,9 @@
 .vocabulary-range { width: min(100%,280px); }
 .vocabulary-range > div { @apply text-caption text-muted-foreground; display: flex; justify-content: space-between; gap: 8px; }
 .vocabulary-range output { @apply font-mono; flex-shrink: 0; color: var(--color-brand); }
-.kerning-words { @apply text-3xl leading-heading font-bold; text-align: center; font-family: var(--font-geist),sans-serif; }
+.kerning-words { @apply text-3xl leading-heading font-bold; display: grid; justify-items: center; gap: 14px; text-align: center; font-family: var(--font-geist),sans-serif; }
+.kerning-pair { display: inline-block; padding-inline: 2px; border-radius: 4px; background: var(--color-brand-soft); color: var(--color-brand); }
+.kerning-legend code { @apply font-mono text-xs font-normal text-muted-foreground; }
 .tracking-example { width: min(240px,100%); padding-top: 64px; }
 .tracking-account-anchor { position: relative; display: inline-block; }
 /* Reserve the untracked label width so the annotation stays still. */
@@ -21,12 +23,25 @@
 .tracking-menu > div { padding: 5px 8px; }
 .tracking-selected { color: var(--color-brand); background: var(--color-surface); border-radius: 6px; }
 .demo-reading { @apply text-sm leading-body text-reading; width: min(100%,32ch); max-width: 100%; margin: 0; }
-.demo-measure { padding: 12px; border-left: 1px dashed var(--color-border); border-right: 1px dashed var(--color-border); }
+.demo-measure { padding: 10px; border-left: 1.5px dashed var(--color-brand); border-right: 1.5px dashed var(--color-brand); background: var(--color-background); }
+.line-length-host { display: grid; justify-items: center; gap: 8px; width: min(100%,248px); }
+.line-length-meta { @apply text-xs text-muted-foreground; display: flex; justify-content: space-between; width: 100%; }
+.line-length-meta code { @apply font-mono font-medium text-brand; }
+.line-length-meta[data-zone=comfortable] span { @apply font-medium text-brand; }
+.line-length-meta[data-zone=narrow] span,.line-length-meta[data-zone=wide] span { color: var(--color-destructive); }
+.line-length-track { position: relative; width: 100%; height: 6px; border-radius: 999px; background: var(--color-surface); border: 1px solid var(--color-line-soft); overflow: hidden; }
+.line-length-sweetspot { position: absolute; top: 0; bottom: 0; left: 50%; width: 33.3%; background: var(--color-brand-soft); }
+.line-length-bar { position: relative; display: block; height: 100%; border-right: 2px solid var(--color-brand); }
+.line-length-sample { max-width: 100%; }
 .optical-word { display: block; width: min(100%,280px); height: auto; overflow: visible; }
 .optical-gap { fill: var(--color-brand); fill-opacity: 0.22; }
 .optical-glyphs { fill: var(--color-foreground); }
 .weight-sample { @apply text-7xl leading-heading; font-family: var(--font-geist),sans-serif; text-align: center; }
-.weight-sample span { @apply text-2xl; display: block; margin-top: 12px; }
+.weight-sample span { @apply text-2xl; display: block; margin-top: 10px; }
+.variable-font-demo { display: grid; justify-items: center; gap: 14px; width: min(100%,260px); }
+.variable-files { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.variable-file { @apply font-mono text-diagram-label text-muted-foreground; padding: 3px 7px; border: 1px solid var(--color-border); border-radius: 5px; background: var(--color-surface); }
+.variable-file[data-active=true] { border-color: var(--color-brand); background: var(--color-brand-soft); color: var(--color-brand); }
 .metrics-sample { width: min(100%,240px); }
 .metrics-label { @apply text-xs leading-normal font-normal text-brand; margin: 0 0 8px; font-family: var(--font-site-sans); }
 .metrics-plot { position: relative; height: 144px; }
@@ -35,9 +50,13 @@
 .metrics-guide { background: none; border-top: 1px dashed var(--color-brand); }
 .metrics-baseline span { @apply text-xs leading-normal font-normal; position: absolute; top: 8px; left: 0; color: var(--color-brand); font-family: var(--font-site-sans); }
 .ligature-sample { @apply text-7xl leading-none; display: flex; gap: 32px; font-family: Georgia,serif; font-variant-ligatures: none; }
-.smoothing-sample { @apply text-xl leading-snug; text-align: center; }
-.smoothing-sample > span { @apply text-7xl; }
-.smoothing-sample p { margin-top: 16px; }
+.smoothing-sample { display: grid; gap: 10px; width: min(100%,248px); text-align: center; }
+.smoothing-card { display: flex; align-items: baseline; justify-content: center; gap: 12px; padding: 12px; border-radius: 8px; border: 1px solid var(--color-border); }
+.smoothing-card > span { @apply text-3xl leading-none font-medium; }
+.smoothing-card > p { @apply text-sm leading-snug; margin: 0; }
+.smoothing-light { background: var(--color-background); color: var(--color-foreground); }
+.smoothing-dark { background: #18181b; border-color: #18181b; color: #fafafa; }
+.smoothing-sample code { @apply font-mono text-xs text-muted-foreground; }
 .font-stack-sample { width: 100%; text-align: center; }
 .font-stack-sample > span { @apply text-3xl leading-heading; }
 .font-stack-sample code { @apply text-xs leading-normal; display: block; overflow-wrap: anywhere; margin-top: 24px; color: var(--color-muted-foreground); }
@@ -74,7 +93,13 @@
 .orphan-first { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--color-brand); background: var(--color-brand-soft); }
 .orphan-following { @apply text-diagram-label leading-body; color: var(--color-muted-foreground); }
 .tabular-value,.tabular-total { font-family: var(--font-geist),sans-serif; }
-.script-sample { @apply text-5xl leading-heading; font-family: Georgia,serif; }
+.script-paragraph-wrap { width: min(100%,248px); padding: 0 12px; border: 1px solid var(--color-border); border-radius: 8px; background: repeating-linear-gradient(to bottom, transparent 0 23px, color-mix(in oklab, var(--color-brand) 28%, transparent) 23px 24px); }
+.script-paragraph { @apply text-sm text-foreground; margin: 0; }
+.script-formula { @apply font-medium text-brand; white-space: nowrap; }
+.script-default { @apply text-base; }
+.script-adjusted { @apply text-diagram-label; position: relative; vertical-align: baseline; }
+sup.script-adjusted { top: -0.45em; }
+sub.script-adjusted { bottom: -0.22em; }
 @media (max-width: 400px) {
   .vocabulary-stage { min-height: 232px; }
 }

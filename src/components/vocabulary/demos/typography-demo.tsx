@@ -1,6 +1,6 @@
 import type { TypographyTermId } from '@/lib/vocabulary/catalog';
 import { KerningDemo, TrackingDemo, LeadingDemo, OpticalKerningDemo, LineLengthDemo } from './spacing';
-import { WeightDemo, XHeightDemo, CapHeightDemo, LigatureDemo, SmoothingDemo, FontStackDemo } from './letterforms';
+import { WeightDemo, VariableFontDemo, XHeightDemo, CapHeightDemo, LigatureDemo, SmoothingDemo, FontStackDemo } from './letterforms';
 import { TypeScaleDemo, OverflowDemo, HyphenationDemo, WidowDemo, OrphanDemo } from './layout';
 import { TabularDemo, ScriptDemo } from './numbers';
 import { ClampDemo } from './clamp';
@@ -25,7 +25,7 @@ export function TypographyDemo({ id }: { id: TypographyTermId }) {
     case 'orphan': return <OrphanDemo />;
     case 'font-stack': return <FontStackDemo />;
     case 'line-length': return <LineLengthDemo />;
-    case 'variable-font': return <WeightDemo variable />;
+    case 'variable-font': return <VariableFontDemo />;
     case 'superscript': return <ScriptDemo />;
     case 'subscript': return <ScriptDemo sub />;
   }

@@ -1,0 +1,78 @@
+{
+  "url": "https://index.how/to/articulate#layout",
+  "checked": "2026-11-21",
+  "terms": {
+    "border-radius": {
+      "title": "Border radius",
+      "sha256": "04e4c31388f2b81f7b3f71d712c85c3e72ba028fc2b8bdb5eb9417d67daca03f"
+    },
+    "gap": {
+      "title": "Gap",
+      "sha256": "194446acd92fe6e602faa938a1d5c903eab91d73b43d6dc68edb71c78941ecd9"
+    },
+    "negative-space": {
+      "title": "Negative space",
+      "sha256": "0d6a1e728e0b38d1570f8ef6601f2b6b563c161cff69417ba24aa7b43e775d5c"
+    },
+    "flexbox": {
+      "title": "Flexbox",
+      "sha256": "1ba6fd30c6467a7844a1ea5cd8a80ceed2064818acbbc36f13df2deac3441681"
+    },
+    "auto-layout": {
+      "title": "Auto layout",
+      "sha256": "f3e238fb70968d24dc3628e3283348e51b43320f19313a723b11c38a2d6f7891"
+    },
+    "layout-shift": {
+      "title": "Layout shift",
+      "sha256": "dc329c8727c9261e3aa0d199eb66dbfa2fd7ad9e30be80b2ce0c56fae4258c5b"
+    },
+    "overflow": {
+      "title": "Overflow",
+      "sha256": "98e24fe74395070068b3e5502e5c563fbc0d2e172406199c96ab0b2fdffc05ad"
+    },
+    "sticky-positioning": {
+      "title": "Sticky positioning",
+      "sha256": "eb4a72f1950799a660177011cdd8545e83f095937915e0529e671756b430107c"
+    },
+    "aspect-ratio": {
+      "title": "Aspect ratio",
+      "sha256": "0736be599c1f5f68c0920b50e8e4677ebcd3dba9d218d7746104e66d1f5d0ff9"
+    },
+    "viewport-units": {
+      "title": "Viewport units",
+      "sha256": "2b8554779074aa460b161e68353a31be9452b7034849e01ee8e7b42ecfc1c641"
+    },
+    "safe-area": {
+      "title": "Safe area",
+      "sha256": "b51331bef1fcf46e63556229b5444d163f0cb5da3f380fff674941d0d5451acf"
+    },
+    "max-width": {
+      "title": "Max-width",
+      "sha256": "f184e6a30550084f6ce8b5d90cc80e50597ef8cb264e54b95ea9629810287685"
+    },
+    "breakpoint": {
+      "title": "Breakpoint",
+      "sha256": "bc2646875970d96fe1732ff74386dda70fb60a9075e92175c8c4999dcd65858a"
+    },
+    "responsive": {
+      "title": "Responsive",
+      "sha256": "69ec9032683f99530843ebc1e10cb54dbed62feebc8928b30e3c9c619100cbff"
+    },
+    "grid": {
+      "title": "Grid",
+      "sha256": "bbd9773d452020deda97323e3f8d448028eadc4913b021d889b7a34b16d822b8"
+    },
+    "asymmetry": {
+      "title": "Asymmetry",
+      "sha256": "02aeea3488917fc5422131c27aae756a8e6ccd61da4b30f29bcc60028884f8bd"
+    },
+    "baseline-grid": {
+      "title": "Baseline grid",
+      "sha256": "e9aa388c4a3ee46e7d3985c139adf5f79060dc5d34f2093c396b182691db78e8"
+    },
+    "z-index": {
+      "title": "Z-index",
+      "sha256": "3ac25b2ba8d0b970d71264efaade9c9981eed18cd2655fbe54bc3bc94f5c286b"
+    }
+  }
+}

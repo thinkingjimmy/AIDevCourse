@@ -1,0 +1,66 @@
+{
+  "url": "https://index.how/to/articulate#copywriting",
+  "checked": "2026-11-21",
+  "terms": {
+    "microcopy": {
+      "title": "Microcopy",
+      "sha256": "100a2a8694483826e99bf4a5bf5bf92c0b996300ccd4e2bdf67d4b1484bf001c"
+    },
+    "cta": {
+      "title": "CTA",
+      "sha256": "aa230be1d7518678da169f245c68f117c0b4660cc3c2f7b9181bedb01080417b"
+    },
+    "error-message": {
+      "title": "Error message",
+      "sha256": "e4f3ff5288e11eb35eb990624ff5b67c2e47f69e10d975cf1d5e5a920bfa729f"
+    },
+    "placeholder": {
+      "title": "Placeholder",
+      "sha256": "80cb11ad83b12c93a01b53a39c4b9c27aa12a80b639685d7d916d53bfac7baee"
+    },
+    "sentence-case": {
+      "title": "Sentence case",
+      "sha256": "9ba3ca176e8ca4111499922d955af94e576b2f1effeb5e4bc7f17dd8e72597d0"
+    },
+    "front-loading": {
+      "title": "Front-loading",
+      "sha256": "e68e742cebe0389323b2ec22805983be19a9f5d01c650e8044e681b2c64b66db"
+    },
+    "inline-error": {
+      "title": "Inline error",
+      "sha256": "0b1f0c32843a11d346d441c3ee0d09de5d787e17c87800d922058dab6e578d31"
+    },
+    "voice": {
+      "title": "Voice",
+      "sha256": "ee75452a4444a32f67ceca63e657092e3f7a3326cda62b795c1fbd4f74578095"
+    },
+    "tone": {
+      "title": "Tone",
+      "sha256": "7af5a2ce7a518f79644332dcfe3b4c4dc58ed0e136469521c6c051f062c23e56"
+    },
+    "success-message": {
+      "title": "Success message",
+      "sha256": "fbc12d15571f2018914d063259cf5e216f974681db3431742c6f26cdc2b6691b"
+    },
+    "destructive-language": {
+      "title": "Destructive language",
+      "sha256": "fa1a1f7f31a1a0d0c0b40ae1346ac73bde8b5216cc41917f55ee1c5187ffe0d4"
+    },
+    "scannability": {
+      "title": "Scannability",
+      "sha256": "de2b9db52b29f29c8f6763f2867b86161a8459318a57312b6b337af3fc1ff44d"
+    },
+    "truncation-strategy": {
+      "title": "Truncation strategy",
+      "sha256": "86b88c16bd511fd5cc5ab5703a17eb475c88edf18e02d95bd65f1ab3831e712a"
+    },
+    "contextual-help": {
+      "title": "Contextual help",
+      "sha256": "481a473f224dde15ff0486766d637374094be7347d5178a0f4261b463da525d5"
+    },
+    "numeric-formatting": {
+      "title": "Numeric formatting",
+      "sha256": "3621569289d7ecec5db80df759afc95bea3906475a02a6f4fcfad13892688075"
+    }
+  }
+}

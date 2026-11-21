@@ -4,20 +4,44 @@ import { useTranslations } from 'next-intl';
 import { Card, CardContent } from '@/components/ui/card';
 import { DemoTabs, DemoFrame, Range, ToggleDemo, usePreviewWidth } from './controls';
 
-export function WeightDemo({ variable = false }: { variable?: boolean }) {
+export function WeightDemo() {
   const t = useTranslations('Vocabulary');
   const [weight, setWeight] = useState(400);
-  return <DemoFrame controls={<Range label={t('weight')} min={100} max={900} step={variable ? 1 : 100} value={weight} onChange={setWeight} />}
-    note={variable ? undefined : t('weightNote')}>
-    {variable ? <div className="weight-sample" lang="en" style={{ fontWeight: weight, fontVariationSettings: `"wght" ${weight}` }}>Aa<span>Make it real.</span></div> :
-      <Card className="w-full max-w-64 rounded-xl shadow-sm">
-        <CardContent className="p-4">
-          <p className="m-0 mb-3 text-xs text-muted-foreground">{t('weightPreview.label')}</p>
-          <p className="weight-title m-0 mb-2 text-xl leading-snug" style={{ fontWeight: weight, fontVariationSettings: `"wght" ${weight}` }}>{t('weightPreview.title')}</p>
-          <p className="weight-body m-0 text-sm font-normal leading-body text-reading">{t('weightPreview.body')}</p>
-        </CardContent>
-      </Card>}
+  return <DemoFrame controls={<Range label={t('weight')} min={100} max={900} step={100} value={weight} onChange={setWeight} />}
+    note={t('weightNote')}>
+    <Card className="w-full max-w-64 rounded-xl shadow-sm">
+      <CardContent className="p-4">
+        <p className="m-0 mb-3 text-xs text-muted-foreground">{t('weightPreview.label')}</p>
+        <p className="weight-title m-0 mb-2 text-xl leading-snug" style={{ fontWeight: weight, fontVariationSettings: `"wght" ${weight}` }}>{t('weightPreview.title')}</p>
+        <p className="weight-body m-0 text-sm font-normal leading-body text-reading">{t('weightPreview.body')}</p>
+      </CardContent>
+    </Card>
   </DemoFrame>;
+}
+
+const staticStops = [300, 400, 600, 800] as const;
+
+export function VariableFontDemo() {
+  const t = useTranslations('Vocabulary');
+  const [mode, setMode] = useState<'variable' | 'static'>('variable');
+  const [weight, setWeight] = useState(520);
+  const renderedWeight = mode === 'variable' ? weight
+    : staticStops.reduce((best, stop) => Math.abs(stop - weight) < Math.abs(best - weight) ? stop : best, staticStops[0]);
+  return <DemoTabs label={t('terms.variable-font.title')} value={mode} onChange={setMode}
+    options={[{ value: 'variable', label: t('variablePreview.variable') }, { value: 'static', label: t('variablePreview.static') }]}
+    controls={<Range label={t('weight')} min={100} max={900} step={1} value={weight} onChange={setWeight} />}
+    note={t('variablePreview.note')}>
+    <div className="variable-font-demo">
+      <div className="weight-sample" lang="en" style={{ fontWeight: renderedWeight, fontVariationSettings: `"wght" ${renderedWeight}` }}>
+        Aa<span>Make it real.</span>
+      </div>
+      <div className="variable-files" data-mode={mode}>
+        {mode === 'variable'
+          ? <span className="variable-file" data-active="true">GeistVariable.woff2 · wght {renderedWeight}</span>
+          : staticStops.map(stop => <span key={stop} className="variable-file" data-active={renderedWeight === stop}>{stop}.woff2</span>)}
+      </div>
+    </div>
+  </DemoTabs>;
 }
 
 export function XHeightDemo() {
@@ -124,9 +148,18 @@ export function LigatureDemo() {
 export function SmoothingDemo() {
   const t = useTranslations('Vocabulary');
   const [enabled, setEnabled] = useState(false);
+  const smoothing = { WebkitFontSmoothing: enabled ? 'antialiased' : 'auto', MozOsxFontSmoothing: enabled ? 'grayscale' : 'auto' } as CSSProperties;
   return <ToggleDemo label={t('terms.font-smoothing.title')} value={enabled} onChange={setEnabled} note={t('smoothingNote')}>
-    <div className="smoothing-sample" style={{ WebkitFontSmoothing: enabled ? 'antialiased' : 'auto', MozOsxFontSmoothing: enabled ? 'grayscale' : 'auto' } as CSSProperties}>
-      <span lang="en">Aa</span><p>{t('headline')}</p>
+    <div className="smoothing-sample" style={smoothing}>
+      <div className="smoothing-card smoothing-light">
+        <span lang="en">Aa</span>
+        <p>{t('headline')}</p>
+      </div>
+      <div className="smoothing-card smoothing-dark">
+        <span lang="en">Aa</span>
+        <p>{t('headline')}</p>
+      </div>
+      <code>-webkit-font-smoothing: {enabled ? 'antialiased' : 'auto'}</code>
     </div>
   </ToggleDemo>;
 }

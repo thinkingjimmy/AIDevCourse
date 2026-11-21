@@ -268,6 +268,57 @@ async function appearance(element: Locator) {
 }
 
 for (const width of [1440, 390]) {
+  test(`dictionary readers share the course window, heading and navigation at ${width}px`, async ({ page }, testInfo) => {
+    await page.setViewportSize({ width, height: 900 });
+    const heading = page.getByRole('heading', { level: 1 });
+    const frame = page.locator('[data-slot="site-window"]');
+    const header = page.getByRole('banner');
+    const toolbar = page.locator('[data-slot="mobile-course-navigation"]');
+    await page.goto('/zh/courses/llm-101/what-is-a-token');
+    const courseTitle = await appearance(heading);
+    const courseTitleBox = (await heading.boundingBox())!;
+    const background = await frame.evaluate(element => getComputedStyle(element).backgroundColor);
+    const border = await header.evaluate(element => getComputedStyle(element).borderBottomColor);
+    const courseToolbar = await toolbar.boundingBox();
+    for (const [collection, route] of [
+      ['design', path], ['animation', '/zh/animation-vocabulary/entrances-and-exits'], ['programming', '/zh/programming-vocabulary/static-website'],
+    ]) {
+      await page.goto(route);
+      await expect(frame).toHaveCSS('background-color', background);
+      await expect(header).toHaveCSS('border-bottom-color', border);
+      expect(await appearance(heading)).toEqual(courseTitle);
+      const titleBox = (await heading.boundingBox())!;
+      expect(titleBox.y).toBeCloseTo(courseTitleBox.y, 0);
+      expect(await toolbar.boundingBox()).toEqual(courseToolbar);
+      await page.evaluate(() => document.fonts.ready);
+      const screenshot = testInfo.outputPath(`${collection}-${width}.png`);
+      await page.screenshot({ path: screenshot, animations: 'disabled' });
+      await testInfo.attach(`${collection} reader`, { path: screenshot, contentType: 'image/png' });
+      if (width < 961) {
+        expect(titleBox.x).toBeCloseTo(courseTitleBox.x, 0);
+        await expect(toolbar).toBeVisible();
+        await expect(toolbar.getByRole('link', { name: '首页' })).toHaveAttribute('href', '/zh');
+        const contents = toolbar.getByRole('button', { name: '打开词典目录' });
+        await contents.click();
+        await expect(page.getByRole('dialog').getByRole('searchbox')).toBeVisible();
+        await page.keyboard.press('Escape');
+        await expect(contents).toBeFocused();
+        await toolbar.getByRole('button', { name: '我的成就' }).click();
+        await expect(page.locator('[data-course-achievements]')).toBeVisible();
+        await page.keyboard.press('Escape');
+        await toolbar.locator('[data-slot="mobile-author-trigger"]').click();
+        await expect(page.locator('[data-author-dialog]')).toBeVisible();
+        await page.keyboard.press('Escape');
+        const pane = page.locator('[data-slot="vocabulary-scroll"], [data-slot="lesson-region"]');
+        const end = pane.locator('.vocabulary-pagination, article#main-content');
+        await expect.poll(async () => {
+          await pane.evaluate(element => element.scrollTo(0, element.scrollHeight));
+          return end.evaluate(element => element.getBoundingClientRect().bottom);
+        }).toBeLessThanOrEqual(courseToolbar!.y);
+      }
+    }
+  });
+
   test(`dictionary directory matches neutral tutorial rows at ${width}px`, async ({ page }, testInfo) => {
     await page.setViewportSize({ width, height: 960 });
     const mobile = width < 961;

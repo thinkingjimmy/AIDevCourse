@@ -446,7 +446,6 @@
     "reference": "比較用：4 N / 2 kg",
     "yourSettings": "あなたの設定",
     "speed": "速度",
-    "formula": "加速度 = 合力 ÷ 質量",
     "equationExact": "加速度は {force} ニュートン ÷ {mass} キログラムで、{acceleration} メートル毎秒毎秒です",
     "equationApproximate": "加速度は {force} ニュートン ÷ {mass} キログラムで、約 {acceleration} メートル毎秒毎秒です",
     "setup": "同時に静止状態から出発し、2 秒間力を加える",

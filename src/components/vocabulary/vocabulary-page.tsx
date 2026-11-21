@@ -1,13 +1,13 @@
 'use client';
 import { useMemo } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
+import { PageTitle } from '@/components/layout/page-primitives';
 import { SidebarInset } from '@/components/navigation/sidebar';
 import { Button } from '@/components/ui/button';
 import { vocabularyCollections, type DictionaryCategory, type VocabularyKind } from '@/lib/vocabulary/collections';
 import { vocabularyPresentation } from '@/lib/vocabulary/presentation';
 import type { Locale } from '@/lib/i18n/config';
 import { VocabularyDirectory } from './directory';
-import { VocabularyHeading } from './directory/heading';
 import { useVocabularyNavigation } from './navigation-state';
 import { useVocabularyReader } from './reader/use-reader';
 import { TermSections } from './term-sections';
@@ -29,7 +29,7 @@ function VocabularyContent({ category, collection, locale }: {
     <VocabularyDirectory category={category} collection={collection} query={query} onQueryChange={onQueryChange} onSelect={select} />
     <SidebarInset id="main-content" tabIndex={-1} className="min-w-0 overflow-hidden">
       <div className="vocabulary-scroll" ref={pane} data-slot="vocabulary-scroll" tabIndex={0} aria-label={t(category.id)}>
-        <VocabularyHeading category={category} collection={collection} locale={locale} />
+        <header className="vocabulary-heading"><PageTitle variant="lesson" className="mb-6">{t(category.id)}</PageTitle></header>
         <TermSections sections={sections} visible={visible} selected={selected} collection={collection} />
         <div ref={sentinel} className="vocabulary-pagination">
           {hasMore && <Button variant="brand-outline" onClick={showNext}>{t('loadMore')}</Button>}

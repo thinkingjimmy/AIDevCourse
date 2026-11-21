@@ -108,7 +108,7 @@ Use `XProfile` for a reusable X recommendation card. Required attributes are sta
 </XProfiles>
 ```
 
-标题从 frontmatter 渲染为唯一 h1，正文从 `##` 开始。支持普通 Markdown、表格、围栏代码、图片，以及 `Callout`、`JimmyNote`、`JimmyNoteAnchor`、`KeyTakeaway`、`ResourceDisks`、`Chat`、`ChatMessage`、`ChatThinking`、`ChatToolCall`、`InlineCitation`、`ChatMessageSequence`、`XEmbed`、`YouTube`、`WebsitePreview`、`XProfile`、`XProfiles`、`Steps`、`Step`、`LLMGenerationDemo`、`MenuComparisonDemo`、`AnimationDemo`、`FrontendLayersDemo`、`FrontendInspectorDemo`、`FrontendInspectorPractice`、`TokenizationDiagram`、`TokenProbabilityDiagram`、`LLMPretrainingOverview`、`LLMSingleRoundTrainingDemo`、`LLMMultiRoundTrainingDemo`、`HoverGardenDemo`、`Achievement`、`AchievementOption`。`.md` 与 `.mdx` 均通过统一 MDX 管线，同路径只能保留一种扩展名。
+标题从 frontmatter 渲染为唯一 h1，正文从 `##` 开始。支持普通 Markdown、表格、围栏代码、图片，以及 `Callout`、`JimmyNote`、`JimmyNoteAnchor`、`KeyTakeaway`、`ResourceDisks`、`Chat`、`ChatMessage`、`ChatThinking`、`ChatToolCall`、`InlineCitation`、`ChatMessageSequence`、`ChatEditMessageDemo`、`XEmbed`、`YouTube`、`WebsitePreview`、`XProfile`、`XProfiles`、`Steps`、`Step`、`LLMGenerationDemo`、`MenuComparisonDemo`、`AnimationDemo`、`FrontendLayersDemo`、`FrontendInspectorDemo`、`FrontendInspectorPractice`、`TokenizationDiagram`、`TokenProbabilityDiagram`、`LLMPretrainingOverview`、`LLMSingleRoundTrainingDemo`、`LLMMultiRoundTrainingDemo`、`HoverGardenDemo`、`Achievement`、`AchievementOption`。`.md` 与 `.mdx` 均通过统一 MDX 管线，同路径只能保留一种扩展名。
 
 Markdown 表格的单元格不支持 HTML 或组件，但行尾留空的单元格会自动并入前一个单元格，用来表达跨列合并。表格的列数由表头决定；一行只写两列内容的三列表格，其第二个单元格会横跨后两列。纵向合并（rowspan）暂不支持，需要纵向合并时请拆成多行或改用正文说明。
 
@@ -323,7 +323,7 @@ Token 图解使用各语言实际输入的编码结果，不能只翻译词元�
 
 ## 互动需求
 
-五语版「AI Chat 实用技巧」在第三节 Artifact 功能中使用 `<NewtonSecondLawDemo />` 直接解释牛顿第二定律。组件无参数、无子内容，无需 import。顶部展示 F = ma、加速度 = 合力 ÷ 质量及同步更新的数值算式。读者可调节 0–8 N 的合力和 1–4 kg 的质量；重点反馈合力加倍时加速度加倍、质量加倍时加速度减半。两辆小车从静止开始，在无摩擦水平面上持续受力 2 秒；对照固定为 4 N、2 kg。位置按 s = at²/2、速度按 v = at 计算，使用相同空间与时间尺度。支持开始对比、暂停、继续、重置，改参数会返回起点；离屏或切至后台时暂停。减少动态效果模式直接展示 2 秒后的结果；无 JavaScript 时保留公式与控制变量的结论。沿用站点黑白配色、引用边框、偏移阴影及按钮，不请求外部接口，也不写入学习进度。
+五语版「AI Chat 实用技巧」使用 `<NewtonSecondLawDemo />` 解释牛顿第二定律。组件无参数、无子内容，无需 import。顶部展示 F = ma 和同步更新的数值算式。读者可调节 0–8 N 的合力和 1–4 kg 的质量；重点反馈合力加倍时加速度加倍、质量加倍时加速度减半。两辆小车从静止开始，在无摩擦水平面上持续受力 2 秒；对照固定为 4 N、2 kg。位置按 s = at²/2、速度按 v = at 计算，使用相同空间与时间尺度。速度与计时每 0.1 秒同步更新，显示一位小数。支持开始对比、暂停、继续、重置，改参数会返回起点；离屏或切至后台时暂停。减少动态效果模式直接展示 2 秒后的结果；无 JavaScript 时保留公式与控制变量的结论。沿用站点黑白配色、引用边框、偏移阴影及按钮，不请求外部接口，也不写入学习进度。
 
 中文版「AI Chat 是如何工作的？」在寄信类比段落后使用 `<ChatMessageSequence />`。这是无参数、无子内容的独立块，无需 import。组件进入可视区域后，先演示直接发送文本被服务器拒绝，模型未调用；再演示格式正确的 JSON 请求、模型生成回复、服务器返回 JSON、产品提取文本后呈现给用户。格式错误与正确分别用红叉和绿勾标识。消息气泡悬浮在当前箭头旁，尖角指向实际线条中点，不撑高图表；窄屏和放大字体时重新测量位置。演示播放一次后停止，支持暂停、继续和重新演示；离开可视区域或切到后台时暂停。仅切换离散步骤，不产生连续位移动画。无 JavaScript 时静态展示两次尝试的完整过程。内容为本地教学示例，不调用模型，也不写入学习进度。
 

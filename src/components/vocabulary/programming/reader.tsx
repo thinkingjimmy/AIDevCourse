@@ -7,7 +7,6 @@ import { LessonToc } from '@/components/course/outline/lesson-toc';
 import { isProgrammingAnchor, type programmingTerm } from '@/lib/vocabulary/programming';
 import { VocabularyDirectory } from '../directory';
 import { useVocabularyNavigation } from '../navigation-state';
-import { ProgrammingMobileNavigation } from './mobile-navigation';
 
 type Term = NonNullable<ReturnType<typeof programmingTerm>>;
 
@@ -34,6 +33,5 @@ export function ProgrammingReader({ term, title, outline, outlineLabel, children
       <LessonToc items={outline} label={outlineLabel} />
       <LessonRegion title={title} hasToc>{children}</LessonRegion>
     </SidebarInset>
-    <ProgrammingMobileNavigation />
   </>;
 }

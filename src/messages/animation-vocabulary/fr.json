@@ -2,6 +2,17 @@
   "title": "Dictionnaire d’animation",
   "description": "Explorez l’apparition et la disparition des éléments d’interface. Rejouez six exemples, ralentissez le mouvement et trouvez le terme adapté.",
   "entrances-and-exits": "Entrées et sorties",
+  "sequencing-and-timing": "Séquencement et timing",
+  "movement-and-transforms": "Mouvement et transformations",
+  "transitions-between-states": "Transitions d’état",
+  "scroll": "Défilement",
+  "feedback-and-interaction": "Retour et interaction",
+  "easing": "Courbes d’accélération",
+  "spring-animations": "Animations à ressort",
+  "looping-and-ambient-motion": "Boucles et ambiance",
+  "polish-and-effects": "Finitions et effets",
+  "performance": "Performance",
+  "principles-to-know": "Principes clés",
   "source": "Référence des termes : animations.dev",
   "search": "Rechercher un terme",
   "searchPlaceholder": "Terme français ou anglais",
@@ -36,10 +47,15 @@
     "justNow": "À l’instant"
   },
   "terms": {
-    "fade": {
-      "title": "Fondu en entrée / en sortie",
-      "description": "Faites varier l’opacité sans changer la position ni la taille. Le fondu accompagne discrètement une apparition ou une disparition.",
-      "note": "La carte devient transparente sans bouger."
+    "fade-in": {
+      "title": "Fondu en entrée",
+      "description": "Faites apparaître un élément en faisant passer son opacité de 0 à 1 sans changer sa position ni sa taille.",
+      "note": "Rejouez pour observer la carte apparaître en douceur sans bouger."
+    },
+    "fade-out": {
+      "title": "Fondu en sortie",
+      "description": "Faites disparaître un élément en faisant passer son opacité de 1 à 0 sans changer sa position ni sa taille.",
+      "note": "Rejouez pour observer la carte devenir transparente sans bouger."
     },
     "slide-in": {
       "title": "Entrée par glissement",
@@ -65,6 +81,684 @@
       "title": "Entrée / Sortie",
       "description": "Animez l’ajout et le retrait d’un élément. Attendez la fin de sa sortie avant de le retirer pour préserver la continuité.",
       "note": "Retirez la notification, puis ajoutez-la. La sortie est plus courte."
+    },
+    "easing": {
+      "title": "Accélération (Easing)",
+      "description": "La cadence à laquelle une animation accélère ou ralentit. Ease-out décélère pour se poser naturellement. Ease-in démarre lentement et donne l’impression que l’interface traîne."
+    },
+    "ease-out": {
+      "title": "Ease-out",
+      "description": "Démarre vite, puis ralentit. C’est la courbe par défaut de la plupart des transitions d’interface, idéale pour les éléments qui entrent à l’écran."
+    },
+    "ease-in": {
+      "title": "Ease-in",
+      "description": "Démarre lentement et finit vite. À utiliser pour ce qui quitte l’écran. En entrée, elle paraît hésitante."
+    },
+    "ease-in-out": {
+      "title": "Ease-in-out",
+      "description": "Démarre lentement, accélère, puis ralentit de nouveau. Convient aux éléments qui se déplacent d’un endroit à un autre à l’écran, comme un interrupteur ou une carte qui glisse. Excessif pour de simples entrées et sorties."
+    },
+    "stagger": {
+      "title": "Décalage (Stagger)",
+      "description": "Animer les éléments d’une liste l’un après l’autre avec un court délai entre chacun. Un intervalle de 40ms crée une sensation d’arrivée. Tout à la fois ressemble à un flash."
+    },
+    "duration": {
+      "title": "Durée",
+      "description": "Le temps que dure une animation. Un survol autour de 150ms semble natif. 400ms donne l’impression que l’interface réfléchit. Au-delà de 400ms sans retour, cela semble bloqué."
+    },
+    "transition-property": {
+      "title": "Propriété de transition",
+      "description": "Quelles propriétés CSS s’animent. Tout animer avec all peut toucher la mise en page par accident et provoquer des saccades. Opacity et transform forment le duo sûr."
+    },
+    "reduced-motion": {
+      "title": "Mouvement réduit",
+      "description": "Une préférence utilisateur demandant moins d’animations. L’ignorer peut déclencher des troubles vestibulaires. Tout déplacement important doit la vérifier."
+    },
+    "skeleton-shimmer": {
+      "title": "Reflet squelette",
+      "description": "Un dégradé mobile qui balaie un squelette de chargement pour suggérer l’activité. Il doit respecter la préférence de mouvement réduit."
+    },
+    "spring": {
+      "title": "Ressort (Spring)",
+      "description": "Un modèle basé sur la physique d’un ressort plutôt que sur une courbe fixe. Il produit un léger dépassement avant de se stabiliser, plus vivant et naturel qu’un simple ease-out. Courant sur mobile et de plus en plus présent sur le web."
+    },
+    "choreography": {
+      "title": "Chorégraphie",
+      "description": "La coordination de plusieurs éléments animés simultanément. Quand plusieurs éléments bougent indépendamment avec des rythmes différents, cela crée du bruit visuel. Une bonne chorégraphie décale, séquence ou regroupe le mouvement pour guider le regard."
+    },
+    "enter-vs-exit-asymmetry": {
+      "title": "Asymétrie entrée / sortie",
+      "description": "Les animations d’entrée et de sortie ne doivent pas être le miroir l’une de l’autre. L’entrée est une arrivée qui décélère. La sortie est un départ qui accélère. Inverser l’entrée pour la sortie donne l’impression que le contenu arrive à reculons."
+    },
+    "shared-axis-transition": {
+      "title": "Transition sur axe partagé",
+      "description": "Lorsqu’on navigue entre deux vues liées, la direction du mouvement doit refléter leur relation spatiale. Avancer anime vers la droite, revenir anime vers la gauche. Ne pas le respecter crée une désorientation spatiale."
+    },
+    "motion-as-feedback": {
+      "title": "Mouvement comme retour",
+      "description": "Utiliser l’animation pour confirmer ce qui vient de se passer : un bouton qui se compresse à l’appui, un champ qui secoue en cas d’erreur, une coche qui se trace en cas de succès. Le mouvement n’est pas un décor, c’est la réponse."
+    },
+    "gpu-compositing": {
+      "title": "Composition GPU",
+      "description": "Les animations d’opacity et de transform s’exécutent sur le GPU et évitent de recalculer la mise en page, restant fluides même sur des appareils modestes. Animer width, height, padding ou top oblige le navigateur à recalculer la mise en page à chaque image. L’écart de performance est considérable."
+    },
+    "keyframes": {
+      "title": "Images clés (Keyframes)",
+      "description": "Des points définis dans une animation (0%, 50%, 100%) entre lesquels le navigateur interpole automatiquement."
+    },
+    "interpolation-tween": {
+      "title": "Interpolation / Tween",
+      "description": "Générer toutes les images intermédiaires entre une valeur de départ et d’arrivée pour rendre le mouvement continu."
+    },
+    "orchestration": {
+      "title": "Orchestration",
+      "description": "Synchroniser délibérément plusieurs animations afin qu’elles forment un seul mouvement coordonné."
+    },
+    "delay": {
+      "title": "Délai (Delay)",
+      "description": "Le temps d’attente avant le démarrage d’une animation."
+    },
+    "fill-mode": {
+      "title": "Mode de remplissage",
+      "description": "Indique si un élément conserve les styles de sa première ou dernière image avant le début ou après la fin (par ex. forwards)."
+    },
+    "stepped-animation": {
+      "title": "Animation par paliers",
+      "description": "Une animation découpée en étapes discrètes, comme un compte à rebours."
+    },
+    "translate": {
+      "title": "Translation",
+      "description": "Déplacer un élément le long de l’axe X ou Y."
+    },
+    "scale": {
+      "title": "Échelle (Scale)",
+      "description": "Agrandir ou réduire un élément."
+    },
+    "rotate": {
+      "title": "Rotation",
+      "description": "Faire tourner un élément autour d’un point."
+    },
+    "skew": {
+      "title": "Inclinaison (Skew)",
+      "description": "Incliner un élément selon l’axe X ou Y en déformant son rectangle."
+    },
+    "3d-tilt-flip": {
+      "title": "Inclinaison / Retournement 3D",
+      "description": "Tourner dans l’espace 3D (rotateX / rotateY) pour ajouter de la profondeur."
+    },
+    "perspective": {
+      "title": "Perspective",
+      "description": "L’intensité de l’effet 3D : une valeur faible exagère la profondeur, comme si le spectateur était plus proche."
+    },
+    "transform-origin": {
+      "title": "Origine de transformation",
+      "description": "Le point d’ancrage depuis lequel un élément s’agrandit ou tourne."
+    },
+    "origin-aware-animation": {
+      "title": "Animation liée à l’origine",
+      "description": "Un élément s’anime depuis son déclencheur, comme un popover naissant du bouton qui l’ouvre plutôt que de son propre centre."
+    },
+    "crossfade": {
+      "title": "Fondu enchaîné",
+      "description": "Un élément s’efface pendant qu’un autre apparaît au même endroit."
+    },
+    "continuity-transition": {
+      "title": "Transition de continuité",
+      "description": "Un changement qui garde l’utilisateur orienté en reliant visuellement l’avant et l’après, par exemple un rectangle qui s’agrandit."
+    },
+    "morph": {
+      "title": "Morphing",
+      "description": "Une forme qui se transforme avec fluidité en une autre, comme la Dynamic Island."
+    },
+    "shared-element-transition": {
+      "title": "Transition d’élément partagé",
+      "description": "Un élément se déplace et se transforme d’une position à une autre, comme une vignette qui s’ouvre en carte."
+    },
+    "layout-animation": {
+      "title": "Animation de mise en page",
+      "description": "Lorsqu’un élément change de taille ou de place, il glisse vers sa nouvelle position au lieu de sauter brusquement."
+    },
+    "accordion-collapse": {
+      "title": "Accordéon / Repli",
+      "description": "Une section ajuste sa hauteur en douceur pour afficher ou masquer son contenu."
+    },
+    "direction-aware-transition": {
+      "title": "Transition sensible au sens",
+      "description": "Le contenu glisse dans un sens en avançant et dans le sens inverse en revenant, donnant un repère spatial à la navigation."
+    },
+    "scroll-reveal": {
+      "title": "Révélation au défilement",
+      "description": "Les éléments apparaissent en fondu ou en glissant lorsqu’ils entrent dans la fenêtre visible."
+    },
+    "scroll-driven-animation": {
+      "title": "Animation pilotée par le défilement",
+      "description": "Une animation dont la progression dépend directement de la position de défilement."
+    },
+    "parallax": {
+      "title": "Parallaxe",
+      "description": "L’arrière-plan et le premier plan défilent à des vitesses différentes pour créer une sensation de profondeur."
+    },
+    "page-transition": {
+      "title": "Transition de page",
+      "description": "Une animation jouée lors du passage d’une page ou d’une route à une autre."
+    },
+    "view-transition": {
+      "title": "View transition",
+      "description": "Le navigateur fait évoluer deux états ou deux pages en reliant les éléments partagés."
+    },
+    "hover-effect": {
+      "title": "Effet de survol",
+      "description": "Changement visuel lorsque le curseur passe au-dessus d’un élément."
+    },
+    "press-tap-feedback": {
+      "title": "Retour d’appui",
+      "description": "Une légère réduction d’échelle au clic qui donne une sensation physique."
+    },
+    "hold-to-confirm": {
+      "title": "Maintenir pour confirmer",
+      "description": "Une jauge de progression qui se remplit tant que l’utilisateur maintient le bouton enfoncé."
+    },
+    "drag": {
+      "title": "Glisser (Drag)",
+      "description": "Déplacer un élément en le saisissant, souvent avec un élan au relâchement."
+    },
+    "drag-to-reorder": {
+      "title": "Réorganiser par glisser",
+      "description": "Déplacer des éléments d’une liste pour changer leur ordre pendant que les autres se décalent."
+    },
+    "swipe-to-dismiss": {
+      "title": "Balayer pour fermer",
+      "description": "Faire glisser un tiroir ou une notification hors de l’écran pour le fermer."
+    },
+    "rubber-banding": {
+      "title": "Effet élastique",
+      "description": "Résistance puis retour élastique lorsqu’on tire au-delà d’une limite, comme le sur-défilement sur iOS."
+    },
+    "shake-wiggle": {
+      "title": "Secousse",
+      "description": "Un bref tremblement latéral signalant une erreur ou une saisie refusée."
+    },
+    "ripple": {
+      "title": "Onde tactile (Ripple)",
+      "description": "Un cercle qui s’étend depuis le point d’appui pour confirmer le clic."
+    },
+    "linear": {
+      "title": "Linéaire",
+      "description": "Vitesse constante. À éviter pour l’interface ; réservez-la aux indicateurs rotatifs ou bandeaux défilants."
+    },
+    "cubic-bezier": {
+      "title": "Courbe de Bézier",
+      "description": "Une courbe d’accélération personnalisée offrant un contrôle précis."
+    },
+    "asymmetric-easing": {
+      "title": "Accélération asymétrique",
+      "description": "Une courbe qui accélère et ralentit à des rythmes différents, plus vivante qu’une courbe symétrique."
+    },
+    "stiffness-tension": {
+      "title": "Raideur / Tension",
+      "description": "La force avec laquelle le ressort tire vers sa cible : plus elle est élevée, plus le geste est vif."
+    },
+    "damping": {
+      "title": "Amortissement",
+      "description": "La rapidité avec laquelle un ressort se stabilise : plus il est bas, plus il rebondit."
+    },
+    "mass": {
+      "title": "Masse",
+      "description": "Le poids ressenti de l’élément animé : plus la masse augmente, plus le mouvement est lent et lourd."
+    },
+    "bounce": {
+      "title": "Rebond",
+      "description": "Un ressort qui dépasse légèrement sa cible puis se stabilise, ajoutant une touche ludique."
+    },
+    "perceptual-duration": {
+      "title": "Durée perçue",
+      "description": "Le moment où un ressort semble terminé à l’œil, même s’il continue à se stabiliser finement."
+    },
+    "momentum": {
+      "title": "Élan (Momentum)",
+      "description": "Un mouvement qui conserve son inertie après un glissement ou une interruption."
+    },
+    "velocity": {
+      "title": "Vélocité",
+      "description": "La vitesse et la direction d’un élément. Un ressort la transmet à l’animation suivante lorsqu’il est interrompu."
+    },
+    "interruptible-animation": {
+      "title": "Animation interruptible",
+      "description": "Une animation pouvant être redirigée en douceur en plein trajet sans attendre sa fin."
+    },
+    "marquee": {
+      "title": "Bandeau défilant",
+      "description": "Un texte ou un contenu qui défile continuellement en boucle."
+    },
+    "loop": {
+      "title": "Boucle",
+      "description": "Une animation qui se répète un nombre défini de fois ou à l’infini."
+    },
+    "alternate-yoyo": {
+      "title": "Aller-retour (Yoyo)",
+      "description": "Une boucle qui alterne lecture avant et arrière au lieu de revenir brusquement au début."
+    },
+    "orbit": {
+      "title": "Orbite",
+      "description": "Un élément qui tourne en continu autour d’un point central."
+    },
+    "pulse": {
+      "title": "Pulsation",
+      "description": "Une légère variation répétée de taille ou d’opacité pour attirer l’attention."
+    },
+    "float": {
+      "title": "Flottement",
+      "description": "Un léger mouvement vertical continu donnant une sensation de légèreté."
+    },
+    "idle-animation": {
+      "title": "Animation d’attente",
+      "description": "Un mouvement discret joué lorsqu’un élément attend une interaction."
+    },
+    "blur": {
+      "title": "Flou (Blur)",
+      "description": "Un filtre de flou utilisé pour adoucir un élément ou masquer de légères transitions."
+    },
+    "clip-path": {
+      "title": "Découpe (Clip-path)",
+      "description": "Découper un élément selon une forme pour des révélations, masques ou comparateurs avant/après."
+    },
+    "mask": {
+      "title": "Masque",
+      "description": "Masquer ou révéler des parties d’un élément via une forme ou un dégradé aux bords adoucis."
+    },
+    "before-after-slider": {
+      "title": "Curseur avant / après",
+      "description": "Un séparateur déplaçable qui balaye entre deux images superposées pour les comparer."
+    },
+    "line-drawing": {
+      "title": "Tracé progressif",
+      "description": "Un chemin SVG qui se dessine lui-même comme guidé par un stylo invisible."
+    },
+    "text-morph": {
+      "title": "Morphing de texte",
+      "description": "Un texte qui s’anime caractère par caractère lorsqu’il change pour attirer l’attention sur la nouvelle valeur."
+    },
+    "number-ticker": {
+      "title": "Compteur animé",
+      "description": "Des chiffres qui défilent ou s’incrémentent jusqu’à une valeur cible."
+    },
+    "tabular-numbers": {
+      "title": "Chiffres tabulaires",
+      "description": "Des chiffres de largeur fixe qui empêchent le texte de sauter lors des mises à jour de compteurs."
+    },
+    "typewriter": {
+      "title": "Machine à écrire",
+      "description": "Un texte qui apparaît caractère par caractère comme s’il était saisi en direct."
+    },
+    "frame-rate-fps": {
+      "title": "Fréquence d’images (FPS)",
+      "description": "Nombre d’images affichées par seconde : 60fps est la base fluide, 120fps sur les écrans récents."
+    },
+    "jank": {
+      "title": "Saccades (Jank)",
+      "description": "Ralentissements visibles lorsque le navigateur perd des images faute de suivre le rythme."
+    },
+    "dropped-frame": {
+      "title": "Image perdue",
+      "description": "Une image que le navigateur n’a pas dessinée à temps, créant un léger accroc dans le mouvement."
+    },
+    "compositing": {
+      "title": "Composition",
+      "description": "Laisser le GPU déplacer ou fondre un élément sur son propre calque sans recalculer la mise en page."
+    },
+    "will-change": {
+      "title": "will-change",
+      "description": "Un indice CSS prévenant le navigateur qu’un élément va s’animer afin de préparer son calque."
+    },
+    "layout-thrashing": {
+      "title": "Recalcul forcé de mise en page",
+      "description": "Animer width, height, top ou left oblige le navigateur à recalculer la mise en page à chaque image."
+    },
+    "purposeful-animation": {
+      "title": "Animation intentionnelle",
+      "description": "Le mouvement doit remplir un rôle — orienter, informer, relier — et non simplement décorer."
+    },
+    "anticipation": {
+      "title": "Anticipation",
+      "description": "Un léger recul dans le sens opposé avant le geste principal pour annoncer ce qui va suivre."
+    },
+    "follow-through": {
+      "title": "Poursuite (Follow-through)",
+      "description": "Des parties d’un élément continuent de bouger légèrement après l’arrêt principal, donnant du poids."
+    },
+    "squash-stretch": {
+      "title": "Écrasement et étirement",
+      "description": "Déformer légèrement un élément en mouvement pour transmettre vitesse, poids et souplesse."
+    },
+    "perceived-performance": {
+      "title": "Performance perçue",
+      "description": "Une animation bien pensée donne l’impression d’une interface plus rapide, même à durée égale."
+    },
+    "frequency-of-use": {
+      "title": "Fréquence d’usage",
+      "description": "Plus une animation revient souvent, plus elle doit être brève et discrète."
+    },
+    "spatial-consistency": {
+      "title": "Cohérence spatiale",
+      "description": "Préserver l’identité et la position d’un élément entre les états pour ne jamais perdre l’utilisateur."
+    },
+    "hardware-acceleration": {
+      "title": "Accélération matérielle",
+      "description": "Animer transform et opacity confie le rendu fluide au GPU."
     }
+  },
+  "motionPreview": {
+    "easingCurve": "Courbe d’accélération",
+    "playMotion": "Rejouer",
+    "easingNote": "Comparez ease-out, ease-in et linear sur la même piste et la même courbe.",
+    "reset": "Réinitialiser",
+    "enter": "Entrer",
+    "arrivingCard": "Carte entrante",
+    "easeOutNote": "Départ rapide puis décélération douce jusqu’à sa position finale.",
+    "motionContext": "Rôle du mouvement",
+    "leaving": "Sortie",
+    "entering": "Entrée",
+    "leavingCard": "Départ accéléré",
+    "reluctantCard": "Entrée hésitante",
+    "easeInNote": "Comparez ease-in en sortie et en entrée : franc au départ, hésitant à l’arrivée.",
+    "togglePosition": "Basculer",
+    "easeInOutNote": "Accélère puis ralentit en douceur lorsqu’un élément se déplace entre deux positions à l’écran.",
+    "motionModel": "Modèle de courbe",
+    "springNote": "Comparez un ease-out net avec un ressort qui dépasse légèrement avant de se poser.",
+    "staggerMode": "Délai entre lignes",
+    "hideList": "Masquer",
+    "showList": "Afficher",
+    "listItem": "Élément {number}",
+    "staggerNote": "Comparez une apparition simultanée (0ms) avec un décalage de 40ms par élément.",
+    "durationSpeed": "Durée",
+    "durationNative": "150ms · Vif et natif",
+    "durationThinking": "400ms · Semble réfléchir",
+    "durationBroken": "900ms · Semble lent",
+    "durationNote": "Rejouez à 150ms, 400ms et 900ms pour ressentir l’effet de la durée.",
+    "transitionProp": "Propriété animée",
+    "toggleState": "Changer d’état",
+    "animatedElement": "Élément animé",
+    "neighborBelow": "Élément voisin",
+    "reflowWarning": "Décale le voisin (reflow)",
+    "gpuSafeLabel": "Le voisin reste fixe",
+    "propertyNote": "transition: all peut animer le padding et pousser les voisins ; transform préserve la mise en page.",
+    "motionPreference": "Préférence",
+    "fullMotion": "Complet",
+    "reducedLabel": "Réduit",
+    "notificationCard": "Notification",
+    "reducedNote": "En mode mouvement réduit, remplacez les grands déplacements par un fondu discret.",
+    "skeletonMode": "Mode squelette",
+    "shimmerOn": "Reflet actif",
+    "skeletonNote": "Le balayage suggère le chargement et se met en pause lorsque le mouvement est réduit.",
+    "choreoMode": "Chorégraphie",
+    "chaotic": "Désordonné",
+    "choreographed": "Coordonné",
+    "choreoHead": "En-tête",
+    "choreoCard": "Carte principale",
+    "choreoAction": "Action clé",
+    "choreoNote": "Comparez des mouvements contradictoires avec une direction commune et un décalage maîtrisé.",
+    "asymmetryMode": "Courbe de sortie",
+    "mirrored": "Miroir",
+    "asymmetric": "Asymétrique",
+    "exitAction": "Sortir",
+    "enterAction": "Entrer",
+    "stateVisible": "Entré",
+    "stateExited": "Sorti",
+    "asymmetryNote": "Le mode asymétrique entre en 280ms ease-out et sort plus vite en 150ms ease-in.",
+    "axisMode": "Direction d’axe",
+    "consistentAxis": "Axe partagé",
+    "brokenAxis": "Retour inversé",
+    "stepBack": "Précédent",
+    "stepNext": "Suivant",
+    "stepLabel": "Étape {step} sur 3",
+    "forwardDir": "Avant",
+    "backDir": "Retour",
+    "sharedAxisNote": "Avancez puis revenez. Aligner la direction au parcours maintient les repères spatiaux.",
+    "feedbackKind": "Type de retour",
+    "fbPress": "Appui",
+    "fbError": "Erreur",
+    "fbSuccess": "Succès",
+    "triggerFeedback": "Déclencher",
+    "fbPressSample": "Bouton pressé",
+    "fbErrorSample": "Code invalide",
+    "fbSuccessSample": "Enregistré",
+    "feedbackNote": "Chaque mouvement traduit l’événement : compression, secousse d’erreur ou tracé de validation.",
+    "pipelineMode": "Propriété",
+    "gpuNote": "Animer margin-top recalcule la mise en page à chaque image ; transform reste sur le GPU.",
+    "keyframesNote": "Déplacez l’image clé (0 %, 50 %, 100 %) pour voir l’interpolation entre les points.",
+    "interpNote": "Glissez t de 0 % à 100 % pour observer chaque position intermédiaire.",
+    "orchestrationNote": "Rejouez pour voir fond, carte et bouton s’enchaîner en un seul geste.",
+    "orchBg": "1. Surface · 0ms",
+    "orchCard": "2. Carte · 80ms",
+    "orchBtn": "3. Action · 160ms",
+    "delayNote": "Ajustez le délai avant le démarrage du mouvement.",
+    "fillModeNote": "Comparez none (revient au début) et forwards (conserve la position finale).",
+    "keepsEndFrame": "Garde la fin (forwards)",
+    "snapsBack": "Revient au début (none)",
+    "steppedNote": "Cliquez pour avancer par paliers discrets sans interpolation continue.",
+    "nextTick": "Étape suivante",
+    "translateNote": "Décale l’élément sur l’axe X sans déplacer les éléments voisins.",
+    "scaleNote": "Agrandit ou réduit l’élément sur le GPU.",
+    "rotateNote": "Fait pivoter l’élément autour de son origine de transformation.",
+    "skewNote": "Incline le rectangle le long de l’axe horizontal.",
+    "tiltFlipNote": "Retournez la carte en 3D grâce à rotateY.",
+    "flipCard": "Retourner",
+    "frontFace": "Recto",
+    "backFace": "Verso",
+    "perspectiveNote": "Une valeur faible accentue la profondeur 3D ; une valeur élevée l’aplatit.",
+    "originAnchor": "Origine",
+    "originNote": "Comparez une transformation ancrée au centre et dans le coin supérieur gauche.",
+    "popoverOrigin": "Origine du panneau",
+    "fromCenter": "Son centre",
+    "fromTrigger": "Du bouton",
+    "hidePanel": "Masquer",
+    "openPanel": "Ouvrir",
+    "triggerBtn": "Bouton",
+    "originAwareNote": "Naître du déclencheur relie visuellement le panneau à son origine.",
+    "crossfadeView": "Vue active",
+    "viewA": "Vue A",
+    "viewB": "Vue B",
+    "crossfadeNote": "Une vue s’efface pendant que l’autre apparaît au même emplacement.",
+    "continuityNote": "Déployer le même conteneur relie visuellement avant et après.",
+    "expand": "Déplier",
+    "shrink": "Replier",
+    "compactCard": "Compact",
+    "expandedCard": "Déplié",
+    "morphNote": "Une pilule ajuste largeur, hauteur et arrondi pour changer de forme.",
+    "toggleMorph": "Transformer",
+    "islandOpen": "Lecture · 2:14",
+    "sharedElementNote": "La vignette s’ouvre directement en vue détaillée pour conserver le contexte.",
+    "openCard": "Ouvrir",
+    "backToGrid": "Réduire",
+    "sharedPhoto": "Élément partagé",
+    "layoutAnimNote": "Le changement de place glisse en douceur au lieu de sauter.",
+    "accordionMotionNote": "Cliquez sur l’en-tête pour ouvrir et fermer la hauteur en douceur.",
+    "accTitle": "Comment animer la hauteur ?",
+    "accBody": "CSS grid-template-rows varie en douceur entre 0fr et 1fr.",
+    "dirAwareNote": "Avancez ou revenez pour observer le glissement aligné au sens de navigation.",
+    "scrollPos": "Défilement",
+    "scrollRevealNote": "Dépassez 50 % pour voir l’élément entrer en douceur dans la vue.",
+    "inViewport": "Visible dans la vue",
+    "belowFold": "Sous la ligne",
+    "scrollDrivenNote": "La progression suit directement le défilement au lieu du temps.",
+    "parallaxNote": "Le premier plan défile plus vite que le fond pour créer de la profondeur.",
+    "routeView": "Route",
+    "pageTransNote": "Changez de route pour prévisualiser la transition entre pages.",
+    "viewTransNote": "View Transitions relie les éléments partagés entre deux états.",
+    "hoverEffectNote": "Survolez ou cliquez la carte pour sentir le retour d’interactivité.",
+    "hoverCardLabel": "Carte interactive",
+    "pressTapNote": "Appuyez sur le bouton pour ressentir la légère compression tactile.",
+    "pressMe": "Appuyer",
+    "holdNote": "Maintenez enfoncé (ou cliquez) pour remplir la barre avant confirmation.",
+    "holdAction": "Maintenir",
+    "confirmed": "Confirmé !",
+    "dragNote": "Ajustez le décalage pour simuler un glisser direct.",
+    "dragPosition": "Décalage",
+    "dragCard": "Carte déplaçable",
+    "reorderNote": "Déplacez le premier élément pendant que les autres se réorganisent.",
+    "reorderAction": "Déplacer en bas",
+    "swipeNote": "Balayez la notification pour la fermer puis restaurez-la.",
+    "swipeOut": "Balayer",
+    "restoreCard": "Restaurer",
+    "rubberNote": "Tirer au-delà de la limite applique une résistance progressive.",
+    "pullForce": "Traction",
+    "pullList": "Limite atteinte",
+    "shakeNote": "Déclenchez la secousse horizontale typique d’une erreur de saisie.",
+    "triggerShake": "Secouer",
+    "rippleNote": "Cliquez pour émettre une onde confirmant le point d’appui.",
+    "tapSurface": "Cliquer",
+    "linearNote": "Vitesse uniforme sans accélération, adaptée aux boucles continues.",
+    "bezierNote": "Ajustez x1 pour modeler votre courbe de Bézier.",
+    "curveShape": "Symétrie",
+    "symmetricCurve": "Symétrique",
+    "asymEasingNote": "Accélération et décélération distinctes donnent un mouvement plus naturel.",
+    "stiffnessLabel": "Raideur",
+    "stiffnessNote": "Une raideur plus forte accélère le rappel vers la cible.",
+    "dampingLevel": "Amortissement",
+    "lowDamping": "Faible (rebond)",
+    "highDamping": "Fort (net)",
+    "dampingNote": "Un faible amortissement rebondit ; un fort amortissement stoppe vite.",
+    "massLevel": "Masse",
+    "massNote": "Plus la masse est grande, plus le mouvement paraît lourd et lent.",
+    "bounceLabel": "Rebond",
+    "bounceNote": "Augmentez le rebond pour dépasser légèrement avant de se poser.",
+    "springPhase": "Phase",
+    "feelsDone": "Visuellement terminé",
+    "microSettling": "Fin de stabilisation",
+    "perceptualNote": "Le mouvement paraît fini bien avant la dernière micro-oscillation.",
+    "releaseMode": "Relâchement",
+    "deadStop": "Arrêt sec",
+    "glides": "Avec élan",
+    "flickAction": "Lancer",
+    "momentumNote": "L’élan après relâchement rend le geste naturel et fluide.",
+    "initialSpeed": "Vitesse initiale",
+    "slowFlick": "Lent",
+    "fastFlick": "Rapide",
+    "velocityNote": "Le ressort hérite de la vitesse du geste lors d’un lancer rapide.",
+    "interruptibleNote": "Cliquez en plein trajet : le mouvement change de cap sans à-coup.",
+    "reverseMidFlight": "Inverser en vol",
+    "pause": "Pause",
+    "resume": "Lire",
+    "marqueeNote": "Défilement horizontal continu, pausable à tout moment.",
+    "loopMode": "Répétition",
+    "loopNote": "Comparez une lecture unique et une boucle infinie.",
+    "directionMode": "Direction",
+    "yoyoNote": "alternate inverse la trajectoire en douceur à chaque cycle.",
+    "orbitNote": "Un élément gravitant en continu autour d’un centre.",
+    "liveStatus": "En direct",
+    "pulseNote": "Une pulsation discrète signale une activité sans gêner la lecture.",
+    "floatingLabel": "Badge flottant",
+    "floatNote": "Un léger flottement vertical donne vie aux visuels statiques.",
+    "idleMode": "État d’attente",
+    "staticState": "Statique",
+    "idleState": "Discret",
+    "waitingPrompt": "Prêt à interagir",
+    "idleNote": "Un micro-mouvement discret signale qu’un élément attend votre geste.",
+    "blurNote": "Ajustez le rayon de flou pour adoucir la surface.",
+    "softCard": "Surface adoucie",
+    "clipPathNote": "Glissez inset pour révéler la carte avec une découpe nette.",
+    "revealedSurface": "Calque découpé",
+    "edgeMode": "Bordure",
+    "softFadeText": "Fondu progressif par masque",
+    "maskNote": "Le masque crée un fondu doux, là où clip-path coupe nettement.",
+    "dividerPos": "Séparateur",
+    "beforeAfterNote": "Déplacez le séparateur pour comparer avant et après.",
+    "draw": "Tracer",
+    "erase": "Effacer",
+    "lineDrawingNote": "Animer stroke-dashoffset dessine le trait SVG comme au stylo.",
+    "toggleText": "Changer le texte",
+    "morphBefore": "Envoyer",
+    "morphAfter": "Envoyé",
+    "textMorphNote": "La transition du texte guide l’œil vers le nouvel état.",
+    "increment": "+137",
+    "tickerNote": "Cliquez pour incrémenter le compteur avec des chiffres stables.",
+    "digitWidth": "Largeur",
+    "proportional": "Proportionnel",
+    "tabularNote": "tabular-nums fixe la largeur des chiffres pour éviter tout saut horizontal.",
+    "typewriterSample": "Prompt : animer avec fluidité",
+    "characters": "Caractères",
+    "typewriterNote": "Ajustez le nombre de caractères pour simuler la frappe progressive.",
+    "fpsNote": "60fps laisse 16.7ms par image ; 120fps divise ce budget par deux (8.3ms).",
+    "smoothness": "Fluidité",
+    "janky": "Saccadé",
+    "smooth": "Fluide",
+    "jankNote": "Des images manquantes provoquent des à-coups visibles.",
+    "frameBudget": "Temps image",
+    "overBudget": "24ms (perdue)",
+    "withinBudget": "9ms (à temps)",
+    "droppedNote": "Dépasser 16.7ms fait manquer le rafraîchissement de l’écran.",
+    "layerMode": "Étapes",
+    "compositingNote": "La composition GPU évite de recalculer Layout et Paint.",
+    "layerPromoted": "Calque promu prêt",
+    "layerAuto": "Calque standard",
+    "willChangeNote": "Indique au navigateur de préparer un calque avant l’animation.",
+    "animatedProp": "Propriété",
+    "thrashingNote": "Animer height repousse les voisins ; transform évite le reflow.",
+    "motionPurpose": "Rôle",
+    "decorative": "Décoratif",
+    "functional": "Utile",
+    "purposeGood": "Guide le regard et confirme",
+    "purposeGoodSub": "Sens clair",
+    "purposeBad": "Tout rebondit sans cesse",
+    "purposeBadSub": "Bruit visuel",
+    "purposefulNote": "Chaque mouvement doit orienter, informer ou relier des éléments.",
+    "windUp": "Rejouer",
+    "replayAgain": "Rejouer encore",
+    "jumpLabel": "Élan → Saut",
+    "anticipationNote": "Un court mouvement inverse prépare l’œil au geste principal.",
+    "followMode": "Position",
+    "startPos": "Départ",
+    "endPos": "Arrivée",
+    "leadPart": "Élément principal",
+    "trailingPart": "Détail suiveur",
+    "followThroughNote": "Les éléments secondaires arrivent légèrement après pour ajouter du poids.",
+    "deformation": "Forme",
+    "restState": "Repos",
+    "squash": "Écrasé",
+    "stretch": "Étiré",
+    "squashNote": "Écrasement et étirement évoquent vitesse et élasticité.",
+    "waitExperience": "Attente de 800ms",
+    "blankWait": "Écran vide",
+    "guidedWait": "Transition guidée",
+    "feelsFaster": "Semble réactif",
+    "feelsSlower": "Semble figé",
+    "perceivedNote": "Des retours bien rythmés font paraître une attente identique plus courte.",
+    "usageFreq": "Fréquence",
+    "rareUse": "Rare",
+    "frequentUse": "Répété",
+    "freqShort": "Bref et discret",
+    "freqExpressive": "Plus expressif",
+    "frequencyNote": "Les gestes répétés toute la journée doivent rester courts et discrets.",
+    "spatialState": "État",
+    "listView": "Vignette",
+    "detailView": "Détail",
+    "sharedItem": "Même carte",
+    "spatialNote": "Conserver l’identité d’un élément entre deux vues aide à se repérer.",
+    "accelMode": "Rendu",
+    "hwAccelNote": "transform et opacity tournent sur le GPU pour garder 60–120fps.",
+    "layoutMode": "Disposition",
+    "listLayout": "Liste 1 col.",
+    "gridLayout": "Grille 2 col.",
+    "scrollDownBtn": "Défiler en bas",
+    "scrollTopBtn": "Haut de page",
+    "scrollHint": "Faites défiler",
+    "farLayer": "Fond",
+    "nearLayer": "Avant-plan",
+    "listPage": "Liste",
+    "detailPage": "Article",
+    "photoDetail": "Photo #{number}",
+    "pullEdge": "Tirer au bord",
+    "snappedBack": "Revenu en place",
+    "playTyping": "Lancer la frappe",
+    "raceAgain": "Relancer",
+    "jankStutter": "Bloque en chemin",
+    "smoothGlide": "Glisse sans accroc",
+    "pageBaseLayer": "Page dessous",
+    "saveBtn": "Enregistrer",
+    "runWait": "Charger (800ms)",
+    "waitingBlank": "Attente vide…",
+    "slowAnnoying": "Trop lent (700ms)",
+    "fastFrequent": "Vif (100ms)",
+    "dailyTask": "Cocher la tâche"
   }
 }

@@ -1,4 +1,5 @@
-@reference '../../../../styles/globals.css';
+@reference 'tailwindcss/theme.css';
+@reference '../../../../styles/tokens.css';
 
 .scene {
   position: relative;
@@ -53,14 +54,20 @@
 .caret { display: inline-block; width: 1px; height: 1em; margin-left: 1px; vertical-align: -0.12em; background: #202124; }
 .breadcrumb { @apply text-xs; display: flex; height: 28px; align-items: center; gap: 6px; padding: 0 14px; border-top: 1px solid #dfe3e6; color: #59636e; }
 .breadcrumb > span:not(.enter) { color: #174ea6; }
-.enter { margin-left: auto; padding: 0 6px; border: 1px solid #cbd1d8; border-bottom-width: 2px; border-radius: 3px; opacity: 0; color: #202124; }
+.enter { margin-left: 8px; padding: 0 6px; border: 1px solid #cbd1d8; border-bottom-width: 2px; border-radius: 3px; opacity: 0; color: #202124; }
 .enter[data-visible=true] { opacity: 1; }
-.origin { position: absolute; right: 30px; bottom: 30px; width: 1px; height: 1px; }
+.origin { position: absolute; right: 30px; bottom: 84px; width: 1px; height: 1px; }
 .cursor { position: absolute; z-index: 6; top: 0; left: 0; width: 25px; height: 25px; pointer-events: none; color: #202124; filter: drop-shadow(1px 1px 0 #fff) drop-shadow(-1px -1px 0 #fff); }
 .cursor > svg { position: relative; top: -3px; left: -3px; }
 .clickRing { position: absolute; top: -12px; left: -12px; width: 28px; height: 28px; border: 2px solid #1a73e8; border-radius: 50%; opacity: 0; }
 .clickRing[data-visible=true] { opacity: 0.6; }
 .pointerLabel { @apply text-xs; position: absolute; top: 25px; left: 9px; width: max-content; padding: 2px 6px; border: 1px solid #dfe3e6; border-radius: 3px; background: #fff; color: #202124; }
+
+@container (max-width: 519px) {
+  .scene { height: 468px; }
+  .devtools { height: 258px; }
+  .panes { height: 194px; }
+}
 
 @container (max-width: 480px) {
   .toolbar { gap: 10px; padding: 0 12px; }

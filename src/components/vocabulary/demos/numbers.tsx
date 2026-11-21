@@ -35,8 +35,18 @@ export function TabularDemo() {
 
 export function ScriptDemo({ sub = false }: { sub?: boolean }) {
   const t = useTranslations('Vocabulary');
-  const [enabled, setEnabled] = useState(false);
-  return <ToggleDemo label={t(`terms.${sub ? 'subscript' : 'superscript'}.title`)} value={enabled} onChange={setEnabled}>
-    <p className="script-sample" lang="en">{sub ? <>H{enabled ? <sub>2</sub> : '2'}O</> : <>E = mc{enabled ? <sup>2</sup> : '2'}</>}</p>
+  const [adjusted, setAdjusted] = useState(false);
+  const key = sub ? 'subscript' : 'superscript';
+  const scriptClass = adjusted ? 'script-adjusted' : 'script-default';
+  const scriptStyle = adjusted ? { lineHeight: 0 } : undefined;
+  const mark = sub
+    ? <>H<sub className={scriptClass} style={scriptStyle}>2</sub>O</>
+    : <>E = mc<sup className={scriptClass} style={scriptStyle}>2</sup></>;
+  return <ToggleDemo label={t(`terms.${key}.title`)} value={adjusted} onChange={setAdjusted} adjusted note={t('scriptNote')}>
+    <div className="script-paragraph-wrap" data-adjusted={adjusted}>
+      <p className="script-paragraph" style={{ lineHeight: '24px' }}>
+        {t.rich(`scriptPreview.${key}`, { formula: () => <span lang="en" className="script-formula">{mark}</span> })}
+      </p>
+    </div>
   </ToggleDemo>;
 }

@@ -29,13 +29,15 @@ export async function expectFits(locator: Locator) {
   expect(await locator.page().evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   const geometry = await locator.evaluate((root) => {
     const bounds = root.getBoundingClientRect();
-    const overflow = [...root.querySelectorAll<HTMLElement>('button, label, input, figcaption, [data-newton-equation], [data-newton-insight]')]
+    const overflow = [...root.querySelectorAll<HTMLElement>('button, label, input, figcaption, [data-newton-equation], [data-newton-insight], [data-newton-speed]')]
       .filter((element) => {
         const box = element.getBoundingClientRect();
-        return box.width && (box.left < bounds.left - 1 || box.right > bounds.right + 1 || element.scrollWidth > element.clientWidth + 1);
+        const exceedsBounds = box.left < bounds.left - 1 || box.right > bounds.right + 1;
+        const overflowsBox = element.clientWidth > 0 && element.scrollWidth > element.clientWidth + 1;
+        return box.width > 0 && (exceedsBounds || overflowsBox);
       }).map((element) => ({ text: element.textContent, width: element.clientWidth, scrollWidth: element.scrollWidth }));
     const caption = root.querySelector('figcaption')?.getBoundingClientRect();
-    const formula = root.querySelector('figcaption + div')?.getBoundingClientRect();
+    const formula = root.querySelector('figcaption + *')?.getBoundingClientRect();
     return { width: root.clientWidth, scrollWidth: root.scrollWidth, overflow,
       captionOverlap: caption && formula ? caption.bottom > formula.top : false };
   });

@@ -1,0 +1,54 @@
+{
+  "url": "https://index.how/to/articulate#tools",
+  "checked": "2026-11-21",
+  "terms": {
+    "design-system": {
+      "title": "Design system",
+      "sha256": "78a7952375521d41b3680a6fb91edf15ba20e101ff19ed5afd6eb795f817c56f"
+    },
+    "source-of-truth": {
+      "title": "Source of truth",
+      "sha256": "9a7191c4ab7010fe5640e1584bbdf69352233980acf3ace1d59ab0109668c13f"
+    },
+    "variables": {
+      "title": "Variables",
+      "sha256": "0ca950fa6e53254bfcd0405343646f5909f434e199734011ac3295f66afd9bc9"
+    },
+    "tokens": {
+      "title": "Tokens",
+      "sha256": "0ed666fa976e2a76029280045b001da442538c846e74983ed8ac75f4188efff5"
+    },
+    "visual-language": {
+      "title": "Visual language",
+      "sha256": "10a471f890feb6139daa041774749653f34160ebdd583b96451561bcbef38d3d"
+    },
+    "artboard-frame": {
+      "title": "Artboard / Frame",
+      "sha256": "a177a7a9a995236e5107ea034ca1b9723747ab101e7029f08222604925287323"
+    },
+    "prototype": {
+      "title": "Prototype",
+      "sha256": "786e2feaf9419362ba0598fa11f84c2ea3923ea8a87fbb8459e899d93d1be16a"
+    },
+    "handoff": {
+      "title": "Handoff",
+      "sha256": "7600f544383d67f3628bbacfadf776a81b7f72a7247b6e1e42bffeff92249ff4"
+    },
+    "redline-annotation": {
+      "title": "Redline / annotation",
+      "sha256": "d65926569b64a2714910de4a607503f2214ddd99139513299f077b614a021cd8"
+    },
+    "moodboard": {
+      "title": "Moodboard",
+      "sha256": "558c86fb18a2d8803c85da06a7a8b4486197b080003f5b1d372431ea0ee4e21d"
+    },
+    "hidpi-retina": {
+      "title": "HiDPI / Retina",
+      "sha256": "eed9c338196e44b65a457343ba05b9b571fd0cc973193682e5948f68881250ed"
+    },
+    "open-graph": {
+      "title": "Open Graph",
+      "sha256": "970d5cf8d3f71ad9a8485d8691d9fa58fe226da53ab9116316a737082eb7f64a"
+    }
+  }
+}

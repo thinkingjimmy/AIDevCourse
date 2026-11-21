@@ -4,12 +4,12 @@ import { Slide } from '@animate-ui/react/primitives/effects/slide';
 import { Zoom } from '@animate-ui/react/primitives/effects/zoom';
 import { Effect } from '@animate-ui/react/primitives/effects/effect';
 import { AnimatePresence, motion, type Transition } from 'motion/react';
-import type { AnimationTermId } from '@/lib/vocabulary/animation';
+import type { EntranceTermId } from '@/lib/vocabulary/animation';
 import { EntranceScene } from './scene';
 import type { EntrancePlayback } from './use-entrance';
 
 export function AnimatedScene({ id, playback, reduced, slow, onComplete }: {
-  id: AnimationTermId; playback: EntrancePlayback; reduced: boolean; slow: boolean; onComplete: () => void;
+  id: EntranceTermId; playback: EntrancePlayback; reduced: boolean; slow: boolean; onComplete: () => void;
 }) {
   const { run, visible, playing, direction } = playback;
   const scene = <EntranceScene id={id} />;
@@ -22,8 +22,10 @@ export function AnimatedScene({ id, playback, reduced, slow, onComplete }: {
   const transition: Transition = { type: 'tween', duration: 0.28 * speed, ease: [0.22, 1, 0.36, 1] };
   const props = { className: 'entrance-target', initial: playing ? 'hidden' as const : false as const, transition, onAnimationComplete: onComplete };
 
-  if (id === 'fade') return <Fade {...props} initial={false} animate={visible ? 'visible' : 'hidden'}
-    transition={{ ...transition, duration: (visible ? 0.28 : 0.2) * speed }}>{scene}</Fade>;
+  if (id === 'fade-in') return <Fade key={run} {...props} animate="visible">{scene}</Fade>;
+
+  if (id === 'fade-out') return <Fade key={run} {...props} initial={playing ? 'visible' : false}
+    animate={visible ? 'visible' : 'hidden'} transition={{ ...transition, duration: 0.24 * speed }}>{scene}</Fade>;
 
   if (id === 'enter-exit') return <AnimatePresence initial={false} onExitComplete={onComplete}>
     {visible && <Effect key="notification" className="entrance-target" fade zoom={{ initialScale: 0.97 }}

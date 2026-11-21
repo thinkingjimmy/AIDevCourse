@@ -1,0 +1,66 @@
+{
+  "url": "https://index.how/to/articulate#information-architecture",
+  "checked": "2026-11-21",
+  "terms": {
+    "progressive-disclosure": {
+      "title": "Progressive disclosure",
+      "sha256": "13ab3d1f585c459ff856acc548bbe1739a979649160d6c29a07e64ed8bf6ad13"
+    },
+    "navigation": {
+      "title": "Navigation",
+      "sha256": "03f8be3222bb0b783a31cf79b367b07cc2d1b358edafa77e174b05684ccb4497"
+    },
+    "mental-model": {
+      "title": "Mental model",
+      "sha256": "be194afda05d6b461e88d711504cf01333dffdcda354a94fb7bf1cc133a1d04a"
+    },
+    "hierarchy": {
+      "title": "Hierarchy",
+      "sha256": "6a6a84a6fd97394e63606f8c62d2bc4a55582c80537e953386cce7d8c4480c00"
+    },
+    "empty-state": {
+      "title": "Empty state",
+      "sha256": "80f11d9c720e7106b142fea6fa7e8b9f34bb8d81271a9c582d4c9f1bad5e9adb"
+    },
+    "error-state": {
+      "title": "Error state",
+      "sha256": "06988a775ece6849461ade707c8daf14cb3136c78528fd9152f3df981af4cdfe"
+    },
+    "onboarding": {
+      "title": "Onboarding",
+      "sha256": "7a00039d74992e497a585829bd176d77093524a47bbf2da7374fd0fed1b32c21"
+    },
+    "confirmation-dialog": {
+      "title": "Confirmation dialog",
+      "sha256": "b5350141454e0270995c162e917af3533b9b9570c542cba0e60cd505e68e60ae"
+    },
+    "wayfinding": {
+      "title": "Wayfinding",
+      "sha256": "6f34b1f8130e048202d256ba667f8ffb265aa3e220226274e14ecc13dc43c033"
+    },
+    "signpost": {
+      "title": "Signpost",
+      "sha256": "b2e0f6282f75f6215abf3afda5a7f8d3ff5240f301601d7cacc765f6c21b86cd"
+    },
+    "labelling": {
+      "title": "Labelling",
+      "sha256": "fc137244a5bcb8b68228197ec9d1bc989788b983dc7109c769b23aa92c001c82"
+    },
+    "depth": {
+      "title": "Depth",
+      "sha256": "2d4aeaa2a62d423a41d3b3873b49158df0cb0372da4465df5052978d861b41b5"
+    },
+    "search-as-escape-hatch": {
+      "title": "Search as escape hatch",
+      "sha256": "fb68a1966c8440acf3a44c631130f2a981eb8f7b2b33b348fb6a5276648c01ad"
+    },
+    "content-inventory": {
+      "title": "Content inventory",
+      "sha256": "160d0024c1818a18a4943bbd6d4cf6799867390696daf82e452385b213121df7"
+    },
+    "card-sorting": {
+      "title": "Card sorting",
+      "sha256": "6e8336f05ab8bf619264fb47334ead63a50045147de02632cc37ab280592f1ef"
+    }
+  }
+}

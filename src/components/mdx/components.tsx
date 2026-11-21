@@ -9,7 +9,7 @@ import { cn } from '@/lib/utils';
 import { LocalizedCodeBlock } from './code-block';
 import { MermaidDiagram } from './mermaid-diagram';
 import {
-  AnimationDemo, ChatMessageSequence, FrontendInspectorDemo, FrontendInspectorPractice,
+  AnimationDemo, ChatEditMessageDemo, ChatMessageSequence, FrontendInspectorDemo, FrontendInspectorPractice,
   FrontendLayersDemo, HoverGardenDemo, LLMGenerationDemo, LLMMultiRoundTrainingDemo,
   LLMPretrainingOverview, LLMSingleRoundTrainingDemo, MenuComparisonDemo, NewtonSecondLawDemo,
 } from './demos/interactive';
@@ -97,7 +97,7 @@ export function getMDXComponents(achievements: readonly AchievementDefinition[] 
     ? { ...props, id: `${scope.prefix}${props.id}`, 'data-heading-url': `${scope.pageUrl}#${props.id}` } : props;
   return {
     ...defaults, Steps, Step, Callout, JimmyNote, JimmyNoteAnchor, KeyTakeaway, ResourceDisks,
-    Chat, ChatMessage, ChatThinking, ChatToolCall, InlineCitation, ChatMessageSequence,
+    Chat, ChatMessage, ChatThinking, ChatToolCall, InlineCitation, ChatMessageSequence, ChatEditMessageDemo,
     XEmbed, YouTube, WebsitePreview, XProfile, XProfiles, TokenizationDiagram, TokenProbabilityDiagram, MermaidDiagram,
     AnimationDemo, FrontendInspectorDemo, FrontendInspectorPractice, FrontendLayersDemo, HoverGardenDemo,
     LLMGenerationDemo, LLMMultiRoundTrainingDemo, LLMPretrainingOverview, LLMSingleRoundTrainingDemo,

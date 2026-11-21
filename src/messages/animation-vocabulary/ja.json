@@ -2,6 +2,17 @@
   "title": "アニメーション辞典",
   "description": "画面の要素が現れたり消えたりする動きを、操作できる例で学びます。再生やスロー再生で違いを確かめ、適切な言葉で動きを伝えましょう。",
   "entrances-and-exits": "登場と退場",
+  "sequencing-and-timing": "順序とタイミング",
+  "movement-and-transforms": "移動と変形",
+  "transitions-between-states": "状態の遷移",
+  "scroll": "スクロール",
+  "feedback-and-interaction": "フィードバックと操作",
+  "easing": "イージング",
+  "spring-animations": "スプリング",
+  "looping-and-ambient-motion": "ループと常時モーション",
+  "polish-and-effects": "仕上げとエフェクト",
+  "performance": "パフォーマンス",
+  "principles-to-know": "基本原則",
   "source": "用語の参考：animations.dev",
   "search": "用語を検索",
   "searchPlaceholder": "日本語・英語で検索",
@@ -36,10 +47,15 @@
     "justNow": "たった今"
   },
   "terms": {
-    "fade": {
-      "title": "フェードイン / フェードアウト",
-      "description": "位置と大きさを変えずに、不透明度だけを変化させます。通知や背景を穏やかに表示・非表示にできます。",
-      "note": "カードの位置を保ったまま、透明度が変わります。"
+    "fade-in": {
+      "title": "フェードイン",
+      "description": "位置と大きさを変えずに、不透明度を 0 から 1 へ上げて穏やかに表示します。",
+      "note": "再生して、カードがその場で透明から現れる様子を見てください。"
+    },
+    "fade-out": {
+      "title": "フェードアウト",
+      "description": "位置と大きさを変えずに、不透明度を 1 から 0 へ下げて穏やかに消します。",
+      "note": "再生して、カードがその場で透明になって消える様子を見てください。"
     },
     "slide-in": {
       "title": "スライドイン",
@@ -65,6 +81,684 @@
       "title": "登場 / 退場",
       "description": "要素の追加と削除に動きを付けます。退場の動きが終わってから削除すると、変化が連続して見えます。",
       "note": "通知を削除してから追加してください。退場は短くなっています。"
+    },
+    "easing": {
+      "title": "イージング",
+      "description": "アニメーションが加速・減速する割合。ease-out は減速しながら収まるため自然に感じます。ease-in は出だしが遅く、UI が重たく引きずられる印象になります。"
+    },
+    "ease-out": {
+      "title": "イーズアウト",
+      "description": "速く始まり、ゆっくり止まります。多くの UI トランジションの標準であり、画面に入ってくる要素に使います。"
+    },
+    "ease-in": {
+      "title": "イーズイン",
+      "description": "ゆっくり始まり、速く終わります。画面から去る要素に使います。登場に使うとためらっているように見えます。"
+    },
+    "ease-in-out": {
+      "title": "イーズインアウト",
+      "description": "ゆっくり始まり、加速し、再び減速します。トグルや横切るカードのように画面内のある場所から別の場所へ移る要素に適しています。単純な登場・退場には過剰です。"
+    },
+    "stagger": {
+      "title": "スタッガー",
+      "description": "リスト項目を少しずつ遅らせて順番に動かす手法。40ms 間隔だと到着感が生まれます。一斉に現れると点滅のように見えます。"
+    },
+    "duration": {
+      "title": "デュレーション",
+      "description": "アニメーションにかかる時間。ホバーは 150ms 前後で自然に感じます。400ms だと UI が考えているように見え、フィードバックなしで 400ms を超えると壊れたように見えます。"
+    },
+    "transition-property": {
+      "title": "トランジション対象",
+      "description": "どの CSS プロパティを動かすかの指定。all にすると意図せずレイアウト系まで動かしてカクつきを招きます。opacity と transform が安全な組み合わせです。"
+    },
+    "reduced-motion": {
+      "title": "動きを減らす設定",
+      "description": "アニメーションを抑えたいというユーザー設定。無視すると前庭系の不調を引き起こすことがあります。大きな動きには必ず確認すべきです。"
+    },
+    "skeleton-shimmer": {
+      "title": "スケルトンシマー",
+      "description": "スケルトンローダーの上を流れるグラデーションで処理中を示す表現。動きを減らす設定を尊重する必要があります。"
+    },
+    "spring": {
+      "title": "スプリング",
+      "description": "固定曲線ではなく物理的なバネの挙動に基づくイージング。わずかに通り過ぎてから落ち着く動きになり、通常の ease-out より生き生きと自然に映ります。モバイル UI で定番であり、Web UI でも広がっています。"
+    },
+    "choreography": {
+      "title": "コレオグラフィ",
+      "description": "複数の要素が同時に動く際の調和。それぞれがばらばらのタイミングで動くと視覚的なノイズになります。優れたコレオグラフィは遅延・順序・グループ化で視線を導きます。"
+    },
+    "enter-vs-exit-asymmetry": {
+      "title": "登場と退場の非対称性",
+      "description": "登場と退場は互いに鏡写しにすべきではありません。登場は到着なので減速して収まり、退場は出発なので加速して去ります。登場をそのまま逆再生すると、後ろ向きに入ってくるように感じます。"
+    },
+    "shared-axis-transition": {
+      "title": "共有軸トランジション",
+      "description": "関連する 2 つの画面を行き来するとき、動きの方向は両者の空間的な関係を反映すべきです。進むと右方向へ、戻ると左方向へ動きます。これを破ると空間的な迷子感が生じます。"
+    },
+    "motion-as-feedback": {
+      "title": "フィードバックとしての動き",
+      "description": "何が起きたかを伝えるためのアニメーション。押すと沈むボタン、誤入力で揺れる入力欄、成功時に描かれるチェックマークなどです。動きは飾りではなく応答そのものです。"
+    },
+    "gpu-compositing": {
+      "title": "GPU コンポジット",
+      "description": "opacity と transform のアニメーションは GPU で処理されレイアウト再計算を避けられるため、低スペック端末でも滑らかです。width・height・padding・top を動かすと毎フレーム再計算が走り、性能差が大きく出ます。"
+    },
+    "keyframes": {
+      "title": "キーフレーム",
+      "description": "アニメーション上の基準点（0%・50%・100%）で、その間のフレームをブラウザが自動で補間します。"
+    },
+    "interpolation-tween": {
+      "title": "補間 / トゥイーン",
+      "description": "開始値と終了値のあいだにある中間フレームをすべて生成し、動きを連続させる仕組みです。"
+    },
+    "orchestration": {
+      "title": "オーケストレーション",
+      "description": "複数のアニメーションのタイミングを意図的に揃え、ひとつの調和した動きに感じさせる技法です。"
+    },
+    "delay": {
+      "title": "ディレイ（遅延）",
+      "description": "アニメーションが始まるまでの待ち時間です。"
+    },
+    "fill-mode": {
+      "title": "フィルモード",
+      "description": "開始前や終了後に最初・最後のフレームのスタイルを保持するかどうか（forwards など）を決めます。"
+    },
+    "stepped-animation": {
+      "title": "ステップアニメーション",
+      "description": "カウントダウンタイマーのように、連続ではなく段階的なコマに分けて進めるアニメーションです。"
+    },
+    "translate": {
+      "title": "平行移動（Translate）",
+      "description": "要素を X 軸または Y 軸に沿って移動させます。"
+    },
+    "scale": {
+      "title": "拡大・縮小（Scale）",
+      "description": "要素を大きくしたり小さくしたりします。"
+    },
+    "rotate": {
+      "title": "回転（Rotate）",
+      "description": "基準点を中心に要素を回転させます。"
+    },
+    "skew": {
+      "title": "傾斜（Skew）",
+      "description": "要素を X 軸・Y 軸方向に傾け、長方形から斜めに歪ませます。"
+    },
+    "3d-tilt-flip": {
+      "title": "3D 傾き / フリップ",
+      "description": "3D 空間で回転（rotateX / rotateY）させて立体感を加えます。"
+    },
+    "perspective": {
+      "title": "パースペクティブ",
+      "description": "3D 効果の強さを決める視点距離。値が小さいほど奥行きが強調され、近くに寄って見た印象になります。"
+    },
+    "transform-origin": {
+      "title": "変形の基準点",
+      "description": "拡大縮小や回転の軸となるアンカー位置です。"
+    },
+    "origin-aware-animation": {
+      "title": "起点連動アニメーション",
+      "description": "CSS の既定である要素中央ではなく、開いたボタンなどトリガー位置から展開する動きです。"
+    },
+    "crossfade": {
+      "title": "クロスフェード",
+      "description": "同じ場所で一方の要素がフェードアウトするのと同時に、もう一方がフェードインします。"
+    },
+    "continuity-transition": {
+      "title": "連続トランジション",
+      "description": "同じ矩形が伸縮するように、変化の前後を視覚的につないで現在地を見失わせない遷移です。"
+    },
+    "morph": {
+      "title": "モーフ",
+      "description": "Dynamic Island のように、ある形が別の形へ滑らかに変形します。"
+    },
+    "shared-element-transition": {
+      "title": "共有要素トランジション",
+      "description": "サムネイルが詳細カードへ広がるなど、同じ要素が別位置へ移動・変形する遷移です。"
+    },
+    "layout-animation": {
+      "title": "レイアウトアニメーション",
+      "description": "要素の大きさや位置が変わるとき、瞬時に飛ばず新しい位置へ滑らかに移動します。"
+    },
+    "accordion-collapse": {
+      "title": "アコーディオン / 折りたたみ",
+      "description": "セクションの高さを滑らかに伸縮させて内容を表示・非表示にします。"
+    },
+    "direction-aware-transition": {
+      "title": "方向連動トランジション",
+      "description": "進むときと戻るときで反対方向へスライドさせ、ナビゲーションに空間的な方向感を与えます。"
+    },
+    "scroll-reveal": {
+      "title": "スクロールリビール",
+      "description": "要素が画面内に入ったタイミングでフェードやスライドにより現れる演出です。"
+    },
+    "scroll-driven-animation": {
+      "title": "スクロール連動アニメーション",
+      "description": "時間ではなくスクロール位置に直接連動して進捗が変化するアニメーションです。"
+    },
+    "parallax": {
+      "title": "パララックス",
+      "description": "スクロール時に背景と前景を異なる速度で動かし、奥行きを生み出します。"
+    },
+    "page-transition": {
+      "title": "ページトランジション",
+      "description": "ページやルートを切り替える際に再生される遷移アニメーションです。"
+    },
+    "view-transition": {
+      "title": "ビュートランジション",
+      "description": "ブラウザが 2 つの状態やページ間で共有要素をつなぎながら滑らかにモーフします。"
+    },
+    "hover-effect": {
+      "title": "ホバーエフェクト",
+      "description": "カーソルが要素の上に乗ったときの視覚的な変化です。"
+    },
+    "press-tap-feedback": {
+      "title": "押下・タップフィードバック",
+      "description": "クリック時に要素をわずかに縮小させ、物理的な手応えを与えます。"
+    },
+    "hold-to-confirm": {
+      "title": "長押し確認",
+      "description": "ボタンを押し続けるあいだゲージが満たされて確定する演出です。"
+    },
+    "drag": {
+      "title": "ドラッグ",
+      "description": "要素をつかんで直接移動させ、離したときに慣性を伴うことが多い操作です。"
+    },
+    "drag-to-reorder": {
+      "title": "ドラッグ並び替え",
+      "description": "リスト項目をドラッグして順序を入れ替え、他の項目が滑らかに場所を空けます。"
+    },
+    "swipe-to-dismiss": {
+      "title": "スワイプで閉じる",
+      "description": "ドロワーやトーストなどを画面外へスワイプして閉じる操作です。"
+    },
+    "rubber-banding": {
+      "title": "ラバーバンディング",
+      "description": "境界を越えて引っ張ったときに抵抗がかかり、離すと戻る弾力感（iOS のオーバースクロール感）です。"
+    },
+    "shake-wiggle": {
+      "title": "シェイク / 揺れ",
+      "description": "エラーや拒否された入力を知らせる素早い左右の揺れです。"
+    },
+    "ripple": {
+      "title": "リップル",
+      "description": "タップした点から広がる円形の波紋で、押下を明確に伝えます。"
+    },
+    "linear": {
+      "title": "リニア（等速）",
+      "description": "一定速度の動き。通常 UI では避け、スピナーやマーキーに限定して使います。"
+    },
+    "cubic-bezier": {
+      "title": "キュービックベジェ",
+      "description": "細かな加減速を自在に設計できるカスタムイージング曲線です。"
+    },
+    "asymmetric-easing": {
+      "title": "非対称イージング",
+      "description": "加速と減速の比率が異なる曲線で、対称な曲線より生き生きと映ります。"
+    },
+    "stiffness-tension": {
+      "title": "剛性 / 張力",
+      "description": "スプリングが目標へ引き寄せる強さ。高いほど機敏になります。"
+    },
+    "damping": {
+      "title": "減衰（ダンピング）",
+      "description": "スプリングの揺れが収まる速さ。低いほど跳ね返りと振動が増えます。"
+    },
+    "mass": {
+      "title": "質量（マス）",
+      "description": "動く要素の重さ感。質量が大きいほど動きは遅く重厚になります。"
+    },
+    "bounce": {
+      "title": "バウンス",
+      "description": "目標をわずかに通り過ぎてから落ち着くスプリングで、軽快さを加えます。"
+    },
+    "perceptual-duration": {
+      "title": "体感デュレーション",
+      "description": "内部で微細な収束が続いていても、人の目に動きが終わったと感じられる時間です。"
+    },
+    "momentum": {
+      "title": "モメンタム（慣性）",
+      "description": "ドラッグ終了後や割り込み後にも速度を引き継いで進む動きです。"
+    },
+    "velocity": {
+      "title": "速度（ベロシティ）",
+      "description": "要素の動く速さと方向。スプリングは割り込み時に速度を引き継ぐため、勢いを保てます。"
+    },
+    "interruptible-animation": {
+      "title": "割り込み可能なアニメーション",
+      "description": "終了を待たずに途中から滑らかに方向転換できるアニメーションです。"
+    },
+    "marquee": {
+      "title": "マーキー",
+      "description": "テキストや要素が途切れずループしながら流れ続ける演出です。"
+    },
+    "loop": {
+      "title": "ループ",
+      "description": "指定回数または無限に繰り返されるアニメーションです。"
+    },
+    "alternate-yoyo": {
+      "title": "往復ループ（ヨーヨー）",
+      "description": "先頭へ飛び戻るのではなく、再生と逆再生を交互に繰り返すループです。"
+    },
+    "orbit": {
+      "title": "オービット（周回）",
+      "description": "ある要素が別の中心の周りを連続して回り続ける動きです。"
+    },
+    "pulse": {
+      "title": "パルス",
+      "description": "穏やかな拡大縮小や不透明度変化を繰り返し、さりげなく注意を引きます。"
+    },
+    "float": {
+      "title": "フロート",
+      "description": "上下に緩やかに漂う動きで、静的な要素に軽やかさと生命感を与えます。"
+    },
+    "idle-animation": {
+      "title": "待機アニメーション",
+      "description": "操作を待っている間にさりげなく動き続ける微細な演出です。"
+    },
+    "blur": {
+      "title": "ブラー（ぼかし）",
+      "description": "要素を柔らかくしたり細かな粗さをなじませたりするぼかしフィルターです。"
+    },
+    "clip-path": {
+      "title": "クリップパス",
+      "description": "要素を任意の形で切り抜き、リビールや前後比較スライダーなどに使います。"
+    },
+    "mask": {
+      "title": "マスク",
+      "description": "図形やグラデーションで要素を隠したり見せたりする手法。クリップパスと違い柔らかなフェード境界を作れます。"
+    },
+    "before-after-slider": {
+      "title": "ビフォー・アフタースライダー",
+      "description": "重ねた 2 枚の画像の境界をドラッグして比較できるスライダーです。"
+    },
+    "line-drawing": {
+      "title": "ライン描画",
+      "description": "見えないペンがなぞるように、SVG の線が自ら描かれていく表現です。"
+    },
+    "text-morph": {
+      "title": "テキストモーフ",
+      "description": "文字が変わる際に 1 文字ずつ変化させ、新しい値へ視線を導きます。"
+    },
+    "number-ticker": {
+      "title": "ナンバーティッカー",
+      "description": "数字が回転またはカウントアップして目標値へ移る演出です。"
+    },
+    "tabular-numbers": {
+      "title": "等幅数字",
+      "description": "値が変化しても横幅がずれない固定幅数字。ティッカーやタイマーに不可欠です。"
+    },
+    "typewriter": {
+      "title": "タイプライター",
+      "description": "タイプしているかのように 1 文字ずつ現れるテキスト表現です。"
+    },
+    "frame-rate-fps": {
+      "title": "フレームレート（FPS）",
+      "description": "1 秒間に描画されるフレーム数。60fps が滑らかさの基準で、最新ディスプレイでは 120fps です。"
+    },
+    "jank": {
+      "title": "ジャンク（カクつき）",
+      "description": "描画が間に合わずフレームを落としたときに起きる目に見える引っかかりです。"
+    },
+    "dropped-frame": {
+      "title": "ドロップフレーム",
+      "description": "描画期限に間に合わず抜け落ちたフレームで、動きに小さな段差を生みます。"
+    },
+    "compositing": {
+      "title": "コンポジット",
+      "description": "レイアウトやペイントをやり直さず、GPU 上の専用レイヤーで移動やフェードを処理する仕組みです。"
+    },
+    "will-change": {
+      "title": "will-change",
+      "description": "これから動く要素をブラウザへ事前に伝え、専用レイヤーへ昇格させる CSS ヒントです。"
+    },
+    "layout-thrashing": {
+      "title": "レイアウトスラッシング",
+      "description": "width・height・top・left などを動かし、毎フレーム再計算を発生させてカクつきを招く現象です。"
+    },
+    "purposeful-animation": {
+      "title": "目的あるアニメーション",
+      "description": "動きは単なる飾りではなく、方向付け・フィードバック・関係性の明示といった役割を持つべきです。"
+    },
+    "anticipation": {
+      "title": "予備動作",
+      "description": "本動作の前に逆方向へわずかに引き、次に起きる動きを予告する表現です。"
+    },
+    "follow-through": {
+      "title": "フォロースルー",
+      "description": "本体の動きが止まった後も一部が少し遅れて収束し、重みを感じさせます。"
+    },
+    "squash-stretch": {
+      "title": "スクワッシュ＆ストレッチ",
+      "description": "移動に合わせて要素を押し潰したり伸ばしたりし、重さ・速さ・弾力を表現します。"
+    },
+    "perceived-performance": {
+      "title": "体感パフォーマンス",
+      "description": "適切なアニメーションにより、実際の処理時間が同じでも画面が速く感じられる効果です。"
+    },
+    "frequency-of-use": {
+      "title": "使用頻度に応じた調整",
+      "description": "ユーザーがよく目にするアニメーションほど、短く控えめに設計すべきです。"
+    },
+    "spatial-consistency": {
+      "title": "空間的一貫性",
+      "description": "状態が変わっても要素の同一性と位置関係を保ち、どこへ行ったか見失わせない設計です。"
+    },
+    "hardware-acceleration": {
+      "title": "ハードウェアアクセラレーション",
+      "description": "transform と opacity を動かすことで GPU により滑らかな描画を保ちます。"
     }
+  },
+  "motionPreview": {
+    "easingCurve": "イージング曲線",
+    "playMotion": "再生",
+    "easingNote": "同じトラック上で ease-out・ease-in・linear の加減速を比べます。",
+    "reset": "リセット",
+    "enter": "登場",
+    "arrivingCard": "登場するカード",
+    "easeOutNote": "素早く入り、定位置へ向けて滑らかに減速します。",
+    "motionContext": "用途",
+    "leaving": "退場",
+    "entering": "登場",
+    "leavingCard": "加速して退場",
+    "reluctantCard": "ためらう登場",
+    "easeInNote": "退場と登場で ease-in を比べます。去るときは潔く、入るときは重く見えます。",
+    "togglePosition": "位置を切替",
+    "easeInOutNote": "画面内の 2 点間を移動する要素は、加減速する S 字曲線が自然です。",
+    "motionModel": "動きのモデル",
+    "springNote": "そのまま止まる ease-out と、わずかに弾んで収まる spring を比べます。",
+    "staggerMode": "遅延間隔",
+    "hideList": "非表示",
+    "showList": "表示",
+    "listItem": "項目 {number}",
+    "staggerNote": "一斉表示（0ms）と 40ms ずつの順次表示を比べます。",
+    "durationSpeed": "再生時間",
+    "durationNative": "150ms · 軽快で自然",
+    "durationThinking": "400ms · 考えている印象",
+    "durationBroken": "900ms · 重く遅い印象",
+    "durationNote": "150ms・400ms・900ms で再生し、体感速度の違いを確かめます。",
+    "transitionProp": "対象プロパティ",
+    "toggleState": "状態切替",
+    "animatedElement": "動く要素",
+    "neighborBelow": "下の隣接要素",
+    "reflowWarning": "隣接要素がずれる（再計算）",
+    "gpuSafeLabel": "隣接要素は動かない",
+    "propertyNote": "transition: all は padding 等も動かして周囲を押し出します。transform と opacity が安全です。",
+    "motionPreference": "動きの設定",
+    "fullMotion": "通常モーション",
+    "reducedLabel": "動きを減らす",
+    "notificationCard": "通知カード",
+    "reducedNote": "動きを減らす設定では、大きな移動や拡大を穏やかな不透明度変化へ置き換えます。",
+    "skeletonMode": "スケルトン状態",
+    "shimmerOn": "シマーあり",
+    "skeletonNote": "流れる光で読み込み中を示し、動きを減らす設定では静止させます。",
+    "choreoMode": "調和方式",
+    "chaotic": "ばらばら",
+    "choreographed": "調和あり",
+    "choreoHead": "見出し",
+    "choreoCard": "メインカード",
+    "choreoAction": "主ボタン",
+    "choreoNote": "方向も速度もバラバラな動きと、方向をそろえて順番に入る動きを比べます。",
+    "asymmetryMode": "退場カーブ",
+    "mirrored": "対称（逆再生）",
+    "asymmetric": "非対称",
+    "exitAction": "退場",
+    "enterAction": "登場",
+    "stateVisible": "表示中",
+    "stateExited": "退場済み",
+    "asymmetryNote": "非対称では登場に 280ms ease-out、退場により速い 150ms ease-in を使います。",
+    "axisMode": "軸の向き",
+    "consistentAxis": "共有軸",
+    "brokenAxis": "逆向きの戻り",
+    "stepBack": "戻る",
+    "stepNext": "次へ",
+    "stepLabel": "ステップ {step} / 3",
+    "forwardDir": "進む",
+    "backDir": "戻る",
+    "sharedAxisNote": "進む・戻るを切り替えます。流れと動きの向きが一致すると位置関係を保てます。",
+    "feedbackKind": "フィードバック種類",
+    "fbPress": "押下",
+    "fbError": "エラー",
+    "fbSuccess": "成功",
+    "triggerFeedback": "再生",
+    "fbPressSample": "ボタンを押下",
+    "fbErrorSample": "無効な入力",
+    "fbSuccessSample": "保存しました",
+    "feedbackNote": "押下の沈み込み、エラーの揺れ、成功のチェック描画はいずれも結果への直接応答です。",
+    "pipelineMode": "対象プロパティ",
+    "gpuNote": "margin-top は毎フレーム再レイアウトを起こします。transform なら GPU 合成だけで滑らかに動きます。",
+    "keyframesNote": "0%・50%・100% の基準点を動かして、ブラウザの補間を確認します。",
+    "interpNote": "進行度 t を 0% から 100% まで動かし、開始から終了までの中間位置を確認します。",
+    "orchestrationNote": "再生して、背景・カード・ボタンが一体となって順番に現れる様子を確かめます。",
+    "orchBg": "1. 背景 · 0ms",
+    "orchCard": "2. カード · 80ms",
+    "orchBtn": "3. ボタン · 160ms",
+    "delayNote": "開始前の遅延時間を調整し、動き出しのタイミングを比べます。",
+    "fillModeNote": "終了後に戻る none と最終状態を保つ forwards を比べます。",
+    "keepsEndFrame": "最終フレームを保持（forwards）",
+    "snapsBack": "開始状態へ戻る（none）",
+    "steppedNote": "ボタンを押して連続補間ではなく段階的に切り替わる動きを確認します。",
+    "nextTick": "次のコマ",
+    "translateNote": "周囲のレイアウトを崩さずに X 軸方向へ要素を移動します。",
+    "scaleNote": "GPU 上で滑らかに要素を拡大・縮小します。",
+    "rotateNote": "基準点を中心に要素を滑らかに回転させます。",
+    "skewNote": "水平軸に沿って要素を斜めに傾けます。",
+    "tiltFlipNote": "rotateY を使って 3D 空間でカードを裏返します。",
+    "flipCard": "カードを反転",
+    "frontFace": "表面",
+    "backFace": "裏面",
+    "perspectiveNote": "値が小さいほど 3D の奥行きが強く、大きいほど平面的になります。",
+    "originAnchor": "基準点",
+    "originNote": "中央基準（center）と左上基準（top left）の変形の差を比べます。",
+    "popoverOrigin": "展開の起点",
+    "fromCenter": "中央から",
+    "fromTrigger": "ボタンから",
+    "hidePanel": "閉じる",
+    "openPanel": "開く",
+    "triggerBtn": "トリガー",
+    "originAwareNote": "押したボタンから展開することで、操作と結果の結びつきが明確になります。",
+    "crossfadeView": "表示ビュー",
+    "viewA": "ビュー A",
+    "viewB": "ビュー B",
+    "crossfadeNote": "同じ場所で一方をフェードアウトさせながらもう一方をフェードインします。",
+    "continuityNote": "同じコンテナを伸縮させて変化前後のつながりを保ちます。",
+    "expand": "広げる",
+    "shrink": "縮める",
+    "compactCard": "縮小",
+    "expandedCard": "展開",
+    "morphNote": "幅・高さ・角丸を同時に変え、ひとつのカプセルを別の形へ変形させます。",
+    "toggleMorph": "変形切替",
+    "islandOpen": "再生中 · 2:14",
+    "sharedElementNote": "サムネイルがそのまま詳細ビューへ広がり、文脈を保ちます。",
+    "openCard": "詳細を開く",
+    "backToGrid": "縮小へ戻す",
+    "sharedPhoto": "共有要素",
+    "layoutAnimNote": "位置が変わる際に瞬間移動せず、滑らかに新位置へ補間します。",
+    "accordionMotionNote": "見出しをクリックするとパネルの高さが滑らかに開閉します。",
+    "accTitle": "高さはどう動かす？",
+    "accBody": "CSS の grid-template-rows を 0fr と 1fr の間で遷移させています。",
+    "dirAwareNote": "進む・戻るを押すと、進行方向に合わせてスライド方向が反転します。",
+    "scrollPos": "スクロール位置",
+    "scrollRevealNote": "50% を超えてスクロールすると要素が画面内へ現れます。",
+    "inViewport": "画面内に到達",
+    "belowFold": "画面外で待機",
+    "scrollDrivenNote": "時間ではなくスクロール量に 1 対 1 で同期して動きます。",
+    "parallaxNote": "背景より前景を速く動かすことで立体的な奥行きが生まれます。",
+    "routeView": "ルート",
+    "pageTransNote": "ルートを切り替えてページ遷移の動きを確かめます。",
+    "viewTransNote": "View Transitions API で状態間の共有要素を滑らかにつなぎます。",
+    "hoverEffectNote": "ホバーやクリックでわずかに浮き上がり、操作できることを伝えます。",
+    "hoverCardLabel": "インタラクティブカード",
+    "pressTapNote": "押した瞬間に小さく沈み、物理的な手応えを与えます。",
+    "pressMe": "押してみる",
+    "holdNote": "押し続けて（またはクリックして）ゲージを満たしてから確定します。",
+    "holdAction": "長押しで確定",
+    "confirmed": "確定しました！",
+    "dragNote": "オフセットを動かしてポインターに追従する直接操作を確認します。",
+    "dragPosition": "ドラッグ量",
+    "dragCard": "ドラッグ可能なカード",
+    "reorderNote": "先頭項目を移すと、他の項目が滑らかに場所を譲ります。",
+    "reorderAction": "先頭を移動",
+    "swipeNote": "カードを画面外へスワイプして閉じる動きを再現します。",
+    "swipeOut": "スワイプで閉じる",
+    "restoreCard": "元に戻す",
+    "rubberNote": "境界を越えて引くと抵抗が増し、1 対 1 には動かなくなります。",
+    "pullForce": "引っ張り量",
+    "pullList": "境界に到達",
+    "shakeNote": "入力エラーを伝える素早い横揺れを再生します。",
+    "triggerShake": "揺れを再生",
+    "rippleNote": "タップ位置から波紋が広がり、押下を明確に伝えます。",
+    "tapSurface": "タップして波紋",
+    "linearNote": "加減速のない一定速度。スピナーやマーキーなど継続動作向けです。",
+    "bezierNote": "制御点 x1 を動かして独自のベジェ曲線を調整します。",
+    "curveShape": "曲線の対称性",
+    "symmetricCurve": "対称",
+    "asymEasingNote": "加減速に差がある非対称曲線は、動きに自然な勢いを与えます。",
+    "stiffnessLabel": "剛性",
+    "stiffnessNote": "剛性が高いほど強く引かれ、反応が機敏になります。",
+    "dampingLevel": "減衰",
+    "lowDamping": "低（弾む）",
+    "highDamping": "高（すぐ止まる）",
+    "dampingNote": "減衰が低いと弾み、高いと跳ねずに素早く収束します。",
+    "massLevel": "質量",
+    "massNote": "質量が大きいほど慣性が増し、重厚でゆっくりした動きになります。",
+    "bounceLabel": "バウンス",
+    "bounceNote": "値を上げると目標をわずかに超えてから跳ね返って収まります。",
+    "springPhase": "フェーズ",
+    "feelsDone": "見た目上は完了",
+    "microSettling": "微細な収束テール",
+    "perceptualNote": "数学的な完全停止より前に、人の目には完了したと感じられます。",
+    "releaseMode": "離した後の挙動",
+    "deadStop": "急停止",
+    "glides": "慣性スライド",
+    "flickAction": "フリック",
+    "momentumNote": "離したあとも慣性で少し進むことで自然な物理感が生まれます。",
+    "initialSpeed": "初速",
+    "slowFlick": "ゆっくり",
+    "fastFlick": "素早く",
+    "velocityNote": "スプリングは初速を引き継ぐため、素早いフリックほど速く届きます。",
+    "interruptibleNote": "移動中に連打しても途切れず滑らかに方向転換できます。",
+    "reverseMidFlight": "途中で反転",
+    "pause": "一時停止",
+    "resume": "再生",
+    "marqueeNote": "切れ目なく流れ続ける横スクロール。必要に応じて一時停止できます。",
+    "loopMode": "反復回数",
+    "loopNote": "1 回のみの再生と無限ループを比べます。",
+    "directionMode": "再生方向",
+    "yoyoNote": "alternate は先頭へ飛ばず往復して滑らかにループします。",
+    "orbitNote": "中心の周りを一定軌道で回り続けるモーションです。",
+    "liveStatus": "稼働中",
+    "pulseNote": "穏やかな脈動で作業を妨げずに存在を知らせます。",
+    "floatingLabel": "浮遊バッジ",
+    "floatNote": "緩やかな上下運動が静止要素に軽やかさを添えます。",
+    "idleMode": "待機状態",
+    "staticState": "静止",
+    "idleState": "微細な動き",
+    "waitingPrompt": "操作待ち",
+    "idleNote": "控えめな待機モーションがインタラクティブであることを伝えます。",
+    "blurNote": "ぼかし量を調整し、背景の柔らかさやなじみ方を確認します。",
+    "softCard": "柔らかなカード",
+    "clipPathNote": "inset を変えてくっきりした境界で要素を露出・切り抜きします。",
+    "revealedSurface": "クリップされた面",
+    "edgeMode": "境界タイプ",
+    "softFadeText": "グラデーションで柔らかくフェード",
+    "maskNote": "マスクはグラデーションで柔らかく消せますが、クリップパスは鋭い境界です。",
+    "dividerPos": "境界位置",
+    "beforeAfterNote": "境界スライダーを動かしてビフォーとアフターを比較します。",
+    "draw": "線を描く",
+    "erase": "消す",
+    "lineDrawingNote": "stroke-dashoffset の変化でペンが線をなぞるように描画します。",
+    "toggleText": "テキスト切替",
+    "morphBefore": "送信する",
+    "morphAfter": "送信しました",
+    "textMorphNote": "文字変化のトランジションが新しい状態へ自然に視線を導きます。",
+    "increment": "+137",
+    "tickerNote": "押すたびに安定した等幅数字でカウントが進みます。",
+    "digitWidth": "数字の幅",
+    "proportional": "可変幅",
+    "tabularNote": "tabular-nums により桁幅が一定になり、変化時の横ブレを防ぎます。",
+    "typewriterSample": "指示：滑らかに動かす",
+    "characters": "表示文字数",
+    "typewriterNote": "文字数を動かして 1 文字ずつ現れるリズムを確認します。",
+    "fpsNote": "60fps の 1 フレーム予算は 16.7ms、120fps では半分の 8.3ms です。",
+    "smoothness": "滑らかさ",
+    "janky": "カクつきあり",
+    "smooth": "滑らか",
+    "jankNote": "フレームが抜けると滑らかな動きが途切れ、引っかかりとして見えます。",
+    "frameBudget": "処理時間",
+    "overBudget": "24ms（コマ落ち）",
+    "withinBudget": "9ms（予算内）",
+    "droppedNote": "16.7ms を超えると更新に間に合わずフレームが落ちます。",
+    "layerMode": "描画工程",
+    "compositingNote": "GPU 合成なら Layout と Paint を飛ばして高速に動かせます。",
+    "layerPromoted": "専用レイヤー準備済み",
+    "layerAuto": "通常レイヤー",
+    "willChangeNote": "動き始める前にレイヤー昇格をブラウザへ予告します。",
+    "animatedProp": "対象",
+    "thrashingNote": "height の変更は毎フレーム周囲を押し出しますが、transform はレイアウトを揺らしません。",
+    "motionPurpose": "役割",
+    "decorative": "飾りだけ",
+    "functional": "目的あり",
+    "purposeGood": "視線を導き結果を伝える",
+    "purposeGoodSub": "意味が明確",
+    "purposeBad": "あらゆる要素が常に跳ねる",
+    "purposeBadSub": "視覚的な妨げ",
+    "purposefulNote": "すべての動きは方向付け・フィードバック・関係明示のいずれかを担うべきです。",
+    "windUp": "予備動作を再生",
+    "replayAgain": "もう一度再生",
+    "jumpLabel": "沈み込み → ジャンプ",
+    "anticipationNote": "上がる前に一瞬下へ沈むことで勢いと次の動きを予告します。",
+    "followMode": "位置",
+    "startPos": "開始",
+    "endPos": "終了",
+    "leadPart": "本体が先に到着",
+    "trailingPart": "装飾が少し遅れて追従",
+    "followThroughNote": "付随パーツが遅れて収束することで自然な重みが出ます。",
+    "deformation": "変形",
+    "restState": "静止",
+    "squash": "押し潰れ",
+    "stretch": "引き伸ばし",
+    "squashNote": "着地で潰れ、移動中に伸びることで速度感と弾力を表します。",
+    "waitExperience": "同じ 800ms 待機",
+    "blankWait": "空白のまま待機",
+    "guidedWait": "遷移とガイドあり",
+    "feelsFaster": "速く感じる",
+    "feelsSlower": "止まって感じる",
+    "perceivedNote": "同じ待ち時間でも適切な遷移があると体感速度は大きく向上します。",
+    "usageFreq": "操作頻度",
+    "rareUse": "まれな操作",
+    "frequentUse": "毎日何度も使う",
+    "freqShort": "短く控えめに",
+    "freqExpressive": "表現豊かに",
+    "frequencyNote": "頻繁に繰り返す操作ほど短く控えめにして邪魔しないことが大切です。",
+    "spatialState": "表示状態",
+    "listView": "一覧カード",
+    "detailView": "詳細ビュー",
+    "sharedItem": "同じカードの連続性",
+    "spatialNote": "状態が変わっても同じ要素として連続させることで現在地を保てます。",
+    "accelMode": "処理経路",
+    "hwAccelNote": "transform と opacity は GPU で高速処理され 60–120fps を維持しやすくなります。",
+    "layoutMode": "配置切替",
+    "listLayout": "1 列リスト",
+    "gridLayout": "2 列グリッド",
+    "scrollDownBtn": "下へスクロール",
+    "scrollTopBtn": "先頭へ戻る",
+    "scrollHint": "ここをスクロール",
+    "farLayer": "背景",
+    "nearLayer": "前景",
+    "listPage": "一覧ページ",
+    "detailPage": "詳細ページ",
+    "photoDetail": "写真 #{number}",
+    "pullEdge": "端を越えて引く",
+    "snappedBack": "元に戻りました",
+    "playTyping": "タイピング再生",
+    "raceAgain": "もう一度競争",
+    "jankStutter": "途中で引っかかる",
+    "smoothGlide": "最後まで滑らか",
+    "pageBaseLayer": "下のページ層",
+    "saveBtn": "保存",
+    "runWait": "読み込み（800ms）",
+    "waitingBlank": "空白のまま待機…",
+    "slowAnnoying": "遅すぎる（700ms）",
+    "fastFrequent": "軽快（100ms）",
+    "dailyTask": "毎日のタスクを完了"
   }
 }

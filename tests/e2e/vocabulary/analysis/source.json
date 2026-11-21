@@ -1,0 +1,46 @@
+{
+  "url": "https://index.how/to/articulate#analysis",
+  "checked": "2026-11-21",
+  "terms": {
+    "a-b-test": {
+      "title": "A/B test",
+      "sha256": "4e96b705862ba9d4486e59cc0086eaf344602834275b753302d9ef5a30f1c2f3"
+    },
+    "heatmap": {
+      "title": "Heatmap",
+      "sha256": "dcbe39558be68b242d6b2eb795a274e280ec867da8fd282a096e2e2a33153ed8"
+    },
+    "session-recording": {
+      "title": "Session recording",
+      "sha256": "bea9ca928eb5a4c3f91fbb98578f307b38f46d3ecf5d5bbaf0ae5a1547be269b"
+    },
+    "funnel": {
+      "title": "Funnel",
+      "sha256": "9f7a4cf53931828957d33fa109c01a5951bb72e25d0d46c4b83d88a475010308"
+    },
+    "conversion": {
+      "title": "Conversion",
+      "sha256": "3d67c4d3a66db6c2eb3958aaa51a562c739dddb0f42d17c762a2b606288f420a"
+    },
+    "bounce-rate": {
+      "title": "Bounce rate",
+      "sha256": "0f6a76ce8da952f20ea7acac678a031287437557e5d80a36168212d2b2c609d5"
+    },
+    "retention": {
+      "title": "Retention",
+      "sha256": "004d7e02c417ca53cfa2bc69259cde1bcbe17bd7bbb7e2c75d1c67cc0ab673be"
+    },
+    "churn": {
+      "title": "Churn",
+      "sha256": "36321a40c2c71e55d73cfce78b487f96a223744f424d56e045fefc378aa4c22d"
+    },
+    "nps": {
+      "title": "NPS",
+      "sha256": "a28fa9cafb036b1db031923d2c558b82ad4ed0219717e31022fb3ef152816111"
+    },
+    "scroll-depth": {
+      "title": "Scroll depth",
+      "sha256": "fb90dfa21b5463526e46f02014689106dfa7d481ffcc0a9b2114a8c8715f0aa8"
+    }
+  }
+}

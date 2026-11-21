@@ -150,9 +150,20 @@ test('frontend inspector shows element picking and holds the typed text before u
   const caption = demo.locator('[data-inspector-caption]');
   await expect(animation).toHaveAttribute('data-ready', 'true');
   const controls = demo.locator('[data-inspector-controls]');
-  const layout = await controls.evaluate((element) => ({ top: element.getBoundingClientRect().top, sceneBottom: element.parentElement!.querySelector('[data-inspector-scene]')!.getBoundingClientRect().bottom, right: element.getBoundingClientRect().right, lastButtonRight: element.querySelector('button:last-child')!.getBoundingClientRect().right }));
-  expect(layout.top).toBeGreaterThanOrEqual(layout.sceneBottom);
-  expect(layout.right - layout.lastButtonRight).toBeLessThanOrEqual(12);
+  const layout = await controls.evaluate((element) => {
+    const box = element.getBoundingClientRect();
+    const screen = element.closest('[data-inspector-screen]')!.getBoundingClientRect();
+    const cap = element.closest('[data-inspector-screen]')!.querySelector('[data-inspector-caption]')!.getBoundingClientRect();
+    const overlaps = !(box.right <= cap.left || box.left >= cap.right || box.bottom <= cap.top || box.top >= cap.bottom);
+    return {
+      insideScreen: box.top >= screen.top && box.bottom <= screen.bottom && box.right <= screen.right,
+      rightGap: screen.right - box.right,
+      noOverlap: !overlaps,
+    };
+  });
+  expect(layout.insideScreen).toBe(true);
+  expect(layout.rightGap).toBeLessThanOrEqual(16);
+  expect(layout.noOverlap).toBe(true);
   await expect(controls.getByRole('button')).toHaveCount(2);
   await expect(controls.getByRole('button')).toHaveText(['', '']);
   await expect(demo.getByRole('group', { name: '演示步骤' })).toHaveCount(0);

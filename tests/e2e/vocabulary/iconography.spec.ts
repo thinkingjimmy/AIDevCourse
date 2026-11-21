@@ -78,12 +78,16 @@ test('iconography: all examples change their drawing or meaning with keyboard co
   expect(await optical.locator('.icon-centre-frame').last().boundingBox()).toEqual(frame);
   evidence.opticalCentre = { movedRight: after!.x - before!.x, frameUnchanged: true };
 
-  const navigation = card('filled-vs-outlined').getByRole('button');
+  const filledCard = card('filled-vs-outlined');
+  await expect(filledCard.locator('[data-style-mode="mixed"] [data-filled="true"]')).toHaveCount(2);
+  await expect(filledCard.locator('[data-style-mode="mixed"] [data-filled="false"]')).toHaveCount(2);
+  await select('filled-vs-outlined', 1);
+  const navigation = filledCard.getByRole('button');
   await expect(navigation.nth(0)).toHaveAttribute('aria-pressed', 'true');
   for (const index of [1, 2, 0]) {
     await navigation.nth(index).focus();
     await navigation.nth(index).press('Space');
-    await expect(card('filled-vs-outlined').locator('[aria-pressed=true]')).toHaveCount(1);
+    await expect(filledCard.locator('[aria-pressed=true]')).toHaveCount(1);
     for (let item = 0; item < 3; item++) {
       await expect(navigation.nth(item)).toHaveAttribute('aria-pressed', String(item === index));
       await expect(navigation.nth(item).locator('svg')).toHaveAttribute('data-filled', String(item === index));
@@ -203,7 +207,7 @@ test('iconography: shared search, category state and browser history preserve te
   await page.goForward();
   await expect(page.locator('#optical-centre')).toBeInViewport();
   await sidebar.getByRole('button', { name: '清除搜索' }).click();
-  await expect(sidebar.locator('details').last()).toHaveAttribute('open');
+  await expect(sidebar.locator('details').filter({ has: page.locator('a[href="#stroke-weight"]') })).toHaveAttribute('open');
   await expect(sidebar.locator('details[open]')).toHaveCount(1);
   await sidebar.locator('a[href="#stroke-weight"]').click();
   await expect(page.locator('.vocabulary-heading')).toBeInViewport();
@@ -290,13 +294,15 @@ test('iconography: all definitions and native category links work without JavaSc
     const page = await context.newPage();
     await page.goto(path);
     await expect(page.locator('.vocabulary-term, .vocabulary-static')).toHaveCount(12);
-    await page.locator('.vocabulary-native-directory summary').click();
-    await page.locator('.vocabulary-native-directory a[href="#metaphor-accuracy"]').click();
+    const directory = page.locator('[data-slot="mobile-native-menu"]');
+    const openDirectory = directory.getByRole('link', { name: messages.openDirectory });
+    await openDirectory.click();
+    await directory.locator('a[href="#metaphor-accuracy"]').click();
     await expect(page.locator('#metaphor-accuracy')).toBeInViewport();
     await expect(page.locator('#metaphor-accuracy')).toContainText(messages.terms['metaphor-accuracy'].description);
     await testInfo.attach('Iconography without JavaScript', { body: await page.screenshot(), contentType: 'image/png' });
-    await page.locator('[data-slot=vocabulary-scroll]').evaluate(element => { element.scrollTop = 0; });
-    await page.locator('.vocabulary-native-directory a[href="/zh/vocabulary/color#srgb"]').click();
+    await openDirectory.click();
+    await directory.locator('a[href="/zh/vocabulary/color#srgb"]').click();
     await expect(page).toHaveURL('/zh/vocabulary/color#srgb');
     await expect(page.locator('#srgb')).toBeInViewport();
   } finally { await context.close(); }

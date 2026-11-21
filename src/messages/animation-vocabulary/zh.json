@@ -2,6 +2,17 @@
   "title": "动画词典",
   "description": "通过可交互的案例，理解界面如何出现与消失。重播、慢放和对比，用准确的词语描述你想要的动画。",
   "entrances-and-exits": "入场与退场",
+  "sequencing-and-timing": "时序与编排",
+  "movement-and-transforms": "位移与变换",
+  "transitions-between-states": "状态转场",
+  "scroll": "滚动动效",
+  "feedback-and-interaction": "交互反馈",
+  "easing": "缓动曲线",
+  "spring-animations": "弹簧动效",
+  "looping-and-ambient-motion": "循环与氛围动效",
+  "polish-and-effects": "细节与特效",
+  "performance": "性能与渲染",
+  "principles-to-know": "核心原则",
   "source": "术语参考：animations.dev",
   "search": "搜索词条",
   "searchPlaceholder": "搜索词条，中英文均可",
@@ -36,10 +47,15 @@
     "justNow": "刚刚"
   },
   "terms": {
-    "fade": {
-      "title": "淡入 / 淡出",
-      "description": "位置和大小保持不变，只改变不透明度。适合提示、浮层背景等轻量的出现与消失。",
-      "note": "观察卡片变得透明，位置始终不变。"
+    "fade-in": {
+      "title": "淡入",
+      "description": "位置和大小保持不变，不透明度从 0 平滑升到 1，让元素柔和地出现。",
+      "note": "点击重播，观察卡片在原位由透明逐渐显现。"
+    },
+    "fade-out": {
+      "title": "淡出",
+      "description": "位置和大小保持不变，不透明度从 1 平滑降到 0，让元素柔和地消失。",
+      "note": "点击重播，观察卡片在原位逐渐变得透明消失。"
     },
     "slide-in": {
       "title": "滑入",
@@ -65,6 +81,684 @@
       "title": "进入 / 退出",
       "description": "添加或移除元素时播放的动画。退出时先完成动作，再移除元素，保持变化连续。",
       "note": "先移除通知，再重新添加。退出比进入更快。"
+    },
+    "easing": {
+      "title": "缓动",
+      "description": "动画加速或减速的速率变化。缓出（ease-out）逐渐减速到位，感觉自然；缓入（ease-in）起步缓慢，会让界面显得拖沓。"
+    },
+    "ease-out": {
+      "title": "缓出",
+      "description": "起步快、结束慢。大多数界面过渡的默认选择，适合进入屏幕的元素。"
+    },
+    "ease-in": {
+      "title": "缓入",
+      "description": "起步慢、结束快。适合离开屏幕的元素；如果用在入场动画上，会显得犹豫迟缓。"
+    },
+    "ease-in-out": {
+      "title": "缓入缓出",
+      "description": "先慢、再快、最后再慢下来。适合在屏幕内从一个位置移动到另一个位置的元素，例如开关或滑过的卡片。对简单的进出场过渡来说往往过于繁琐。"
+    },
+    "stagger": {
+      "title": "错峰编排",
+      "description": "让列表项依次播放动画，相邻两项之间留出短暂延迟。40ms 的间隔能营造清晰的到达感，全部同时出现则像一闪而过。"
+    },
+    "duration": {
+      "title": "时长",
+      "description": "动画持续的时间。约 150ms 的悬停过渡显得自然原生；400ms 会让人觉得界面在思考；超过 400ms 且没有反馈，看起来就像卡住了。"
+    },
+    "transition-property": {
+      "title": "过渡属性",
+      "description": "指定要执行动画的 CSS 属性。对 all 做过渡可能无意间触发影响布局的属性并导致卡顿。opacity 和 transform 是安全组合。"
+    },
+    "reduced-motion": {
+      "title": "减少动态效果",
+      "description": "用户希望减少动画的系统偏好。忽略这一设置可能诱发前庭不适症状。任何幅度较大的位移都应检查该偏好。"
+    },
+    "skeleton-shimmer": {
+      "title": "骨架屏微光",
+      "description": "扫过骨架加载占位块的流动渐变光，用于提示内容正在加载。应尊重用户的减少动态效果偏好。"
+    },
+    "spring": {
+      "title": "弹簧动效",
+      "description": "基于真实弹簧物理模型而非固定曲线的缓动方式。它会产生轻微的过冲再稳定下来，比标准缓出显得更有生命力与自然感。常见于移动端界面，如今也越来越多用于网页 UI。"
+    },
+    "choreography": {
+      "title": "动效编排",
+      "description": "多个元素同时运动时的协调配合。如果多个元素各自独立、节奏不一地移动，只会制造视觉噪声。好的编排会通过错峰、顺序或分组引导视线。"
+    },
+    "enter-vs-exit-asymmetry": {
+      "title": "入场与退场非对称",
+      "description": "入场与退场动画不应该是彼此的镜像。入场是抵达，应当减速落位；退场是离开，应当加速抽离。把入场动画直接倒放当退场，会让内容显得像在倒退进入。"
+    },
+    "shared-axis-transition": {
+      "title": "共轴转场",
+      "description": "在两个关联视图间导航时，运动方向应体现它们的空间关系。向前推进流程时沿正向移动，返回时沿反方向移动。违背这一规律会让用户失去空间方向感。"
+    },
+    "motion-as-feedback": {
+      "title": "动效即反馈",
+      "description": "用动画直接确认发生了什么：按下时微微收缩的按钮、输入无效时左右晃动的输入框、成功时自己画出来的对勾。动效不是装饰，而是回应。"
+    },
+    "gpu-compositing": {
+      "title": "GPU 合成",
+      "description": "opacity 和 transform 动画在 GPU 上运行，不会触发布局重算，即使在低配设备上也很流畅。而对 width、height、padding 或 top 做动画，会迫使浏览器每一帧都重算布局，性能差距非常显著。"
+    },
+    "keyframes": {
+      "title": "关键帧",
+      "description": "在动画时间线上定义的关键节点（如 0%、50%、100%），浏览器会自动补齐它们之间的过渡帧。"
+    },
+    "interpolation-tween": {
+      "title": "插值 / 补间",
+      "description": "在起点值与终点值之间自动生成所有中间帧，从而让运动连续平滑。"
+    },
+    "orchestration": {
+      "title": "编排协调",
+      "description": "有意识地安排多个动画的起止时机，让它们合在一起像一次完整的协调运动。"
+    },
+    "delay": {
+      "title": "延迟",
+      "description": "动画正式开始前的等待时间。"
+    },
+    "fill-mode": {
+      "title": "填充模式",
+      "description": "控制元素在动画开始前或结束后是否保留首帧或末帧样式（例如 forwards）。"
+    },
+    "stepped-animation": {
+      "title": "步进动画",
+      "description": "把动画切分为若干离散步骤逐格跳变，就像倒计时数字一样。"
+    },
+    "translate": {
+      "title": "平移",
+      "description": "沿 X 轴或 Y 轴移动元素的位置。"
+    },
+    "scale": {
+      "title": "缩放",
+      "description": "让元素按比例变大或变小。"
+    },
+    "rotate": {
+      "title": "旋转",
+      "description": "让元素围绕某个锚点旋转角度。"
+    },
+    "skew": {
+      "title": "斜切",
+      "description": "沿 X 轴或 Y 轴倾斜元素，使其从矩形发生剪切变形。"
+    },
+    "3d-tilt-flip": {
+      "title": "3D 倾斜 / 翻转",
+      "description": "在三维空间中旋转（rotateX / rotateY）以营造立体景深。"
+    },
+    "perspective": {
+      "title": "透视",
+      "description": "控制 3D 效果的强烈程度——数值越小，景深越夸张，就像观察者离元素越近。"
+    },
+    "transform-origin": {
+      "title": "变换原点",
+      "description": "缩放或旋转发生时所围绕的基准锚点。"
+    },
+    "origin-aware-animation": {
+      "title": "原点感知动画",
+      "description": "元素从触发它的控件处展开，比如气泡卡片从点击的按钮长出来，而不是按 CSS 默认从自身中心弹出。"
+    },
+    "crossfade": {
+      "title": "交叉淡变",
+      "description": "在同一位置上，一个元素淡出的同时另一个元素淡入。"
+    },
+    "continuity-transition": {
+      "title": "连续性过渡",
+      "description": "通过视觉上衔接变化前后，帮助用户保持方向感——例如让同一个矩形平滑放大或缩小。"
+    },
+    "morph": {
+      "title": "形态变换",
+      "description": "一种形状平滑过渡成另一种形状，例如灵动岛的展开与收拢。"
+    },
+    "shared-element-transition": {
+      "title": "共享元素转场",
+      "description": "同一个元素从一个位置移动并变形到另一个位置，例如缩略图直接展开成详情卡片。"
+    },
+    "layout-animation": {
+      "title": "布局动画",
+      "description": "当元素的尺寸或位置改变时，平滑过渡到新位置，而不是生硬瞬移。"
+    },
+    "accordion-collapse": {
+      "title": "折叠展开",
+      "description": "区块平滑展开或收起自身高度，以展示或隐藏内部内容。"
+    },
+    "direction-aware-transition": {
+      "title": "方向感知转场",
+      "description": "前进时内容向一个方向滑入，返回时向相反方向滑出，让导航拥有清晰的空间方向感。"
+    },
+    "scroll-reveal": {
+      "title": "滚动显现",
+      "description": "当元素滚入视口时，淡入或滑入到位。"
+    },
+    "scroll-driven-animation": {
+      "title": "滚动驱动动画",
+      "description": "动画进度不再依赖时间，而是直接与页面滚动位置绑定。"
+    },
+    "parallax": {
+      "title": "视差滚动",
+      "description": "滚动时背景与前景以不同速度移动，营造层次与空间景深。"
+    },
+    "page-transition": {
+      "title": "页面转场",
+      "description": "在页面或路由之间切换时播放的过渡动画。"
+    },
+    "view-transition": {
+      "title": "视图过渡",
+      "description": "浏览器在两个状态或页面之间自动完成平滑形变，并衔接共享元素。"
+    },
+    "hover-effect": {
+      "title": "悬停动效",
+      "description": "光标移动到元素上方时产生的视觉响应。"
+    },
+    "press-tap-feedback": {
+      "title": "按压反馈",
+      "description": "点击元素时轻微缩小，赋予控件真实的物理手感。"
+    },
+    "hold-to-confirm": {
+      "title": "长按确认",
+      "description": "按住按钮期间逐步填满进度，用于防止重要操作误触。"
+    },
+    "drag": {
+      "title": "拖拽",
+      "description": "抓起元素直接拖动位置，松手后常伴随惯性滑行。"
+    },
+    "drag-to-reorder": {
+      "title": "拖拽排序",
+      "description": "在列表中拖动某一项重新排列位置，同时其余项平滑让出空位。"
+    },
+    "swipe-to-dismiss": {
+      "title": "滑动关闭",
+      "description": "将抽屉、通知等元素拖出屏幕边缘以关闭它。"
+    },
+    "rubber-banding": {
+      "title": "橡皮筋回弹",
+      "description": "拖过边界时产生阻力并在松手后弹回的弹性手感（类似 iOS 越界回弹）。"
+    },
+    "shake-wiggle": {
+      "title": "抖动提示",
+      "description": "快速的左右微幅晃动，用于提示错误或被拒绝的输入。"
+    },
+    "ripple": {
+      "title": "水波纹",
+      "description": "从点击落点向外扩散的圆形波纹，确认本次按压已被接收。"
+    },
+    "linear": {
+      "title": "匀速",
+      "description": "全程保持恒定速度。界面过渡中应尽量避免，适合加载转圈或跑马灯。"
+    },
+    "cubic-bezier": {
+      "title": "三次贝塞尔曲线",
+      "description": "通过四个控制点自定义的缓动曲线，用于精确掌控加减速节奏。"
+    },
+    "asymmetric-easing": {
+      "title": "非对称缓动",
+      "description": "加速与减速速率不对称的曲线，比对称曲线显得更有生命力。"
+    },
+    "stiffness-tension": {
+      "title": "刚度 / 张力",
+      "description": "弹簧拉向目标位置的力度。数值越高，动作越干脆利落。"
+    },
+    "damping": {
+      "title": "阻尼",
+      "description": "弹簧停止振荡的速度。阻尼越低，弹跳和往复越明显。"
+    },
+    "mass": {
+      "title": "质量",
+      "description": "动画元素给人的重量感。质量越大，起步和停下越沉重缓慢。"
+    },
+    "bounce": {
+      "title": "回弹",
+      "description": "弹簧略微冲过目标点再回落停稳，带来轻快活泼的质感。"
+    },
+    "perceptual-duration": {
+      "title": "感知时长",
+      "description": "弹簧在视觉上看起来已经完成的时间，即便底层仍在做极微小的收尾收敛。"
+    },
+    "momentum": {
+      "title": "动量惯性",
+      "description": "运动自带的惯性延续，尤其在拖拽松手或中途打断时格外明显。"
+    },
+    "velocity": {
+      "title": "速度矢量",
+      "description": "元素当前移动的快慢与方向。弹簧被打断时会把原有速度带入下一段动画，让轻甩的元素保持顺滑惯性。"
+    },
+    "interruptible-animation": {
+      "title": "可打断动画",
+      "description": "动画播到一半也能平滑转向新目标，而不必傻等上一段播完。"
+    },
+    "marquee": {
+      "title": "跑马灯",
+      "description": "文字或内容持续循环横向滚动的效果。"
+    },
+    "loop": {
+      "title": "循环播放",
+      "description": "按固定次数或无限次重复执行的动画。"
+    },
+    "alternate-yoyo": {
+      "title": "往返循环",
+      "description": "正向播完后自动反向播回的循环方式，而不是突然跳回起点。"
+    },
+    "orbit": {
+      "title": "轨道环绕",
+      "description": "元素沿着连续轨道绕着中心点旋转运动。"
+    },
+    "pulse": {
+      "title": "呼吸脉冲",
+      "description": "轻微重复的缩放或透明度起伏，用来温和吸引注意力。"
+    },
+    "float": {
+      "title": "漂浮",
+      "description": "轻柔持续的上下浮动，让静态元素显得轻盈有生命力。"
+    },
+    "idle-animation": {
+      "title": "待机动效",
+      "description": "元素静止等待交互时播放的克制微动效。"
+    },
+    "blur": {
+      "title": "模糊",
+      "description": "用于柔化元素或掩盖细小视觉瑕疵的模糊滤镜。"
+    },
+    "clip-path": {
+      "title": "裁剪路径",
+      "description": "按指定形状裁剪元素显示区域，常用于揭示、遮罩与前后对比滑块。"
+    },
+    "mask": {
+      "title": "蒙版遮罩",
+      "description": "用形状或渐变隐藏/露出元素局部——类似裁剪路径，但边缘可以柔和羽化。"
+    },
+    "before-after-slider": {
+      "title": "前后对比滑块",
+      "description": "拖动分隔线在两张叠放图片之间擦除切换，直观对比变化前后。"
+    },
+    "line-drawing": {
+      "title": "线条绘制",
+      "description": "SVG 路径像被无形画笔沿着轨迹逐步画出来的效果。"
+    },
+    "text-morph": {
+      "title": "文字形变",
+      "description": "文字变化时逐字符平滑过渡，把注意力自然引向新内容。"
+    },
+    "number-ticker": {
+      "title": "数字滚动",
+      "description": "数字逐位滚动或计数递增到目标数值的动效。"
+    },
+    "tabular-numbers": {
+      "title": "等宽数字",
+      "description": "每个数字占用相同宽度，数值跳动时不会左右抖动，对计时器和计数器至关重要。"
+    },
+    "typewriter": {
+      "title": "打字机效果",
+      "description": "文字像正在键盘敲击一样逐个字符依次出现。"
+    },
+    "frame-rate-fps": {
+      "title": "帧率（FPS）",
+      "description": "每秒绘制的画面帧数。60fps 是流畅基准，新款高刷屏可达 120fps。"
+    },
+    "jank": {
+      "title": "卡顿掉帧感",
+      "description": "浏览器跟不上动画节奏发生掉帧时，肉眼可见的停顿与卡涩。"
+    },
+    "dropped-frame": {
+      "title": "丢帧",
+      "description": "浏览器错过单帧绘制截止时间导致的一帧缺失，会在运动中造成轻微一顿。"
+    },
+    "compositing": {
+      "title": "图层合成",
+      "description": "让 GPU 在独立合成层上直接移动或淡变元素，免去重新布局与重绘。"
+    },
+    "will-change": {
+      "title": "will-change",
+      "description": "提前告知浏览器某个元素即将执行动画的 CSS 提示，便于预先提升为独立图层。"
+    },
+    "layout-thrashing": {
+      "title": "布局抖动",
+      "description": "对 width、height、top、left 等属性做动画，迫使浏览器每帧重算布局而引发严重卡顿。"
+    },
+    "purposeful-animation": {
+      "title": "有目的的动效",
+      "description": "动效应服务于具体功能——引导方向、提供反馈、表达层级关系——而不只是为了装饰。"
+    },
+    "anticipation": {
+      "title": "预备动作",
+      "description": "正式移动前朝反方向做一次微小蓄力，提前预告接下来的动作。"
+    },
+    "follow-through": {
+      "title": "跟随与缓冲",
+      "description": "主体停下后，附属部分继续微微移动再落定，增加真实重量感。"
+    },
+    "squash-stretch": {
+      "title": "挤压与拉伸",
+      "description": "运动过程中让元素产生形变，传达重量、速度与弹性。"
+    },
+    "perceived-performance": {
+      "title": "感知性能",
+      "description": "恰当的动效即使没有缩短真实耗时，也能让界面主观上显得更快。"
+    },
+    "frequency-of-use": {
+      "title": "使用频率原则",
+      "description": "用户越常看到的动画，就越应该简短、克制。"
+    },
+    "spatial-consistency": {
+      "title": "空间一致性",
+      "description": "通过动画维持元素在不同状态下的身份与位置连续，让用户始终知道东西去了哪里。"
+    },
+    "hardware-acceleration": {
+      "title": "硬件加速",
+      "description": "对 transform 与 opacity 做动画，让 GPU 接管渲染以保持持续流畅。"
     }
+  },
+  "motionPreview": {
+    "easingCurve": "缓动曲线",
+    "playMotion": "重播",
+    "easingNote": "在同一轨道和曲线上对比 ease-out、ease-in 与 linear 的速度变化。",
+    "reset": "重置",
+    "enter": "入场",
+    "arrivingCard": "入场卡片",
+    "easeOutNote": "快速起步、柔和减速落位，是界面元素入场最自然的节奏。",
+    "motionContext": "使用场景",
+    "leaving": "离场",
+    "entering": "入场",
+    "leavingCard": "加速离场",
+    "reluctantCard": "拖沓入场",
+    "easeInNote": "对比 ease-in 用于离场与入场：离开时干脆利落，入场时却显得迟疑。",
+    "togglePosition": "切换位置",
+    "easeInOutNote": "元素在屏幕内从一处滑向另一处时，先加速再减速的 S 曲线更平滑。",
+    "motionModel": "缓动模型",
+    "springNote": "对比标准 ease-out 直接停下与弹簧模型轻微过冲后回弹落位。",
+    "staggerMode": "延迟间隔",
+    "hideList": "隐藏列表",
+    "showList": "显示列表",
+    "listItem": "列表项 {number}",
+    "staggerNote": "对比 0ms 同时闪现与每项递增 40ms 依次抵达的节奏差异。",
+    "durationSpeed": "动画时长",
+    "durationNative": "150ms · 利落原生",
+    "durationThinking": "400ms · 像在思考",
+    "durationBroken": "900ms · 明显卡顿感",
+    "durationNote": "分别在 150ms、400ms 和 900ms 下重播，感受时长对响应速度的影响。",
+    "transitionProp": "过渡属性",
+    "toggleState": "切换状态",
+    "animatedElement": "动画元素",
+    "neighborBelow": "下方相邻元素",
+    "reflowWarning": "挤动相邻元素（触发布局重排）",
+    "gpuSafeLabel": "相邻元素纹丝不动",
+    "propertyNote": "transition: all 可能连带过渡 padding 导致周围元素跳动；只过渡 transform 和 opacity 更安全。",
+    "motionPreference": "动态偏好",
+    "fullMotion": "完整动效",
+    "reducedLabel": "减少动态",
+    "notificationCard": "状态提示卡片",
+    "reducedNote": "开启减少动态偏好时，应将大幅位移和缩放降级为轻柔的透明度变化。",
+    "skeletonMode": "骨架屏状态",
+    "shimmerOn": "微光扫过",
+    "skeletonNote": "微光扫过用于提示加载进行中，在减少动态模式下应保持静止。",
+    "choreoMode": "编排方式",
+    "chaotic": "各自为战",
+    "choreographed": "协同编排",
+    "choreoHead": "页面标题",
+    "choreoCard": "主卡片",
+    "choreoAction": "主按钮",
+    "choreoNote": "对比方向与时长杂乱的运动，以及统一方向、依次错峰的清晰编排。",
+    "asymmetryMode": "退场曲线",
+    "mirrored": "完全镜像",
+    "asymmetric": "非对称节奏",
+    "exitAction": "退场",
+    "enterAction": "入场",
+    "stateVisible": "已入场",
+    "stateExited": "已退场",
+    "asymmetryNote": "非对称模式下，入场用较柔和的 280ms ease-out，退场用更干脆的 150ms ease-in。",
+    "axisMode": "导航方向",
+    "consistentAxis": "共轴一致",
+    "brokenAxis": "方向错乱",
+    "stepBack": "上一步",
+    "stepNext": "下一步",
+    "stepLabel": "第 {step} / 3 步",
+    "forwardDir": "前进",
+    "backDir": "返回",
+    "sharedAxisNote": "点击下一步和上一步。让动画方向与流程进退一致，用户才不会迷失空间位置。",
+    "feedbackKind": "反馈类型",
+    "fbPress": "按下",
+    "fbError": "错误",
+    "fbSuccess": "成功",
+    "triggerFeedback": "触发反馈",
+    "fbPressSample": "按钮已按下",
+    "fbErrorSample": "验证码无效",
+    "fbSuccessSample": "已保存",
+    "feedbackNote": "每种动画都在直接回应操作结果：按下缩放、出错抖动、成功绘制对勾。",
+    "pipelineMode": "动画属性",
+    "gpuNote": "改动 margin-top 会每帧重算布局并推移邻近元素；transform 直接在 GPU 合成层完成。",
+    "keyframesNote": "拖动关键帧进度（0%、50%、100%），观察浏览器如何在节点间补间过渡。",
+    "interpNote": "滑动进度 t（0%–100%），查看起点到终点之间每一帧的连续插值位置。",
+    "orchestrationNote": "点击重播，观察背景、卡片与按钮如何错峰配合形成一次连贯入场。",
+    "orchBg": "1. 表面 · 0ms",
+    "orchCard": "2. 卡片 · 80ms",
+    "orchBtn": "3. 按钮 · 160ms",
+    "delayNote": "调节开始前的延迟毫秒数，数值越大越晚启动。",
+    "fillModeNote": "对比 none（结束后跳回起点）与 forwards（停留在结束帧）。",
+    "keepsEndFrame": "保留末帧状态（forwards）",
+    "snapsBack": "恢复起点状态（none）",
+    "steppedNote": "点击下一格，体验不做连续插值、按固定步长离散跳变的效果。",
+    "nextTick": "下一格",
+    "translateNote": "拖动 translateX 平移元素，周围布局完全不受影响。",
+    "scaleNote": "在 GPU 上平滑放大或缩小元素比例。",
+    "rotateNote": "围绕变换原点平滑旋转任意角度。",
+    "skewNote": "沿水平轴倾斜矩形，产生斜切变形。",
+    "tiltFlipNote": "点击翻转卡片，体验三维 rotateY 翻转与背面隐藏。",
+    "flipCard": "翻转卡片",
+    "frontFace": "正面",
+    "backFace": "背面",
+    "perspectiveNote": "perspective 数值越小，近大远小的 3D 透视感越强烈。",
+    "originAnchor": "变换锚点",
+    "originNote": "对比以中心点（center）和左上角（top left）为锚点缩放旋转的差异。",
+    "popoverOrigin": "弹出原点",
+    "fromCenter": "从自身中心",
+    "fromTrigger": "从触发按钮",
+    "hidePanel": "收起",
+    "openPanel": "展开",
+    "triggerBtn": "触发按钮",
+    "originAwareNote": "从触发按钮位置生长展开，能自然建立按钮与气泡之间的来源联系。",
+    "crossfadeView": "当前图层",
+    "viewA": "视图 A",
+    "viewB": "视图 B",
+    "crossfadeNote": "在同一位置上旧视图淡出、新视图淡入，平滑无缝切换。",
+    "continuityNote": "让同一个容器直接展开或收缩，帮助用户保持前后状态的视觉衔接。",
+    "expand": "展开",
+    "shrink": "收起",
+    "compactCard": "收起态",
+    "expandedCard": "展开态",
+    "morphNote": "同一个胶囊平滑改变宽高与圆角，像灵动岛一样变形。",
+    "toggleMorph": "切换形态",
+    "islandOpen": "正在播放 · 2:14",
+    "sharedElementNote": "缩略图直接平滑放大为详情区域，保持同一元素的视觉连续性。",
+    "openCard": "打开详情",
+    "backToGrid": "返回缩略图",
+    "sharedPhoto": "共享元素",
+    "layoutAnimNote": "位置改变时不生硬跳变，而是平滑插值移动到新位置。",
+    "accordionMotionNote": "点击标题行，观察面板高度如何平滑展开与收起。",
+    "accTitle": "高度是如何平滑动画的？",
+    "accBody": "通过 CSS grid-template-rows 在 0fr 与 1fr 之间平滑过渡。",
+    "dirAwareNote": "点击下一步与上一步，前进与返回对应相反的滑动方向。",
+    "scrollPos": "滚动进度",
+    "scrollRevealNote": "滑过 50% 滚动位置，观察元素进入视口后渐显上浮。",
+    "inViewport": "已进入视口",
+    "belowFold": "尚在首屏之下",
+    "scrollDrivenNote": "拖动滚动进度，动画进度与滚动位置 1:1 实时同步。",
+    "parallaxNote": "拖动滚动，前景以更快速度移动，与背景拉开立体视差层次。",
+    "routeView": "当前路由",
+    "pageTransNote": "切换路由，体验页面切换时的平滑转场反馈。",
+    "viewTransNote": "利用浏览器 View Transitions API 在两个状态间自动衔接共享元素。",
+    "hoverEffectNote": "鼠标悬停或点击卡片，轻微上浮与染色立即确认可点击。",
+    "hoverCardLabel": "交互卡片",
+    "pressTapNote": "按下按钮感受轻微下压缩放，赋予控件真实物理手感。",
+    "pressMe": "按我试试",
+    "holdNote": "按住不放（或点击）填满进度条后再确认，防止危险操作误点。",
+    "holdAction": "长按确认",
+    "confirmed": "已确认！",
+    "dragNote": "拖动滑块模拟直接拖拽元素随指针实时位移。",
+    "dragPosition": "拖拽位移",
+    "dragCard": "可拖拽卡片",
+    "reorderNote": "点击调换顶部条目，其余列表项依次让位重组。",
+    "reorderAction": "移动首项",
+    "swipeNote": "体验将通知卡片划出屏幕关闭与恢复的交互。",
+    "swipeOut": "滑动关闭",
+    "restoreCard": "恢复卡片",
+    "rubberNote": "继续下拉超出边界时，实际位移会随阻力衰减而非 1:1 跟随。",
+    "pullForce": "越界拉力",
+    "pullList": "已达边界",
+    "shakeNote": "点击触发经典横向抖动，直观传达输入错误或操作被拒。",
+    "triggerShake": "触发抖动",
+    "rippleNote": "点击按钮，水波纹从触点向外扩散确认按压。",
+    "tapSurface": "点击产生波纹",
+    "linearNote": "全程恒速无加减速，通常只适合加载转圈或跑马灯。",
+    "bezierNote": "拖动控制点 x1，自定义贝塞尔曲线的起步与落位节奏。",
+    "curveShape": "曲线对称性",
+    "symmetricCurve": "对称曲线",
+    "asymEasingNote": "非对称曲线加速和减速节奏不同，显得比对称曲线更有活力。",
+    "stiffnessLabel": "刚度",
+    "stiffnessNote": "刚度越高拉力越强，弹簧到位越干脆迅速。",
+    "dampingLevel": "阻尼大小",
+    "lowDamping": "低阻尼（回弹）",
+    "highDamping": "高阻尼（干脆）",
+    "dampingNote": "低阻尼会产生回弹振荡，高阻尼则快速平稳停住。",
+    "massLevel": "质量大小",
+    "massNote": "质量越大惯性越强，运动显得更沉重、更缓慢。",
+    "bounceLabel": "回弹系数",
+    "bounceNote": "提高回弹值，感受冲过目标尺寸后再弹回停稳的弹性。",
+    "springPhase": "弹簧阶段",
+    "feelsDone": "视觉上已到位",
+    "microSettling": "亚像素级细微收尾",
+    "perceptualNote": "弹簧在数学上彻底归零前，人眼早已感觉动画完成了。",
+    "releaseMode": "松手表现",
+    "deadStop": "生硬急停",
+    "glides": "惯性滑行",
+    "flickAction": "轻甩",
+    "momentumNote": "松手后延续惯性滑行，让手势显得自然顺滑而不发涩。",
+    "initialSpeed": "初速度",
+    "slowFlick": "慢速轻推",
+    "fastFlick": "快速一甩",
+    "velocityNote": "弹簧会继承初速度，快速一甩比慢推更快到达目标。",
+    "interruptibleNote": "运动中途连续点击反向，动画无需等播完即可平滑折返。",
+    "reverseMidFlight": "中途折返",
+    "pause": "暂停",
+    "resume": "播放",
+    "marqueeNote": "内容持续无缝横向滚动，可随时暂停观察。",
+    "loopMode": "重复次数",
+    "loopNote": "对比只播放一次与无限循环重复的效果。",
+    "directionMode": "循环方向",
+    "yoyoNote": "alternate 会在正向与反向之间往复，不会生硬跳回起点。",
+    "orbitNote": "元素沿圆周路径持续环绕中心运动。",
+    "liveStatus": "实时在线",
+    "pulseNote": "轻柔的呼吸脉冲在不过度打扰阅读的前提下提示状态活跃。",
+    "floatingLabel": "轻盈悬浮徽章",
+    "floatNote": "柔和的上下漂浮让静态视觉元素更具空气感与生命力。",
+    "idleMode": "待机状态",
+    "staticState": "完全静止",
+    "idleState": "轻微待机",
+    "waitingPrompt": "等待交互",
+    "idleNote": "克制的待机微动效能暗示元素正处于可交互状态。",
+    "blurNote": "调整模糊半径，柔化背景或掩盖过渡中的细小生硬感。",
+    "softCard": "柔化表面",
+    "clipPathNote": "滑动裁剪比例，通过锐利的几何边界露出或遮挡画面。",
+    "revealedSurface": "被裁剪图层",
+    "edgeMode": "边缘质感",
+    "softFadeText": "柔和渐变蒙版淡出",
+    "maskNote": "蒙版可用渐变做出羽化淡出边缘，而裁剪路径边缘始终是硬切。",
+    "dividerPos": "分隔位置",
+    "beforeAfterNote": "拖动分隔线在变化前后两张画面之间平滑擦除对比。",
+    "draw": "绘制线条",
+    "erase": "擦除",
+    "lineDrawingNote": "通过动画改变 stroke-dashoffset，让路径像被画笔一笔画出。",
+    "toggleText": "切换文字",
+    "morphBefore": "发送消息",
+    "morphAfter": "消息已发送",
+    "textMorphNote": "文字切换时的微过渡能自然吸引视线关注新状态。",
+    "increment": "+137",
+    "tickerNote": "点击累加数值，感受清晰稳定的计数器跳动。",
+    "digitWidth": "数字宽度",
+    "proportional": "比例宽度",
+    "tabularNote": "开启等宽数字（tabular-nums）后，1 和 8 占宽一致，数字更新绝不左右晃动。",
+    "typewriterSample": "提示词：让动画更丝滑",
+    "characters": "显示字符数",
+    "typewriterNote": "拖动字符数模拟打字机逐字浮现的节奏。",
+    "fpsNote": "60fps 每帧预算 16.7ms；120fps 高刷屏每帧只有 8.3ms。",
+    "smoothness": "流畅度",
+    "janky": "掉帧卡顿",
+    "smooth": "丝滑流畅",
+    "jankNote": "缺失中间帧会让原本顺滑的运动出现明显停顿与跳跃感。",
+    "frameBudget": "单帧耗时",
+    "overBudget": "24ms（超时丢帧）",
+    "withinBudget": "9ms（按时完成）",
+    "droppedNote": "一旦单帧耗时超过 16.7ms 截止线，就会错过刷新周期造成丢帧。",
+    "layerMode": "渲染阶段",
+    "compositingNote": "GPU 合成直接跳过布局和重绘，在合成阶段高效完成位移与淡变。",
+    "layerPromoted": "已提前提升独立图层",
+    "layerAuto": "普通图层",
+    "willChangeNote": "用 will-change 提前提示浏览器准备独立合成层，减少首帧卡顿。",
+    "animatedProp": "动画属性",
+    "thrashingNote": "改动 height 会每帧挤动下方元素并重算布局，transform 则完全避免抖动。",
+    "motionPurpose": "动效定位",
+    "decorative": "纯装饰",
+    "functional": "有明确目的",
+    "purposeGood": "引导视线并确认反馈",
+    "purposeGoodSub": "有明确语义",
+    "purposeBad": "所有元素都在不停跳动",
+    "purposeBadSub": "制造视觉干扰",
+    "purposefulNote": "每个动效都应承担导向、反馈或空间关联职责，而非无意义炫技。",
+    "windUp": "重播预备动作",
+    "replayAgain": "再次重播",
+    "jumpLabel": "蓄力下蹲 → 起跳",
+    "anticipationNote": "起跳前先轻微下蹲蓄力，提前预告动作方向并增添物理真实感。",
+    "followMode": "运动位置",
+    "startPos": "起点",
+    "endPos": "终点",
+    "leadPart": "主体先到",
+    "trailingPart": "附属随后落定",
+    "followThroughNote": "附属元素略晚一步到达并停稳，赋予画面惯性与重量感。",
+    "deformation": "形变状态",
+    "restState": "静止",
+    "squash": "挤压",
+    "stretch": "拉伸",
+    "squashNote": "落地挤压、起跳拉伸能瞬间传达弹性、速度与重量。",
+    "waitExperience": "同样等待 800ms",
+    "blankWait": "空白干等",
+    "guidedWait": "有过渡引导",
+    "feelsFaster": "体感更轻快",
+    "feelsSlower": "体感更漫长",
+    "perceivedNote": "同样 800ms 耗时，顺滑过渡与反馈会让用户觉得响应明显更快。",
+    "usageFreq": "触发频率",
+    "rareUse": "低频仪式感",
+    "frequentUse": "高频日常操作",
+    "freqShort": "简短克制",
+    "freqExpressive": "适度舒展",
+    "frequencyNote": "每天触发几十次的高频交互动效一定要短促克制，绝不拖慢操作。",
+    "spatialState": "视图状态",
+    "listView": "列表卡片",
+    "detailView": "展开详情",
+    "sharedItem": "同一元素延续",
+    "spatialNote": "状态切换时保持元素身份和位置连贯，用户永远不会迷失它去了哪。",
+    "accelMode": "执行路径",
+    "hwAccelNote": "对 transform 与 opacity 做动画由 GPU 硬件加速执行，稳定维持 60–120fps。",
+    "layoutMode": "排版方式",
+    "listLayout": "单列列表",
+    "gridLayout": "双列网格",
+    "scrollDownBtn": "向下滚动",
+    "scrollTopBtn": "回到顶部",
+    "scrollHint": "可上下滚动",
+    "farLayer": "远景",
+    "nearLayer": "前景",
+    "listPage": "列表页",
+    "detailPage": "详情页",
+    "photoDetail": "大图 #{number}",
+    "pullEdge": "用力拉一下",
+    "snappedBack": "已弹回原位",
+    "playTyping": "播放打字",
+    "raceAgain": "再比一次",
+    "jankStutter": "中途卡顿停住",
+    "smoothGlide": "全程丝滑到底",
+    "pageBaseLayer": "底层页面",
+    "saveBtn": "保存",
+    "runWait": "模拟加载（800ms）",
+    "waitingBlank": "白屏干等中…",
+    "slowAnnoying": "太慢（700ms）",
+    "fastFrequent": "干脆（100ms）",
+    "dailyTask": "勾选日常任务"
   }
 }

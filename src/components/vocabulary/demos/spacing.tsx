@@ -2,15 +2,24 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { HandwrittenCallout } from '../annotations/handwritten-callout';
-import { DemoFrame, Range, ToggleDemo } from './controls';
+import { DemoFrame, Range, ToggleDemo, usePreviewWidth } from './controls';
 
 export function KerningDemo() {
   const t = useTranslations('Vocabulary');
   const [enabled, setEnabled] = useState(false);
-  const pairSpacing = enabled ? '-0.09em' : 0;
+  const pairSpacing = enabled ? '-0.11em' : 0;
   return <ToggleDemo label={t('terms.kerning.title')} value={enabled} onChange={setEnabled} note={t('kerningNote')}>
     <div className="kerning-words" lang="en" style={{ fontKerning: 'none' }}>
-      <div><span style={{ marginRight: pairSpacing }}>A</span>IDe<span style={{ marginRight: pairSpacing }}>v</span>Course</div>
+      <div>
+        <span className="kerning-pair" data-kerned={enabled}>
+          <span style={{ marginRight: pairSpacing }}>A</span>I
+        </span>De<span className="kerning-pair" data-kerned={enabled}>
+          <span style={{ marginRight: pairSpacing }}>v</span>C
+        </span>ourse
+      </div>
+      <div className="kerning-legend" aria-hidden>
+        <code>AI · vC {enabled ? '−0.11em' : '0em'}</code>
+      </div>
     </div>
   </ToggleDemo>;
 }
@@ -133,8 +142,23 @@ export function OpticalKerningDemo() {
 
 export function LineLengthDemo() {
   const t = useTranslations('Vocabulary');
-  const [length, setLength] = useState(36);
-  return <DemoFrame controls={<Range label={t('containerWidth')} value={length} min={18} max={60} unit="ch" onChange={setLength} />}>
-    <p className="demo-reading demo-measure" style={{ width: `${length}ch` }}>{t('readingText')}</p>
+  const [length, setLength] = useState(65);
+  const { ref, available } = usePreviewWidth(248);
+  const minLength = 25;
+  const maxLength = 90;
+  const widthPx = Math.max(76, Math.round((length / maxLength) * available));
+  const zone = length < 45 ? 'narrow' : length <= 75 ? 'comfortable' : 'wide';
+  return <DemoFrame controls={<Range label={t('containerWidth')} value={length} min={minLength} max={maxLength} step={5} unit="ch" onChange={setLength} />}>
+    <div className="line-length-host" ref={ref}>
+      <div className="line-length-meta" data-zone={zone}>
+        <code>{length}ch</code>
+        <span>{t(`lineLengthZones.${zone}`)}</span>
+      </div>
+      <div className="line-length-track" aria-hidden>
+        <span className="line-length-sweetspot" />
+        <span className="line-length-bar" style={{ width: `${Math.round((length / maxLength) * 100)}%` }} />
+      </div>
+      <p className="demo-reading demo-measure line-length-sample" style={{ width: widthPx, fontSize: '10px', lineHeight: 1.55 }}>{t('readingText')}</p>
+    </div>
   </DemoFrame>;
 }

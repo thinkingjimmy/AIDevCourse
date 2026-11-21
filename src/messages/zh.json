@@ -446,7 +446,6 @@
     "reference": "对照：4 N / 2 kg",
     "yourSettings": "你的设置",
     "speed": "速度",
-    "formula": "加速度 = 合力 ÷ 质量",
     "equationExact": "加速度等于 {force} 牛顿除以 {mass} 千克，等于 {acceleration} 米每二次方秒",
     "equationApproximate": "加速度等于 {force} 牛顿除以 {mass} 千克，约等于 {acceleration} 米每二次方秒",
     "setup": "同时从静止开始，持续受力 2 秒",

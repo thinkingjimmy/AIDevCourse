@@ -1,0 +1,54 @@
+{
+  "url": "https://index.how/to/articulate#interaction",
+  "checked": "2026-11-21",
+  "terms": {
+    "affordance": {
+      "title": "Affordance",
+      "sha256": "6978c0ee6fb064fb1289909164e127090ec755c0f64836795342307c7bd38c4b"
+    },
+    "hover-state": {
+      "title": "Hover state",
+      "sha256": "563e811da0d41e8a9761046de9828bc09efa63c6b011771916884e03890b84df"
+    },
+    "focus-state": {
+      "title": "Focus state",
+      "sha256": "84800f99ed1bb7a49aa625052861405d80c74738a3c6b61dac994d4e08952ff5"
+    },
+    "active-state": {
+      "title": "Active state",
+      "sha256": "51955f98914c045603db8e65a65a83cf63b18638b08fbe6e3c98404fc81b88f7"
+    },
+    "disabled-state": {
+      "title": "Disabled state",
+      "sha256": "74bd2b33b2d3ecb1ec43242146d46fbc243845dc3701cacfc42d352315c8fe34"
+    },
+    "cursor": {
+      "title": "Cursor",
+      "sha256": "d560372d5048241a40ac0f10e078a245f94c6d206366f9a53fdd8b57c4351f46"
+    },
+    "pointer-events": {
+      "title": "Pointer events",
+      "sha256": "4a886ae8cf3b4f531393727bcf70c451cd16a4e42b3a077352a688b400a3ea71"
+    },
+    "optimistic-update": {
+      "title": "Optimistic update",
+      "sha256": "eab5e01807da94a1d7469f5f3c76284dccda7ddd8887c72cbd196d1ed99e5a1c"
+    },
+    "debounce": {
+      "title": "Debounce",
+      "sha256": "82a31e588e93fa018c460eb4e215fa131eef044606446dd9bfda87be51418b44"
+    },
+    "touch-target": {
+      "title": "Touch target",
+      "sha256": "d786436db44045480a715cdb10d63d74efec462dd4164962af2874325dae2682"
+    },
+    "copy-to-clipboard": {
+      "title": "Copy to clipboard",
+      "sha256": "e109ec3d3dc47d19d250151dd6f97b217a8faa0f6d0d02a02f5f5dbb4b9aaf15"
+    },
+    "skip-link": {
+      "title": "Skip link",
+      "sha256": "7eb77b39a87bb9ef96fc0e8208b00fe8abcf71e9af64d33cde2ba29758931240"
+    }
+  }
+}

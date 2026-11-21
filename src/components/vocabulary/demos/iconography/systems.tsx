@@ -55,10 +55,13 @@ export function BreathingRoomDemo() {
 export function UnifiedWeightDemo() {
   const t = useTranslations('Vocabulary.iconPreview');
   const [weight, setWeight] = useState(0.75);
+  const balanced = weight >= 2 && weight <= 2.5;
   return <DemoFrame note={t('unifiedNote')} controls={<Range label={t('stroke')} value={weight} min={0.75} max={3} step={0.25} unit="px" onChange={setWeight} />}>
     <div className="icon-weight-comparison">
-      <div className="icon-label-sample"><IconGlyph name="folder" /><span>{t('newFolder')}</span></div>
-      <div className="icon-label-sample icon-bold-label"><IconGlyph name="folder" weight={weight} /><span>{t('newFolder')}</span></div>
+      <div className="icon-label-sample icon-weight-row"><IconGlyph name="folder" /><span>{t('newFolder')}</span><code>400 · 1.5px</code></div>
+      <div className="icon-label-sample icon-weight-row icon-bold-label" data-balanced={balanced}>
+        <IconGlyph name="folder" weight={weight} /><span>{t('newFolder')}</span><code>700 · {weight}px</code>
+      </div>
     </div>
   </DemoFrame>;
 }

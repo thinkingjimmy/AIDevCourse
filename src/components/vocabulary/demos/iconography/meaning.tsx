@@ -7,15 +7,21 @@ import { IconGlyph, type GlyphName } from './glyph';
 
 export function FilledOutlinedDemo() {
   const t = useTranslations('Vocabulary.iconPreview');
+  const [mode, setMode] = useState<'mixed' | 'systematic'>('mixed');
   const [active, setActive] = useState<GlyphName>('home');
-  return <DemoFrame note={t('filledNote')}>
-    <div className="icon-state-nav" role="group" aria-label={t('navigation')}>
+  return <DemoTabs label={t('filledSystem')} value={mode} onChange={setMode}
+    options={[{ value: 'mixed', label: t('mixedStyle') }, { value: 'systematic', label: t('systematicStyle') }]}
+    note={t('filledNote')}>
+    {mode === 'mixed' ? <div className="icon-state-nav icon-state-mixed" data-style-mode="mixed">
+      {([['home', true], ['search', false], ['heart', true], ['bookmark', false]] as const).map(([name, filled]) =>
+        <span key={name} className="icon-mixed-slot" aria-hidden><IconGlyph name={name} filled={filled} /></span>)}
+    </div> : <div className="icon-state-nav" role="group" aria-label={t('navigation')} data-style-mode="systematic">
       {(['home', 'heart', 'bookmark'] as const).map(name => <Button key={name} variant="ghost" size="icon-touch"
         aria-label={t(name)} aria-pressed={active === name} onClick={() => setActive(name)}>
         <IconGlyph name={name} filled={active === name} />
       </Button>)}
-    </div>
-  </DemoFrame>;
+    </div>}
+  </DemoTabs>;
 }
 
 export function MeaningCollisionDemo() {

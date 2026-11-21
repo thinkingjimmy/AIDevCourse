@@ -11,10 +11,14 @@ export function StrokeWeightDemo() {
   return <DemoTabs label={t('weightSystem')} value={mode} onChange={setMode}
     options={(['fixed', 'scaled'] as const).map(value => ({ value, label: t(value) }))} note={t('strokeNote')}
     controls={<Range label={t('stroke')} value={weight} min={0.75} max={3} step={0.25} unit="px" onChange={setWeight} />}>
-    <div className="icon-size-row" data-weight-mode={mode}>{[16, 24, 48].map(size => <div key={size}>
-      <div className="icon-size-cell"><IconGlyph name="search" size={size} weight={weight} fixedWeight={mode === 'fixed'} /></div>
-      <code>{size}px</code>
-    </div>)}</div>
+    <div className="icon-size-row" data-weight-mode={mode}>{[16, 24, 48].map(size => {
+      const physical = mode === 'fixed' ? weight : Number((weight * size / 24).toFixed(2));
+      return <div key={size}>
+        <div className="icon-size-cell"><IconGlyph name="search" size={size} weight={weight} fixedWeight={mode === 'fixed'} /></div>
+        <code>{size}px</code>
+        <code className="icon-stroke-readout">{physical}px</code>
+      </div>;
+    })}</div>
   </DemoTabs>;
 }
 

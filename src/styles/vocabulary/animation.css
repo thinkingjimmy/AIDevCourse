@@ -1,8 +1,6 @@
 .entrance-demo { display: flex; flex: 1; min-width: 0; }
-.entrance-demo .vocabulary-stage { padding: 24px 0; }
-.entrance-demo .vocabulary-controls { gap: 8px; }
 .entrance-demo[data-ready=false] .vocabulary-controls { visibility: hidden; }
-.entrance-stage { display: grid; place-items: center; width: 100%; height: 208px; padding: 20px; overflow: hidden; border: 1px solid var(--color-line-soft); border-radius: 10px; background: radial-gradient(circle, #31564b18 0.7px, transparent 0.7px) 0 0 / 12px 12px, var(--color-surface); }
+.entrance-stage { display: grid; place-items: center; width: 100%; height: 168px; overflow: hidden; }
 .entrance-target { width: min(100%,224px); }
 .entrance-toast { display: flex; align-items: center; gap: 12px; min-height: 76px; padding: 16px; border: 1px solid var(--color-border); border-radius: 10px; background: var(--color-background); box-shadow: 0 4px 12px #31564b0a; }
 .entrance-toast-icon { display: grid; flex-shrink: 0; place-items: center; width: 36px; height: 36px; border-radius: 50%; color: var(--color-brand); background: var(--color-brand-soft); }
@@ -19,19 +17,78 @@
 .entrance-artwork { overflow: hidden; border: 1px solid var(--color-border); border-radius: 10px; background: var(--color-background); }
 .entrance-artwork svg { display: block; width: 100%; max-height: 124px; object-fit: cover; }
 .entrance-artwork strong { @apply text-sm leading-snug font-medium text-brand; display: block; padding: 12px 16px; }
-.entrance-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; width: 100%; }
-.entrance-direction { position: relative; max-width: 100%; }
-.entrance-direction > svg { position: absolute; top: 50%; right: 8px; transform: translateY(-50%); pointer-events: none; }
-.entrance-controls select { @apply text-sm leading-normal; appearance: none; height: 44px; min-height: 44px; max-width: 100%; padding: 0 28px 0 8px; border: 1px solid var(--color-border); border-radius: 6px; color: var(--color-foreground); background: var(--color-background); }
-.entrance-controls select:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 3px; }
-.entrance-controls button[aria-pressed=true] { background: var(--color-brand-soft); color: var(--color-brand); }
-.entrance-status { @apply text-caption text-muted-foreground; }
-.entrance-reduced-note { @apply text-caption leading-copy text-muted-foreground; display: none; text-align: center; }
+.entrance-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; width: 100%; }
+.entrance-speed { margin-left: auto; }
+
+.entrance-reduced-note { @apply text-caption leading-copy text-muted-foreground; display: none; flex-basis: 100%; padding-inline: 4px; }
 @media (prefers-reduced-motion: reduce) {
   .entrance-demo *, .entrance-demo *::before, .entrance-demo *::after { animation: none !important; transition: none !important; }
   .entrance-reduced-note { display: block; }
 }
 @media (scripting: none) {
   .entrance-demo .vocabulary-controls { display: none; }
+  .entrance-demo .vocabulary-stage { padding-bottom: 20px; border-radius: 12px; }
   .entrance-reduced-note { display: none; }
+}
+
+.vocabulary-animation [data-slot=tabs-list] { max-width: 100%; height: auto; min-height: 36px; flex-wrap: wrap; }
+.vocabulary-animation [data-slot=tabs-trigger] { min-height: 30px; }
+.motion-demo { width: min(100%, 248px); }
+.motion-stack { display: grid; justify-items: center; gap: 10px; }
+.motion-readout { @apply font-mono text-xs text-muted-foreground; text-align: center; }
+.motion-readout[data-alert=true] { color: var(--color-destructive); }
+.motion-curve-row { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; max-width: 100%; }
+.motion-curve { width: 56px; height: 48px; flex-shrink: 0; border: 1px solid var(--color-border); border-radius: 6px; background: var(--color-surface); }
+.motion-curve-ref { stroke: var(--color-border); stroke-dasharray: 2 2; stroke-width: 1; }
+.motion-curve-path { fill: none; stroke: var(--color-brand); stroke-width: 2.2; stroke-linecap: round; }
+.motion-track { position: relative; display: flex; align-items: center; flex: 1; min-width: 0; max-width: 136px; height: 34px; padding: 4px; overflow: hidden; border: 1px dashed var(--color-border); border-radius: 999px; background: var(--color-surface); }
+.motion-track-wide { width: min(100%, 200px); max-width: 200px; flex: none; }
+.motion-dot { display: block; width: 24px; height: 24px; border-radius: 50%; background: var(--color-brand); transition: transform 520ms; }
+.motion-arrival-stage { display: grid; place-items: center; flex: 1; min-height: 92px; }
+.motion-mini-card { display: grid; gap: 4px; width: 100%; padding: 12px; border: 1px solid var(--color-brand); border-radius: 8px; background: var(--color-brand-soft); text-align: center; transition: transform 320ms, opacity 320ms; }
+.motion-mini-card strong { @apply text-xs font-semibold text-foreground; }
+.motion-mini-card code { @apply font-mono text-diagram-label text-brand; }
+.motion-switch-track { width: 88px; height: 42px; padding: 4px; border: 1.5px solid var(--color-border); border-radius: 999px; background: var(--color-surface); }
+.motion-switch-track[data-on=true] { border-color: var(--color-brand); background: var(--color-brand-soft); }
+.motion-switch-thumb { display: block; width: 32px; height: 32px; border-radius: 50%; background: var(--color-brand); transition: transform 360ms cubic-bezier(0.42, 0, 0.58, 1); }
+.motion-switch-track[data-on=true] .motion-switch-thumb { transform: translateX(46px); }
+.motion-spring-badge { @apply font-mono text-xs font-semibold text-white; padding: 12px 20px; border-radius: 10px; background: var(--color-brand); transition-property: transform; }
+.motion-stagger-list { display: grid; gap: 6px; }
+.motion-stagger-row { @apply text-xs text-foreground; display: flex; align-items: center; justify-content: space-between; padding: 6px 10px; border: 1px solid var(--color-border); border-radius: 6px; background: var(--color-background); transition: opacity 240ms ease-out, transform 240ms ease-out; }
+.motion-stagger-row code { @apply font-mono text-diagram-label text-brand; }
+.motion-pill-mover { @apply font-mono text-diagram-label font-semibold text-white; display: grid; place-items: center; width: 66px; height: 24px; border-radius: 999px; background: var(--color-brand); transition-property: transform; transition-timing-function: cubic-bezier(0, 0, 0.2, 1); }
+.motion-prop-stack, .motion-gpu-stack { display: grid; gap: 8px; }
+.motion-prop-target, .motion-gpu-box { @apply text-xs font-semibold text-brand; padding: 8px 12px; border: 1.5px solid var(--color-brand); border-radius: 7px; background: var(--color-brand-soft); text-align: center; transition: all 240ms ease-out; }
+.motion-prop-sibling { @apply text-xs text-muted-foreground; padding: 8px 12px; border: 1px solid var(--color-border); border-radius: 7px; background: var(--color-surface); text-align: center; }
+.motion-reduced-card { display: grid; gap: 4px; width: 100%; padding: 14px; border: 1px solid var(--color-brand); border-radius: 8px; background: var(--color-background); text-align: center; }
+.motion-reduced-card strong { @apply text-xs font-semibold text-foreground; }
+.motion-reduced-card code { @apply font-mono text-diagram-label text-brand; }
+.motion-skeleton-card { display: flex; align-items: center; gap: 12px; padding: 14px; border: 1px solid var(--color-border); border-radius: 10px; background: var(--color-background); }
+.motion-skeleton-avatar { width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0; background: var(--color-line-soft); }
+.motion-skeleton-lines { display: grid; gap: 8px; flex: 1; }
+.motion-skeleton-bar { display: block; height: 8px; width: 100%; border-radius: 4px; background: var(--color-line-soft); }
+.motion-skeleton-mid { width: 78%; }
+.motion-skeleton-short { width: 52%; }
+.motion-skeleton-card[data-shimmer=true] .motion-skeleton-avatar, .motion-skeleton-card[data-shimmer=true] .motion-skeleton-bar { background: linear-gradient(90deg, var(--color-line-soft) 25%, var(--color-brand-soft) 50%, var(--color-line-soft) 75%); background-size: 200% 100%; animation: motion-shimmer 1.4s infinite linear; }
+@keyframes motion-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+.motion-choreo { display: grid; gap: 8px; }
+.motion-choreo-item { @apply text-xs font-medium text-foreground; padding: 8px 10px; border: 1px solid var(--color-border); border-radius: 6px; background: var(--color-surface); transition-property: opacity, transform; transition-timing-function: cubic-bezier(0, 0, 0.2, 1); }
+.motion-choreo-item:nth-child(2) { border-color: var(--color-brand); background: var(--color-brand-soft); color: var(--color-brand); }
+.motion-axis-controls { display: flex; gap: 8px; }
+.motion-axis-card { display: grid; gap: 4px; width: 100%; padding: 16px; border: 1.5px solid var(--color-brand); border-radius: 8px; background: var(--color-brand-soft); text-align: center; }
+.motion-axis-card span { @apply text-sm font-semibold text-foreground; }
+.motion-axis-card code { @apply font-mono text-xs text-brand; }
+.motion-axis-dots { display: flex; gap: 6px; }
+.motion-axis-dots span { width: 8px; height: 8px; border-radius: 50%; background: var(--color-border); }
+.motion-axis-dots span[data-active=true] { background: var(--color-brand); }
+.motion-feedback-stage { display: grid; place-items: center; min-height: 84px; }
+.motion-fb-press { @apply text-xs font-semibold text-white; padding: 10px 18px; border-radius: 8px; background: var(--color-brand); animation: motion-fb-press 260ms ease-out; }
+.motion-fb-error { @apply text-xs font-medium; padding: 8px 14px; border: 2px solid var(--color-destructive); border-radius: 6px; color: var(--color-destructive); background: var(--color-background); animation: motion-fb-shake 320ms ease-in-out; }
+.motion-fb-success { @apply text-xs font-semibold text-brand; display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1.5px solid var(--color-brand); border-radius: 8px; background: var(--color-brand-soft); }
+.motion-check-path { stroke-dasharray: 28; stroke-dashoffset: 0; animation: motion-fb-draw 380ms ease-out; }
+@keyframes motion-fb-press { 0% { transform: scale(1); } 45% { transform: scale(0.92); } 100% { transform: scale(1); } }
+@keyframes motion-fb-shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+@keyframes motion-fb-draw { from { stroke-dashoffset: 28; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .motion-skeleton-card[data-shimmer=true] .motion-skeleton-avatar, .motion-skeleton-card[data-shimmer=true] .motion-skeleton-bar { animation: none; }
 }

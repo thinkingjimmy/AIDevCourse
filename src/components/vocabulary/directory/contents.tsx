@@ -12,8 +12,8 @@ import { localePath } from '@/lib/i18n/routing';
 import { cn } from '@/lib/utils';
 import { vocabularyCollections, vocabularyTermPath, type DictionaryTermId, type DictionaryCategory, type VocabularyKind } from '@/lib/vocabulary/collections';
 
-export function VocabularyDirectoryContents({ category: activeCategory, collection, query, onSelect, selected }: {
-  category: DictionaryCategory; collection: VocabularyKind; query: string; onSelect?: (id: DictionaryTermId) => void; selected?: DictionaryTermId;
+export function VocabularyDirectoryContents({ category: activeCategory, collection, query, onSelect, selected, staticMode = false }: {
+  category: DictionaryCategory; collection: VocabularyKind; query: string; onSelect?: (id: DictionaryTermId) => void; selected?: DictionaryTermId; staticMode?: boolean;
 }) {
   const dictionary = vocabularyCollections[collection];
   const categories = dictionary.categories;
@@ -45,7 +45,7 @@ export function VocabularyDirectoryContents({ category: activeCategory, collecti
           <SidebarMenu>{matches.map(term => <SidebarMenuItem key={term.id}>{termLink(term.id, term.index, term.categoryIndex)}</SidebarMenuItem>)}</SidebarMenu>
           {!matches.length && <p className="px-3 py-4 text-sm text-sidebar-foreground">{t('noResults')}</p>}
         </> : categories.map((category, categoryIndex) => <SidebarMenu className="gap-0" key={category.id}><SidebarMenuItem>
-          <details open={category.id === activeCategory.id} className="vocabulary-category">
+          <details open={staticMode || category.id === activeCategory.id} className="vocabulary-category">
             <summary className={cn(directoryStyles.category, 'flex cursor-pointer list-none')}>
               <span className={directoryStyles.categoryNumber} aria-hidden>{String(categoryIndex + 1).padStart(2, '0')}</span>
               <span className="min-w-0">{t(category.id)}<CaretDownIcon size={14} aria-hidden className={directoryStyles.caret} /></span>

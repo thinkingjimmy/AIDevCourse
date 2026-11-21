@@ -80,7 +80,7 @@ test('sidebar retains search, loads distant cards, restores history and collapse
   await expect(last).toHaveAttribute('data-selected', 'true');
   await expect(sidebar.locator('a[data-active="true"], a[aria-current]')).toHaveCount(0);
   await expect(page.locator('.vocabulary-term')).toHaveCount(21);
-  await last.getByRole('tab', { name: '开启', exact: true }).click();
+  await last.getByRole('tab', { name: '调整后', exact: true }).click();
   await expect(last.locator('sub')).toHaveText('2');
   await testInfo.attach('Search and distant term', { body: await page.screenshot(), contentType: 'image/png' });
   await search.fill('字偶距');
@@ -219,8 +219,10 @@ test('all definitions and native navigation remain readable without JavaScript',
     const page = await context.newPage();
     await page.goto(path);
     await expect(page.locator('.vocabulary-term, .vocabulary-static')).toHaveCount(21);
-    await page.locator('.vocabulary-native-directory summary').click();
-    await page.locator('.vocabulary-native-directory a[href="#subscript"]').click();
+    const directory = page.locator('[data-slot="mobile-native-menu"]');
+    await directory.getByRole('link', { name: messages.openDirectory }).click();
+    await directory.locator('a[href="#subscript"]').click();
+    await expect(directory.locator('[data-slot="mobile-native-panel"]')).toBeHidden();
     await expect(page.locator('.vocabulary-heading')).not.toBeInViewport();
     await expect(page.locator('#subscript')).toBeInViewport();
     await expect(page.locator('#subscript')).toContainText(messages.terms.subscript.description);

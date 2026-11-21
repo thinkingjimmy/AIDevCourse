@@ -4,25 +4,27 @@ import { record, sample } from './motion-probe';
 const path = '/zh/animation-vocabulary/entrances-and-exits';
 test.use({ viewport: { width: 1440, height: 1100 }, reducedMotion: 'no-preference' });
 
-test('fade changes only opacity and can reverse during playback', async ({ page }, testInfo) => {
+test('fade-in and fade-out replay cleanly changing only opacity with slow playback', async ({ page }, testInfo) => {
   await page.goto(path);
-  await expect(page.locator('.entrance-demo[data-ready="true"]')).toHaveCount(6);
-  for (const id of ['fade', 'slide-in', 'scale-in', 'pop-in', 'reveal', 'enter-exit']) {
+  await expect(page.locator('.entrance-demo[data-ready="true"]')).toHaveCount(7);
+  for (const id of ['fade-in', 'fade-out', 'slide-in', 'scale-in', 'pop-in', 'reveal', 'enter-exit']) {
     expect(await sample(page.locator(`#${id}`))).toMatchObject({ opacity: 1, x: 0, y: 0, scale: 1, phase: 'visible' });
   }
-  const card = page.locator('#fade');
-  await card.getByRole('button', { name: '慢速播放' }).click();
-  const reversal = await record(card.getByRole('button', { name: '淡出', exact: true }), true);
-  expect(reversal.reversal).toBeDefined();
-  expect(reversal.frames.every(frame => frame.x === 0 && frame.y === 0 && frame.scale === 1)).toBe(true);
-  const minimum = Math.min(...reversal.frames.map(frame => frame.opacity));
-  expect(minimum).toBeGreaterThan(reversal.reversal!.opacity - 0.15);
-  await expect(card.locator('.entrance-demo')).toHaveAttribute('data-phase', 'visible');
-  const exit = await record(card.getByRole('button', { name: '淡出', exact: true }));
+  const fadeIn = page.locator('#fade-in');
+  await fadeIn.getByRole('button', { name: '慢速播放' }).click();
+  const enter = await record(fadeIn.getByRole('button', { name: '重播', exact: true }));
+  expect(enter.frames.every(frame => frame.x === 0 && frame.y === 0 && frame.scale === 1)).toBe(true);
+  expect(enter.frames.some(frame => frame.opacity > 0.1 && frame.opacity < 0.9)).toBe(true);
+  await expect(fadeIn.locator('.entrance-target')).toHaveCSS('opacity', '1');
+
+  const fadeOut = page.locator('#fade-out');
+  await fadeOut.getByRole('button', { name: '慢速播放' }).click();
+  const exit = await record(fadeOut.getByRole('button', { name: '重播', exact: true }));
+  expect(exit.frames.every(frame => frame.x === 0 && frame.y === 0 && frame.scale === 1)).toBe(true);
   expect(exit.frames.some(frame => frame.opacity > 0.1 && frame.opacity < 0.9)).toBe(true);
-  await expect(card.locator('.entrance-target')).toHaveCSS('opacity', '0');
-  await expect(card.locator('[data-animation-sample]')).toHaveCount(1);
-  await testInfo.attach('Fade and reversal observations', { body: JSON.stringify({ reversal, exit }, null, 2), contentType: 'application/json' });
+  await expect(fadeOut.locator('.entrance-target')).toHaveCSS('opacity', '0');
+  await expect(fadeOut.locator('[data-animation-sample]')).toHaveCount(1);
+  await testInfo.attach('Fade in and fade out observations', { body: JSON.stringify({ enter, exit }, null, 2), contentType: 'application/json' });
 });
 
 test('Animate UI effects and the reveal have distinct motion, replay and slow playback', async ({ page }, testInfo) => {
@@ -54,8 +56,10 @@ test('Animate UI effects and the reveal have distinct motion, replay and slow pl
     evidence[id] = { normal, slow };
   }
   const slide = page.locator('#slide-in');
-  for (const direction of ['right', 'top', 'bottom']) {
-    await slide.getByRole('combobox').selectOption(direction);
+  const directionLabels = { right: '从右侧', top: '从上方', bottom: '从下方' } as const;
+  for (const direction of ['right', 'top', 'bottom'] as const) {
+    await slide.getByRole('button', { name: '滑入方向' }).click();
+    await page.getByRole('menuitemradio', { name: directionLabels[direction] }).click();
     expect(await sample(slide)).toMatchObject({ x: 0, y: 0, phase: 'visible' });
     const observation = await record(slide.getByRole('button', { name: '重播', exact: true }));
     if (direction === 'right') expect(Math.max(...observation.frames.map(frame => frame.x))).toBeGreaterThan(100);
@@ -89,33 +93,32 @@ test('presence keeps the notification mounted through exit and supports interrup
 
 test('reduced motion settles active playback and keeps every keyboard control usable', async ({ page }, testInfo) => {
   await page.goto(path);
-  const fade = page.locator('#fade');
-  await fade.getByRole('button', { name: '慢速播放' }).click();
-  await fade.getByRole('button', { name: '淡出', exact: true }).click();
-  await expect(fade.locator('.entrance-demo')).toHaveAttribute('data-phase', 'exiting');
+  const fadeOut = page.locator('#fade-out');
+  await fadeOut.getByRole('button', { name: '慢速播放' }).click();
+  await fadeOut.getByRole('button', { name: '重播', exact: true }).click();
+  await expect(fadeOut.locator('.entrance-demo')).toHaveAttribute('data-phase', 'exiting');
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await expect(fade.locator('.entrance-demo')).toHaveAttribute('data-phase', 'hidden');
-  expect(await sample(fade)).toMatchObject({ opacity: 0, phase: 'hidden' });
-  await fade.getByRole('button', { name: '淡入', exact: true }).click();
-  for (const id of ['fade', 'slide-in', 'scale-in', 'pop-in', 'reveal', 'enter-exit']) {
+  await expect(fadeOut.locator('.entrance-demo')).toHaveAttribute('data-phase', 'hidden');
+  expect(await sample(fadeOut)).toMatchObject({ opacity: 0, phase: 'hidden' });
+  for (const id of ['fade-in', 'fade-out', 'slide-in', 'scale-in', 'pop-in', 'reveal', 'enter-exit']) {
     const card = page.locator(`#${id}`);
-    const action = card.locator('.entrance-controls button').first();
+    const action = card.getByRole('button', { name: id === 'enter-exit' ? '移除' : '重播', exact: true });
     await action.focus();
     await action.press('Enter');
-    await expect(card.locator('.entrance-demo')).toHaveAttribute('data-phase', id === 'fade' || id === 'enter-exit' ? 'hidden' : 'visible');
+    await expect(card.locator('.entrance-demo')).toHaveAttribute('data-phase', id === 'fade-out' || id === 'enter-exit' ? 'hidden' : 'visible');
     await expect(card.locator('.entrance-reduced-note')).toBeVisible();
     const current = await sample(card);
     expect(current.x).toBe(0);
     expect(current.y).toBe(0);
     expect(current.scale).toBe(1);
-    if (id === 'fade' || id === 'enter-exit') {
+    if (id === 'enter-exit') {
       expect(current.opacity).toBe(0);
-      await action.press('Enter');
+      await card.getByRole('button', { name: '添加', exact: true }).press('Enter');
       await expect(card.locator('.entrance-demo')).toHaveAttribute('data-phase', 'visible');
     }
   }
   await page.emulateMedia({ reducedMotion: 'no-preference' });
-  for (const id of ['fade', 'slide-in', 'scale-in', 'pop-in', 'reveal', 'enter-exit']) {
+  for (const id of ['fade-in', 'slide-in', 'scale-in', 'pop-in', 'reveal', 'enter-exit']) {
     expect(await sample(page.locator(`#${id}`))).toMatchObject({ x: 0, y: 0, scale: 1, opacity: 1, phase: 'visible' });
   }
   await testInfo.attach('Motion preference restoration', { body: await page.screenshot(), contentType: 'image/png' });

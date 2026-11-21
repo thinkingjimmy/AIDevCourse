@@ -1,6 +1,6 @@
 {
   "title": "Dictionnaire du design",
-  "description": "Explorez la typographie, la couleur et les icônes avec des exemples interactifs. Ajustez le texte, mélangez les couleurs et comparez le dessin et l’usage des icônes.",
+  "description": "Explorez la typographie, la couleur, les icônes et la mise en page avec des exemples interactifs. Ajustez le texte, mélangez les couleurs, comparez les icônes et testez l’organisation de l’espace.",
   "resources": "Ressources",
   "tool": "Outil",
   "termCount": "{count} termes",
@@ -54,7 +54,22 @@
   "baseline": "Ligne de base",
   "heightLabel": "Hauteur du glyphe : {value}px",
   "metricsNote": "Même taille de police. Les repères suivent la hauteur du x ou du H mesurée dans le navigateur.",
-  "kerningNote": "Seules les paires AI et vC changent. Les autres espacements restent identiques.",
+  "kerningNote": "Seules les paires AI et vC mises en avant changent. Les autres espacements restent identiques.",
+  "lineLengthZones": {
+    "narrow": "Trop étroit",
+    "comfortable": "Confortable (45–75ch)",
+    "wide": "Trop large"
+  },
+  "scriptNote": "Comparez les balises sup/sub par défaut et un réglage maîtrisé sur une grille de 24px. Le style ajusté garde un interlignage régulier.",
+  "scriptPreview": {
+    "superscript": "Un interlignage régulier facilite la lecture. Une formule comme <formula>formula</formula> doit s’intégrer sans écarter les lignes voisines.",
+    "subscript": "Un interlignage régulier facilite la lecture. Une formule comme <formula>formula</formula> doit s’intégrer sans écarter les lignes voisines."
+  },
+  "variablePreview": {
+    "variable": "Variable",
+    "static": "Statique",
+    "note": "Le mode variable glisse sur n’importe quelle graisse avec un seul fichier ; le mode statique saute entre quatre fichiers distincts."
+  },
   "opticalNote": "La ligne du haut sert de référence. Un seul réglage applique le préréglage optique au mot entier en dessous ; plusieurs écarts changent ensemble, avec des différences amplifiées.",
   "smoothingNote": "L’effet dépend du navigateur et de l’écran. Il peut être invisible sur certains systèmes.",
   "terms": {
@@ -241,6 +256,514 @@
     "metaphor-accuracy": {
       "title": "Justesse de la métaphore",
       "description": "L’icône représente-t-elle vraiment ce qu’elle est censée représenter ? Une disquette pour enregistrer, un combiné téléphonique pour appeler, une maison pour l’accueil. Ces métaphores fonctionnent jusqu’à ce que la génération qui les utilise n’ait jamais vu l’objet réel. Il est utile de les réexaminer à mesure que l’âge du public évolue."
+    },
+    "border-radius": {
+      "title": "Rayon de bordure",
+      "description": "L’arrondi d’un coin. Un élément intérieur placé dans un conteneur arrondi a besoin d’un rayon plus petit, égal au rayon extérieur moins la marge intérieure. Utiliser le même rayon crée un écart visible."
+    },
+    "gap": {
+      "title": "Gouttière",
+      "description": "L’espace entre les enfants d’un conteneur flex ou grid, défini sur le parent. Contrairement à margin, il ne laisse aucun espace final après le dernier élément."
+    },
+    "negative-space": {
+      "title": "Espace négatif",
+      "description": "La zone vide autour et entre les éléments. Il définit les formes, laisse respirer la mise en page et guide le regard. Entasser les éléments retire de la clarté sans ajouter d’information."
+    },
+    "flexbox": {
+      "title": "Flexbox",
+      "description": "Un modèle de mise en page CSS pour disposer des éléments en ligne ou en colonne. Il contrôle la direction, l’alignement, l’espacement et la manière dont les éléments grandissent ou rétrécissent pour occuper l’espace disponible. C’est la base de la plupart des interfaces modernes."
+    },
+    "auto-layout": {
+      "title": "Auto layout",
+      "description": "L’implémentation de flexbox dans Figma : des éléments qui s’espacent d’eux-mêmes, se redimensionnent selon leur contenu et répondent à des règles de direction et d’alignement."
+    },
+    "layout-shift": {
+      "title": "Décalage de mise en page",
+      "description": "Quand des éléments se déplacent de façon inattendue au chargement d’une page : images qui apparaissent soudainement, changement de police ou réorganisation du contenu. On l’évite en réservant l’espace avant le chargement et en choisissant des polices de secours aux proportions proches."
+    },
+    "overflow": {
+      "title": "Débordement",
+      "description": "Ce qui se produit quand le contenu dépasse son conteneur. Hidden coupe silencieusement. Scroll ajoute une barre de défilement. Auto n’en affiche une que si nécessaire. Hidden casse aussi silencieusement le positionnement sticky des éléments enfants."
+    },
+    "sticky-positioning": {
+      "title": "Positionnement sticky",
+      "description": "Un élément qui défile normalement jusqu’à atteindre un seuil, puis reste fixé en place. Il exige qu’aucun parent n’ait overflow: hidden, qui le désactive silencieusement."
+    },
+    "aspect-ratio": {
+      "title": "Ratio d’aspect",
+      "description": "Le rapport proportionnel entre la largeur et la hauteur. Le définir sur les images et contenus intégrés permet au navigateur de réserver la bonne place avant le chargement, évitant ainsi le décalage de mise en page."
+    },
+    "viewport-units": {
+      "title": "Unités de viewport",
+      "description": "Des unités relatives à la fenêtre du navigateur. vw et vh sont les classiques. dvh tient compte des barres du navigateur mobile qui apparaissent et disparaissent au défilement. Utiliser vh pour une mise en page plein écran sur mobile provoque souvent un débordement pour cette raison."
+    },
+    "safe-area": {
+      "title": "Zone de sécurité",
+      "description": "La partie de l’écran qui n’est masquée ni par une encoche ni par l’indicateur d’accueil. Les éléments fixés en bas doivent en tenir compte, sinon ils passent sous l’indicateur d’accueil."
+    },
+    "max-width": {
+      "title": "Largeur maximale",
+      "description": "Une limite à la largeur d’un conteneur. Sans elle, les lignes de texte s’étirent jusqu’à devenir illisibles sur les grands écrans."
+    },
+    "breakpoint": {
+      "title": "Point de rupture",
+      "description": "Le seuil auquel une mise en page change pour s’adapter à une autre taille d’écran. Il vaut mieux le placer là où le contenu casse réellement, plutôt qu’à des largeurs d’appareils supposées."
+    },
+    "responsive": {
+      "title": "Responsive",
+      "description": "Un design qui s’adapte à différentes tailles d’écran au lieu de rester figé. Il repose sur des grilles fluides, des images flexibles et des points de rupture. C’est le niveau d’attente de base sur le web."
+    },
+    "grid": {
+      "title": "Grille",
+      "description": "Un système de colonnes qui organise la mise en page. 12 colonnes est la convention courante. 8 colonnes fonctionne souvent mieux pour des mises en page plus simples."
+    },
+    "asymmetry": {
+      "title": "Asymétrie",
+      "description": "Une mise en page où les colonnes ou les éléments sont volontairement inégaux. Elle crée de la tension et un intérêt visuel. La symétrie est stable, mais rarement captivante."
+    },
+    "baseline-grid": {
+      "title": "Grille de ligne de base",
+      "description": "Un rythme horizontal construit à partir de l’interlignage du texte courant. Elle apporte de la cohérence aux mises en page éditoriales, mais est souvent excessive dans une interface produit."
+    },
+    "z-index": {
+      "title": "Z-index",
+      "description": "L’ordre d’empilement des éléments sur un même plan. Les modales, infobulles et menus déroulants ont besoin de valeurs de z-index explicites, sinon ils passent derrière des éléments qu’ils devraient recouvrir."
+    },
+    "affordance": {
+      "title": "Affordance",
+      "description": "Le signal visuel qui indique comment un élément peut être utilisé. Un bouton donne envie d’appuyer. Un lien paraît cliquable. Sans affordance, les utilisateurs devinent."
+    },
+    "hover-state": {
+      "title": "État de survol",
+      "description": "Le changement visuel lorsqu’un curseur passe sur un élément interactif. Il doit confirmer l’interactivité par un changement de curseur, de couleur ou les deux. La couleur seule ne suffit pas."
+    },
+    "focus-state": {
+      "title": "État de focus",
+      "description": "L’indicateur visible qui signale qu’un élément a le focus clavier. Le supprimer est une erreur d’accessibilité. Remplacez-le par un style personnalisé, ne le supprimez jamais."
+    },
+    "active-state": {
+      "title": "État actif",
+      "description": "Le changement visuel lorsqu’un élément est enfoncé. Sans lui, les boutons semblent sans réaction. Une légère réduction d’échelle ou variation de couleur suffit."
+    },
+    "disabled-state": {
+      "title": "État désactivé",
+      "description": "Un élément non interactif. Utiliser uniquement l’opacité n’est pas fiable car le contraste peut passer ou échouer de façon imprévisible selon l’arrière-plan. Un jeton atténué dédié est plus prévisible."
+    },
+    "cursor": {
+      "title": "Curseur",
+      "description": "L’icône du pointeur qui signale le rôle d’un élément. Pointer signifie cliquable. Default signifie statique. Text signifie sélectionnable. Un mauvais curseur rompt ce contrat implicite."
+    },
+    "pointer-events": {
+      "title": "Événements de pointeur",
+      "description": "Indique si un élément peut recevoir des entrées souris ou tactiles. La valeur none laisse l’élément visible mais non interactif, utile pour les couches décoratives qui ne doivent pas intercepter les clics."
+    },
+    "optimistic-update": {
+      "title": "Mise à jour optimiste",
+      "description": "Mettre à jour l’interface avant que le serveur ne confirme l’action. Le retour paraît instantané, mais un retour en arrière est nécessaire si la requête échoue."
+    },
+    "debounce": {
+      "title": "Debounce",
+      "description": "Un délai avant d’exécuter une fonction, réinitialisé à chaque déclenchement. Il évite qu’un champ de recherche envoie une requête à chaque touche. 300ms est un seuil courant."
+    },
+    "touch-target": {
+      "title": "Cible tactile",
+      "description": "La zone cliquable ou tactile d’un élément interactif. Le minimum est de 44×44px. L’élément visuel peut être plus petit que la cible tactile."
+    },
+    "copy-to-clipboard": {
+      "title": "Copier dans le presse-papiers",
+      "description": "Un bouton qui copie du texte. Il nécessite une confirmation visible, généralement une coche pendant une seconde ou deux. Sans cela, les utilisateurs recliquent en pensant que la copie a échoué."
+    },
+    "skip-link": {
+      "title": "Lien d’évitement",
+      "description": "Un lien masqué visuellement qui mène directement au contenu principal. Il apparaît au focus pour les utilisateurs au clavier. Sans lui, chaque page oblige à parcourir toute la navigation avec Tab."
+    },
+    "wcag": {
+      "title": "WCAG",
+      "description": "Web Content Accessibility Guidelines. La norme que la plupart des équipes utilisent pour le contraste des couleurs. Le niveau AA exige 4.5:1 pour le texte courant et 3:1 pour les grands textes et composants d’interface."
+    },
+    "apca": {
+      "title": "APCA",
+      "description": "Advanced Perceptual Contrast Algorithm. Un modèle de contraste plus récent qui tient compte de la taille et de la graisse du texte. Plus nuancé que WCAG en conditions réelles. Les deux spécifications divergent parfois."
+    },
+    "screen-reader": {
+      "title": "Lecteur d’écran",
+      "description": "Logiciel qui lit l’interface à voix haute pour les utilisateurs aveugles ou malvoyants. Il navigue selon l’ordre du DOM, la hiérarchie des titres et les rôles ARIA, pas selon la mise en page visuelle. VoiceOver sur Mac et iOS, NVDA et JAWS sur Windows sont les plus courants."
+    },
+    "tab-order": {
+      "title": "Ordre de tabulation",
+      "description": "La séquence suivie par le focus clavier en appuyant sur Tab. Elle doit respecter un ordre de lecture logique. Les sauts inattendus viennent souvent d’un décalage entre l’ordre du DOM et l’ordre visuel."
+    },
+    "prefers-color-scheme": {
+      "title": "Préférence de thème",
+      "description": "Une media query qui détecte le thème choisi dans le système de l’utilisateur. C’est la bonne manière de respecter le mode sombre sans exiger un réglage distinct dans le produit."
+    },
+    "aria-label": {
+      "title": "aria-label",
+      "description": "Un nom accessible pour un élément sans texte visible. Il doit décrire l’action et non le type d’élément. Rechercher, pas icône."
+    },
+    "focus-trap": {
+      "title": "Piège à focus",
+      "description": "Maintenir le focus clavier à l’intérieur d’une modale ou d’une boîte de dialogue ouverte. Sans lui, le focus s’échappe vers la page située derrière le voile."
+    },
+    "dom-order": {
+      "title": "Ordre du DOM",
+      "description": "La séquence des éléments dans le HTML. Les lecteurs d’écran suivent cet ordre, pas l’ordre visuel. Réordonner visuellement en CSS sans modifier le DOM crée un décalage entre ce qui est vu et ce qui est lu."
+    },
+    "semantic-html": {
+      "title": "HTML sémantique",
+      "description": "Utiliser le bon élément pour le bon rôle. Un bouton gère gratuitement le clavier, le focus et son rôle. Une div stylée comme un bouton oblige à tout recoder manuellement."
+    },
+    "label-association": {
+      "title": "Association d’étiquette",
+      "description": "Relier une étiquette à son champ via des attributs for et id correspondants. Sans cette liaison, cliquer sur l’étiquette ne place pas le focus dans le champ."
+    },
+    "color-only-state": {
+      "title": "État par la couleur seule",
+      "description": "Utiliser la couleur comme unique signal d’un changement d’état. Une erreur indiquée seulement par une bordure rouge reste invisible pour les personnes daltoniennes. Associez toujours la couleur à une icône ou un texte."
+    },
+    "progressive-disclosure": {
+      "title": "Divulgation progressive",
+      "description": "Ne montrer que ce qui est nécessaire à chaque étape et révéler la complexité au fil de l’avancement. L’opposé consiste à tout afficher sur une seule page."
+    },
+    "navigation": {
+      "title": "Navigation",
+      "description": "Le système permettant de circuler entre les zones d’un produit. Les libellés doivent reprendre les mots des utilisateurs, pas le jargon interne."
+    },
+    "mental-model": {
+      "title": "Modèle mental",
+      "description": "La représentation interne qu’a l’utilisateur du fonctionnement d’un outil. Une bonne architecture de l’information y correspond ; sinon, les utilisateurs se perdent et se blâment."
+    },
+    "hierarchy": {
+      "title": "Hiérarchie",
+      "description": "Le classement des éléments par ordre d’importance. Sans hiérarchie, tout se dispute l’attention et rien ne ressort."
+    },
+    "empty-state": {
+      "title": "État vide",
+      "description": "La vue affichée lorsqu’il n’y a pas encore de contenu. Elle doit expliquer pourquoi et proposer une prochaine étape. Un simple « Aucune donnée » coupe le parcours."
+    },
+    "error-state": {
+      "title": "État d’erreur",
+      "description": "Ce que l’interface affiche lorsqu’une action échoue. Elle doit expliquer le problème et offrir un moyen précis de le résoudre."
+    },
+    "onboarding": {
+      "title": "Onboarding",
+      "description": "L’accueil d’un nouvel utilisateur dans un produit. Le meilleur onboarding apporte de la valeur immédiatement : accomplir une action utile fidélise davantage que suivre une visite guidée."
+    },
+    "confirmation-dialog": {
+      "title": "Boîte de confirmation",
+      "description": "Une invite avant une action destructive ou irréversible. Elle doit décrire ce qui sera perdu plutôt que demander simplement « Êtes-vous sûr ? » et séparer visuellement l’action sûre de l’action destructive."
+    },
+    "wayfinding": {
+      "title": "Repérage (Wayfinding)",
+      "description": "L’ensemble des signaux qui aident l’utilisateur à savoir où il est, comment il y est arrivé et où il peut aller. Fil d’Ariane, états actifs, titres et structure d’URL y contribuent. Quand le repérage échoue, l’utilisateur se sent perdu sans savoir pourquoi."
+    },
+    "signpost": {
+      "title": "Panneau indicateur",
+      "description": "Un élément d’interface dont le seul rôle est d’orienter l’utilisateur : titre de section, catégorie, indicateur d’étape. Les bons repères passent inaperçus quand ils fonctionnent et ne se remarquent que lorsqu’ils manquent."
+    },
+    "labelling": {
+      "title": "Étiquetage",
+      "description": "Les mots choisis pour les menus, titres de section et catégories. Les libellés proches du vocabulaire utilisateur sont utilisés ; le jargon interne est ignoré ou contourné. Les recherches internes révèlent souvent le plus honnêtement où l’étiquetage échoue."
+    },
+    "depth": {
+      "title": "Profondeur",
+      "description": "Le nombre de niveaux de navigation à franchir pour atteindre un contenu. Trois niveaux constituent généralement la limite avant de perdre ses repères. Au-delà, il faut renforcer le repérage ou aplatir la structure."
+    },
+    "search-as-escape-hatch": {
+      "title": "Recherche comme issue de secours",
+      "description": "Lorsque les utilisateurs recourent à la recherche parce que la navigation échoue. Un fort volume de recherche sur des contenus censés être trouvables en naviguant indique qu’il faut revoir l’architecture, pas seulement la recherche."
+    },
+    "content-inventory": {
+      "title": "Inventaire de contenu",
+      "description": "La liste exhaustive de tout ce que contient un produit ou un site, afin d’identifier manques, doublons et pages orphelines avant de restructurer. L’ignorer revient à déplacer le même désordre dans un nouveau contenant."
+    },
+    "card-sorting": {
+      "title": "Tri de cartes",
+      "description": "Une méthode de recherche où les utilisateurs regroupent sujets ou fonctions en catégories qui ont du sens pour eux. Elle valide ou remet en question l’architecture avant de construire et révèle l’écart entre les designers et les utilisateurs."
+    },
+    "microcopy": {
+      "title": "Microcopie",
+      "description": "Les courts textes d’interface : libellés, erreurs, indices et infobulles. Ils ont un impact disproportionné sur la confiance inspirée par un produit."
+    },
+    "cta": {
+      "title": "CTA",
+      "description": "Call to action. Le libellé de l’action principale. « Enregistrer les modifications » inspire plus confiance que « Soumettre ». Assumez l’action sans vous excuser."
+    },
+    "error-message": {
+      "title": "Message d’erreur",
+      "description": "Un texte expliquant ce qui a échoué et comment corriger. « Saisie invalide » ne nomme rien ; « Votre e-mail doit contenir un @ » dit tout."
+    },
+    "placeholder": {
+      "title": "Texte indicatif",
+      "description": "Un indice dans un champ qui disparaît dès la saisie. Il ne peut pas remplacer une étiquette : au moment où l’utilisateur en a besoin, il n’est plus là."
+    },
+    "sentence-case": {
+      "title": "Casse de phrase",
+      "description": "Mettre une majuscule uniquement au premier mot et aux noms propres. C’est la norme par défaut des libellés d’interface ; mettre une majuscule à chaque mot donne un ton juridique."
+    },
+    "front-loading": {
+      "title": "Mise en tête",
+      "description": "Placer le mot le plus important en premier. « Export prêt » surpasse « Votre export est terminé et disponible au téléchargement » : les utilisateurs balaient le texte."
+    },
+    "inline-error": {
+      "title": "Erreur en ligne",
+      "description": "Un message d’erreur placé à côté du champ concerné. Un résumé en haut du formulaire oblige à chercher ; en ligne, c’est sans ambiguïté."
+    },
+    "voice": {
+      "title": "Voix",
+      "description": "La personnalité constante qui traverse tous les textes d’un produit : formelle ou détendue, technique ou simple, chaleureuse ou neutre. La voix reste stable, tandis que le ton varie selon le contexte."
+    },
+    "tone": {
+      "title": "Ton",
+      "description": "La manière dont la voix s’adapte à l’instant. Un même produit peut être encourageant à l’accueil, neutre dans les réglages et prudent avant une suppression. Même voix, registre différent."
+    },
+    "success-message": {
+      "title": "Message de succès",
+      "description": "La confirmation qu’une action a réussi, souvent négligée. Elle doit être précise (« Enregistré » plutôt que « Terminé ») et brève, loin d’un communiqué de presse."
+    },
+    "destructive-language": {
+      "title": "Langage destructif",
+      "description": "Le texte des actions irréversibles : supprimer, retirer, déconnecter, révoquer. Il doit être sans équivoque ; l’adoucir avec « effacer » ou « réinitialiser » trompe l’utilisateur sur les conséquences."
+    },
+    "scannability": {
+      "title": "Lisibilité en diagonale",
+      "description": "Un texte conçu pour être parcouru vite plutôt que lu mot à mot : phrases courtes, voix active, essentiel en premier. La plupart des textes d’interface ne sont jamais lus en entier ; écrire pour le balayage respecte l’attention de l’utilisateur."
+    },
+    "truncation-strategy": {
+      "title": "Stratégie de troncature",
+      "description": "Décider où et comment couper un texte qui déborde. Couper au milieu d’un mot nuit plus qu’une coupure propre. Titres, libellés et descriptions demandent chacun leur propre règle."
+    },
+    "contextual-help": {
+      "title": "Aide contextuelle",
+      "description": "Un texte explicatif placé tout près de l’élément concerné, au moment utile. Différent d’une infobulle (qui exige un survol) et d’une documentation (qui exige de quitter la page). Une seule bonne phrase évite toute question."
+    },
+    "numeric-formatting": {
+      "title": "Formatage numérique",
+      "description": "La manière d’écrire les nombres dans l’interface : 1,000 ou 1000, 3.5k ou 3,500, $1.00 ou $1. La cohérence compte plus que le choix précis, mais la convention doit respecter la langue de l’utilisateur."
+    },
+    "design-system": {
+      "title": "Design system",
+      "description": "Un ensemble partagé de composants, jetons, motifs et règles. Dans le meilleur cas, c’est un produit vivant et non un document figé. L’écart entre le système et ce qui est livré crée les incohérences."
+    },
+    "source-of-truth": {
+      "title": "Source de vérité",
+      "description": "L’unique référence sur laquelle une équipe s’appuie pour ses décisions de design. Autrefois un fichier Figma, de plus en plus la base de code elle-même. Quel que soit son emplacement, elle ne fonctionne que si tout le monde l’utilise."
+    },
+    "variables": {
+      "title": "Variables",
+      "description": "Des conteneurs nommés pour des valeurs comme les couleurs, espaces ou tailles de police, réutilisables et modifiables depuis un seul endroit. Changer la variable met à jour toutes ses références."
+    },
+    "tokens": {
+      "title": "Jetons (Tokens)",
+      "description": "Des décisions de design stockées sous forme de variables nommées, exploitables autant par les outils de design que par le code. --spacing-4 signifie la même chose dans Figma et dans le CSS, rendant le système portable."
+    },
+    "visual-language": {
+      "title": "Langage visuel",
+      "description": "L’ensemble cohérent des choix de couleur, typographie, forme, mouvement et ton qui rend un produit reconnaissable sur chaque point de contact, même sans afficher son nom."
+    },
+    "artboard-frame": {
+      "title": "Plan de travail / Cadre",
+      "description": "Un canevas nommé représentant un écran, une vue ou un composant. Artboard dans Sketch, Frame dans Figma. Les cadres définissent aussi découpage, grilles et auto layout, ce qui les rend très structurants."
+    },
+    "prototype": {
+      "title": "Prototype",
+      "description": "Une maquette interactive utilisée pour tester ou présenter un parcours avant développement, de quelques écrans liés à un rendu presque réel. La fidélité doit correspondre à la question posée."
+    },
+    "handoff": {
+      "title": "Passation (Handoff)",
+      "description": "Le passage du design à l’ingénierie. Bien mené, il réunit spécifications précises, jetons partagés et disponibilité du designer ; mal mené, il force les développeurs à improviser le design."
+    },
+    "redline-annotation": {
+      "title": "Cotes et annotations",
+      "description": "Mesures et notes ajoutées aux maquettes pour transmettre l’intention aux développeurs : espacements, jetons, comportements et cas limites. Moins nécessaires avec un design system, mais utiles pour le sur-mesure."
+    },
+    "moodboard": {
+      "title": "Planche d’ambiance",
+      "description": "Un recueil de références visuelles pour explorer ou défendre une direction avant de s’engager. Les meilleures défendent une intention précise ; les pires ne sont qu’un pêle-mêle d’images."
+    },
+    "hidpi-retina": {
+      "title": "HiDPI / Retina",
+      "description": "Des écrans ayant au moins deux fois la densité de pixels d’un écran standard. Les visuels non préparés paraissent flous : icônes, images et bordures doivent prévoir les densités 2× voire 3×."
+    },
+    "open-graph": {
+      "title": "Open Graph",
+      "description": "Les métadonnées qui contrôlent l’aperçu d’un lien partagé : image, titre et description. Souvent traitées tardivement, elles forment pourtant la première impression pour ceux qui découvrent un lien partagé."
+    },
+    "a-b-test": {
+      "title": "Test A/B",
+      "description": "Deux variantes de design diffusées simultanément pour mesurer laquelle performe le mieux. Valide les choix par le comportement réel plutôt que par l’opinion, à condition de mesurer le bon indicateur."
+    },
+    "heatmap": {
+      "title": "Carte de chaleur",
+      "description": "Une visualisation des zones cliquées, touchées ou parcourues sur une page. Elle révèle ce qui attire l’œil et ce qui reste ignoré, utile pour repérer les défauts d’affordance."
+    },
+    "session-recording": {
+      "title": "Enregistrement de session",
+      "description": "Vidéo de sessions individuelles dans un produit. Elle montre exactement où les gens hésitent, se trompent ou abandonnent : plus précis qu’une carte de chaleur et plus difficile à ignorer."
+    },
+    "funnel": {
+      "title": "Entonnoir (Funnel)",
+      "description": "Le chemin suivi vers un objectif de conversion : inscription, achat ou tâche. Chaque abandon en cours de route est un problème de design ; la majorité des utilisateurs quittent avant la fin."
+    },
+    "conversion": {
+      "title": "Conversion",
+      "description": "L’instant où un visiteur réalise l’action souhaitée. Le design y contribue par la clarté, la confiance, la réduction des frictions et la qualité du CTA."
+    },
+    "bounce-rate": {
+      "title": "Taux de rebond",
+      "description": "Le pourcentage de visiteurs qui repartent sans aucune interaction. Un taux élevé sur une page clé révèle souvent un décalage entre l’attente de l’utilisateur et le contenu trouvé."
+    },
+    "retention": {
+      "title": "Rétention",
+      "description": "La part d’utilisateurs qui reviennent après leur première visite. Un produit peut bien acquérir et très mal retenir ; le design agit sur les deux, mais la rétention est le défi le plus exigeant."
+    },
+    "churn": {
+      "title": "Attrition (Churn)",
+      "description": "Les utilisateurs qui cessent d’utiliser le produit, l’inverse de la rétention. Un churn élevé signifie que le produit n’apporte pas assez de valeur pour faire revenir les gens."
+    },
+    "nps": {
+      "title": "NPS",
+      "description": "Net Promoter Score. Mesure sur une échelle de 0 à 10 de la probabilité de recommander un produit. Un outil grossier, mais largement utilisé comme indicateur global de satisfaction."
+    },
+    "scroll-depth": {
+      "title": "Profondeur de défilement",
+      "description": "Jusqu’où les utilisateurs descendent réellement sur une page. La plupart n’atteignent pas le bas : les contenus et CTA enfouis sous la ligne de flottaison sont vus par bien moins de monde qu’on ne le croit."
+    },
+    "button": {
+      "title": "Bouton",
+      "description": "Le déclencheur principal d’une action. Il lui faut des états par défaut, survol, actif, focus, désactivé et chargement bien distincts. Jamais plus d’un bouton principal dans la même vue."
+    },
+    "input": {
+      "title": "Champ de saisie",
+      "description": "Un champ de texte sur une ligne. Il exige une étiquette persistante au-dessus, pas seulement un texte indicatif, et des états visuellement distincts (défaut, survol, focus, erreur, désactivé)."
+    },
+    "textarea": {
+      "title": "Zone de texte",
+      "description": "Un champ de saisie multiligne qui demande le même soin sur les états qu’un champ simple."
+    },
+    "select": {
+      "title": "Liste déroulante (Select)",
+      "description": "Un menu déroulant pour choisir une option dans une liste. L’élément HTML natif est accessible mais difficile à styler ; une version personnalisée exige une gestion rigoureuse du clavier et du focus."
+    },
+    "checkbox": {
+      "title": "Case à cocher",
+      "description": "Un interrupteur pour un choix binaire. Cliquer sur le libellé doit aussi le basculer, pas uniquement la case."
+    },
+    "radio-group": {
+      "title": "Groupe radio",
+      "description": "Un ensemble d’options dont une seule peut être sélectionnée, contrairement aux cases à cocher qui permettent le choix multiple."
+    },
+    "switch": {
+      "title": "Interrupteur (Switch)",
+      "description": "Un contrôle activé/désactivé qui implique un effet immédiat, destiné aux réglages ne nécessitant pas de bouton Enregistrer."
+    },
+    "slider": {
+      "title": "Curseur (Slider)",
+      "description": "Un contrôle pour choisir une valeur dans une plage. Il doit mettre à jour la valeur en direct pendant le glissement, pas seulement au relâchement."
+    },
+    "modal-dialog": {
+      "title": "Modale / Dialogue",
+      "description": "Une superposition qui interrompt le flux courant pour attirer l’attention. Le focus doit y rester piégé et l’arrière-plan devenir inerte pour les lecteurs d’écran."
+    },
+    "sheet": {
+      "title": "Panneau latéral (Sheet)",
+      "description": "Un panneau qui glisse depuis le bord de l’écran, courant sur mobile pour la navigation secondaire ou des actions contextuelles, avec les mêmes règles de focus et de fermeture qu’une modale."
+    },
+    "drawer": {
+      "title": "Tiroir inférieur (Drawer)",
+      "description": "Un panneau qui remonte depuis le bas de l’écran, alternative courante à la modale sur mobile."
+    },
+    "popover": {
+      "title": "Popover",
+      "description": "Un petit panneau ancré à un élément et ouvert au clic. Il peut contenir du contenu interactif comme des liens ou des boutons, contrairement à une infobulle."
+    },
+    "tooltip": {
+      "title": "Infobulle (Tooltip)",
+      "description": "Une courte étiquette au survol expliquant un élément. Elle ne peut pas contenir d’éléments interactifs ; s’il faut un lien, utilisez un popover."
+    },
+    "toast": {
+      "title": "Notification toast",
+      "description": "Une notification temporaire qui disparaît automatiquement. Sa durée doit refléter le temps de lecture plutôt qu’un forfait fixe de 2 secondes."
+    },
+    "badge": {
+      "title": "Badge",
+      "description": "Un petit repère attaché à un autre élément, évoquant un compteur lorsqu’il est numérique. Dès qu’il affiche un mot comme Nouveau ou un statut, il se comporte comme un tag."
+    },
+    "tag": {
+      "title": "Tag",
+      "description": "Une étiquette qui catégorise un contenu. Un tag est autonome, sélectionnable ou supprimable, alors qu’un badge est attaché et purement informatif."
+    },
+    "accordion": {
+      "title": "Accordéon",
+      "description": "Des sections empilées qui s’ouvrent et se ferment, pratiques pour les FAQ et contenus secondaires. Il ne remplace pas les onglets lorsqu’il faut comparer des sections."
+    },
+    "tabs": {
+      "title": "Onglets (Tabs)",
+      "description": "Bascule entre vues liées dans un même espace. Idéal pour filtrer un même contenu par date ou catégorie, pas pour relier des rubriques sans lien."
+    },
+    "stepper": {
+      "title": "Indicateur d’étapes",
+      "description": "Un parcours en plusieurs étapes montrant l’avancement. Afficher toutes les étapes d’emblée rassure ; les cacher crée de l’anxiété."
+    },
+    "carousel": {
+      "title": "Carrousel",
+      "description": "Une rangée défilable horizontalement. Sur ordinateur, c’est souvent le signe d’une mise en page non résolue ; sur mobile, c’est un geste naturel. Dans tous les cas, le premier élément capte l’essentiel de l’attention."
+    },
+    "navigation-menu": {
+      "title": "Menu de navigation",
+      "description": "Une structure principale ou déroulante pour circuler entre grandes rubriques. Les libellés doivent refléter la vision de l’utilisateur, pas l’architecture technique."
+    },
+    "sidebar": {
+      "title": "Barre latérale",
+      "description": "Une navigation persistante ancrée sur un côté, fréquente dans les tableaux de bord lorsque l’on change souvent de section."
+    },
+    "breadcrumb": {
+      "title": "Fil d’Ariane",
+      "description": "Une piste montrant la position dans une hiérarchie et permettant de remonter sans utiliser le bouton Précédent du navigateur."
+    },
+    "pagination": {
+      "title": "Pagination",
+      "description": "Des commandes pour passer d’une page de résultats à l’autre lorsque la liste complète est trop longue. Le défilement infini est une alternative avec d’autres compromis."
+    },
+    "skeleton": {
+      "title": "Squelette (Skeleton)",
+      "description": "Un bloc temporaire qui conserve la forme du contenu pendant le chargement, stabilise la mise en page et annonce ce qui arrive. Préférable à un spinner pour les listes et pages."
+    },
+    "spinner": {
+      "title": "Indicateur rotatif (Spinner)",
+      "description": "Un témoin de chargement indéterminé. Utile pour de courtes attentes d’action ; pour une page ou une liste, un squelette vaut presque toujours mieux."
+    },
+    "avatar": {
+      "title": "Avatar",
+      "description": "Une petite image représentant une personne ou une entité. Il lui faut une solution de repli en cas d’échec de chargement, souvent des initiales ou une icône générique."
+    },
+    "card": {
+      "title": "Carte (Card)",
+      "description": "Une surface délimitée regroupant des informations liées. Le rayon interne doit être plus petit que l’externe selon la marge intérieure ; transformer toute la carte en lien empêche de sélectionner le texte."
+    },
+    "data-table": {
+      "title": "Tableau de données",
+      "description": "Une grille structurée de lignes et de colonnes. Les nombres doivent être alignés à droite avec des chiffres tabulaires ; un bon alignement évite d’avoir à zébrer les lignes."
+    },
+    "combobox": {
+      "title": "Combobox",
+      "description": "Un champ de saisie qui filtre une liste déroulante au fil de la frappe, combinant saisie libre et choix guidé."
+    },
+    "command-menu": {
+      "title": "Palette de commandes",
+      "description": "Une interface de recherche déclenchée au clavier pour naviguer ou lancer des actions sans toucher la souris."
+    },
+    "progress": {
+      "title": "Barre de progression",
+      "description": "Une barre indiquant l’avancement d’un processus déterminé. Si la durée est inconnue, utilisez plutôt un spinner."
+    },
+    "separator": {
+      "title": "Séparateur",
+      "description": "Un filet visuel entre deux éléments ou sections, souvent utilisé à l’excès alors qu’un meilleur espacement suffirait."
+    },
+    "empty-state-component": {
+      "title": "État vide",
+      "description": "Ce qu’affiche une vue lorsqu’il n’y a pas encore de contenu. Elle doit expliquer pourquoi et proposer une première action ; « Aucun élément trouvé » n’aide pas l’utilisateur."
     }
   },
   "scaleTitle": "Titre",
@@ -314,6 +837,8 @@
     "multiply": "Produit",
     "screen": "Écran",
     "overlay": "Incrustation",
+    "p3Supported": "Cet écran prend en charge Display P3",
+    "p3Fallback": "Affichage du repli sRGB sur cet écran",
     "p3Note": "P3 exige un écran et un navigateur compatibles. Sinon, les deux cercles affichent la couleur de repli sRGB.",
     "tokenNote": "Modifiez --color-border-subtle pour changer les trois bordures ensemble.",
     "contrastNote": "WCAG AA : 4,5:1 pour le texte courant ; 3:1 pour le grand texte et les composants d’interface.",
@@ -368,7 +893,10 @@
     "home": "Accueil",
     "heart": "Favoris",
     "bookmark": "Lire plus tard",
-    "filledNote": "Choisissez une destination. Son icône devient pleine ; les autres restent en contour.",
+    "filledSystem": "Règle de style d’icône",
+    "mixedStyle": "Mélange confus",
+    "systematicStyle": "Système clair",
+    "filledNote": "Mélanger plein et contour sans règle masque l’élément actif. Dans un système clair, seule la destination choisie est pleine.",
     "meaningSystem": "Sens des actions",
     "collision": "Même icône",
     "distinct": "Icônes distinctes",
@@ -384,5 +912,769 @@
     "save": "Enregistrer",
     "phone": "Appeler",
     "metaphorNote": "Nommez les trois actions, puis affichez leurs libellés. La familiarité d’un symbole dépend de ce que votre public reconnaît."
+  },
+  "layout": "Mise en page",
+  "layoutPreview": {
+    "radiusMode": "Rayon intérieur",
+    "matched": "Même rayon",
+    "concentric": "Extérieur − marge",
+    "padding": "Marge interne",
+    "radiusNote": "Le coin extérieur reste à 56px. Soustraire la marge interne supprime l’écart d’angle pour garder des courbes concentriques.",
+    "spacingMethod": "Méthode d’espacement",
+    "spacing": "Espace",
+    "gapNote": "Comparez margin sur les enfants et gap sur le parent. La zone hachurée montre la marge en trop après l’élément 3.",
+    "breathingRoom": "Respiration",
+    "spaceBadge": "Mise à jour",
+    "spaceTitle": "Notes de version",
+    "spaceBody": "Même contenu ; seul l’espace vide autour et entre les éléments change.",
+    "spaceAction": "Lire plus",
+    "spaceNote": "Augmentez les marges et l’écart. Rien n’est ajouté, pourtant la carte devient plus facile à parcourir.",
+    "direction": "Direction",
+    "row": "Ligne",
+    "column": "Colonne",
+    "flexGrow": "Croissance de B",
+    "flexNote": "Passez de la ligne à la colonne. C reste à grow 1 afin que chaque cran modifie le partage d’espace entre B et C.",
+    "itemCount": "Éléments",
+    "autoItem1": "Tag",
+    "autoItem2": "Édit",
+    "autoItem3": "OK",
+    "autoNote": "Le cadre épouse son contenu (Hug) et met à jour ses dimensions selon la direction et le nombre d’éléments.",
+    "loadingStrategy": "Espace au chargement",
+    "unreserved": "Non réservé",
+    "reserved": "Réservé",
+    "simulateLoad": "Charger l’image",
+    "resetLoad": "Réinitialiser",
+    "reservedSlot": "Zone 16:9 réservée",
+    "shiftTitle": "Titre d’article",
+    "shiftBody": "Observez si ce texte et ce bouton sautent.",
+    "shiftAction": "Lire",
+    "shiftMoved": "Décalé de +{px}px",
+    "shiftStable": "Aucun décalage · 0px",
+    "shiftNote": "Chargez l’image dans chaque mode. Réserver l’espace empêche le texte et le bouton de se déplacer.",
+    "overflowMode": "Mode de débordement",
+    "contentItems": "Lignes",
+    "overflowRegion": "Aperçu du débordement",
+    "overflowItem": "Ligne {number}",
+    "overflowClipped": "Coupé",
+    "overflowScroll": "Défilable",
+    "overflowFits": "Ajusté",
+    "overflowNote": "Changez le nombre de lignes et le mode. Hidden coupe le bas ; auto n’affiche la barre que si nécessaire.",
+    "parentOverflow": "Overflow du parent",
+    "scrollPosition": "Défilement",
+    "stickyRegion": "Aperçu du positionnement sticky",
+    "stickyIntro": "Zone d’introduction",
+    "stickyHeader": "Barre fixe",
+    "stickyItem": "Élément {number}",
+    "stickyNormal": "Dans le flux",
+    "stickyPinned": "Fixé en haut",
+    "stickyBroken": "Cassé par overflow: hidden",
+    "stickyNote": "La vue est déjà défilée après l’introduction. Basculer sur overflow: hidden désactive aussitôt la barre fixe.",
+    "ratio": "Ratio d’aspect",
+    "frameWidth": "Largeur",
+    "aspectNote": "Modifiez la largeur ou le ratio. La hauteur suit proportionnellement pour réserver la même forme.",
+    "viewportUnit": "Unité de viewport",
+    "hideBar": "Masquer la barre",
+    "showBar": "Afficher la barre",
+    "continue": "Continuer",
+    "browserBar": "Barre navigateur",
+    "viewportNote": "Quand la barre mobile est visible, 100vh pousse le bouton dessous alors que 100dvh reste au-dessus.",
+    "safeAreaMode": "Marge inférieure",
+    "ignored": "Sans zone sûre",
+    "respected": "Zone sûre",
+    "safeNote": "Sans marge de sécurité en bas, le bouton fixe se place sous l’indicateur d’accueil.",
+    "maxWidthMode": "Limite de largeur",
+    "uncapped": "Sans limite",
+    "screenWidth": "Largeur d’écran",
+    "maxWidthSample": "Limiter la largeur garde des lignes confortables quand l’écran s’élargit.",
+    "maxWidthNote": "Élargissez l’écran dans chaque mode. max-width empêche les lignes de s’étirer d’un bord à l’autre.",
+    "containerWidth": "Largeur du conteneur",
+    "twoColumns": "2 colonnes",
+    "oneColumn": "1 colonne",
+    "bpCard1": "Carte A",
+    "bpCard2": "Carte B",
+    "breakpointNote": "Franchissez 188px. Les cartes s’empilent juste quand deux colonnes deviennent trop étroites.",
+    "layoutMode": "Mode de mise en page",
+    "fixed": "Fixe",
+    "responsive": "Responsive",
+    "viewportWidth": "Largeur de fenêtre",
+    "respTitle": "Guide pratique",
+    "respBody": "Média et grille fluides",
+    "responsiveNote": "Une carte fixe se coupe sur écran étroit. La carte responsive se réorganise pour tout garder lisible.",
+    "gridColumns": "Nombre de colonnes",
+    "twelveCols": "12 colonnes",
+    "eightCols": "8 colonnes",
+    "gridHeader": "En-tête",
+    "gridMain": "Principal",
+    "gridNote": "Comparez 12 et 8 colonnes. Moins de colonnes simplifie les pages ayant peu de zones.",
+    "balanceMode": "Équilibre des colonnes",
+    "symmetric": "Symétrique",
+    "asymmetric": "Asymétrique",
+    "asymmetryLead": "Visuel principal",
+    "asymmetrySide": "Notes",
+    "asymmetryNote": "Deux moitiés égales paraissent stables. Des colonnes inégales créent une hiérarchie et une tension.",
+    "baselineMode": "Alignement de base",
+    "freeSpacing": "Hors grille",
+    "baselineAligned": "Grille de base",
+    "baselineHeading": "Éditorial",
+    "baselineLeft": "Les lignes suivent le même rythme horizontal d’une colonne à l’autre.",
+    "baselineRight": "Le texte voisin partage le pas de 20px dès que les marges respectent la grille.",
+    "baselineNote": "Comparez l’alignement des deux colonnes sur les repères de 20px lorsque le titre suit ce rythme.",
+    "stackingOrder": "Z-index du menu",
+    "zTrigger": "Options ▾",
+    "zOption1": "Dupliquer",
+    "zOption2": "Archiver",
+    "zCard": "Carte de contenu",
+    "zNote": "La carte dessous est à z-index: 1. Passer le menu à z-index: 10 le place au premier plan."
+  },
+  "interaction": "Interaction",
+  "interactionPreview": {
+    "affordanceMode": "Affordance visuelle",
+    "missing": "Sans indices",
+    "clear": "Indices clairs",
+    "saveChanges": "Enregistrer",
+    "learnMore": "En savoir plus",
+    "affordanceNote": "Sans style de bouton ni de lien, ces deux contrôles ressemblent à du texte statique.",
+    "hoverMode": "Signal de survol",
+    "colorOnly": "Couleur seule",
+    "combined": "Curseur + effet",
+    "openDetails": "Ouvrir les détails",
+    "hoverOn": "Survolé",
+    "hoverRest": "Repos",
+    "hoverNote": "Associez un curseur pointer à un changement net de surface ou de mouvement pour confirmer l’interactivité.",
+    "focusMode": "Anneau de focus",
+    "removed": "Supprimé",
+    "custom": "Style dédié",
+    "cancel": "Annuler",
+    "focusNote": "Ne supprimez jamais le contour de focus sans le remplacer par un indicateur visible.",
+    "activeMode": "Retour à l’appui",
+    "noFeedback": "Sans retour",
+    "withFeedback": "Avec retour",
+    "pressMe": "Maintenir",
+    "pressCount": "{count} appuis",
+    "activeNote": "Appuyez sur le bouton dans chaque mode. Une légère réduction d’échelle rend l’action réactive.",
+    "disabledMode": "Style désactivé",
+    "mutedToken": "Jeton dédié",
+    "submit": "Valider",
+    "disabledNote": "L’opacité se mélange de façon imprévisible sur fond teinté ; un jeton dédié reste constant.",
+    "cursorMode": "Contrat du curseur",
+    "wrong": "Incohérent",
+    "matched": "Adapté",
+    "clickable": "Bouton",
+    "staticText": "Texte statique",
+    "selectable": "Texte éditable",
+    "cursorNote": "Survolez chaque ligne. Associer pointer, default et text respecte les attentes implicites.",
+    "pointerMode": "Couche décorative",
+    "underlyingButton": "Bouton cible",
+    "decorativeLayer": "Badge décoratif",
+    "pointerStats": "Clics bouton : {clicks} · Bloqués : {blocked}",
+    "pointerNote": "Cliquez sur le bouton. Avec pointer-events: none, le clic traverse directement la couche décorative.",
+    "targetSize": "Zone tactile",
+    "closeAction": "Fermer",
+    "tapCount": "{count} clics",
+    "touchNote": "La croix reste à 18px tandis que la zone cliquable pointillée atteint le minimum de 44 × 44px.",
+    "skipMode": "Lien d’évitement",
+    "noSkip": "Sans lien",
+    "withSkip": "Avec lien",
+    "nextTab": "Appuyer sur Tab",
+    "skipToMain": "Aller au contenu",
+    "nav1": "Accueil",
+    "nav2": "Docs",
+    "nav3": "Tarifs",
+    "mainContent": "Contenu principal",
+    "skipNote": "Avancez avec Tab. Un lien d’évitement saute toute la navigation pour rejoindre le contenu principal.",
+    "requestOutcome": "Réponse serveur",
+    "serverOk": "Réussit",
+    "serverFail": "Échoue et annule",
+    "optimisticStatus": {
+      "idle": "Cliquer pour aimer",
+      "syncing": "Mis à jour · Synchronisation…",
+      "saved": "Confirmé par le serveur",
+      "rolledBack": "Échec · État restauré"
+    },
+    "optimisticNote": "Cliquez sur le cœur. L’interface réagit aussitôt puis confirme ou revient en arrière en cas d’échec.",
+    "simulateTyping": "Taper « design »",
+    "searchInput": "Champ avec debounce",
+    "typeHere": "Saisir ici…",
+    "immediate": "Immédiat",
+    "debounceNote": "Tapez vite ou simulez la saisie. Le debounce attend 300ms après la dernière touche avant d’envoyer une requête.",
+    "copyMode": "Confirmation de copie",
+    "copy": "Copier",
+    "copied": "Copié",
+    "copyAttempts": "Clics : {count}",
+    "copyNote": "Sans confirmation visuelle, les utilisateurs ignorent si la copie a réussi et cliquent plusieurs fois."
+  },
+  "accessibility": "Accessibilité",
+  "a11yPreview": {
+    "wcagTarget": "Cible WCAG",
+    "wcagBody": "Texte (4.5:1)",
+    "wcagLarge": "Grand (3:1)",
+    "foregroundGray": "Gris du texte",
+    "sampleHeading": "Contraste lisible",
+    "pass": "Conforme",
+    "fail": "Insuffisant",
+    "wcagNote": "Ajustez le niveau de gris. Le niveau AA demande 4.5:1 pour le corps et 3:1 pour les grands textes.",
+    "apcaStyle": "Taille et graisse",
+    "apcaNote": "Même #757575 sur blanc : WCAG reste à 4.54:1, tandis qu’APCA distingue le 14px fin du 24px gras.",
+    "errorCue": "Signal d’erreur",
+    "colorOnly": "Couleur seule",
+    "colorPlusCue": "Couleur + icône + texte",
+    "simulateGrayscale": "Simuler en gris",
+    "restoreColor": "Rétablir la couleur",
+    "emailLabel": "Adresse e-mail",
+    "emailError": "Ajoutez un symbole @",
+    "colorOnlyNote": "Passez en niveaux de gris. Une bordure rouge seule disparaît, alors que l’icône et le message restent lisibles.",
+    "readerView": "Représentation",
+    "visualView": "Vue visuelle",
+    "spokenView": "Lecteur d’écran",
+    "srTitle": "Paramètres du compte",
+    "srButton": "Enregistrer",
+    "srStatus": "Enregistré",
+    "screenReaderNote": "Passez en vue lecteur d’écran pour voir l’arbre de rôles et l’ordre du DOM lus à voix haute.",
+    "ariaQuality": "Nom accessible",
+    "ariaPoorLabel": "icône",
+    "ariaGoodLabel": "Rechercher",
+    "readerSays": "Annoncé comme",
+    "ariaNote": "Nommez les boutons à icône seule par leur action (« Rechercher ») plutôt que leur type (« icône »).",
+    "htmlElement": "Élément HTML",
+    "keyboardEvents": "Touches Entrée et Espace",
+    "focusable": "Focus clavier",
+    "buttonRole": "Rôle de bouton",
+    "semanticNote": "Un élément button natif fournit gratuitement clavier, focus et rôle ; une div ne fournit rien par défaut.",
+    "labelMode": "Liaison d’étiquette",
+    "unlinked": "Non liée",
+    "inputFocused": "Champ ciblé : oui",
+    "inputIdle": "Cliquez sur l’étiquette",
+    "labelNote": "Cliquez sur « Adresse e-mail ». Seule une étiquette liée par for et id place le focus dans le champ.",
+    "tabMode": "Ordre de focus",
+    "outOfSync": "Réordre visuel",
+    "logicalOrder": "Ordre logique",
+    "pressTab": "Appuyer sur Tab",
+    "tabBrokenStatus": "Le focus saute hors de l’ordre visuel",
+    "tabLogicalStatus": "Le focus suit le sens de lecture",
+    "tabOrderNote": "Avancez avec Tab. Réordonner en CSS sans changer le DOM provoque des sauts de focus déroutants.",
+    "systemTheme": "Préférence système",
+    "osTheme": "Thème système",
+    "prefersNote": "prefers-color-scheme adapte automatiquement l’interface au thème clair ou sombre du système.",
+    "trapMode": "Focus de la modale",
+    "noTrap": "Sans piège",
+    "withTrap": "Focus piégé",
+    "pageBehind": "Lien en arrière-plan",
+    "dialogTitle": "Confirmer l’action",
+    "cancelAction": "Annuler",
+    "confirmAction": "Confirmer",
+    "focusTrapNote": "Avancez avec Tab. Sans piège à focus, le clavier s’échappe vers la page derrière la boîte de dialogue.",
+    "domMode": "DOM vs visuel",
+    "domMatched": "Ordre aligné",
+    "primary": "Principal",
+    "secondary": "Secondaire",
+    "domOrderNote": "CSS order change l’affichage sans changer le HTML, créant un décalage pour les lecteurs d’écran."
+  },
+  "information-architecture": "Architecture de l’information",
+  "iaPreview": {
+    "disclosureMode": "Stratégie d’affichage",
+    "everythingShown": "Tout afficher",
+    "progressive": "Progressif",
+    "exportFormat": "Format",
+    "showAdvanced": "Options avancées ▾",
+    "hideAdvanced": "Masquer ▴",
+    "colorProfile": "Espace couleur",
+    "dpiScale": "Échelle",
+    "disclosureNote": "Gardez l’essentiel par défaut et n’affichez les réglages avancés qu’à la demande.",
+    "navLabels": "Libellés de menu",
+    "internalTerms": "Jargon interne",
+    "userTerms": "Mots des utilisateurs",
+    "navJargon1": "Ops CRM",
+    "navJargon2": "Registre SKU",
+    "navJargon3": "Sync AR",
+    "navUser1": "Clients",
+    "navUser2": "Produits",
+    "navUser3": "Factures",
+    "navNote": "Alignez les menus sur le vocabulaire des utilisateurs plutôt que sur l’organigramme interne.",
+    "modelFit": "Modèle mental",
+    "systemModel": "Logique système",
+    "userModel": "Attente utilisateur",
+    "findDeleted": "Où retrouver un fichier supprimé ?",
+    "mentalPathBad": "Réglages › Stockage › Purge",
+    "mentalPathGood": "Fichiers › Corbeille",
+    "mentalNote": "Placez les fonctions là où l’utilisateur les cherche naturellement.",
+    "hierarchyMode": "Hiérarchie visuelle",
+    "equalWeight": "Sans hiérarchie",
+    "clearHierarchy": "Hiérarchie claire",
+    "planTitle": "Espace Pro",
+    "planMeta": "Projets illimités et bibliothèques partagées",
+    "planAction": "Passer à Pro",
+    "hierarchyNote": "Sans contraste de taille et de graisse, tous les éléments se concurrencent.",
+    "navDepth": "Profondeur",
+    "fiveLevels": "5 niveaux",
+    "twoLevels": "2 niveaux",
+    "lvl1": "Accueil",
+    "lvl2": "Org",
+    "lvl3": "Service",
+    "lvl4": "Équipe",
+    "lvl5": "Règles",
+    "clicksNeeded": "{count} niveaux de profondeur",
+    "depthNote": "Au-delà de trois niveaux, l’utilisateur perd ses repères. Aplatissez quand c’est possible.",
+    "emptyMode": "Vue vide",
+    "deadEnd": "Impasse",
+    "guidedEmpty": "Étape guidée",
+    "noData": "Aucune donnée",
+    "emptyHeading": "Aucun projet pour l’instant",
+    "emptyBody": "Créez votre premier projet pour organiser vos fichiers.",
+    "emptyAction": "Nouveau projet",
+    "emptyNote": "Expliquez pourquoi la vue est vide et proposez une première action claire.",
+    "errorMode": "Affichage d’erreur",
+    "vagueError": "Code seul",
+    "withRecovery": "Reprise claire",
+    "errorHeading": "Enregistrement impossible",
+    "errorBody": "Délai dépassé. Vos modifications restent sur cette page.",
+    "retryAction": "Réessayer",
+    "errorNote": "Expliquez le problème simplement et offrez une action de reprise directe.",
+    "onboardingMode": "Parcours d’accueil",
+    "tourSlides": "Visite guidée",
+    "firstAction": "Valeur immédiate",
+    "tourTitle": "Bienvenue ! Étape 1 sur 6",
+    "tourBody": "Parcourez six écrans avant d’essayer l’outil.",
+    "onboardingPrompt": "Créez votre première note",
+    "onboardingCta": "Créer une note",
+    "onboardingDone": "Première note prête !",
+    "onboardingReset": "Réinitialiser",
+    "onboardingNote": "Accomplir une action concrète dès l’arrivée retient mieux qu’un diaporama passif.",
+    "dialogMode": "Style de confirmation",
+    "vaguePrompt": "Vague",
+    "explicitPrompt": "Explicite",
+    "vagueQuestion": "Êtes-vous sûr ?",
+    "explicitQuestion": "Supprimer définitivement 14 fichiers ?",
+    "explicitLoss": "Ils ne pourront plus être récupérés.",
+    "cancel": "Annuler",
+    "confirmYes": "Oui",
+    "deleteForever": "Supprimer",
+    "dialogNote": "Précisez ce qui sera perdu et éloignez le bouton destructif du bouton sûr.",
+    "wayfindingMode": "Signaux de repérage",
+    "noSignals": "Sans repères",
+    "fullSignals": "Repères complets",
+    "wfNav1": "Aperçu",
+    "wfNav2": "Factures",
+    "wfNav3": "Équipe",
+    "wfTitle": "Factures › Historique",
+    "wfGeneric": "Détails",
+    "wayfindingNote": "URL, élément actif et titre coopèrent pour situer clairement l’utilisateur.",
+    "signpostMode": "Panneaux repères",
+    "noSignpost": "Absents",
+    "withSignpost": "Repères clairs",
+    "stepSignpost": "Étape 2 sur 3",
+    "signpostTitle": "Adresse de livraison",
+    "field1": "Rue et numéro",
+    "field2": "Code postal",
+    "signpostNote": "Les indicateurs d’étape et titres orientent discrètement ; leur absence se fait vite sentir.",
+    "labelChoice": "Libellé de catégorie",
+    "internalLabel": "Nom interne",
+    "userLabel": "Terme utilisateur",
+    "menuLabel": "Entrée menu",
+    "badLabel": "Artefacts d’espace",
+    "goodLabel": "Fichiers enregistrés",
+    "searchQuerySignal": "Les utilisateurs cherchent « fichiers »",
+    "directBrowseSignal": "Trouvé directement via le menu",
+    "labellingNote": "Quand les recherches diffèrent de vos libellés, c’est le libellé qu’il faut revoir.",
+    "findability": "Navigation vs recherche",
+    "buriedInNav": "Caché dans le menu",
+    "surfacedInNav": "Visible en menu",
+    "searchFallback": "Recours à la recherche",
+    "escapeWarning": "Signal IA : introuvable en naviguant",
+    "escapeHealthy": "Accès direct majoritaire",
+    "searchEscapeNote": "Une forte recherche sur des pages clés signale un défaut de navigation.",
+    "inventoryState": "Audit d’inventaire",
+    "beforeAudit": "Avant audit",
+    "afterAudit": "Après audit",
+    "invKeep": "Garder",
+    "invDuplicate": "Doublon",
+    "invOrphan": "Orpheline",
+    "inventoryNote": "Lister toutes les pages révèle doublons et pages orphelines avant une refonte.",
+    "sortPerspective": "Logique de tri",
+    "teamGrouping": "Équipes internes",
+    "userGrouping": "Tri utilisateurs",
+    "csTeamA": "Équipe Growth",
+    "csTeamB": "Équipe Core",
+    "csUserA": "Compte et factures",
+    "csUserB": "Projets et partage",
+    "csItem1": "Factures",
+    "csItem2": "Offre Pro",
+    "csItem3": "Dossiers",
+    "csItem4": "Lien partagé",
+    "cardSortNote": "Le tri de cartes révèle l’écart entre l’organisation interne et le regroupement des utilisateurs."
+  },
+  "copywriting": "Rédaction d’interface",
+  "copyPreview": {
+    "microcopyMode": "Microcopie",
+    "bare": "Champ nu",
+    "reassuring": "Avec microcopie",
+    "emailField": "E-mail",
+    "privacyMicrocopy": "Uniquement pour vos reçus. Jamais partagé.",
+    "microcopyNote": "Une courte phrase rassurante réduit l’hésitation et renforce la confiance.",
+    "ctaMode": "Libellé CTA",
+    "genericCta": "Générique",
+    "specificCta": "Précis",
+    "ctaSubmit": "Soumettre",
+    "ctaSave": "Enregistrer",
+    "ctaNote": "Nommez l’action concrète (« Enregistrer ») plutôt qu’un verbe générique (« Soumettre »).",
+    "errorCopyMode": "Texte d’erreur",
+    "vague": "Vague",
+    "actionable": "Actionnable",
+    "errVague": "Saisie invalide",
+    "errSpecific": "Votre e-mail doit contenir un @",
+    "errorCopyNote": "Expliquez précisément le problème et la correction attendue.",
+    "successMode": "Confirmation",
+    "verbose": "Bavard",
+    "specificBrief": "Précis et bref",
+    "successVerbose": "Félicitations ! Votre demande a bien été traitée et finalisée avec succès par le système.",
+    "successBrief": "Enregistré",
+    "successNote": "Confirmez le résultat exact en très peu de mots.",
+    "destructiveMode": "Formulation",
+    "softened": "Édulcorée",
+    "unambiguous": "Directe",
+    "softAction": "Vider l’espace",
+    "directAction": "Supprimer définitivement l’espace",
+    "softWarning": "Masque la perte définitive",
+    "directClear": "Énonce l’effet irréversible",
+    "destructiveNote": "Ne masquez jamais une suppression définitive derrière un verbe neutre.",
+    "placeholderMode": "Indice de champ",
+    "placeholderOnly": "Indice seul",
+    "labelPlusHint": "Étiquette + indice",
+    "expiryLabel": "Date d’expiration",
+    "expiryPlaceholder": "AAAA-MM",
+    "placeholderGone": "L’indice disparaît dès la saisie",
+    "labelRemains": "L’étiquette reste toujours visible",
+    "placeholderNote": "Saisissez dans le champ : le texte indicatif s’efface et ne peut remplacer une étiquette.",
+    "caseStyle": "Majuscules",
+    "sentenceCaseNote": "La casse de phrase rend les libellés anglais plus fluides que la casse de titre.",
+    "frontLoadMode": "Ordre des mots",
+    "buriedKey": "Mot clé à la fin",
+    "frontLoaded": "Mot clé en tête",
+    "exportBuried": "Votre export est maintenant terminé et disponible au téléchargement.",
+    "exportFront": "Export prêt · Télécharger",
+    "frontLoadNote": "Placez l’information clé dès les premiers mots pour la lecture en diagonale.",
+    "errorPlacement": "Position",
+    "topSummary": "Résumé en haut",
+    "inlinePos": "En ligne",
+    "summaryBanner": "1 erreur détectée dans le formulaire",
+    "nameField": "Nom complet",
+    "inlineErrorNote": "Placez l’erreur juste sous le champ concerné pour éviter toute recherche.",
+    "scanMode": "Structure",
+    "denseWall": "Bloc dense",
+    "scannable": "Scannable",
+    "wallCopy": "Lorsque vous passez d’une facturation mensuelle à annuelle, le nouveau tarif s’applique dès la prochaine facture et les jours non utilisés sont automatiquement crédités.",
+    "scanHead": "Passage en facturation annuelle",
+    "scanBullet1": "Nouveau tarif dès la prochaine facture",
+    "scanBullet2": "Jours restants crédités automatiquement",
+    "scanNote": "Un titre court et des puces actives livrent les règles en deux secondes.",
+    "voiceStyle": "Voix produit",
+    "formalVoice": "Voix formelle",
+    "plainVoice": "Voix simple",
+    "ctxWelcome": "Accueil",
+    "ctxError": "Erreur",
+    "voiceFormal1": "Bienvenue sur votre portail de gestion entreprise.",
+    "voiceFormal2": "Les identifiants soumis n’ont pu être authentifiés.",
+    "voicePlain1": "Bon retour ! Prêt à reprendre là où vous en étiez ?",
+    "voicePlain2": "Ce mot de passe ne correspond pas. Réessayez.",
+    "voiceNote": "La voix reste cohérente partout, de l’accueil aux messages d’erreur.",
+    "toneMoment": "Moment",
+    "toneOnboard": "Accueil",
+    "toneSettings": "Réglages",
+    "toneDanger": "Suppression",
+    "toneRegister": {
+      "onboarding": "Registre : Encourageant",
+      "settings": "Registre : Neutre",
+      "destructive": "Registre : Prudent"
+    },
+    "toneSample": {
+      "onboarding": "Bravo ! Votre premier projet est en ligne.",
+      "settings": "Les notifications sont envoyées une fois par jour.",
+      "destructive": "Supprimer ce projet efface définitivement ses 12 fichiers."
+    },
+    "toneNote": "Même voix, mais un registre ajusté à la gravité du moment.",
+    "truncMode": "Troncature",
+    "midWord": "Milieu de mot",
+    "wordBoundary": "Limite de mot",
+    "truncNote": "Utilisez le caractère ellipsis unique (…) et coupez proprement entre les mots.",
+    "helpMode": "Emplacement d’aide",
+    "separateDocs": "Lien doc seul",
+    "contextualHelp": "Aide contextuelle",
+    "webhookLabel": "URL Webhook",
+    "docsLinkCopy": "En savoir plus dans la documentation API ↗",
+    "inlineHelpCopy": "Nous envoyons une requête POST signée ici après chaque commande.",
+    "helpNote": "Une phrase concise à côté du champ évite de renvoyer vers une autre page.",
+    "numMode": "Style numérique",
+    "mixedNums": "Incohérent",
+    "consistentNums": "Cohérent",
+    "numUsers": "Utilisateurs",
+    "numViews": "Vues",
+    "numPrice": "Prix",
+    "numNote": "Choisissez une convention de séparateurs et de décimales et appliquez-la partout."
+  },
+  "tools": "Outils et collaboration",
+  "toolsPreview": {
+    "systemMode": "Cohérence",
+    "drifted": "Dérive UI",
+    "sharedSystem": "Design system",
+    "save": "Enregistrer",
+    "publish": "Publier",
+    "share": "Partager",
+    "designSystemNote": "Un design system actif garde boutons, rayons et espaces cohérents partout.",
+    "truthLocation": "Référence",
+    "codebase": "Code",
+    "canonical": "Source de vérité",
+    "reference": "Exploration",
+    "syncedFromDesign": "Implémente la spec",
+    "sourceNote": "Qu’elle soit dans Figma ou le code, la source de vérité exige l’adhésion de toute l’équipe.",
+    "variableValue": "Valeur de variable",
+    "statusNew": "Nouveau",
+    "variablesNote": "Modifier une variable met instantanément à jour tous les éléments qui la référencent.",
+    "tokenPlatform": "Plateforme",
+    "tokensNote": "Le même jeton --spacing-4 transporte la valeur 16px de Figma vers CSS et iOS.",
+    "languageStyle": "Langage visuel",
+    "editorial": "Éditorial",
+    "playful": "Ludique",
+    "brandCardTitle": "Guide produit",
+    "visualLangNote": "Couleur, arrondis et formes évoluent ensemble pour former une identité cohérente.",
+    "frameClip": "Découpage",
+    "clipOff": "Sans découpe",
+    "clipOn": "Découper",
+    "frameContent": "Calque carte",
+    "frameNote": "Les cadres structurent le découpage, les grilles et le comportement d’auto layout.",
+    "protoFidelity": "Fidélité",
+    "lowFi": "Basse fidélité",
+    "highFi": "Haute fidélité",
+    "switchScreen": "Écran suivant",
+    "protoScreen1": "Étape 1 · Choisir",
+    "protoScreen2": "Étape 2 · Confirmé",
+    "protoNext": "Continuer",
+    "protoDone": "Terminé",
+    "prototypeNote": "Adaptez la fidélité à la question : parcours en basse fidélité, finition en haute fidélité.",
+    "handoffState": "Passation",
+    "bareImage": "Image seule",
+    "specReady": "Specs partagées",
+    "handoffGuess": "Le développeur doit deviner les mesures",
+    "handoffClear": "Marges et jetons documentés",
+    "handoffNote": "Des spécifications et jetons partagés évitent toute supposition en développement.",
+    "redlineMode": "Cotes",
+    "cleanView": "Vue propre",
+    "redlines": "Annotations",
+    "redlineNote": "Les cotes rendent explicites marges et écarts sur les composants hors norme.",
+    "moodboardMode": "Sélection",
+    "scattered": "Images en vrac",
+    "cohesive": "Direction claire",
+    "moodboardNote": "Une bonne planche défend une palette et un ton cohérents plutôt qu’un simple mur d’images.",
+    "pixelDensity": "Densité",
+    "hidpiNote": "Comparez un visuel 1× agrandi sur écran haute densité avec un visuel 2× net.",
+    "ogState": "Métadonnées OG",
+    "noOg": "Sans OG",
+    "withOg": "Avec carte OG",
+    "ogTitle": "Dictionnaire du design",
+    "ogDesc": "Guide visuel et interactif du vocabulaire d’interface.",
+    "ogNote": "Les balises Open Graph transforment une URL brute en aperçu clair lors du partage."
+  },
+  "analysis": "Analyse",
+  "analysisPreview": {
+    "abVariant": "Variante",
+    "variantACta": "Soumettre",
+    "variantBCta": "Essai gratuit",
+    "baseline": "Référence",
+    "winnerLift": "+55 %",
+    "abNote": "Comparez deux variantes sur du trafic réel pour trancher avec les faits plutôt que les avis.",
+    "heatmapLayer": "Couche",
+    "clickMap": "Clics",
+    "scrollMap": "Défilement",
+    "heatmapNote": "Les points chauds révèlent les clics ; la carte de défilement montre la perte d’attention.",
+    "sessionType": "Session",
+    "smoothFlow": "Fluide",
+    "hesitation": "Clics répétés",
+    "evLand": "Ouvre les tarifs",
+    "evRageClick": "4 clics sur bouton inactif",
+    "evExit": "Ferme l’onglet",
+    "evSubmit": "Clique payer",
+    "evSuccess": "Commande validée",
+    "sessionNote": "Le replay montre l’instant exact où un utilisateur hésite ou clique en vain.",
+    "funnelState": "Entonnoir",
+    "highDropoff": "Forte perte",
+    "optimized": "Optimisé",
+    "fnVisit": "Visite",
+    "fnSignup": "Compte",
+    "fnCheckout": "Panier",
+    "fnPaid": "Payé",
+    "funnelNote": "La chute la plus brutale indique directement où concentrer le travail de design.",
+    "pageDepth": "Profondeur",
+    "readersReached": "À {depth}% · {viewers}% des visiteurs lisent encore",
+    "scrollDepthNote": "Peu de visiteurs atteignent le bas ; gardez messages et CTA clés plus haut.",
+    "conversionFactors": "Friction",
+    "highFriction": "Forte friction",
+    "lowFriction": "Clair et fluide",
+    "convFrictionDesc": "4 étapes · Prix flou",
+    "convClearDesc": "1 étape · Valeur claire",
+    "conversionNote": "Réduire la friction et clarifier le CTA augmente directement la conversion.",
+    "expectationMatch": "Cohérence",
+    "mismatch": "Décalage",
+    "matched": "Promesse tenue",
+    "bounceHighDesc": "Mur payant immédiat · Départ",
+    "bounceLowDesc": "Contenu attendu · Exploration",
+    "bounceNote": "Un taux de rebond élevé signale souvent un écart entre la promesse et la page.",
+    "retentionCurve": "Rétention",
+    "weakRetention": "Chute continue",
+    "strongRetention": "Palier stable",
+    "retentionNote": "Une courbe saine se stabilise quand les utilisateurs reviennent pour une vraie valeur.",
+    "monthlyChurn": "Attrition mensuelle",
+    "churnRemaining": "Après 6 mois : {remaining} utilisateurs sur 100",
+    "churnNote": "Faites varier l’attrition mensuelle pour voir son effet cumulé sur 100 utilisateurs.",
+    "npsScore": "Note",
+    "npsBucket": {
+      "detractor": "0–6 · Détracteur",
+      "passive": "7–8 · Passif",
+      "promoter": "9–10 · Promoteur"
+    },
+    "npsNote": "9–10 sont promoteurs, 7–8 passifs et 0–6 détracteurs."
+  },
+  "components": "Composants",
+  "compPreview": {
+    "buttonState": "État du bouton",
+    "btnState": { "default": "Défaut", "hover": "Survol", "disabled": "Désactivé", "loading": "Chargement" },
+    "save": "Enregistrer",
+    "saving": "Enregistrement",
+    "cancel": "Annuler",
+    "buttonNote": "Un seul bouton principal par vue, avec des états clairement différenciés.",
+    "inputState": "État du champ",
+    "fieldState": { "default": "Défaut", "focus": "Focus", "error": "Erreur", "disabled": "Désactivé" },
+    "emailLabel": "Adresse e-mail",
+    "emailInvalid": "Ajoutez un @",
+    "inputNote": "Associez toujours une étiquette persistante et des états de focus, erreur et désactivation nets.",
+    "textareaState": "État de la zone",
+    "notesLabel": "Notes de version",
+    "notesSample": "Raccourcis clavier ajoutés et marges affinées.",
+    "notesRequired": "Saisissez au moins une phrase",
+    "textareaNote": "Un champ multiligne demande les mêmes états et retours qu’un champ simple.",
+    "densityLabel": "Densité",
+    "compact": "Compacte",
+    "comfortable": "Confortable",
+    "spacious": "Aérée",
+    "selectNote": "L’élément select natif offre navigation clavier et accessibilité prêtes à l’emploi.",
+    "agreeTerms": "Recevoir le résumé hebdomadaire",
+    "stateChecked": "Cochée",
+    "stateUnchecked": "Décochée",
+    "checkboxNote": "Cliquez directement sur le texte : tout le libellé doit basculer la case.",
+    "billingCycle": "Facturation",
+    "monthly": "Mensuelle",
+    "annual": "Annuelle",
+    "radioNote": "Le groupe radio impose un choix unique parmi des options exclusives.",
+    "autoSave": "Enregistrement auto",
+    "switchNote": "Un interrupteur s’applique immédiatement sans bouton de validation.",
+    "volume": "Volume",
+    "sliderNote": "Glissez le curseur : la barre et la valeur se mettent à jour en direct.",
+    "close": "Fermer",
+    "openModal": "Ouvrir la modale",
+    "modalTitle": "Archiver le projet ?",
+    "modalBody": "Le focus reste piégé ici pendant que l’arrière-plan est inerte.",
+    "modalNote": "Une modale interrompt le parcours, piège le focus et assombrit le fond jusqu’à sa fermeture.",
+    "openSheet": "Ouvrir le panneau",
+    "filters": "Filtres",
+    "sheetNote": "Un panneau latéral glisse depuis un bord avec les mêmes règles de focus qu’une modale.",
+    "openDrawer": "Ouvrir le tiroir",
+    "shareSheet": "Partager",
+    "copyLink": "Copier le lien",
+    "drawerNote": "Le tiroir remonte du bas sur mobile, directement accessible au pouce.",
+    "share": "Partager",
+    "inviteLink": "Lien prêt",
+    "copied": "Copié",
+    "popoverNote": "Contrairement à une infobulle, un popover s’ouvre au clic et peut contenir des boutons.",
+    "tooltipText": "Ouvrir la palette",
+    "tooltipNote": "L’infobulle affiche une brève explication non interactive au survol ou au focus.",
+    "toastLength": "Durée d’affichage",
+    "toastShort": "Enregistré",
+    "toastLong": "Rapport exporté dans Téléchargements — ouvrez le dossier.",
+    "toastNote": "Une notification longue mérite plus de temps de lecture qu’un délai fixe de 2 secondes.",
+    "faqQ1": "Puis-je changer d’offre ?",
+    "faqA1": "Oui, dès le prochain cycle de facturation.",
+    "faqQ2": "Les exports sont-ils inclus ?",
+    "faqA2": "Toutes les offres incluent les exports CSV et PDF.",
+    "accordionNote": "L’accordéon déplie des réponses secondaires sans quitter la page.",
+    "filterTasks": "Filtrer les tâches",
+    "tab": { "all": "Toutes", "active": "En cours", "done": "Terminées" },
+    "taskCount": "{count} tâches affichées",
+    "tabsNote": "Les onglets filtrent des vues liées dans un même conteneur.",
+    "prev": "Retour",
+    "next": "Suivant",
+    "step1": "Compte",
+    "step2": "Offre",
+    "step3": "Confirmer",
+    "stepperNote": "Afficher toutes les étapes dès le départ rend la progression prévisible.",
+    "slideLabel": "Carte {number}",
+    "carouselNote": "Dans un carrousel horizontal, la première carte capte toujours le plus d’attention.",
+    "products": "Produits",
+    "pricing": "Tarifs",
+    "docs": "Docs",
+    "navSub1": "Jetons design",
+    "navSub2": "Kit composants",
+    "navMenuNote": "Le menu principal organise les grandes zones avec des termes compréhensibles.",
+    "sb": { "overview": "Aperçu", "projects": "Projets", "settings": "Réglages" },
+    "sidebarNote": "Une barre latérale persistante convient aux outils où l’on change souvent de section.",
+    "breadcrumbLabel": "Fil d’Ariane",
+    "bc1": "Accueil",
+    "bc2": "Docs",
+    "bc3": "Composants",
+    "breadcrumbNote": "Cliquez sur un niveau parent pour remonter directement dans la hiérarchie.",
+    "pageRange": "{start}–{end} sur 40",
+    "paginationNote": "La pagination découpe les longues listes en pages stables et prévisibles.",
+    "addUnread": "Ajouter non lu",
+    "inbox": "Boîte de réception",
+    "badgeNote": "Un badge numérique s’attache à un élément pour indiquer un compteur en direct.",
+    "reset": "Réinitialiser",
+    "allRemoved": "Tous les tags supprimés",
+    "tagNote": "Cliquez sur un tag pour le retirer : un tag est autonome et interactif.",
+    "avatarMode": "État d’avatar",
+    "avatarPhoto": "Image",
+    "avatarFallback": "Initiales",
+    "avatarNote": "Prévoyez toujours des initiales ou une icône de secours si l’image ne charge pas.",
+    "cardRadius": "Rayons imbriqués",
+    "cardTitle": "Notes de design",
+    "cardNote": "Calculez le rayon interne en soustrayant la marge interne pour un emboîtement fluide.",
+    "tableAlign": "Alignement",
+    "leftPlain": "Gauche · proportionnel",
+    "rightTabular": "Droite · tabulaire",
+    "itemCol": "Offre",
+    "amountCol": "Montant",
+    "tableNote": "Les chiffres tabulaires alignés à droite rendent les colonnes lisibles sans zébrures.",
+    "dividerMode": "Séparation",
+    "manyLines": "Lignes partout",
+    "spacingInstead": "Espacement seul",
+    "sepItem1": "Profil",
+    "sepItem2": "Notifications",
+    "sepItem3": "Facturation",
+    "separatorNote": "Un espacement soigné sépare souvent mieux les lignes qu’une bordure répétée.",
+    "loadState": "Chargement",
+    "skeletonState": "Squelette",
+    "loadedState": "Chargé",
+    "roleLabel": "Designer produit",
+    "skeletonNote": "Le squelette réserve exactement la place du contenu afin d’éviter tout saut.",
+    "spinnerContext": "Usage du spinner",
+    "actionWait": "Action brève",
+    "pageWait": "Page entière",
+    "loadingPage": "Chargement…",
+    "spinnerGood": "Adapté à une attente courte",
+    "spinnerUseSkeleton": "Préférez un squelette pour une page",
+    "spinnerNote": "Spinner pour un court bouton, squelette pour charger une page ou une liste.",
+    "filterOptions": "Filtrer les frameworks",
+    "comboboxNote": "Tapez pour filtrer la liste puis sélectionnez une option.",
+    "cmdPlaceholder": "Taper une commande…",
+    "cmdNew": "Nouveau fichier",
+    "cmdTheme": "Changer de thème",
+    "cmdExport": "Exporter PDF",
+    "cmdRan": "Exécuté : {action}",
+    "commandNote": "La palette clavier permet aux utilisateurs avancés d’agir sans souris.",
+    "completion": "Progression",
+    "progressNote": "Utilisez une barre quand le pourcentage est connu ; sinon un spinner.",
+    "emptyCompMode": "Vue vide",
+    "blankEmpty": "Impasse",
+    "guidedEmpty": "Première action",
+    "noItemsFound": "Aucun élément trouvé.",
+    "emptyCompTitle": "Aucune facture",
+    "emptyCompBody": "Créez votre première facture pour suivre vos paiements.",
+    "emptyCompCta": "Créer une facture",
+    "emptyCompNote": "Expliquez l’absence de contenu et proposez un premier bouton d’action."
   }
 }

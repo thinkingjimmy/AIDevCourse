@@ -446,7 +446,6 @@
     "reference": "Reference: 4 N / 2 kg",
     "yourSettings": "Your settings",
     "speed": "Speed",
-    "formula": "Acceleration = net force ÷ mass",
     "equationExact": "Acceleration equals {force} newtons divided by {mass} kilograms, or {acceleration} meters per second squared",
     "equationApproximate": "Acceleration equals {force} newtons divided by {mass} kilograms, approximately {acceleration} meters per second squared",
     "setup": "Both start from rest, with force applied for 2 seconds",

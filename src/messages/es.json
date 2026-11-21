@@ -446,7 +446,6 @@
     "reference": "Referencia: 4 N / 2 kg",
     "yourSettings": "Tus ajustes",
     "speed": "Velocidad",
-    "formula": "Aceleración = fuerza neta ÷ masa",
     "equationExact": "La aceleración es {force} newtons divididos entre {mass} kilogramos, es decir, {acceleration} metros por segundo al cuadrado",
     "equationApproximate": "La aceleración es {force} newtons divididos entre {mass} kilogramos, aproximadamente {acceleration} metros por segundo al cuadrado",
     "setup": "Ambos parten del reposo, con fuerza durante 2 segundos",

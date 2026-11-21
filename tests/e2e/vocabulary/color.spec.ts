@@ -319,12 +319,14 @@ test('all color definitions and cross-category links work without JavaScript', a
     const page = await context.newPage();
     await page.goto(path);
     await expect(page.locator('.vocabulary-term, .vocabulary-static')).toHaveCount(13);
-    await page.locator('.vocabulary-native-directory summary').click();
-    await page.locator('.vocabulary-native-directory a[href="#blending"]').click();
+    const directory = page.locator('[data-slot="mobile-native-menu"]');
+    const openDirectory = directory.getByRole('link', { name: '打开词典目录' });
+    await openDirectory.click();
+    await directory.locator('a[href="#blending"]').click();
     await expect(page.locator('#blending')).toBeInViewport();
     await testInfo.attach('Color definitions without JavaScript', { body: await page.screenshot(), contentType: 'image/png' });
-    await page.locator('[data-slot=vocabulary-scroll]').evaluate(element => { element.scrollTop = 0; });
-    await page.locator('.vocabulary-native-directory a[href="/zh/vocabulary/typography#kerning"]').click();
+    await openDirectory.click();
+    await directory.locator('a[href="/zh/vocabulary/typography#kerning"]').click();
     await expect(page).toHaveURL('/zh/vocabulary/typography#kerning');
     await expect(page.locator('#kerning')).toBeInViewport();
   } finally { await context.close(); }

@@ -21,6 +21,8 @@ for (const locale of locales) {
   const messages = JSON.parse(readFileSync(`src/messages/${locale}.json`, 'utf8'));
   const copy = messages.Newton;
   const number = (value: number) => new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format(value);
+  const readoutNumber = new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const speedText = (value: number) => `${readoutNumber.format(value)} m/s`;
   for (const viewport of [{ name: 'desktop', width: 1440, height: 960 }, { name: 'mobile', width: 390, height: 844 }].filter((viewport) => locale === 'zh' || viewport.name === 'desktop')) {
     test(`${locale}: Newton's second law is explicit and interactive on ${viewport.name}`, async ({ page }, testInfo) => {
       const errors: string[] = [];
@@ -34,7 +36,7 @@ for (const locale of locales) {
       await expect(demo).toHaveAttribute('data-ready', 'true');
       await demo.scrollIntoViewIfNeeded();
       await expect(demo.locator('figcaption')).toContainText(copy.title);
-      await expect(demo.getByText('F = ma', { exact: true })).toBeVisible();
+      await expect(demo.locator('figcaption + *')).toHaveText('F = ma');
       const force = demo.getByRole('slider', { name: copy.force });
       const mass = demo.getByRole('slider', { name: copy.mass });
       const acceleration = demo.locator('[data-newton-acceleration]');
@@ -47,7 +49,7 @@ for (const locale of locales) {
         const headings = [...element.closest('article')!.querySelectorAll('h2')];
         return headings.filter((heading) => heading.compareDocumentPosition(element) & Node.DOCUMENT_POSITION_FOLLOWING).at(-1)?.textContent;
       });
-      expect(headingOrder).toContain('Artifact');
+      expect(headingOrder).toContain(locale === 'zh' ? '可交互' : 'Artifact');
 
       const samples = [];
       for (const sample of [
@@ -82,9 +84,24 @@ for (const locale of locales) {
       await expect(mass).toHaveValue('2');
 
       await force.fill('8');
+      await mass.fill('1');
+      const speeds = demo.locator('[data-newton-speed]');
+      const measureSpeeds = () => speeds.evaluateAll((elements) => elements.map((element) => {
+        const { x, width } = element.getBoundingClientRect();
+        return { x, width };
+      }));
+      await page.evaluate(async () => { await document.fonts.ready; });
+      await expect(speeds).toHaveText([speedText(0), speedText(0)]);
+      const initialReadouts = await measureSpeeds();
       await clickControl(demo.getByRole('button', { name: copy.start, exact: true }));
-      await page.clock.runFor(500);
+      await page.clock.runFor(60);
       await expect(demo).toHaveAttribute('data-state', 'playing');
+      await expect(speeds).toHaveText([speedText(0), speedText(0)]);
+      await page.clock.runFor(490);
+      await expect(speeds).toHaveText([speedText(4), speedText(1)]);
+      await expect(demo.getByText(`t = ${readoutNumber.format(0.5)} s`, { exact: true })).toBeVisible();
+      const playingReadouts = await measureSpeeds();
+      expect(playingReadouts).toEqual(initialReadouts);
       const cart = demo.locator('[data-newton-cart="current"]');
       const reference = demo.locator('[data-newton-cart="reference"]');
       expect(Number(await cart.getAttribute('x'))).toBeGreaterThan(Number(await reference.getAttribute('x')));
@@ -96,10 +113,11 @@ for (const locale of locales) {
       await page.clock.runFor(2200);
       await expect(demo).toHaveAttribute('data-state', 'complete');
       await expect(demo).toHaveAttribute('data-time', '2.000');
-      await expect(cart).toHaveAttribute('x', '240');
+      await expect(cart).toHaveAttribute('x', '448');
       await expect(reference).toHaveAttribute('x', '136');
-      await expect(demo.locator('[data-newton-speed="current"]')).toHaveText('8 m/s');
-      await expect(demo.locator('[data-newton-speed="reference"]')).toHaveText('4 m/s');
+      await expect(speeds).toHaveText([speedText(16), speedText(4)]);
+      const finalReadouts = await measureSpeeds();
+      expect(finalReadouts).toEqual(initialReadouts);
       await capture(demo, `newton-${viewport.name}`);
 
       await clickControl(demo.getByRole('button', { name: copy.playAgain, exact: true }));
@@ -123,7 +141,8 @@ for (const locale of locales) {
       await page.clock.resume();
       const accessibility = await new AxeBuilder({ page }).include('[data-newton-demo]').withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
       expect(accessibility.violations).toEqual([]);
-      await testInfo.attach(`newton-measurements-${viewport.name}`, { body: JSON.stringify({ samples, errors, accessibilityViolations: accessibility.violations }, null, 2), contentType: 'application/json' });
+      const readouts = { initial: initialReadouts, playing: playingReadouts, final: finalReadouts };
+      await testInfo.attach(`newton-measurements-${viewport.name}`, { body: JSON.stringify({ samples, readouts, errors, accessibilityViolations: accessibility.violations }, null, 2), contentType: 'application/json' });
     });
   }
 
@@ -137,11 +156,11 @@ for (const locale of locales) {
     await clickControl(demo.getByRole('button', { name: copy.start, exact: true }));
     await expect(demo).toHaveAttribute('data-state', 'complete');
     await expect(demo).toHaveAttribute('data-time', '2.000');
-    await expect(demo.getByRole('status')).toHaveText(interpolate(copy.status.complete, { speed: 4 }));
+    await expect(demo.getByRole('status')).toHaveText(interpolate(copy.status.complete, { speed: readoutNumber.format(4) }));
     await demo.getByRole('slider', { name: copy.force }).fill('0');
     await clickControl(demo.getByRole('button', { name: copy.start, exact: true }));
     await expect(demo.locator('[data-newton-cart="current"]')).toHaveAttribute('x', '32');
-    await expect(demo.locator('[data-newton-speed="current"]')).toHaveText('0 m/s');
+    await expect(demo.locator('[data-newton-speed="current"]')).toHaveText(speedText(0));
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     const geometry = await expectFits(demo);
     await testInfo.attach('newton-narrow-geometry', { body: JSON.stringify(geometry, null, 2), contentType: 'application/json' });

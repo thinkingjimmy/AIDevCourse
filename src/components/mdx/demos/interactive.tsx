@@ -20,3 +20,4 @@ export const LLMSingleRoundTrainingDemo = mdxDemo(dynamic(() => import('../llm-t
 export const LLMMultiRoundTrainingDemo = mdxDemo(dynamic(() => import('../llm-training/multi-round').then(module => module.LLMMultiRoundTrainingDemo)));
 export const LLMPretrainingOverview = mdxDemo(dynamic(() => import('../pretraining/overview').then(module => module.LLMPretrainingOverview)));
 export const ChatMessageSequence = mdxDemo(dynamic(() => import('../chat-sequence/demo').then(module => module.ChatMessageSequence)));
+export const ChatEditMessageDemo = mdxDemo(dynamic(() => import('../chat-edit/demo').then(module => module.ChatEditMessageDemo)));

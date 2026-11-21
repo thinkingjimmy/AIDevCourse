@@ -294,8 +294,9 @@ test('blog and dictionary pages return to their home devices without JavaScript'
       await page.goto(path);
       const header = page.getByRole('banner');
       const logo = header.locator('.site-header-logo');
-      await expect(page.locator('[data-slot="site-window"]')).toHaveCSS('background-color', 'rgb(244, 247, 253)');
-      await expect(header).toHaveCSS('border-bottom-color', 'rgb(53, 84, 134)');
+      const blog = grid === 'blog-grid';
+      await expect(page.locator('[data-slot="site-window"]')).toHaveCSS('background-color', blog ? 'rgb(244, 247, 253)' : 'rgb(253, 253, 252)');
+      await expect(header).toHaveCSS('border-bottom-color', blog ? 'rgb(53, 84, 134)' : 'rgb(49, 86, 75)');
       await expect(logo).toHaveAttribute('href', destination);
       await logo.click();
       await expect(page).toHaveURL(destination);

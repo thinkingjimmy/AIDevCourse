@@ -3,6 +3,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { readFileSync } from 'node:fs';
 import { locales, htmlLanguages } from '../../../src/lib/i18n/config';
 import { localePath } from '../../../src/lib/i18n/routing';
+import { animationCategories } from '../../../src/lib/vocabulary/animation';
 
 const route = '/animation-vocabulary/entrances-and-exits';
 const path = `/zh${route}`;
@@ -16,7 +17,8 @@ test('animation and design dictionaries are sibling resources on the homepage an
   const animation = dictionaries.getByRole('link', { name: '动画词典', exact: true });
   await expect(dictionaries.getByRole('link', { name: '设计词典', exact: true })).toBeVisible();
   await expect(animation).toHaveAttribute('href', path);
-  await expect(animation.getByText('6 词条', { exact: true })).toBeVisible();
+  const count = animationCategories.reduce((total, category) => total + category.terms.length, 0);
+  await expect(animation.getByText(`${count} 词条`, { exact: true })).toBeVisible();
   await testInfo.attach('Sibling dictionary disks', { body: await dictionaries.screenshot(), contentType: 'image/png' });
   await animation.focus();
   await animation.press('Enter');
@@ -24,7 +26,7 @@ test('animation and design dictionaries are sibling resources on the homepage an
   await expect(page.locator('.mac-window-heading')).toHaveText('动画词典');
   await expect(page.locator('[data-slot="site-window"]')).toHaveAttribute('data-variant', 'reading');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('入场与退场');
-  await expect(page.locator('.vocabulary-term')).toHaveCount(6);
+  await expect(page.locator('.vocabulary-term')).toHaveCount(7);
   await testInfo.attach('Animation dictionary desktop', { body: await page.screenshot(), contentType: 'image/png' });
   await page.locator('.site-header-logo').click();
   await expect(page).toHaveURL('/zh');
@@ -42,30 +44,30 @@ test('search, anchors, history and source links stay within the animation dictio
   await expect(directory.getByRole('link', { name: '术语参考：animations.dev', exact: true })).toHaveAttribute('href', 'https://animations.dev/vocabulary#entrances-and-exits');
   const search = directory.getByRole('searchbox');
   await search.fill('REVEAL');
-  await expect(directory.getByRole('status')).toHaveText('1 个结果');
+  await expect(directory.getByRole('status')).toHaveText('2 个结果');
   await directory.getByRole('link', { name: '揭示', exact: true }).click();
   await expect(page).toHaveURL(`${path}#reveal`);
   await expect(page.locator('#reveal')).toBeFocused();
   await page.locator('#reveal').getByRole('button', { name: '慢速播放' }).click();
   await search.fill('淡入');
-  await directory.getByRole('link', { name: '淡入 / 淡出', exact: true }).click();
-  await expect(page).toHaveURL(`${path}#fade`);
+  await directory.getByRole('link', { name: '淡入', exact: true }).click();
+  await expect(page).toHaveURL(`${path}#fade-in`);
   await page.goBack();
   await expect(page.locator('#reveal')).toHaveAttribute('data-selected', 'true');
   await expect(page.locator('#reveal').getByRole('button', { name: '慢速播放' })).toHaveAttribute('aria-pressed', 'true');
   await search.fill('kerning');
   await expect(directory.getByRole('status')).toHaveText('0 个结果');
   await directory.getByRole('button', { name: '清除搜索' }).click();
-  await expect(directory.locator('a[href^="#"]')).toHaveCount(6);
+  await expect(directory.locator('a[href^="#"]')).toHaveCount(7);
   await testInfo.attach('Animation directory and history', { body: await page.screenshot(), contentType: 'image/png' });
 });
 
 for (const width of [1440, 390, 320]) {
-  test(`all six examples and directory controls fit at ${width}px`, async ({ page }, testInfo) => {
+  test(`all seven examples and directory controls fit at ${width}px`, async ({ page }, testInfo) => {
     await page.setViewportSize({ width, height: 1100 });
-    await page.goto(path);
-    await expect(page.locator('.vocabulary-term')).toHaveCount(6);
-    await expect(page.locator('.entrance-demo[data-ready="true"]')).toHaveCount(6);
+    await page.goto(`${path}#enter-exit`);
+    await expect(page.locator('.vocabulary-term')).toHaveCount(7);
+    await expect(page.locator('.entrance-demo[data-ready="true"]')).toHaveCount(7);
     if (width < 961) {
       await page.locator('[data-slot="mobile-sidebar-trigger"]').click();
       const directory = page.locator('[data-mobile="true"]');
@@ -123,11 +125,12 @@ test('definitions and native navigation remain available without JavaScript', as
     await page.goto(path);
     await expect(page.locator('.vocabulary-term')).toHaveCount(6);
     await expect(page.locator('.entrance-controls').first()).not.toBeVisible();
-    await page.locator('.vocabulary-native-directory summary').click();
-    await page.locator('.vocabulary-native-directory a[href="#enter-exit"]').click();
-    await expect(page).toHaveURL(`${path}#enter-exit`);
-    await expect(page.locator('#enter-exit')).toBeInViewport();
-    await expect(page.locator('#enter-exit .vocabulary-definition')).toContainText('退出时先完成动作');
+    const directory = page.locator('[data-slot="mobile-native-menu"]');
+    await directory.getByRole('link', { name: '打开词典目录' }).click();
+    await directory.locator('a[href="#reveal"]').click();
+    await expect(page).toHaveURL(`${path}#reveal`);
+    await expect(page.locator('#reveal')).toBeInViewport();
+    await expect(page.locator('#reveal .vocabulary-definition')).toContainText('裁切边界');
     await testInfo.attach('Animation dictionary without JavaScript', { body: await page.screenshot(), contentType: 'image/png' });
   } finally { await context.close(); }
 });
