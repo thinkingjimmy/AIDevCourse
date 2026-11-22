@@ -4,7 +4,7 @@
 
 ## 本地启动
 
-使用 Node 24.x 与 pnpm 10.30.3，执行 `pnpm install --frozen-lockfile`。`pnpm dev` 与部署展示同一份课程。新增或移除课时、修改正文、frontmatter 或 meta.json 后，开发服务会自动校验并刷新课程目录和路由。
+使用 Node 26.x 与 pnpm 10.30.3，执行 `pnpm install --frozen-lockfile`。`pnpm dev` 与部署展示同一份课程。新增或移除课时、修改正文、frontmatter 或 meta.json 后，开发服务会自动校验并刷新课程目录和路由。
 
 `CONTENT_TEST=1` 仅用于非公开工程验收，连接 Vercel 时会直接拒绝启动。
 

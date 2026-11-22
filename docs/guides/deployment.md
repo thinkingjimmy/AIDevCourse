@@ -4,7 +4,7 @@
 
 ## 环境
 
-开发、CI 和 Vercel 统一使用 Node **24.x**、pnpm **10.30.3**。`package.json` 的 Node 范围限制为 24.x，避免 Vercel 根据宽泛范围选择另一个主版本。Vercel 会自动更新该主版本的补丁版本，不能固定为本地的某一个补丁版本。字体随固定版本的 Fontsource 依赖安装，开发和构建无需访问 Google Fonts。
+开发、CI 和 Vercel 统一使用 Node **26.x**、pnpm **10.30.3**。`package.json` 的 Node 范围限制为 26.x，避免 Vercel 根据宽泛范围选择另一个主版本。Vercel 会自动更新该主版本的补丁版本，不能固定为本地的某一个补丁版本。字体随固定版本的 Fontsource 依赖安装，开发和构建无需访问 Google Fonts。
 
 在 Vercel 导入 Git 仓库后，使用以下设置：
 
@@ -12,7 +12,7 @@
 | --- | --- |
 | Framework Preset | Next.js |
 | Root Directory | 仓库根目录 |
-| Node.js Version | 24.x |
+| Node.js Version | 26.x |
 | Install Command | 使用自动检测，不添加覆盖命令 |
 | Build Command | 使用框架默认值，执行 `pnpm build` |
 | Output Directory | 使用框架默认值 `.next` |

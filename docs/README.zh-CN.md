@@ -21,7 +21,7 @@ Jimmy 在博客中记录自己对开发工具和企业应用 AI 的观察。[阅
 
 ## 本地运行
 
-使用 Node.js **24.x** 和 pnpm **10.30.3**。本地阅读无需注册账号、配置数据库或申请 API 密钥。
+使用 Node.js **26.x** 和 pnpm **10.30.3**。本地阅读无需注册账号、配置数据库或申请 API 密钥。
 
 ```bash
 git clone https://github.com/thinkingjimmy/AIDevCourse.git

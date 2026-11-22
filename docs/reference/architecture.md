@@ -1,6 +1,6 @@
 # Architecture
 
-The site uses Next.js App Router, React, Fumadocs MDX, next-intl, and Tailwind CSS. Exact versions live in `package.json` and `pnpm-lock.yaml`. Development, CI, and Vercel use Node 24.x and pnpm 10.30.3. Core reading needs no database or external content service; optional link previews read public metadata, and authored X/YouTube embeds connect directly to their platforms in the browser.
+The site uses Next.js App Router, React, Fumadocs MDX, next-intl, and Tailwind CSS. Exact versions live in `package.json` and `pnpm-lock.yaml`. Development, CI, and Vercel use Node 26.x and pnpm 10.30.3. Core reading needs no database or external content service; optional link previews read public metadata, and authored X/YouTube embeds connect directly to their platforms in the browser.
 
 ## Module boundaries
 

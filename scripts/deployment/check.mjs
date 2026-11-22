@@ -19,7 +19,7 @@ const report = {
 };
 
 try {
-  if (Number(process.versions.node.split('.')[0]) !== 24) throw new Error('Use Node.js 24.x for development, CI, and Vercel.');
+  if (Number(process.versions.node.split('.')[0]) !== 26) throw new Error('Use Node.js 26.x for development, CI, and Vercel.');
   const expected = manifest.packageManager.replace('@', '/');
   if (report.packageManager !== expected) throw new Error(`Run this check through ${manifest.packageManager}.`);
   Object.assign(report, resolveSiteEnvironment());

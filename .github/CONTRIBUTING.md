@@ -15,7 +15,7 @@ Discuss a feature in an Issue before starting a large change. Follow the [securi
 
 ## Setup
 
-Use Node **24.x** and pnpm **10.30.3**. CI and production use Node 24.x.
+Use Node **26.x** and pnpm **10.30.3**. CI and production use Node 26.x.
 
 ```bash
 pnpm install --frozen-lockfile

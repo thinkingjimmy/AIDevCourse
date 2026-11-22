@@ -21,7 +21,7 @@ The site includes interactive examples, exercises, and dictionaries for design, 
 
 ## Run locally
 
-Use Node.js **24.x** and pnpm **10.30.3**. Local reading works without an account, a database, or an API key.
+Use Node.js **26.x** and pnpm **10.30.3**. Local reading works without an account, a database, or an API key.
 
 ```bash
 git clone https://github.com/thinkingjimmy/AIDevCourse.git
