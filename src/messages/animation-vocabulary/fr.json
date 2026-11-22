@@ -1,6 +1,21 @@
 {
   "title": "Dictionnaire d’animation",
   "description": "Explorez l’apparition et la disparition des éléments d’interface. Rejouez six exemples, ralentissez le mouvement et trouvez le terme adapté.",
+  "mainLesson": "Leçon principale : {title}",
+  "categoryDescriptions": {
+    "entrances-and-exits": "Glossaire interactif des entrées et sorties : fondu entrant et sortant, glissement, zoom, apparition dynamique et révélation.",
+    "sequencing-and-timing": "Glossaire interactif du séquencement et du timing : images clés, interpolation, décalage, orchestration, délai, durée et animation par paliers.",
+    "movement-and-transforms": "Glossaire interactif du mouvement et des transformations : translation, échelle, rotation, inclinaison, perspective 3D et origine de transformation.",
+    "transitions-between-states": "Glossaire interactif des transitions d’état : fondu enchaîné, morphing, élément partagé, animation de mise en page et accordéon.",
+    "scroll": "Glossaire interactif du défilement et des pages : apparition au défilement, animation liée au scroll, parallaxe, transition de page et View Transition.",
+    "feedback-and-interaction": "Glossaire interactif du retour d’interaction : survol, appui, maintien, glisser-déposer, balayage pour fermer, effet élastique, secousse et ondulation.",
+    "easing": "Glossaire interactif des courbes d’accélération : ease-out, ease-in, ease-in-out, linéaire, courbe de Bézier cubique et asymétrie.",
+    "spring-animations": "Glossaire interactif des animations à ressort : raideur, amortissement, masse, rebond, durée perçue, élan, vitesse et animation interruptible.",
+    "looping-and-ambient-motion": "Glossaire interactif des boucles et mouvements d’ambiance : bandeau défilant, boucle, va-et-vient, orbite, pulsation, flottement et veille.",
+    "polish-and-effects": "Glossaire interactif des finitions et effets : flou, clip-path, masque, curseur avant/après, tracé de ligne, compteur animé et machine à écrire.",
+    "performance": "Glossaire interactif de la performance : images par seconde (FPS), saccades, images perdues, composition GPU, will-change et recalcul de mise en page.",
+    "principles-to-know": "Glossaire interactif des principes d’animation : mouvement utile, anticipation, suivi, écrasement et étirement, performance perçue et mouvement réduit."
+  },
   "entrances-and-exits": "Entrées et sorties",
   "sequencing-and-timing": "Séquencement et timing",
   "movement-and-transforms": "Mouvement et transformations",

@@ -1,0 +1,97 @@
+---
+courseId: motion-101
+lessonId: why-animations-stutter
+title: 动画为什么会卡
+description: 用大白话看懂帧率、丢帧、布局抖动和 GPU 合成，学会一眼找出拖慢页面的动画写法并让 AI 修好。
+---
+
+你可能遇到过这种尴尬：让 AI 写了个侧边栏滑出、折叠面板或者滚动视差效果，在自己高配电脑上看着挺顺，一拿到手机或者页面内容一多，动画立刻一顿一顿的，像放幻灯片一样。同样都在动，为什么有的丝滑得像涂了油，有的却卡得让人烦躁？
+
+<KeyTakeaway>
+动画卡不卡，核心就看浏览器每一帧有没有来得及把画面画完。少动会牵连整页重新排版的属性，多把位移和透明交给显卡快车道，绝大多数卡顿都能一眼揪出来并修好。
+</KeyTakeaway>
+
+## 丝滑和卡顿，本质是在和 16 毫秒赛跑
+
+屏幕上的动画并不是真的有东西在移动，它和小时候玩的手翻连环画一模一样：一秒钟快速切换几十张静止画面，只要翻得够快，大脑就会以为画面在流畅运动。一秒钟能翻出多少张画，就是帧率。
+
+<VocabularyCard collection="animation" id="frame-rate-fps" />
+
+普通手机和电脑屏幕大多是每秒刷新 60 次，也就是 60 FPS。算下来，浏览器画完一张画的时间只有大约 16.7 毫秒（一秒的六十分之一）。如果某一步计算太慢，过了点还没画完，屏幕只好把上一张旧画再重复显示一遍，这一张没赶上的画面就成了丢帧。
+
+<VocabularyCard collection="animation" id="dropped-frame" />
+
+偶尔丢一帧你未必察觉，但如果连续丢好几帧，本来该匀速滑过去的抽屉就会突然停顿一下，下一秒又猛地闪现到很远的位置。这种肉眼一眼就能看出来的顿挫和掉帧感，行话里叫卡顿掉帧感。
+
+<VocabularyCard collection="animation" id="jank" />
+
+记住这个判断直觉：不是动画「播得慢」才叫卡，而是节奏忽快忽慢、画面一跳一跳的，才是真的卡。
+
+## 动错属性，浏览器会累到喘不过气
+
+那浏览器为什么会超过 16 毫秒还画不完？最常见的原因，是你在动画里改错了属性。
+
+假设你想让一张卡片从左边滑到右边，或者让一个手风琴菜单展开。如果你直接去改元素的宽度、高度、外边距，或者 `top` 和 `left`，浏览器每一帧都得拿尺子重新量一遍：这张卡片变宽了，它右边的按钮要不要让位？下面的段落要不要往下挪？一牵动全身，周围的元素就会被挤着乱跳，造成难看的布局偏移。
+
+<VocabularyCard id="layout-shift" />
+
+更糟的是，如果代码在滚动或动画过程中，一边刚改了样式，紧接着又去读取元素现在的高度或位置，再马上改下一个样式——浏览器为了给你准确数字，只能在同一帧里反复推倒重算整页排版，这就是性能杀手布局抖动。
+
+<VocabularyCard collection="animation" id="layout-thrashing" />
+
+除了写错脚本，样式里还有个特别隐蔽的坑：很多 AI 图省事，习惯顺手写一句 `transition: all 0.3s`。意思是「只要这个元素上任何属性变了，全都做动画」。结果哪怕你只是想变个背景色，连带边框、阴影、宽高一不小心也被拖进了过渡计算。所以写动画时，必须明确指定过渡属性，只放行真正需要动的那一两项。
+
+<VocabularyCard collection="animation" id="transition-property" />
+
+下次看到 AI 代码里出现 `transition: all` 或者用 `height`、`margin`、`top` 做平滑移动，几乎不用测就知道它埋了卡顿隐患。
+
+## 走快车道：把移动交给图层和显卡
+
+既然「重新量尺寸、排位置」最慢，那怎么动才最快？答案很简单：**把要动的元素印在一张透明胶片上，直接挪胶片，不碰底下的版面。**
+
+在网页里，实现「只挪胶片不改排版」最常用的方式就是平移。它不会改变元素原本占用的位置，也不会把旁边的文字挤跑，浏览器根本不用重新算布局。
+
+<VocabularyCard collection="animation" id="translate" />
+
+浏览器内部就是用「叠透明胶片」的思路来渲染复杂页面的：它把不同部分拆成独立的图层，各自画好之后，最后一步按上下顺序拼合成你看到的完整画面，这个拼合过程就是图层合成。
+
+<VocabularyCard collection="animation" id="compositing" />
+
+如果一个动画只改位置（`transform` 里的平移、缩放、旋转）和透明度（`opacity`），浏览器就能直接跳过重新排版和重新涂色，只做最后一步拼接。更棒的是，拼接透明胶片这件事根本不用麻烦主处理器（CPU），可以直接交给天生擅长批量处理图像的显卡来完成，这就是 GPU 合成。
+
+<VocabularyCard collection="animation" id="gpu-compositing" />
+
+借助显卡这类专用硬件分担图形计算，把主线程腾出来响应用户点击和滚动，整体就称为硬件加速。
+
+<VocabularyCard collection="animation" id="hardware-acceleration" />
+
+有时候元素本来没单独成层，等到用户一点击、动画突然开始的那一帧，浏览器才临时慌忙给它新建图层，第一帧还是会轻微顿一下。这时候你可以提前给浏览器打个招呼：「这个元素马上要动了，先帮它准备好独立图层」，用来打招呼的属性就是 `will-change`。
+
+<VocabularyCard collection="animation" id="will-change" />
+
+不过千万别把 `will-change` 当成万金油往整页元素上乱贴。每一个独立图层都要占显卡内存，贴得满屏都是，手机内存吃紧反而会比不加还卡。只给真正大面积移动、而且实测第一帧有点顿的少数元素（比如侧滑抽屉）临时加上，动完就撤掉，才是最稳妥的用法。
+
+## 排查卡顿和让 AI 改顺滑的清单
+
+遇到页面动画发涩、掉帧，按下面这张对照表一眼就能定位病根：
+
+| 容易导致卡顿的写法 | 更丝滑的替代方案 | 原因一句话解释 |
+| --- | --- | --- |
+| 动画改 `top`、`left`、`margin` | 改用 `transform` 平移 | 不触发整页重新排版 |
+| 写 `transition: all` | 写明具体过渡属性 | 避免无关样式被拖进逐帧计算 |
+| 滚动时反复读尺寸再改样式 | 批量读完再统一改，或交由 CSS | 避免同一帧内反复重排导致布局抖动 |
+| 大面积长时间动态模糊或巨型阴影 | 缩小范围或改用透明度过渡 | 减轻显卡每帧重绘压力 |
+| 给所有卡片长期挂着 `will-change` | 仅对少数卡顿元素按需开启 | 省下显存，防止低配手机崩掉 |
+
+发现 AI 生成的动画卡顿时，别只说「太卡了，优化一下」，直接把这条排查指令发给它：
+
+```text title="让 AI 排查并修复卡顿"
+The drawer and card animations feel janky on mobile.
+Please audit the animation styles and scripts:
+1. Replace top/left/margin/width/height animations with transform and opacity only.
+2. Replace transition: all with explicit transition-property values.
+3. Remove any layout-thrashing loops that interleave reading layout metrics and writing styles.
+4. Use will-change sparingly only on the moving container, not on every child item.
+```
+
+看懂了「少动排版、只动合成图层」这条底层逻辑，就算一行代码不自己手写，你也能在三分钟内把卡成幻灯片的页面调得跟手顺滑。

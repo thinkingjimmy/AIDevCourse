@@ -29,6 +29,7 @@ import { WebsitePreview } from './embeds/website-preview';
 import { XProfile, XProfiles } from './profiles/x-profile';
 import { getAchievementComponents } from './achievement/components';
 import { ResourceDisks } from '@/components/home/resources';
+import { VocabularyCard } from '@/components/vocabulary/embedded-card';
 import type { AchievementDefinition } from '@/lib/content/model';
 import type { MDXComponents } from 'mdx/types';
 function Callout({ title, type = 'info', children }: { title?: ReactNode; type?: string; children?: ReactNode }) {
@@ -96,7 +97,7 @@ export function getMDXComponents(achievements: readonly AchievementDefinition[] 
   const headingProps = (props: ComponentProps<'h1'>) => scope && props.id
     ? { ...props, id: `${scope.prefix}${props.id}`, 'data-heading-url': `${scope.pageUrl}#${props.id}` } : props;
   return {
-    ...defaults, Steps, Step, Callout, JimmyNote, JimmyNoteAnchor, KeyTakeaway, ResourceDisks,
+    ...defaults, Steps, Step, Callout, JimmyNote, JimmyNoteAnchor, KeyTakeaway, ResourceDisks, VocabularyCard,
     Chat, ChatMessage, ChatThinking, ChatToolCall, InlineCitation, ChatMessageSequence, ChatEditMessageDemo,
     XEmbed, YouTube, WebsitePreview, XProfile, XProfiles, TokenizationDiagram, TokenProbabilityDiagram, MermaidDiagram,
     AnimationDemo, FrontendInspectorDemo, FrontendInspectorPractice, FrontendLayersDemo, HoverGardenDemo,

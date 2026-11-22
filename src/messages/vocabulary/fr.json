@@ -1,6 +1,20 @@
 {
   "title": "Dictionnaire du design",
   "description": "Explorez la typographie, la couleur, les icônes et la mise en page avec des exemples interactifs. Ajustez le texte, mélangez les couleurs, comparez les icônes et testez l’organisation de l’espace.",
+  "mainLesson": "Leçon principale : {title}",
+  "categoryDescriptions": {
+    "typography": "Glossaire interactif de typographie : interlignage, longueur de ligne, approche, crénage, échelle typographique, clamp, chiffres tabulaires et polices variables.",
+    "color": "Glossaire interactif de la couleur : sRGB, Display P3, OKLCH, contraste, neutres teintés, saturation, chroma, dégradés, modes de fusion et mode sombre.",
+    "iconography": "Glossaire interactif d’iconographie : épaisseur de trait, extrémités, centrage optique, plein vs contour, alignement sur la grille de pixels et métaphores.",
+    "layout": "Glossaire interactif de mise en page : espacement, espace négatif, flexbox, grille, points de rupture, largeur maximale, ratio d’aspect et z-index.",
+    "interaction": "Glossaire interactif d’interaction : affordance, états survol, focus, actif et désactivé, curseur, cible tactile, debounce et mise à jour optimiste.",
+    "accessibility": "Glossaire interactif d’accessibilité : WCAG, APCA, lecteur d’écran, HTML sémantique, ordre de tabulation, piège de focus et aria-label.",
+    "information-architecture": "Glossaire interactif d’architecture de l’information : hiérarchie, navigation, modèle mental, divulgation progressive, repérage, états vides et d’erreur.",
+    "copywriting": "Glossaire interactif de rédaction d’interface : microcopie, CTA, erreurs en ligne, texte indicatif, mise en avant, voix, ton et troncature.",
+    "tools": "Glossaire interactif des systèmes de design : design tokens, variables, source unique de vérité, prototypes, spécifications, HiDPI et Open Graph.",
+    "analysis": "Glossaire interactif d’analyse produit : tests A/B, cartes de chaleur, enregistrements de session, entonnoir, conversion, rétention, attrition et NPS.",
+    "components": "Glossaire interactif des composants UI : boutons, champs, listes déroulantes, modales, tiroirs, popovers, infobulles, toasts, cartes, tableaux et squelettes."
+  },
   "resources": "Ressources",
   "tool": "Outil",
   "termCount": "{count} termes",

@@ -310,17 +310,18 @@ test('layout: shared search, category state and browser history preserve term li
 test('layout: manual batches retain example state and focus newly loaded content', async ({ page }, testInfo) => {
   await page.addInitScript(() => Object.defineProperty(window, 'IntersectionObserver', { value: undefined }));
   await page.goto(path);
-  await expect(page.locator('.vocabulary-term')).toHaveCount(6);
+  await expect(page.locator('.vocabulary-term')).toHaveCount(18);
+  await expect(page.locator('.vocabulary-term[data-demo-loaded="true"]')).toHaveCount(6);
   const slider = page.locator('#border-radius').getByRole('slider');
   await slider.focus();
   await slider.press('End');
   const load = page.getByRole('button', { name: '加载更多', exact: true });
   await load.focus();
   await load.press('Enter');
-  await expect(page.locator('.vocabulary-term')).toHaveCount(12);
+  await expect(page.locator('.vocabulary-term[data-demo-loaded="true"]')).toHaveCount(12);
   await expect(page.locator('#overflow')).toBeFocused();
   await load.click();
-  await expect(page.locator('.vocabulary-term')).toHaveCount(18);
+  await expect(page.locator('.vocabulary-term[data-demo-loaded="true"]')).toHaveCount(18);
   await expect(page.locator('#breakpoint')).toBeFocused();
   await expect(slider).toHaveAttribute('aria-valuenow', '28');
   await expect(load).toHaveCount(0);

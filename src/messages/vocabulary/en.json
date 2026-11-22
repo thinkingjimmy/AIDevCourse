@@ -1,6 +1,20 @@
 {
   "title": "Design dictionary",
   "description": "Explore typography, color, iconography and layout through interactive examples. Adjust type, mix colors, compare icons and test how space structures a page.",
+  "mainLesson": "Main lesson: {title}",
+  "categoryDescriptions": {
+    "typography": "Interactive design glossary for typography: leading, line length, tracking, kerning, type scale, clamp, tabular numerals, x-height, and variable fonts.",
+    "color": "Interactive design glossary for color: sRGB, Display P3, OKLCH, contrast ratio, tinted neutrals, saturation, chroma, gradients, blending, and dark mode.",
+    "iconography": "Interactive design glossary for iconography: stroke weight, cap style, optical centre, filled vs outlined icons, pixel hinting, and metaphor accuracy.",
+    "layout": "Interactive design glossary for layout: spacing, negative space, flexbox, grid, responsive breakpoints, max-width, aspect ratio, sticky positioning, and z-index.",
+    "interaction": "Interactive design glossary for interaction: affordance, hover, focus, active and disabled states, cursor, pointer events, touch targets, debounce, and optimistic updates.",
+    "accessibility": "Interactive design glossary for accessibility: WCAG, APCA, screen readers, semantic HTML, tab order, focus traps, aria-label, label association, and color-only states.",
+    "information-architecture": "Interactive design glossary for information architecture: hierarchy, navigation, mental models, progressive disclosure, wayfinding, empty states, error states, and onboarding.",
+    "copywriting": "Interactive design glossary for interface copywriting: microcopy, CTAs, inline errors, placeholders, front-loading, voice and tone, scannability, and truncation.",
+    "tools": "Interactive design glossary for design systems and handoff: design tokens, variables, source of truth, visual language, prototypes, redlines, HiDPI, and Open Graph.",
+    "analysis": "Interactive design glossary for product analytics: A/B tests, heatmaps, session recordings, funnels, conversion, bounce rate, retention, churn, NPS, and scroll depth.",
+    "components": "Interactive design glossary for UI components: buttons, inputs, selects, modals, sheets, drawers, popovers, tooltips, toasts, cards, tables, tabs, and skeletons."
+  },
   "resources": "Learning resources",
   "tool": "Tool",
   "termCount": "{count} terms",

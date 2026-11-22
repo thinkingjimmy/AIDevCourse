@@ -1,6 +1,21 @@
 {
   "title": "Animation vocabulary",
   "description": "Explore how interfaces appear and disappear. Replay six examples, compare their motion, and describe an animation with the right term.",
+  "mainLesson": "Main lesson: {title}",
+  "categoryDescriptions": {
+    "entrances-and-exits": "Interactive animation glossary for entrances and exits: fade in, fade out, slide in, scale in, pop in, reveal, and enter/exit patterns.",
+    "sequencing-and-timing": "Interactive animation glossary for sequencing and timing: keyframes, interpolation, stagger, orchestration, choreography, delay, duration, fill mode, and stepped animation.",
+    "movement-and-transforms": "Interactive animation glossary for movement and transforms: translate, scale, rotate, skew, 3D tilt and flip, perspective, transform origin, and origin-aware motion.",
+    "transitions-between-states": "Interactive animation glossary for state transitions: crossfade, morph, shared element transition, layout animation, accordion collapse, and shared-axis transitions.",
+    "scroll": "Interactive animation glossary for scroll and page transitions: scroll reveal, scroll-driven animation, parallax, page transition, and view transition.",
+    "feedback-and-interaction": "Interactive animation glossary for interactive motion: hover effects, press feedback, hold to confirm, drag, drag to reorder, swipe to dismiss, rubber-banding, shake, and ripple.",
+    "easing": "Interactive animation glossary for easing curves: ease-out, ease-in, ease-in-out, linear, cubic-bezier, and asymmetric easing.",
+    "spring-animations": "Interactive animation glossary for spring animations: spring physics, stiffness, damping, mass, bounce, perceptual duration, momentum, velocity, and interruptible motion.",
+    "looping-and-ambient-motion": "Interactive animation glossary for looping and ambient motion: marquee, loop, alternate yoyo, orbit, pulse, float, and idle animations.",
+    "polish-and-effects": "Interactive animation glossary for polish and effects: blur, clip-path, mask, before/after slider, line drawing, text morph, skeleton shimmer, number ticker, and typewriter.",
+    "performance": "Interactive animation glossary for animation performance: frame rate (FPS), jank, dropped frames, compositing, will-change, layout thrashing, transition property, and GPU compositing.",
+    "principles-to-know": "Interactive animation glossary for motion principles: purposeful animation, anticipation, follow-through, squash and stretch, perceived performance, frequency of use, and reduced motion."
+  },
   "entrances-and-exits": "Entrances & Exits",
   "sequencing-and-timing": "Sequencing & Timing",
   "movement-and-transforms": "Movement & Transforms",

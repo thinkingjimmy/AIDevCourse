@@ -108,7 +108,7 @@ Use `XProfile` for a reusable X recommendation card. Required attributes are sta
 </XProfiles>
 ```
 
-标题从 frontmatter 渲染为唯一 h1，正文从 `##` 开始。支持普通 Markdown、表格、围栏代码、图片，以及 `Callout`、`JimmyNote`、`JimmyNoteAnchor`、`KeyTakeaway`、`ResourceDisks`、`Chat`、`ChatMessage`、`ChatThinking`、`ChatToolCall`、`InlineCitation`、`ChatMessageSequence`、`ChatEditMessageDemo`、`XEmbed`、`YouTube`、`WebsitePreview`、`XProfile`、`XProfiles`、`Steps`、`Step`、`LLMGenerationDemo`、`MenuComparisonDemo`、`AnimationDemo`、`FrontendLayersDemo`、`FrontendInspectorDemo`、`FrontendInspectorPractice`、`TokenizationDiagram`、`TokenProbabilityDiagram`、`LLMPretrainingOverview`、`LLMSingleRoundTrainingDemo`、`LLMMultiRoundTrainingDemo`、`HoverGardenDemo`、`Achievement`、`AchievementOption`。`.md` 与 `.mdx` 均通过统一 MDX 管线，同路径只能保留一种扩展名。
+标题从 frontmatter 渲染为唯一 h1，正文从 `##` 开始。支持普通 Markdown、表格、围栏代码、图片，以及 `Callout`、`JimmyNote`、`JimmyNoteAnchor`、`KeyTakeaway`、`ResourceDisks`、`VocabularyCard`、`Chat`、`ChatMessage`、`ChatThinking`、`ChatToolCall`、`InlineCitation`、`ChatMessageSequence`、`ChatEditMessageDemo`、`XEmbed`、`YouTube`、`WebsitePreview`、`XProfile`、`XProfiles`、`Steps`、`Step`、`LLMGenerationDemo`、`MenuComparisonDemo`、`AnimationDemo`、`FrontendLayersDemo`、`FrontendInspectorDemo`、`FrontendInspectorPractice`、`TokenizationDiagram`、`TokenProbabilityDiagram`、`LLMPretrainingOverview`、`LLMSingleRoundTrainingDemo`、`LLMMultiRoundTrainingDemo`、`HoverGardenDemo`、`Achievement`、`AchievementOption`。`.md` 与 `.mdx` 均通过统一 MDX 管线，同路径只能保留一种扩展名。
 
 Markdown 表格的单元格不支持 HTML 或组件，但行尾留空的单元格会自动并入前一个单元格，用来表达跨列合并。表格的列数由表头决定；一行只写两列内容的三列表格，其第二个单元格会横跨后两列。纵向合并（rowspan）暂不支持，需要纵向合并时请拆成多行或改用正文说明。
 
@@ -192,6 +192,13 @@ Thanks to [ian-xiaohei-illustrations](https://github.com/helloianneo/ian-xiaohei
 ```
 
 课程和博客使用各自 frontmatter 的 `courseId`，例如 `llm-101` 和 `musings`。词典的 ID 是 `vocabulary`、`animation-vocabulary`、`programming-vocabulary`。不填 `items` 时显示三个词典。组件须单独成行，不接受子内容；`pnpm content:check` 会检查重复 ID 和当前语言中不存在的项目。正文词典卡片显示标题和类型。卡片会按正文宽度自动换行。效果可见[组件预览](http://localhost:3000/design/components#resource-disks)。
+
+`VocabularyCard` 直接在课文中嵌入设计词典或动画词典的同一张词条卡片，共用词条定义与交互示例。设计词典词条只需传 `id`，动画词典词条再加 `collection="animation"`。组件须独立成块且不接受子内容；`pnpm content:check` 会校验词条 ID 是否存在。
+
+```mdx
+<VocabularyCard id="leading" />
+<VocabularyCard collection="animation" id="fade-in" />
+```
 
 `ChatMessage` 用于文章里的静态对话示例，参考 [shadcn Message](https://ui.shadcn.com/docs/ai-elements/radix/message) 的布局。组件复用引用块的黑色直角边框和右下偏移阴影，并保留内边距；`from="user"` 显示右侧灰色气泡及圆形用户图标头像，`from="assistant"` 显示左侧浅色描边气泡及机器人头像。两种头像共用浅灰底和灰色图标。头像随消息角色自动显示，无需配置图片。正文支持多段 Markdown、强调和链接，无需 import 或 JavaScript。
 

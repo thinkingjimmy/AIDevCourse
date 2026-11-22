@@ -1,4 +1,6 @@
+import { getMessages } from 'next-intl/server';
 import { PageTitle } from '@/components/layout/page-primitives';
+import { PageMessages } from '@/components/layout/providers';
 import { getMDXComponents } from '@/components/mdx/components';
 import { NoteRail, NoteScope } from '@/components/mdx/notes/note-scope';
 import { LearningProvider } from '@/components/progress/progress-provider';
@@ -9,6 +11,7 @@ import { hasDocumentPage, type ContentDocument } from '@/lib/content/model';
 import type { Locale } from '@/lib/i18n/config';
 import { site } from '@/lib/site-config';
 import { cn } from '@/lib/utils';
+import { scopeVocabularyMessages } from '@/lib/vocabulary/messages';
 import { LessonArticle } from '../feedback/lesson-article';
 import { LessonCompletion } from '../lesson-completion';
 import { CourseOverview } from '../overview/course-overview';
@@ -20,7 +23,7 @@ export async function loadLessonContent(doc: ContentDocument, reference = false)
   if (!article || doc.data.kind !== 'lesson') throw new Error('Lesson unavailable');
   const { body: Body, toc } = await article.load();
   const scope = reference ? { prefix: readingPrefix(doc.url), pageUrl: doc.url } : undefined;
-  const content = <NoteScope data-slot="lesson-reading-group" className={cn(
+  const group = <NoteScope data-slot="lesson-reading-group" className={cn(
     'mx-auto grid w-full max-w-[51rem] min-w-0 grid-cols-[minmax(0,1fr)] items-start',
     doc.hasJimmyNotes && '@[64rem]/lesson:max-w-[74rem] @[64rem]/lesson:grid-cols-[minmax(0,1fr)_23rem]',
   )}>
@@ -34,6 +37,16 @@ export async function loadLessonContent(doc: ContentDocument, reference = false)
     </LessonArticle>
     {doc.hasJimmyNotes && <NoteRail className="ml-8" />}
   </NoteScope>;
+  let content = group;
+  if (doc.vocabularyTerms) {
+    const messages = await getMessages({ locale: doc.locale });
+    const { design, animation } = doc.vocabularyTerms;
+    const scoped = {
+      ...(design.length ? { Vocabulary: scopeVocabularyMessages('design', messages.Vocabulary, design) } : {}),
+      ...(animation.length ? { AnimationVocabulary: scopeVocabularyMessages('animation', messages.AnimationVocabulary, animation) } : {}),
+    };
+    content = <PageMessages messages={scoped}>{group}</PageMessages>;
+  }
   return { content, toc };
 }
 

@@ -23,8 +23,8 @@ export type GalleryLabels = {
 };
 type GallerySwitch = { from: HomeView; to: HomeView; direction: SwitchDirection; fromPage: number };
 type MediaLinkEvents = Pick<ComponentProps<'a'>, 'onClick' | 'onPointerEnter' | 'onPointerLeave' | 'onFocus' | 'onBlur'>;
-const pageSize = 9;
-const beginnerOrder = new Map(['ai-coding', 'llm-101', 'deepseek-101', 'design-101'].map((id, index) => [id, index]));
+const pageSize = 12;
+const beginnerOrder = new Map(['ai-coding', 'llm-101', 'deepseek-101', 'design-101', 'motion-101'].map((id, index) => [id, index]));
 const isBeginner = (item: GalleryItem) => item.group === 'beginner' || item.group === 'introduction';
 const beginnerRank = (id: string) => beginnerOrder.get(id) ?? beginnerOrder.size;
 

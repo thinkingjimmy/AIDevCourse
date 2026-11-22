@@ -68,13 +68,13 @@ test('iconography: all examples change their drawing or meaning with keyboard co
 
   const optical = card('optical-centre');
   const frame = await optical.locator('.icon-centre-frame').last().boundingBox();
-  const reference = await optical.locator('path').first().boundingBox();
-  const before = await optical.locator('path').last().boundingBox();
+  const reference = await optical.locator('.icon-centre-frame path').first().boundingBox();
+  const before = await optical.locator('.icon-centre-frame path').last().boundingBox();
   await select('optical-centre', 1);
-  const after = await optical.locator('path').last().boundingBox();
+  const after = await optical.locator('.icon-centre-frame path').last().boundingBox();
   expect(after!.x - before!.x).toBeCloseTo(4, 1);
   expect(after!.y).toBe(before!.y);
-  expect(await optical.locator('path').first().boundingBox()).toEqual(reference);
+  expect(await optical.locator('.icon-centre-frame path').first().boundingBox()).toEqual(reference);
   expect(await optical.locator('.icon-centre-frame').last().boundingBox()).toEqual(frame);
   evidence.opticalCentre = { movedRight: after!.x - before!.x, frameUnchanged: true };
 
@@ -217,14 +217,15 @@ test('iconography: shared search, category state and browser history preserve te
 test('iconography: manual batches retain example state and focus newly loaded content', async ({ page }, testInfo) => {
   await page.addInitScript(() => Object.defineProperty(window, 'IntersectionObserver', { value: undefined }));
   await page.goto(path);
-  await expect(page.locator('.vocabulary-term')).toHaveCount(6);
+  await expect(page.locator('.vocabulary-term')).toHaveCount(12);
+  await expect(page.locator('.vocabulary-term[data-demo-loaded="true"]')).toHaveCount(6);
   const slider = page.locator('#stroke-weight').getByRole('slider');
   await slider.focus();
   await slider.press('End');
   const load = page.getByRole('button', { name: '加载更多', exact: true });
   await load.focus();
   await load.press('Enter');
-  await expect(page.locator('.vocabulary-term')).toHaveCount(12);
+  await expect(page.locator('.vocabulary-term[data-demo-loaded="true"]')).toHaveCount(12);
   await expect(page.locator('#icon-size-system')).toBeFocused();
   await expect(slider).toHaveAttribute('aria-valuenow', '3');
   await expect(load).toHaveCount(0);

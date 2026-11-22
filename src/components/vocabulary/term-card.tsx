@@ -1,5 +1,10 @@
+import { useId } from 'react';
+import Link from 'next/link';
 import { useTranslations } from 'next-intl';
+import { ArrowRightIcon } from '@phosphor-icons/react/dist/ssr/ArrowRight';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { cn } from '@/lib/utils';
+import type { VocabularyLessonLink } from '@/lib/vocabulary/lessons';
 import {
   isAccessibilityTermId, isAnalysisTermId, isColorTermId, isComponentsTermId, isCopywritingTermId,
   isIconographyTermId, isInformationArchitectureTermId, isInteractionTermId, isLayoutTermId, isToolsTermId,
@@ -55,22 +60,37 @@ function termSubject(id: DictionaryTermId) {
   return 'typography';
 }
 
-export function TermCard({ id, english, selected, collection, heading = 'h2' }: { id: DictionaryTermId; english: string; selected: boolean; collection: VocabularyKind; heading?: 'h2' | 'h3' }) {
+export function TermCard({
+  id, english, selected = false, collection, heading = 'h2', demoLoaded = true, embedded = false, lessonLink,
+}: {
+  id: DictionaryTermId; english: string; selected?: boolean; collection: VocabularyKind;
+  heading?: 'h2' | 'h3'; demoLoaded?: boolean; embedded?: boolean; lessonLink?: VocabularyLessonLink;
+}) {
   const t = useTranslations(vocabularyCollections[collection].namespace);
+  const uniqueId = useId();
   const title = t(`terms.${id}.title`);
   const subject = termSubject(id);
-  return <article id={id} data-term={id} data-selected={selected} className={`vocabulary-term vocabulary-${subject}`} tabIndex={-1} aria-labelledby={`${id}-title`}>
+  const titleId = embedded ? `${uniqueId}-${id}-title` : `${id}-title`;
+  return <article id={embedded ? undefined : id} data-term={id} data-selected={embedded ? undefined : selected}
+    data-demo-loaded={demoLoaded ? 'true' : 'false'}
+    className={cn(`vocabulary-term vocabulary-${subject}`)} tabIndex={embedded ? undefined : -1} aria-labelledby={titleId}>
     <Card className="vocabulary-card @container/card h-full py-6">
       <CardHeader className="@max-2xs/card:px-4">
         <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1.5">
-          <CardTitle as={heading} id={`${id}-title`} className="m-0 text-lg leading-snug">{title}</CardTitle>
+          <CardTitle as={heading} id={titleId} className="m-0 text-lg leading-snug">{title}</CardTitle>
           {title !== english && <span lang="en" className="text-caption text-muted-foreground">{english}</span>}
         </div>
         <CardDescription className="vocabulary-definition m-0 leading-body text-reading">{t(`terms.${id}.description`)}</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-1 flex-col py-0 @max-2xs/card:px-4">
-        {renderDemo(id)}
+        {demoLoaded ? renderDemo(id) : <div className="vocabulary-demo-placeholder" aria-hidden />}
       </CardContent>
+      {!embedded && lessonLink && <footer className="vocabulary-lesson-footer @max-2xs/card:px-4">
+        <Link href={lessonLink.href} prefetch={false} className="vocabulary-lesson-link" data-slot="vocabulary-lesson-link">
+          <span>{t('mainLesson', { title: lessonLink.title })}</span>
+          <ArrowRightIcon size={14} aria-hidden />
+        </Link>
+      </footer>}
     </Card>
   </article>;
 }

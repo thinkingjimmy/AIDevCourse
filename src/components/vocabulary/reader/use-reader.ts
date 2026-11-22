@@ -78,7 +78,8 @@ export function useVocabularyReader(terms: readonly DictionaryTerm[], collection
     if (!card) return;
     // Appending a row can extend an earlier section above the reader's current card.
     const root = pane.current;
-    root.scrollTop += card.getBoundingClientRect().top - root.getBoundingClientRect().top - anchor.offset;
+    const delta = card.getBoundingClientRect().top - root.getBoundingClientRect().top - anchor.offset;
+    root.scrollTop = Math.round(root.scrollTop + delta);
   }, [count]);
 
   useEffect(() => {
@@ -88,6 +89,7 @@ export function useVocabularyReader(terms: readonly DictionaryTerm[], collection
       if (entries.some(entry => entry.isIntersecting)) loadMore();
     }, { root, rootMargin: '0px 0px 200px 0px' });
     observer.observe(sentinel.current);
+    for (const card of root.querySelectorAll<HTMLElement>('.vocabulary-term[data-demo-loaded="false"]')) observer.observe(card);
     return () => observer.disconnect();
   }, [count, total, loadMore]);
 

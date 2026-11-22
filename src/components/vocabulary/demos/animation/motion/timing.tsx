@@ -95,7 +95,7 @@ export function DelayDemo() {
       <span className="motion-pill-mover" style={{
         transitionDelay: `${delay}ms`,
         transitionDuration: '280ms',
-        transform: moved ? 'translateX(124px)' : 'translateX(0)',
+        transform: moved ? 'translateX(104px)' : 'translateX(0)',
       }}>+{delay}ms</span>
     </div>
   </DemoFrame>;
@@ -114,7 +114,7 @@ export function DurationDemo() {
       <div className="motion-track motion-track-wide">
         <span className="motion-pill-mover" style={{
           transitionDuration: `${ms}ms`,
-          transform: moved ? 'translateX(124px)' : 'translateX(0px)',
+          transform: moved ? 'translateX(104px)' : 'translateX(0px)',
         }}>{ms}ms</span>
       </div>
       <code className="motion-readout" data-alert={ms === '900'}>{t(feel)}</code>

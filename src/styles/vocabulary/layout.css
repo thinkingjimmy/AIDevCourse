@@ -1,4 +1,4 @@
-.vocabulary-scroll { @apply px-8 pt-9 pb-8; container-type: inline-size; flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; }
+.vocabulary-scroll { @apply px-8 pt-9 pb-8; container-type: inline-size; flex: 1; min-height: 0; overflow: auto; overflow-anchor: none; overscroll-behavior: contain; }
 .vocabulary-scroll:focus-visible { outline: 2px solid var(--color-brand); outline-offset: -3px; }
 .vocabulary-grid { display: grid; grid-template-columns: minmax(0,1fr); align-items: stretch; gap: 24px; }
 .vocabulary-sections { display: grid; gap: 32px; }
@@ -11,6 +11,10 @@
 .vocabulary-term[data-selected=true] .vocabulary-card { border-color: var(--color-brand); }
 .vocabulary-term:focus-visible .vocabulary-card { outline: 2px solid var(--color-brand); outline-offset: 3px; }
 .vocabulary-term[data-selected=true] [data-slot=card-title] { color: var(--color-brand); }
+.vocabulary-demo-placeholder { min-height: 220px; border: 1px solid var(--color-border); background: var(--color-surface); }
+.vocabulary-lesson-footer { @apply border-t border-line-soft px-6 pt-3; margin-top: 16px; }
+.vocabulary-lesson-link { @apply inline-flex items-center gap-1.5 text-caption text-brand no-underline hover:underline underline-offset-4; }
+.vocabulary-embed { container-type: inline-size; }
 .vocabulary-pagination { @apply text-caption text-muted-foreground; display: grid; justify-items: center; gap: 12px; padding: 32px 0 0; }
 .vocabulary-pagination:empty { min-height: 1px; padding: 0; }
 .vocabulary-category > summary::-webkit-details-marker { display: none; }
@@ -30,6 +34,5 @@
   .vocabulary-grid { gap: 16px; }
 }
 @media (scripting: none) {
-  .vocabulary-controls, .vocabulary-search, .vocabulary-pagination, .vocabulary-shell [data-sidebar=trigger] { display: none; }
-  .vocabulary-scroll noscript .vocabulary-grid { margin-top: 24px; }
+  .vocabulary-controls, .vocabulary-search, .vocabulary-pagination, .vocabulary-demo-placeholder, .vocabulary-shell [data-sidebar=trigger] { display: none; }
 }

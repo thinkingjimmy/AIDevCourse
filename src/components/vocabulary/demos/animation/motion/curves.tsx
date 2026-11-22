@@ -195,7 +195,7 @@ export function StiffnessDemo() {
       <span className="motion-pill-mover" style={{
         transitionDuration: `${duration}ms`,
         transitionTimingFunction: 'cubic-bezier(0.34, 1.38, 0.64, 1)',
-        transform: moved ? 'translateX(124px)' : 'translateX(0)',
+        transform: moved ? 'translateX(104px)' : 'translateX(0)',
       }}>{stiffness}</span>
     </div>
   </DemoFrame>;
@@ -213,7 +213,7 @@ export function DampingDemo() {
       <span className="motion-pill-mover" style={{
         transitionDuration: damping === 'low' ? '560ms' : '320ms',
         transitionTimingFunction: damping === 'low' ? 'cubic-bezier(0.34, 1.65, 0.64, 1)' : 'cubic-bezier(0, 0, 0.2, 1)',
-        transform: moved ? 'translateX(124px)' : 'translateX(0)',
+        transform: moved ? 'translateX(104px)' : 'translateX(0)',
       }}>{damping}</span>
     </div>
   </DemoTabs>;
@@ -231,7 +231,7 @@ export function MassDemo() {
       <span className="motion-pill-mover" style={{
         transitionDuration: mass === 'light' ? '260ms' : '740ms',
         transitionTimingFunction: 'cubic-bezier(0.25, 1.2, 0.5, 1)',
-        transform: moved ? 'translateX(124px)' : 'translateX(0)',
+        transform: moved ? 'translateX(104px)' : 'translateX(0)',
       }}>{mass === 'light' ? '1 kg' : '3 kg'}</span>
     </div>
   </DemoTabs>;
@@ -265,7 +265,7 @@ export function PerceptualDurationDemo() {
     <div className="motion-demo motion-stack">
       <div className="motion-track motion-track-wide">
         <span className="motion-dot" style={{
-          transform: played ? 'translateX(158px)' : 'translateX(0)',
+          transform: played ? 'translateX(136px)' : 'translateX(0)',
           transitionDuration: '850ms',
           transitionTimingFunction: 'cubic-bezier(0.08, 0.96, 0.2, 1)',
         }} />
@@ -289,7 +289,7 @@ export function MomentumDemo() {
     controls={<Button variant="brand-outline" onClick={() => setMoved(value => !value)}>{t('flickAction')}</Button>}>
     <div className="motion-demo motion-track motion-track-wide">
       <span className="motion-dot" style={{
-        transform: moved ? (mode === 'momentum' ? 'translateX(160px)' : 'translateX(84px)') : 'translateX(0)',
+        transform: moved ? (mode === 'momentum' ? 'translateX(136px)' : 'translateX(84px)') : 'translateX(0)',
         transitionDuration: mode === 'momentum' ? '620ms' : '120ms',
         transitionTimingFunction: 'cubic-bezier(0.12, 0.9, 0.2, 1)',
       }} />
@@ -308,7 +308,7 @@ export function VelocityDemo() {
     <div className="motion-demo motion-track motion-track-wide">
       <span className="motion-pill-mover" style={{
         transitionDuration: speed === 'fast' ? '220ms' : '640ms',
-        transform: moved ? 'translateX(124px)' : 'translateX(0)',
+        transform: moved ? 'translateX(104px)' : 'translateX(0)',
       }}>{speed === 'fast' ? '1200px/s' : '240px/s'}</span>
     </div>
   </DemoTabs>;
@@ -321,7 +321,7 @@ export function InterruptibleDemo() {
     controls={<Button variant="brand-outline" onClick={() => setTarget(v => v === 'left' ? 'right' : 'left')}>{t('reverseMidFlight')}</Button>}>
     <div className="motion-demo motion-track motion-track-wide">
       <span className="motion-dot" style={{
-        transform: target === 'right' ? 'translateX(164px)' : 'translateX(0)',
+        transform: target === 'right' ? 'translateX(136px)' : 'translateX(0)',
         transitionDuration: '700ms',
         transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
       }} />

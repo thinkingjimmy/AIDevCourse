@@ -14,7 +14,8 @@ import { parseXUrl, parseYouTubeUrl } from '../embeds/urls';
 import { isEmbedOnlyNote } from './note-numbers';
 import { validateCodeFolds } from './code-folds';
 import { parseResourceDiskIds } from './resource-disks';
-export const supportedComponents = ['Callout', 'JimmyNote', 'JimmyNoteAnchor', 'KeyTakeaway', 'ResourceDisks', 'Chat', 'ChatMessage', 'ChatThinking', 'ChatToolCall', 'InlineCitation', 'ChatMessageSequence', 'ChatEditMessageDemo', 'XEmbed', 'YouTube', 'WebsitePreview', 'XProfile', 'XProfiles', 'Steps', 'Step', 'LLMGenerationDemo', 'MenuComparisonDemo', 'NewtonSecondLawDemo', 'AnimationDemo', 'FrontendLayersDemo', 'FrontendInspectorDemo', 'FrontendInspectorPractice', 'TokenizationDiagram', 'TokenProbabilityDiagram', 'LLMPretrainingOverview', 'LLMSingleRoundTrainingDemo', 'LLMMultiRoundTrainingDemo', 'HoverGardenDemo', 'Achievement', 'AchievementOption'] as const;
+import { isDictionaryTerm } from '../vocabulary/collections';
+export const supportedComponents = ['Callout', 'JimmyNote', 'JimmyNoteAnchor', 'KeyTakeaway', 'ResourceDisks', 'VocabularyCard', 'Chat', 'ChatMessage', 'ChatThinking', 'ChatToolCall', 'InlineCitation', 'ChatMessageSequence', 'ChatEditMessageDemo', 'XEmbed', 'YouTube', 'WebsitePreview', 'XProfile', 'XProfiles', 'Steps', 'Step', 'LLMGenerationDemo', 'MenuComparisonDemo', 'NewtonSecondLawDemo', 'AnimationDemo', 'FrontendLayersDemo', 'FrontendInspectorDemo', 'FrontendInspectorPractice', 'TokenizationDiagram', 'TokenProbabilityDiagram', 'LLMPretrainingOverview', 'LLMSingleRoundTrainingDemo', 'LLMMultiRoundTrainingDemo', 'HoverGardenDemo', 'Achievement', 'AchievementOption'] as const;
 type Element = {
   name: string; attributes: { type: string; name: string; value: unknown }[];
   children: { type: string; value?: string; name?: string; children?: Element['children'] }[];
@@ -31,6 +32,7 @@ export function inspectMarkdown(body: string, file: string, lineOffset = 0) {
   const links: ContentDocument['links'] = [];
   const achievements: AchievementDefinition[] = [];
   const resourceDiskIds = new Set<string>();
+  const vocabularyTerms = { design: new Set<string>(), animation: new Set<string>() };
   const noteAnchors = new Set<string>();
   const notes = new Set<string>();
   const options = new Set<unknown>();
@@ -103,7 +105,7 @@ export function inspectMarkdown(body: string, file: string, lineOffset = 0) {
       const embed = element.name === 'XEmbed' || element.name === 'YouTube';
       const allowed: readonly string[] = element.name === 'WebsitePreview' ? ['url', 'title', 'height']
         : element.name === 'Chat' ? ['input']
-        : embed ? ['url', 'title'] : element.name === 'XProfile' ? ['username', 'name', 'avatar', 'bio'] : element.name === 'JimmyNoteAnchor' ? ['id', 'variant'] : element.name === 'JimmyNote' ? ['anchor'] : element.name === 'Achievement' ? achievementFields : element.name === 'AchievementOption' ? ['value'] : element.name === 'ChatMessage' ? ['from', 'state'] : element.name === 'ChatToolCall' ? ['name', 'title', 'defaultOpen'] : element.name === 'ChatThinking' ? ['defaultOpen'] : element.name === 'InlineCitation' ? ['url', 'title', 'description'] : element.name === 'ResourceDisks' ? ['items'] : ['title', 'type'];
+        : embed ? ['url', 'title'] : element.name === 'XProfile' ? ['username', 'name', 'avatar', 'bio'] : element.name === 'JimmyNoteAnchor' ? ['id', 'variant'] : element.name === 'JimmyNote' ? ['anchor'] : element.name === 'Achievement' ? achievementFields : element.name === 'AchievementOption' ? ['value'] : element.name === 'ChatMessage' ? ['from', 'state'] : element.name === 'ChatToolCall' ? ['name', 'title', 'defaultOpen'] : element.name === 'ChatThinking' ? ['defaultOpen'] : element.name === 'InlineCitation' ? ['url', 'title', 'description'] : element.name === 'ResourceDisks' ? ['items'] : element.name === 'VocabularyCard' ? ['id', 'collection'] : ['title', 'type'];
       const attributes: Record<string, string> = {};
       for (const attribute of element.attributes) {
         if (attribute.type !== 'mdxJsxAttribute' || !allowed.includes(attribute.name)) fail(`Unsupported attribute on ${element.name}; use static ${allowed.join('/')} values`);
@@ -120,6 +122,14 @@ export function inspectMarkdown(body: string, file: string, lineOffset = 0) {
       if (element.name === 'Chat' && attributes.input !== undefined) {
         if (node.type !== 'mdxJsxFlowElement') fail('Chat with input must be a standalone block');
         if (!attributes.input.trim()) fail('Chat input must contain text');
+      }
+      if (element.name === 'VocabularyCard') {
+        if (node.type !== 'mdxJsxFlowElement') fail('VocabularyCard must be a standalone block');
+        if (element.children.some(child => child.type !== 'text' || child.value?.trim())) fail('VocabularyCard does not accept children');
+        const raw = attributes.collection ?? 'design';
+        if (raw !== 'design' && raw !== 'animation') throw new Error(`${file}: VocabularyCard collection must be "design" or "animation"`);
+        if (!attributes.id || !isDictionaryTerm(attributes.id, raw)) fail(`Unknown VocabularyCard term "${attributes.id ?? ''}" in ${raw}`);
+        vocabularyTerms[raw].add(attributes.id);
       }
       if (element.name === 'ResourceDisks') {
         if (node.type !== 'mdxJsxFlowElement') fail('ResourceDisks must be a standalone block');
@@ -225,5 +235,7 @@ export function inspectMarkdown(body: string, file: string, lineOffset = 0) {
   for (const id of noteAnchors) if (!notes.has(id)) fail(`Missing JimmyNote: ${id}`);
   // JSX inside code fences remains ordinary text and never enters this policy.
   return { headings, links, achievements, resourceDiskIds: resourceDiskIds.size ? [...resourceDiskIds] : undefined,
+    vocabularyTerms: vocabularyTerms.design.size || vocabularyTerms.animation.size
+      ? { design: [...vocabularyTerms.design], animation: [...vocabularyTerms.animation] } : undefined,
     hasJimmyNotes: notes.size > 0 };
 }

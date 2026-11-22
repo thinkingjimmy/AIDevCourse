@@ -247,16 +247,17 @@ test('cross-category search retains the query and restores anchors through brows
 test('color batches preserve demo state and support manual loading', async ({ page }, testInfo) => {
   await page.addInitScript(() => Object.defineProperty(window, 'IntersectionObserver', { value: undefined }));
   await page.goto(path);
-  await expect(page.locator('.vocabulary-term')).toHaveCount(6);
+  await expect(page.locator('.vocabulary-term')).toHaveCount(13);
+  await expect(page.locator('.vocabulary-term[data-demo-loaded="true"]')).toHaveCount(6);
   const slider = page.locator('#srgb').getByRole('slider').first();
   await slider.focus();
   await slider.press('End');
   const load = page.getByRole('button', { name: '加载更多', exact: true });
   await load.click();
-  await expect(page.locator('.vocabulary-term')).toHaveCount(12);
+  await expect(page.locator('.vocabulary-term[data-demo-loaded="true"]')).toHaveCount(12);
   await expect(page.locator('#tinted-neutral')).toBeFocused();
   await load.click();
-  await expect(page.locator('.vocabulary-term')).toHaveCount(13);
+  await expect(page.locator('.vocabulary-term[data-demo-loaded="true"]')).toHaveCount(13);
   await expect(page.locator('#blending')).toBeFocused();
   await expect(load).toHaveCount(0);
   await expect(slider).toHaveAttribute('aria-valuenow', '255');

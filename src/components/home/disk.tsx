@@ -17,7 +17,7 @@ const gameCaseArtwork = '/images/home/discs/game-case.svg';
 const variants = ['ivory', 'forest', 'index', 'smoke', 'cobalt', 'amber', 'plum', 'brick'] as const;
 const materials = new Map<string, typeof variants[number]>([
   ['ai-coding', 'ivory'], ['llm-101', 'forest'], ['coding-101', 'smoke'],
-  ['design-101', 'index'], ['agent-101', 'cobalt'], ['vocabulary', 'amber'], ['animation-vocabulary', 'plum'],
+  ['design-101', 'index'], ['motion-101', 'plum'], ['agent-101', 'cobalt'], ['vocabulary', 'amber'], ['animation-vocabulary', 'plum'],
   ['programming-vocabulary', 'brick'],
 ]);
 const discPrints = new Map([

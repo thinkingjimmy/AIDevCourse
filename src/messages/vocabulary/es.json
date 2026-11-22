@@ -1,6 +1,20 @@
 {
   "title": "Diccionario de diseño",
   "description": "Explora la tipografía, el color, la iconografía y la maquetación con ejemplos interactivos. Ajusta el texto, mezcla colores, compara iconos y prueba cómo el espacio organiza una página.",
+  "mainLesson": "Lección principal: {title}",
+  "categoryDescriptions": {
+    "typography": "Glosario interactivo de tipografía: interlineado, longitud de línea, tracking, kerning, escala tipográfica, clamp, cifras tabulares y fuentes variables.",
+    "color": "Glosario interactivo de color: sRGB, Display P3, OKLCH, contraste, neutros tintados, saturación, croma, degradados, mezcla y modo oscuro.",
+    "iconography": "Glosario interactivo de iconografía: grosor de trazo, remates, centrado óptico, relleno frente a contorno, ajuste a píxeles y precisión de metáforas.",
+    "layout": "Glosario interactivo de maquetación: espaciado, espacio negativo, flexbox, cuadrícula, diseño adaptable, ancho máximo, relación de aspecto y z-index.",
+    "interaction": "Glosario interactivo de interacción: affordance, estados hover, foco, activo y deshabilitado, cursor, área táctil, debounce y actualización optimista.",
+    "accessibility": "Glosario interactivo de accesibilidad: WCAG, APCA, lectores de pantalla, HTML semántico, orden de tabulación, trampa de foco y aria-label.",
+    "information-architecture": "Glosario interactivo de arquitectura de la información: jerarquía, navegación, modelo mental, divulgación progresiva, orientación, estados vacíos y de error.",
+    "copywriting": "Glosario interactivo de redacción de interfaz: microcopy, CTA, errores en línea, placeholder, información al frente, voz, tono y truncamiento.",
+    "tools": "Glosario interactivo de sistemas de diseño y entrega: tokens, variables, fuente única de verdad, prototipos, especificaciones, HiDPI y Open Graph.",
+    "analysis": "Glosario interactivo de analítica de producto: pruebas A/B, mapas de calor, grabaciones de sesión, embudo, conversión, retención, abandono y NPS.",
+    "components": "Glosario interactivo de componentes UI: botones, campos de texto, selectores, modales, cajones, popovers, tooltips, toasts, tarjetas, tablas y esqueletos."
+  },
   "resources": "Recursos de aprendizaje",
   "tool": "Herramienta",
   "termCount": "{count} términos",

@@ -16,6 +16,7 @@ export type ContentDocument = {
   links: { url: string; image: boolean; label: string }[];
   sourceUrl: string; achievements: AchievementDefinition[]; hasJimmyNotes: boolean;
   resourceDiskIds?: string[];
+  vocabularyTerms?: Record<'design' | 'animation', string[]>;
 };
 export type LessonSummary = {
   id: string; title: string; description: string; url: string;

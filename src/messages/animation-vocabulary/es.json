@@ -1,6 +1,21 @@
 {
   "title": "Diccionario de animación",
   "description": "Explora cómo aparecen y desaparecen los elementos de una interfaz. Repite seis ejemplos, reduce su velocidad y describe cada movimiento con el término adecuado.",
+  "mainLesson": "Lección principal: {title}",
+  "categoryDescriptions": {
+    "entrances-and-exits": "Glosario interactivo de entradas y salidas: aparecer, desvanecer, deslizar, escalar, rebote de entrada y revelación.",
+    "sequencing-and-timing": "Glosario interactivo de secuenciación y tiempos: fotogramas clave, interpolación, escalonado, orquestación, retraso, duración y animación por pasos.",
+    "movement-and-transforms": "Glosario interactivo de movimiento y transformaciones: traslación, escala, rotación, sesgo, inclinación 3D, perspectiva y origen de transformación.",
+    "transitions-between-states": "Glosario interactivo de transiciones de estado: fundido cruzado, morphing, elemento compartido, animación de maquetación y acordeón.",
+    "scroll": "Glosario interactivo de desplazamiento y páginas: aparición al desplazar, animación guiada por scroll, paralaje, transición de página y View Transition.",
+    "feedback-and-interaction": "Glosario interactivo de respuesta e interacción: hover, pulsación, mantener para confirmar, arrastrar, reordenar, deslizar para descartar, sacudida y onda.",
+    "easing": "Glosario interactivo de curvas de aceleración: ease-out, ease-in, ease-in-out, lineal, curva cúbica de Bézier y aceleración asimétrica.",
+    "spring-animations": "Glosario interactivo de animaciones de resorte: rigidez, amortiguación, masa, rebote, duración percibida, inercia, velocidad y animación interrumpible.",
+    "looping-and-ambient-motion": "Glosario interactivo de bucles y movimiento ambiental: marquesina, bucle, vaivén, órbita, pulso, flotación y animación en espera.",
+    "polish-and-effects": "Glosario interactivo de detalles y efectos: desenfoque, clip-path, máscara, deslizador antes y después, dibujo de líneas, contador numérico y máquina de escribir.",
+    "performance": "Glosario interactivo de rendimiento: fotogramas por segundo (FPS), tirones, cuadros perdidos, composición GPU, will-change y recálculo de diseño.",
+    "principles-to-know": "Glosario interactivo de principios clave: animación con propósito, anticipación, seguimiento, compresión y estiramiento, rendimiento percibido y movimiento reducido."
+  },
   "entrances-and-exits": "Entradas y salidas",
   "sequencing-and-timing": "Secuenciación y tiempos",
   "movement-and-transforms": "Movimiento y transformaciones",

@@ -99,6 +99,7 @@ test('five languages publish localized cards, metadata, resources and stable ter
     await expect(page.locator('.mac-window-heading')).toHaveText(copy.title);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(copy['entrances-and-exits']);
     await expect(page.locator('#reveal .vocabulary-definition')).toHaveText(copy.terms.reveal.description);
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', copy.categoryDescriptions['entrances-and-exits']);
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', new RegExp(`${localePath(locale, route)}$`));
     const next = locales[(index + 1) % locales.length];
     await page.locator('.language-picker summary').click();
@@ -123,7 +124,8 @@ test('definitions and native navigation remain available without JavaScript', as
   try {
     const page = await context.newPage();
     await page.goto(path);
-    await expect(page.locator('.vocabulary-term')).toHaveCount(6);
+    await expect(page.locator('.vocabulary-term')).toHaveCount(7);
+    await expect(page.locator('.vocabulary-term[data-demo-loaded="true"]')).toHaveCount(6);
     await expect(page.locator('.entrance-controls').first()).not.toBeVisible();
     const directory = page.locator('[data-slot="mobile-native-menu"]');
     await directory.getByRole('link', { name: '打开词典目录' }).click();

@@ -21,7 +21,8 @@ test('a Mac disk opens the dictionary and returns to the homepage', async ({ pag
   await expect(page).toHaveURL(path);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('文字排版');
   await expect(page.locator('[data-slot="site-window"]')).toHaveAttribute('data-variant', 'reading');
-  await expect.poll(() => page.locator('.vocabulary-term').count()).toBeGreaterThanOrEqual(6);
+  await expect(page.locator('.vocabulary-term')).toHaveCount(21);
+  await expect.poll(() => page.locator('.vocabulary-term[data-demo-loaded="true"]').count()).toBeGreaterThanOrEqual(6);
   await expect(page.locator('.vocabulary-heading h1')).toHaveText('文字排版');
   await testInfo.attach('Typography desktop', { body: await page.screenshot(), contentType: 'image/png' });
   await page.locator('.site-header-logo').click();
@@ -79,7 +80,7 @@ test('sidebar retains search, loads distant cards, restores history and collapse
   await expect(last).toBeInViewport();
   await expect(last).toHaveAttribute('data-selected', 'true');
   await expect(sidebar.locator('a[data-active="true"], a[aria-current]')).toHaveCount(0);
-  await expect(page.locator('.vocabulary-term')).toHaveCount(21);
+  await expect(page.locator('.vocabulary-term[data-demo-loaded="true"]')).toHaveCount(21);
   await last.getByRole('tab', { name: '调整后', exact: true }).click();
   await expect(last.locator('sub')).toHaveText('2');
   await testInfo.attach('Search and distant term', { body: await page.screenshot(), contentType: 'image/png' });
@@ -120,14 +121,14 @@ test('scrolling appends batches without losing demo state or moving the viewport
     const anchor = [...element.querySelectorAll<HTMLElement>('.vocabulary-term')].find(card => card.getBoundingClientRect().bottom > top + 24)!;
     return { id: anchor.id, offset: anchor.getBoundingClientRect().top - top, scroll: element.scrollTop };
   });
-  await expect.poll(() => page.locator('.vocabulary-term').count()).toBeGreaterThanOrEqual(12);
+  await expect.poll(() => page.locator('.vocabulary-term[data-demo-loaded="true"]').count()).toBeGreaterThanOrEqual(12);
   const after = await pane.evaluate((element, id) => document.getElementById(id)!.getBoundingClientRect().top - element.getBoundingClientRect().top, before.id);
   expect(before.scroll).toBeGreaterThan(0);
   expect(Math.abs(after - before.offset)).toBeLessThanOrEqual(1);
   await pane.evaluate(element => { element.scrollTop = element.scrollHeight; });
-  await expect.poll(() => page.locator('.vocabulary-term').count()).toBeGreaterThanOrEqual(18);
+  await expect.poll(() => page.locator('.vocabulary-term[data-demo-loaded="true"]').count()).toBeGreaterThanOrEqual(18);
   await pane.evaluate(element => { element.scrollTop = element.scrollHeight; });
-  await expect(page.locator('.vocabulary-term')).toHaveCount(21);
+  await expect(page.locator('.vocabulary-term[data-demo-loaded="true"]')).toHaveCount(21);
   await expect(page.locator('.vocabulary-pagination')).toBeEmpty();
   await page.locator('[data-slot="sidebar-inner"] a[href="#kerning"]').click();
   await expect(kerningToggle).toHaveAttribute('aria-selected', 'true');
@@ -144,11 +145,12 @@ test('all five languages expose localized content, metadata and stable term link
     await expect(page.locator('html')).toHaveAttribute('lang', htmlLanguages[locale]);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(messages.typography);
     await expect(page.locator('#subscript')).toBeInViewport();
-    await expect(page.locator('.vocabulary-term')).toHaveCount(21);
+    await expect(page.locator('.vocabulary-term[data-demo-loaded="true"]')).toHaveCount(21);
     const source = page.locator('[data-slot="sidebar-header"]').getByRole('link', { name: messages.source, exact: true });
     await expect(source).toHaveAttribute('href', 'https://index.how/to/articulate');
     await expect(source).toHaveAttribute('title', messages.source);
     await expect(page.locator('#kerning .vocabulary-definition')).toHaveText(messages.terms.kerning.description);
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', messages.categoryDescriptions.typography);
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', new RegExp(`${url}$`));
     await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(6);
     await page.locator('.language-picker summary').click();
@@ -172,12 +174,12 @@ test('manual loading works without intersection observation and moves keyboard f
   const load = page.getByRole('button', { name: '加载更多', exact: true });
   await load.focus();
   await load.press('Enter');
-  await expect(page.locator('.vocabulary-term')).toHaveCount(12);
+  await expect(page.locator('.vocabulary-term[data-demo-loaded="true"]')).toHaveCount(12);
   await expect(page.locator('#optical-kerning')).toBeFocused();
   await load.click();
-  await expect(page.locator('.vocabulary-term')).toHaveCount(18);
+  await expect(page.locator('.vocabulary-term[data-demo-loaded="true"]')).toHaveCount(18);
   await load.click();
-  await expect(page.locator('.vocabulary-term')).toHaveCount(21);
+  await expect(page.locator('.vocabulary-term[data-demo-loaded="true"]')).toHaveCount(21);
   await expect(load).toHaveCount(0);
   await testInfo.attach('Manual loading fallback', { body: await page.screenshot(), contentType: 'image/png' });
 });
@@ -218,7 +220,8 @@ test('all definitions and native navigation remain readable without JavaScript',
   try {
     const page = await context.newPage();
     await page.goto(path);
-    await expect(page.locator('.vocabulary-term, .vocabulary-static')).toHaveCount(21);
+    await expect(page.locator('.vocabulary-term')).toHaveCount(21);
+    await expect(page.locator('noscript .vocabulary-static')).toHaveCount(0);
     const directory = page.locator('[data-slot="mobile-native-menu"]');
     await directory.getByRole('link', { name: messages.openDirectory }).click();
     await directory.locator('a[href="#subscript"]').click();

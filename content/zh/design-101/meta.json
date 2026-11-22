@@ -2,6 +2,11 @@
   "title": "设计 101",
   "pages": [
     "index",
-    "before-you-start"
+    "before-you-start",
+    "typography",
+    "color-and-icons",
+    "layout",
+    "components-and-states",
+    "structure-and-copy"
   ]
 }

@@ -41,7 +41,7 @@
 .motion-curve { width: 56px; height: 48px; flex-shrink: 0; border: 1px solid var(--color-border); border-radius: 6px; background: var(--color-surface); }
 .motion-curve-ref { stroke: var(--color-border); stroke-dasharray: 2 2; stroke-width: 1; }
 .motion-curve-path { fill: none; stroke: var(--color-brand); stroke-width: 2.2; stroke-linecap: round; }
-.motion-track { position: relative; display: flex; align-items: center; flex: 1; min-width: 0; max-width: 136px; height: 34px; padding: 4px; overflow: hidden; border: 1px dashed var(--color-border); border-radius: 999px; background: var(--color-surface); }
+.motion-track { position: relative; display: flex; align-items: center; flex: 1; min-width: 0; max-width: 136px; height: 34px; padding: 4px; overflow: hidden; overflow: clip; border: 1px dashed var(--color-border); border-radius: 999px; background: var(--color-surface); }
 .motion-track-wide { width: min(100%, 200px); max-width: 200px; flex: none; }
 .motion-dot { display: block; width: 24px; height: 24px; border-radius: 50%; background: var(--color-brand); transition: transform 520ms; }
 .motion-arrival-stage { display: grid; place-items: center; flex: 1; min-height: 92px; }

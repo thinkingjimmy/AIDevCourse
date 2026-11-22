@@ -1,0 +1,9 @@
+{
+  "title": "常见效果",
+  "pages": [
+    "scroll-animations",
+    "looping-and-ambient-motion",
+    "text-and-number-motion",
+    "masks-blur-and-drawing"
+  ]
+}

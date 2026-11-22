@@ -19,12 +19,13 @@ for (const locale of locales) {
     const sections = page.locator('[data-typography-section]');
     await expect(sections).toHaveCount(2);
     expect(await sections.evaluateAll(items => items.map(item => item.getAttribute('data-typography-section')))).toEqual(expectedOrder[locale]);
-    await expect(page.locator('.vocabulary-term')).toHaveCount(6);
+    await expect(page.locator('.vocabulary-term')).toHaveCount(21);
+    await expect(page.locator('.vocabulary-term[data-demo-loaded="true"]')).toHaveCount(6);
     for (const id of expectedOrder[locale]) {
       const section = page.locator(`[data-typography-section="${id}"]`);
       await expect(section.getByRole('heading', { level: 2 })).toHaveText(messages.typographySections[id].title);
-      await expect(section.locator('.vocabulary-term')).toHaveCount(3);
-      await expect(section.getByRole('heading', { level: 3 })).toHaveCount(3);
+      await expect(section.locator('.vocabulary-term[data-demo-loaded="true"]')).toHaveCount(3);
+      await expect(section.getByRole('heading', { level: 3 })).toHaveCount(id === 'letterforms' ? letterTerms.length : 14);
     }
     const firstTerm = locale === 'zh' || locale === 'ja' ? 'leading' : 'kerning';
     await expect(page.locator('.vocabulary-term').first()).toHaveAttribute('id', firstTerm);
@@ -34,7 +35,7 @@ for (const locale of locales) {
     const load = page.getByRole('button', { name: messages.loadMore, exact: true });
     for (const count of [12, 18, 21]) {
       await load.click();
-      await expect(page.locator('.vocabulary-term')).toHaveCount(count);
+      await expect(page.locator('.vocabulary-term[data-demo-loaded="true"]')).toHaveCount(count);
     }
     await expect(page.locator('[data-typography-section="letterforms"] .vocabulary-term')).toHaveCount(letterTerms.length);
     expect(await page.locator('[data-typography-section="letterforms"] .vocabulary-term').evaluateAll(items => items.map(item => item.id).sort())).toEqual([...letterTerms].sort());
@@ -82,7 +83,7 @@ test('appending earlier sections preserves the visible card and its demo state',
     const card = [...element.querySelectorAll<HTMLElement>('.vocabulary-term')].find(card => card.getBoundingClientRect().bottom > top + 24)!;
     return { id: card.id, offset: card.getBoundingClientRect().top - top };
   });
-  await expect.poll(() => page.locator('.vocabulary-term').count()).toBeGreaterThanOrEqual(12);
+  await expect.poll(() => page.locator('.vocabulary-term[data-demo-loaded="true"]').count()).toBeGreaterThanOrEqual(12);
   const after = await pane.evaluate((element, id) => document.getElementById(id)!.getBoundingClientRect().top - element.getBoundingClientRect().top, before.id);
   expect(after).toBeCloseTo(before.offset, 0);
   await expect(page.locator('#kerning').getByRole('tab', { name: '开启', exact: true })).toHaveAttribute('aria-selected', 'true');
