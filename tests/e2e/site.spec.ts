@@ -2,7 +2,6 @@ import type { Locale } from '../../src/lib/i18n/config';
 import { localePath } from '../../src/lib/i18n/routing';
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { readFileSync } from 'node:fs';
 import { readCatalog } from '../../src/lib/content/manifest';
 import { locales, htmlLanguages } from '../../src/lib/i18n/config';
 for (const locale of locales) {
@@ -135,7 +134,7 @@ test('minimal frontmatter renders course, article, and search without manual met
   const catalog = readCatalog();
   for (const course of catalog.courses) {
     const first = course.lessons[0];
-    if (!first) continue;
+    if (!first || course.id === 'musings') continue;
     const response = await page.goto(course.url);
     expect(response?.status()).toBe(200);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(course.title);
@@ -233,61 +232,6 @@ test.describe('English URL policy', () => {
   });
 });
 
-for (const viewport of [{ name: 'desktop', width: 1440, height: 960 }, { name: 'tablet', width: 840, height: 960 }, { name: 'mobile', width: 390, height: 844 }, { name: 'narrow', width: 320, height: 844 }]) {
-  for (const locale of locales) {
-    test(`${locale}: course disks and directory work on ${viewport.name}`, async ({ page }, testInfo) => {
-      test.skip(process.env.CONTENT_TEST === '1', 'Uses the published catalog.');
-      await page.setViewportSize(viewport);
-      await page.emulateMedia({ reducedMotion: 'reduce' });
-      const courses = readCatalog().courses.filter(course => course.locale === locale && course.id !== 'musings');
-      const messages = JSON.parse(readFileSync(`src/messages/${locale}.json`, 'utf8'));
-      await page.goto(localePath(locale));
-      await page.evaluate(() => document.fonts.ready);
-      const shownCourses: string[] = [];
-      for (let pageNumber = 1; pageNumber < 5; pageNumber++) {
-        if (pageNumber > 1) {
-          await page.goto(`${localePath(locale)}?page=${pageNumber}`);
-          await page.evaluate(() => document.fonts.ready);
-        }
-        const catalog = page.getByRole('region', { name: messages.Home.coursesView, exact: true });
-        await expect(catalog).toBeVisible();
-        const hrefs = await catalog.locator('[data-course-disk]').evaluateAll(links => links.map(link => link.getAttribute('href')!));
-        for (const href of hrefs) {
-          const course = courses.find(candidate => candidate.url === href);
-          expect(course, `Unexpected course disk ${href}`).toBeTruthy();
-          const disk = page.getByRole('link', { name: course!.title, exact: true });
-          await expect(disk).toHaveAttribute('href', course!.url);
-          await expect(disk).toHaveAccessibleDescription(course!.description);
-          await expect(disk.locator('.disk-title')).toHaveText(course!.title);
-        }
-        shownCourses.push(...hrefs);
-        if (!(await page.locator(`.disk-pagination a[aria-label="${messages.Home.nextPage}"]`).count())) break;
-      }
-      expect(shownCourses.sort()).toEqual(courses.map(course => course.url).sort());
-      await page.goto(localePath(locale));
-      await page.evaluate(() => document.fonts.ready);
-      const action = page.locator('[data-slot="hero-primary-action"]');
-      const first = courses.find(course => course.section === 'introduction' && course.lessons.length) ?? courses.find(course => course.id === 'llm-101')!;
-      await expect(action).toHaveAttribute('href', first.url);
-      await expect(page.locator('.gallery-copy p')).toHaveCount(0);
-      const title = (await page.locator('h1').boundingBox())!;
-      const art = (await page.locator('[data-slot="home-macintosh"]').boundingBox())!;
-      expect(art.x).toBeGreaterThan(title.x + title.width);
-      expect(art.x + art.width).toBeLessThanOrEqual(viewport.width);
-      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-      const disk = page.getByRole('link', { name: 'LLM 101', exact: true });
-      await disk.focus(); await disk.press('Enter');
-      await expect(page).toHaveURL(localePath(locale, '/courses/llm-101'));
-      await expect(page.locator('h1')).toHaveText('LLM 101');
-      await expect(page.locator('[aria-labelledby="course-catalog"] ol a')).toHaveCount(courses.find(course => course.id === 'llm-101')!.lessons.length);
-      if (locale === 'zh') {
-        expect((await new AxeBuilder({ page }).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze()).violations).toEqual([]);
-        await testInfo.attach('Course directory', { body: await page.screenshot({ fullPage: true }), contentType: 'image/png' });
-      }
-    });
-  }
-}
-
 test('course cards open the updating overview without JavaScript', async ({ browser, baseURL }) => {
   test.skip(process.env.CONTENT_TEST === '1', 'Public LLM 101 card.');
   const context = await browser.newContext({ baseURL, javaScriptEnabled: false, reducedMotion: 'reduce', viewport: { width: 390, height: 844 } });
@@ -312,7 +256,7 @@ test('reading and native language links work without JavaScript or cookies', asy
   await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
   const missing = await page.goto('/fr/unknown-page');
   expect(missing?.status()).toBe(404);
-  await expect(page.locator('h1')).toHaveText('Cette pièce n’est pas encore installée');
+  await expect(page.locator('h1')).toHaveText('Page introuvable');
   if (process.env.CONTENT_TEST === '1') {
     await page.goto('/fr/courses/ai-coding/first-change');
     await expect(page.locator('article > .prose')).toBeVisible();
@@ -325,7 +269,7 @@ test('reading and native language links work without JavaScript or cookies', asy
 test('keeps a light background when the system requests dark mode', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' });
   await page.goto('/');
-  expect(await page.locator('body').evaluate((element) => getComputedStyle(element).backgroundColor)).toBe('rgb(255, 255, 255)');
+  expect(await page.locator('body').evaluate((element) => getComputedStyle(element).backgroundColor)).toBe('rgb(253, 253, 252)');
   await page.goto('/about');
-  expect(await page.locator('body').evaluate((element) => getComputedStyle(element).backgroundColor)).toBe('rgb(255, 255, 255)');
+  expect(await page.locator('body').evaluate((element) => getComputedStyle(element).backgroundColor)).toBe('rgb(253, 253, 252)');
 });

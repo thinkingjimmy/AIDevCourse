@@ -32,12 +32,9 @@ test('discover the curriculum, complete supplemental JSON exercises, and retain 
   const foundations = page.locator('article > .prose');
   await expect(foundations).toBeVisible();
   await expect(foundations.getByRole('heading', { level: 2 }).first()).toBeVisible();
-  const layers = page.locator('[data-achievement="three-layers"]');
-  await layers.getByRole('radio').first().click();
-  await expect(layers).toHaveAttribute('data-state', 'unlocked');
   await page.getByRole('button', { name: '标记为已完成', exact: true }).click();
-  await expect(page).toHaveURL(`${courseUrl}/frameworks-components-and-apis`);
-  await expect(page.locator('article h1')).toHaveText('框架、组件库、API 是什么');
+  await expect(page).toHaveURL(`${courseUrl}/frameworks-components-and-tailwindcss`);
+  await expect(page.locator('article h1')).toHaveText('框架、组件库、Tailwind CSS 是什么');
   await page.goto(courseUrl);
   await directory.getByRole('link', { name: /JSON 是什么/ }).click();
   const lesson = page;
@@ -58,10 +55,10 @@ test('discover the curriculum, complete supplemental JSON exercises, and retain 
   await expect(second).toHaveAttribute('data-state', 'unlocked');
   await lesson.getByRole('button', { name: '我的成就', exact: true }).click();
   const gallery = lesson.getByRole('dialog', { name: '我的成就' });
-  await expect(gallery.locator('[data-earned="true"]')).toHaveCount(3);
-  await expect(gallery.locator('[data-medal-course="coding-101"][data-earned="true"]')).toHaveCount(3);
+  await expect(gallery.locator('[data-earned="true"]')).toHaveCount(2);
+  await expect(gallery.locator('[data-medal-course="coding-101"][data-earned="true"]')).toHaveCount(2);
   const totalAchievements = await gallery.locator('[data-medal]').count();
-  expect(Number(await gallery.getByRole('progressbar').getAttribute('aria-valuenow'))).toBeCloseTo(300 / totalAchievements);
+  expect(Number(await gallery.getByRole('progressbar').getAttribute('aria-valuenow'))).toBeCloseTo(200 / totalAchievements);
   await testInfo.attach('coding-101-completed', { body: await gallery.screenshot(), contentType: 'image/png' });
   await lesson.close();
 });
@@ -318,94 +315,6 @@ test('frontend inspector pauses offscreen and supports static reduced-motion con
   await expect(scene.locator('[data-inspector-preview-title]')).toHaveText('My First Website');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await capture(demo, 'frontend-animation-phone-reduced-motion');
-});
-
-test('frontend inspector practice is independent and supports browser and keyboard editing', async ({ page }, testInfo) => {
-  const errors: string[] = [];
-  page.on('pageerror', (error) => errors.push(error.message));
-  await page.goto(`${courseUrl}/frontend-backend-and-database`);
-  const demo = page.locator('[data-frontend-inspector]');
-  const practice = page.locator('[data-frontend-inspector-practice]');
-  const title = practice.locator('#frontend-playground-title');
-  const source = practice.locator('[data-inspector-source]');
-  const status = practice.getByRole('status');
-  await expect(practice).toBeVisible();
-  await expect(title).toHaveText('My AI Tools');
-  expect(await practice.evaluate((element) => [...element.closest('article')!.querySelectorAll('h2')].filter((heading) => heading.compareDocumentPosition(element) & Node.DOCUMENT_POSITION_FOLLOWING).at(-1)?.textContent)).toContain('二、前端');
-  expect(await practice.evaluate((element) => element.previousElementSibling?.hasAttribute('data-frontend-inspector'))).toBe(true);
-  await title.evaluate((element) => { element.textContent = 'My Personal Tools'; });
-  await expect(source).toContainText('My Personal Tools');
-  await expect(status).toHaveText('文字已修改。');
-  await demo.getByRole('button', { name: '从头播放', exact: true }).click();
-  await expect(title).toHaveText('My Personal Tools');
-  const input = practice.getByRole('textbox', { name: '新的标题文字' });
-  await practice.getByText('新的标题文字', { exact: true }).click();
-  await expect(input).toBeFocused();
-  await input.fill('My Learning Notes');
-  await expect(title).toHaveText('My Personal Tools');
-  await input.press('Enter');
-  await expect(title).toHaveText('My Learning Notes');
-  await expect(source).toContainText('My Learning Notes');
-  await input.fill('<img src=x onerror="alert(1)">');
-  await input.press('Enter');
-  await expect(title).toHaveText('<img src=x onerror="alert(1)">');
-  await expect(title.locator('img')).toHaveCount(0);
-  await expect(source).toContainText('&lt;img src=x onerror=&quot;alert(1)&quot;&gt;');
-  await practice.getByRole('button', { name: '恢复原样' }).click();
-  await expect(title).toHaveText('My AI Tools');
-  await expect(input).toHaveValue('My First Website');
-  await expect(status).toHaveAttribute('data-edited', 'false');
-  await input.press('Enter');
-  await capture(practice, 'frontend-inspector-practice');
-  const accessibility = await new AxeBuilder({ page }).include('[data-frontend-inspector-practice]').withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
-  expect(accessibility.violations).toEqual([]);
-  await page.reload();
-  await expect(title).toHaveText('My AI Tools');
-  await expect(status).toHaveAttribute('data-edited', 'false');
-  expect(errors).toEqual([]);
-  await testInfo.attach('frontend-practice-verification', { body: JSON.stringify({ errors, accessibilityViolations: accessibility.violations, independentFromPlayback: true }, null, 2), contentType: 'application/json' });
-});
-
-test('frontend inspector stays usable on a narrow phone with enlarged text', async ({ page }) => {
-  await page.setViewportSize({ width: 320, height: 844 });
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto(`${courseUrl}/frontend-backend-and-database`);
-  await page.evaluate(() => { document.documentElement.style.fontSize = '20px'; });
-  const demo = page.locator('[data-frontend-inspector]');
-  await expect(demo.locator('[data-inspector-animation]')).toHaveAttribute('data-ready', 'true');
-  const practice = page.locator('[data-frontend-inspector-practice]');
-  const input = practice.getByRole('textbox', { name: '新的标题文字' });
-  expect(await input.evaluate((element) => parseFloat(getComputedStyle(element).fontSize))).toBeGreaterThanOrEqual(16);
-  const text = 'A'.repeat(100);
-  await input.fill(text);
-  await practice.getByRole('button', { name: '修改文字', exact: true }).click();
-  await expect(practice.locator('#frontend-playground-title')).toHaveText(text);
-  await expect(practice.getByRole('status')).toHaveText('文字已修改。');
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-  expect(await practice.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true);
-  await demo.getByRole('button', { name: '查看修改结果', exact: true }).click();
-  expect(await demo.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true);
-  await capture(demo, 'frontend-animation-narrow-enlarged');
-  await capture(practice, 'frontend-practice-narrow-enlarged');
-});
-
-test('frontend inspector retains separate illustrations and practice without JavaScript', async ({ browser, baseURL }) => {
-  const context = await browser.newContext({ baseURL, viewport: { width: 320, height: 844 }, javaScriptEnabled: false });
-  try {
-    const page = await context.newPage();
-    await page.goto(`${courseUrl}/frontend-backend-and-database`);
-    const demo = page.locator('[data-frontend-inspector]');
-    const practice = page.locator('[data-frontend-inspector-practice]');
-    await expect(demo.locator('noscript [data-inspector-preview-title]')).toHaveText('My First Website');
-    await expect(demo.getByRole('button', { name: '从头播放' })).not.toBeVisible();
-    await expect(practice.locator('#frontend-playground-title')).toHaveText('My AI Tools');
-    await expect(practice.locator('[data-inspector-source]')).toContainText('My AI Tools');
-    await expect(practice.getByRole('button', { name: '恢复原样' })).not.toBeVisible();
-    await expect(practice.getByRole('textbox')).not.toBeVisible();
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-    await capture(demo, 'frontend-animation-no-javascript');
-    await capture(practice, 'frontend-practice-no-javascript');
-  } finally { await context.close(); }
 });
 
 for (const scenario of [

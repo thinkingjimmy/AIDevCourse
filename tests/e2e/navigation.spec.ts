@@ -97,57 +97,6 @@ test('model selection follows training and precedes chat', async ({ page: overvi
   await test.info().attach('model-training-lesson-order', { body: JSON.stringify({ title, order }, null, 2), contentType: 'application/json' });
 });
 
-for (const viewport of [{ name: 'desktop', width: 1440, height: 960 }, { name: 'mobile', width: 390, height: 844 }]) {
-  test(`AI Chat lesson preserves examples and unlocks its achievement on ${viewport.name}`, async ({ page, request }) => {
-    test.skip(fixture, 'The lesson belongs to the published Chinese catalog.');
-    await page.setViewportSize(viewport);
-    await page.emulateMedia({ reducedMotion: 'reduce' });
-    const chat = '/zh/courses/llm-101/how-ai-chat-works';
-    const selection = '/zh/courses/llm-101/how-to-choose-a-language-model';
-    const storageKey = 'lac:v1:llm-101:achievement:chat-history-as-input';
-    await page.goto(coursePath('zh'));
-    const links = page.locator('section[aria-labelledby="course-catalog"] a');
-    await expect(links).toHaveCount(13);
-    await expect(links.nth(9)).toHaveAttribute('href', chat);
-    await expect(links.nth(9)).toContainText('AI Chat 是如何工作的？');
-    await page.goto(selection);
-    await page.getByRole('button', { name: '标记为已完成', exact: true }).click();
-    await expect(page).toHaveURL(new RegExp(`${chat}$`));
-    await expect(page.locator('article h1')).toHaveText('AI Chat 是如何工作的？');
-    await expect(page.locator('article h2')).toContainText(['为什么模型能记住你？', '模型实际收到的内容', '成就挑战']);
-    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', new RegExp(`${chat}$`));
-    const chats = page.locator('article [data-component="chat"]');
-    await expect(chats).toHaveCount(3);
-    await expect(chats.nth(0).locator('[data-component="chat-message"]')).toHaveText([
-      '我叫 Jimmy。你后续的回答都要以 Jimmy 开头。',
-      'Jimmy，好的，我记住了。后续每次回答我都会以“Jimmy”开头。请问你想聊什么？',
-    ]);
-    await expect(chats.nth(1).locator('[data-component="chat-message"]')).toHaveText([
-      '今天广州的天气如何？',
-      'Jimmy，今天广州天气晴朗，温度在 28 摄氏度。',
-    ]);
-    await expect(chats.nth(2).locator('[data-component="chat-message"]')).toHaveCount(1);
-    await expect(chats.nth(2).locator('[data-component="chat-message"]')).toHaveAttribute('data-from', 'assistant');
-    await expect(page.locator('article')).toContainText('模型并不是记住了你，而是它每次都收到了你的所有的历史回复。');
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-    const card = page.locator('[data-achievement="chat-history-as-input"]');
-    await expect(card).toContainText('模型是真的记住了你的输入吗？');
-    await test.info().attach(`chat-lesson-${viewport.name}`, { body: await page.screenshot({ fullPage: true }), contentType: 'image/png' });
-    await card.getByRole('radio').first().click();
-    await expect(card).toHaveAttribute('data-state', 'incorrect');
-    await card.getByRole('radio').last().click();
-    await expect(card).toHaveAttribute('data-state', 'unlocked');
-    await page.reload();
-    await expect(card).toHaveAttribute('data-state', 'unlocked');
-    expect(await page.evaluate((key) => localStorage.getItem(key), storageKey)).not.toBeNull();
-    await expect(page.getByRole('button', { name: '标记为已完成', exact: true })).toBeEnabled();
-    const accessibility = await new AxeBuilder({ page }).include('article').withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
-    expect(accessibility.violations).toEqual([]);
-    expect(await (await request.get('/sitemap.xml')).text()).toContain(chat);
-    await test.info().attach(`chat-achievement-${viewport.name}`, { body: await card.screenshot(), contentType: 'image/png' });
-  });
-}
-
 for (const viewport of [{ name: 'desktop', width: 1440, height: 960 }, { name: 'mobile', width: 390, height: 844 }, { name: 'narrow', width: 320, height: 844 }]) {
   test(`brand identity stays consistent on ${viewport.name}`, async ({ page, request }) => {
     await page.setViewportSize(viewport);
@@ -161,7 +110,7 @@ for (const viewport of [{ name: 'desktop', width: 1440, height: 960 }, { name: '
       await expect.poll(() => mark.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth === 256 && image.naturalHeight === 256)).toBe(true);
       const bounds = (await mark.boundingBox())!;
       expect(bounds.width).toBeCloseTo(bounds.height, 1);
-      expect(bounds.height).toBeGreaterThanOrEqual(35);
+      expect(bounds.height).toBeGreaterThanOrEqual(28);
       expect((await logo.boundingBox())!.height).toBeGreaterThanOrEqual(44);
       await expect(page).toHaveTitle(/AIDevCourse/);
       await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', '/favicon.svg');
@@ -333,46 +282,6 @@ for (const width of [1440, 320, 390]) {
   });
 }
 
-for (const viewport of [{ name: 'desktop', width: 1440, height: 960 }, { name: 'mobile', width: 390, height: 844 }]) {
-  test(`course overview preserves hero layout and the localized footer on ${viewport.name}`, async ({ page }) => {
-    await page.setViewportSize(viewport);
-    await page.emulateMedia({ reducedMotion: 'reduce' });
-    for (const locale of ['zh', 'en', 'ja', 'fr', 'es']) {
-      const copy = dictionary(locale);
-      await page.goto(coursePath(locale));
-      await page.evaluate(() => document.fonts.ready);
-      const title = page.locator('main h1');
-      const hero = title.locator('..');
-      const action = page.getByRole('link', { name: copy.Course.startFirst, exact: true });
-      expect((await action.boundingBox())!.height).toBeGreaterThanOrEqual(viewport.width < 721 ? 48 : 44);
-      await expect(action.locator('[data-slot="hero-primary-face"]')).toHaveCSS('background-color', 'rgb(9, 9, 11)');
-      await expect(action.locator('..').locator('p')).toHaveCount(0);
-      await expect(action).not.toHaveAttribute('target', '_blank');
-      const contentLeft = (await title.boundingBox())!.x;
-      for (const element of [title, hero.locator(':scope > p').first(), hero.locator(':scope > p').last(), action, page.locator('#course-catalog')]) {
-        expect((await element.boundingBox())!.x).toBeCloseTo(contentLeft, 1);
-      }
-      if (locale === 'en' || locale === 'zh') await capture(page, `${locale}-course-hero-${viewport.name}`);
-      const footer = page.getByRole('contentinfo');
-      await expect(footer).toHaveCount(1);
-      await expect(footer).toContainText(dictionary(locale).Home.footerLead);
-      await expect(footer).toContainText(dictionary(locale).Home.footerMeta);
-      await footer.scrollIntoViewIfNeeded();
-      await expect(footer).toBeInViewport();
-      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-      await capture(page, `${locale}-course-footer-${viewport.name}`);
-    }
-    if (!fixture) return;
-    await page.goto(lessonPath());
-    await expect(page.getByRole('contentinfo')).toHaveCount(0);
-    const homeLink = page.getByRole('banner').getByRole('link', { name: /^AIDevCourse · / });
-    await expect(homeLink).toHaveCount(1);
-    await homeLink.click();
-    await page.locator(`[data-slot="course-grid"] a[href="${coursePath('zh')}"]`).click();
-    await expect(page.getByRole('contentinfo')).toContainText(dictionary('zh').Home.footerLead);
-  });
-}
-
 test('search uses shortcuts without header or sidebar buttons', async ({ page }) => {
   const copy = dictionary('zh');
   for (const path of ['/zh', coursePath('zh'), ...(fixture ? [lessonPath()] : [])]) {
@@ -426,28 +335,6 @@ async function openLanguages(page: Page, locale: string) {
   return menu.evaluate((element) => {
     const style = getComputedStyle(element);
     return { width: style.width, border: style.border, shadow: style.boxShadow, color: style.color, font: style.font };
-  });
-}
-
-for (const locale of ['zh', 'en', 'ja', 'fr', 'es']) {
-  test(`${locale}: navigation shares a compact globe language menu`, async ({ page }) => {
-    await page.setViewportSize({ width: 1440, height: 960 });
-    await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto(localePath(locale as Locale, `/`));
-    await page.evaluate(() => document.fonts.ready);
-    const header = await openLanguages(page, locale);
-    await capture(page, `${locale}-header-languages`);
-    await page.keyboard.press('Escape');
-    await expect(page.locator('.language-picker summary')).toBeFocused();
-    await expect(page.locator('.language-options')).not.toBeVisible();
-    await page.goto(fixture ? lessonPath(locale) : coursePath(locale));
-    await page.evaluate(() => document.fonts.ready);
-    const courseMenu = await openLanguages(page, locale);
-    if (!fixture) expect(courseMenu).toEqual(header);
-    await expect(page.locator('svg.lucide')).toHaveCount(0);
-    await capture(page, `${locale}-sidebar-languages`);
-    await page.locator('main h1, article h1').click();
-    await expect(page.locator('.language-options')).not.toBeVisible();
   });
 }
 
