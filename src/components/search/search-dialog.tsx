@@ -1,5 +1,5 @@
 'use client';
-import { blogRoot, homePath, localePath } from '@/lib/i18n/routing';
+import { blogRoot, changelogRoot, homePath, localePath } from '@/lib/i18n/routing';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { Dialog, DialogContent, DialogTitle, DialogDescription, DialogClose } from '@/components/ui/overlays/dialog';
@@ -42,8 +42,9 @@ export default function SearchDialog({ locale, version, lessons, onClose, onFocu
         const coursePrefix = localePath(locale, '/courses/');
         const blogPrefix = localePath(locale, `${blogRoot}/`);
         const blogList = homePath(locale, 'resources');
+        const changelog = localePath(locale, changelogRoot);
         setResults(query.trim() ? response.filter(({ url }) =>
-          url.startsWith(coursePrefix) || url === blogList || url.startsWith(blogPrefix)).slice(0, 10) : []);
+          url.startsWith(coursePrefix) || url === blogList || url.startsWith(blogPrefix) || url === changelog).slice(0, 10) : []);
         setState('ready');
       } catch { if (!cancelled) { setResultQuery(query.trim()); setResults([]); setState('error'); } }
     }, query ? 100 : 0);

@@ -2,6 +2,7 @@
   "title": "编程术语词典",
   "description": "用生活里的例子和能动手点的小演示，把编程里常见的词讲明白。从静态网站开始，再一起认识 Git、Node.js、Next.js 和常用的上线工具。",
   "web-foundations": "网站基础",
+  "languages": "编程语言",
   "version-control": "版本控制",
   "runtime-and-framework": "运行时与框架",
   "deployment-and-cloud": "部署与云服务",
@@ -349,6 +350,218 @@
             "about": "Node.js：关于 Node.js",
             "docs": "Node.js API 文档",
             "http": "Node.js：HTTP 模块文档"
+          }
+        }
+      }
+    },
+    "typescript": {
+      "title": "TypeScript",
+      "description": "给 JavaScript 加上「类型标签」的编程语言，在写代码和上线之前提前帮你抓住放错东西、拼错名字这类低级错误。",
+      "article": {
+        "meaning": {
+          "heading": "TypeScript 是什么？",
+          "definition": "TypeScript 是在 <strong>JavaScript</strong> 基础上加上「类型检查」的编程语言。你可以提前标好每个盒子只能装文字、数字还是清单；一旦放错东西或者把名字拼错了一个字母，不用等网页打开崩溃，写代码时就会立刻亮起红线提醒你。",
+          "analogy": "就像整理书包时给每个隔层贴上标签：「水壶袋只放水壶」「文具袋只放笔」。如果你想把作业本塞进水壶袋，还没背出门就会被立刻拦住。",
+          "keyPoint": "<strong>TypeScript 不会让浏览器学会新魔法；它是在网站上线之前，提前帮你抓错的安全检查员。</strong>"
+        },
+        "how-it-works": {
+          "heading": "一段 TypeScript 代码是怎么跑起来的？",
+          "intro": "从写下代码到真正运行在网页里，TypeScript 会多走一道「先检查、再拆标签」的工序。",
+          "steps": {
+            "label": "贴上类型标签：写代码时顺手写清楚变量是文字（<code>string</code>）、数字（<code>number</code>）还是对错（<code>boolean</code>）。",
+            "check": "边写边查错：编辑器和检查工具会立刻核对每一处用法，发现传错类型或拼错名字马上标红。",
+            "compile": "去掉标签变成 JavaScript：检查通过后，打包工具把类型标签全部擦掉，生成普通的 JavaScript 代码。",
+            "run": "交给浏览器或 Node.js 运行：真正跑在用户电脑上的，还是大家熟悉的 JavaScript。"
+          },
+          "note": "因为类型标签在运行前就已经擦掉了，所以 TypeScript 不会拖慢网页的打开速度。"
+        },
+        "example": {
+          "heading": "看一个最小例子",
+          "intro": "下面这个小函数用来给小朋友发奖励星星，它用类型标签规定了「名字必须是文字，星星必须是数字」。",
+          "points": {
+            "types": "<code>name: string</code> 表示名字只能填文字；<code>stars: number</code> 表示星星数量只能填数字。",
+            "catch": "如果你不小心写成 <code>greet('Mia', '五颗')</code>，不用运行网页，编辑器立刻就会画出红线提醒你「这里要数字，不能填文字」。",
+            "output": "等一切没问题、准备上线时，工具会把 <code>: string</code> 和 <code>: number</code> 擦掉，变成浏览器直接能看懂的 JavaScript。"
+          },
+          "codeIntro": "不用背语法，只看冒号后面的 <code>string</code> 和 <code>number</code> 这两个小标签：",
+          "afterCode": "只要多写这两个标签，不管你自己改还是让 AI 改，都不会一不留神把文字当数字拿去算加法。"
+        },
+        "comparison": {
+          "heading": "TypeScript 和 JavaScript 有什么不同？",
+          "intro": "它们就像同一辆自行车：JavaScript 直接骑，TypeScript 多装了一副护轮和铃铛。",
+          "columns": {
+            "aspect": "比一比",
+            "left": "TypeScript",
+            "right": "JavaScript"
+          },
+          "rows": {
+            "timing": {
+              "label": "什么时候发现错",
+              "left": "写代码或打包上线前就能立刻发现",
+              "right": "常常要等用户点到那个按钮、页面出错才发现"
+            },
+            "hints": {
+              "label": "编辑器与 AI 提示",
+              "left": "每个数据长什么样都有说明书，补全和 AI 改代码更准",
+              "right": "缺少明确说明，文件一多容易猜错字段名"
+            },
+            "running": {
+              "label": "浏览器能不能直接跑",
+              "left": "需要先擦掉类型标签，转成 JavaScript 再跑",
+              "right": "浏览器天生就能直接运行"
+            }
+          },
+          "mixed": "小脚本直接用 JavaScript 很快；只要项目超过几个文件，或者你要长期让 AI 帮你迭代，用 TypeScript 会省心很多。"
+        },
+        "uses": {
+          "heading": "什么时候适合用 TypeScript？",
+          "intro": "现代网站和 AI 编程项目，几乎都把 TypeScript 当成了默认选择。",
+          "items": {
+            "projects": "会持续长大的网站：比如个人网站、工具导航站，改一个字段时，工具会自动把所有受影响的地方全标出来。",
+            "ai": "用 AI 辅助写代码：清楚的类型就像施工图纸，AI 一眼就能看懂数据格式，不容易改坏别的页面。",
+            "teams": "多人合作或过几个月再回来改：不用靠死记硬背，鼠标停在变量上就能看到里面装了什么。"
+          },
+          "benefits": "把大量「拼错字母」「漏传参数」的低级错误挡在上线之前，改代码更有底气。",
+          "limits": "刚开始会多写一点类型标注，而且需要多一步编译或打包流程；如果只是临时写十行小测试，直接写 JavaScript 更轻快。"
+        },
+        "misconceptions": {
+          "heading": "容易弄错的几件事",
+          "items": {
+            "browser-native": {
+              "title": "浏览器能直接看懂 TypeScript 吗？",
+              "body": "不能。浏览器只认 JavaScript。Next.js 这类框架会在后台自动帮你把 TypeScript 的标签去掉、转成 JavaScript，平时你几乎感觉不到这一步。"
+            },
+            "totally-new": {
+              "title": "学 TypeScript 要把 JavaScript 全忘掉重学吗？",
+              "body": "不用。TypeScript 是在 JavaScript 外面加了一层保护壳，原本的写法几乎都能用，只是多了给数据贴标签的本领。"
+            },
+            "no-bugs": {
+              "title": "只要用了 TypeScript，网站就再也不会有 Bug 了吗？",
+              "body": "不是。它能帮你拦住「把文字当数字用」「拼错字段名」这类错误，但拦不住「把加法写成减法」「图片地址填错」或「网络断开」这类问题。"
+            }
+          }
+        },
+        "recap": {
+          "heading": "考考你",
+          "question": "在 TypeScript 里规定了星星数量必须是数字（<code>number</code>），结果不小心传了一段文字进去，什么时候会发现？",
+          "answer": "写代码或打包上线前。",
+          "reason": "编辑器和类型检查工具会立刻标出错误，不用等到用户打开网页点出错才知道。",
+          "remember": "记住这一句：<strong>TypeScript 就是带类型标签的 JavaScript，帮你把低级错误挡在上线之前。</strong>"
+        },
+        "references": {
+          "heading": "想了解更多",
+          "intro": "下面这些官方资料可以接着看。",
+          "links": {
+            "docs": "TypeScript 官方文档",
+            "five-minutes": "5 分钟认识 TypeScript",
+            "handbook": "TypeScript 入门手册",
+            "playground": "TypeScript 在线试玩（Playground）"
+          }
+        }
+      }
+    },
+    "react": {
+      "title": "React",
+      "description": "用来搭网页界面的积木工具库：把页面拆成可重复用的小组件，数据一变，对应的画面会自动更新。",
+      "article": {
+        "meaning": {
+          "heading": "React 是什么？",
+          "definition": "React 是一个专门用来做网页界面的 <strong>JavaScript 工具库</strong>。它让你把网页拆成一块块能重复用的小积木（叫「组件」，比如按钮、点赞卡片、导航栏），而且只要里面的数据变了，React 会自动把对应的画面更新成最新样子。",
+          "analogy": "就像拼乐高积木，再配一块电子记分牌：做好一块按钮积木，想放几个就摆几个；分数从 0 变成 1 时，你不用拿橡皮擦掉重画，记分牌会自动把数字翻成 1。",
+          "keyPoint": "<strong>用 React 做网页，你不用手动一条条改画面；只要管好数据，画面会自己跟着变。</strong>"
+        },
+        "how-it-works": {
+          "heading": "React 是怎么把网页搭起来的？",
+          "intro": "从一块小按钮到一整页会动的界面，React 按这四个步骤运转。",
+          "steps": {
+            "split": "把页面拆成小积木：导航栏是一块、作品卡片是一块、点赞按钮也是一块，每块叫一个「组件」。",
+            "compose": "像搭积木一样拼成页面：把小组件套进大组件里，组合出完整网页；同一块卡片积木可以摆十遍。",
+            "state": "给积木加上记忆（状态）：比如记住「这个按钮已经被点了 3 次」，这份会变的数据叫状态（<code>state</code>）。",
+            "update": "数据一变自动刷新：你点一下按钮让数字变成 4，React 会找出真正变化的那一小块文字，只更新它，不动页面其他地方。"
+          },
+          "note": "因为只更新变了的那一小块，网页响应起来会非常流畅，代码也不容易写成一团乱麻。"
+        },
+        "example": {
+          "heading": "看一块最小的积木：点赞按钮",
+          "intro": "下面这段代码做成了一个独立的点赞按钮组件，点一下数字就加 1。",
+          "points": {
+            "component": "<code>LikeButton</code> 就是一块积木的名字，你可以把它摆在文章底部，也可以摆在卡片角落。",
+            "state": "<code>useState(0)</code> 帮这块积木记住当前的点赞数 <code>likes</code>，一开始是 <code>0</code>。",
+            "update": "点一下按钮会调用 <code>setLikes(likes + 1)</code>；数字一变，按钮上显示的 <code>Likes</code> 就会自动刷新。"
+          },
+          "codeIntro": "不用背每一行符号，先感受一下「记数字 + 画面自动变」的写法：",
+          "afterCode": "注意代码里完全没有写「找到按钮、擦掉旧数字、填上新数字」——你只负责把数字加 1，剩下的交给 React。"
+        },
+        "comparison": {
+          "heading": "用 React 和直接手改网页有什么不同？",
+          "intro": "简单页面直接手改就行；交互一多，React 的积木思路优势就出来了。",
+          "columns": {
+            "aspect": "比一比",
+            "left": "React",
+            "right": "直接手改网页（原生 JS）"
+          },
+          "rows": {
+            "reuse": {
+              "label": "重复使用界面",
+              "left": "写好一块卡片组件，到处直接摆，改一次全站同步变",
+              "right": "经常要把同一段 HTML 复制粘贴很多遍，改起来容易漏"
+            },
+            "update": {
+              "label": "数据变了怎么改画面",
+              "left": "只改数据，React 自动帮你算好要更新哪一块",
+              "right": "要自己手动找到每一个文字、角标和按钮逐个去改"
+            },
+            "scale": {
+              "label": "页面变复杂以后",
+              "left": "每块积木各管各的，几十个交互也能理得清",
+              "right": "改一处状态容易忘改别处，画面和数据容易对不上"
+            }
+          },
+          "mixed": "如果只是两三行的静态小页面，直接写 HTML 就够了；一旦页面有筛选、搜索、弹窗或会变化的数据，用 React 会轻松得多。"
+        },
+        "uses": {
+          "heading": "什么时候适合用 React？",
+          "intro": "只要网页需要频繁互动，或者有很多长得一样的卡片和按钮，React 都很拿手。",
+          "items": {
+            "interactive": "经常会动的交互界面：聊天框、购物车、筛选列表、互动教学小演示。",
+            "reusable": "有很多重复元素的网站：工具导航站里的几十张卡片、电商里的商品格子。",
+            "ecosystem": "配合完整框架一起用：比如作为 <strong>Next.js</strong> 的界面底座，再配上丰富的现成组件库（如 shadcn/ui、Base UI）。"
+          },
+          "benefits": "积木思路清晰、社区和现成组件极其丰富，AI 对 React 的写法也非常熟练。",
+          "limits": "React 本身只管画界面，不自带网址分配和后台接口，所以做完整网站时，通常会再配上 Next.js 这类框架。"
+        },
+        "misconceptions": {
+          "heading": "容易弄错的几件事",
+          "items": {
+            "language": {
+              "title": "React 是一种全新的编程语言吗？",
+              "body": "不是。写 React 用的还是 JavaScript 或 TypeScript，只是多了在代码里直接写像 HTML 一样的界面标签（叫 JSX）的写法。"
+            },
+            "whole-site": {
+              "title": "只装一个 React，就自带路由、后台和数据库了吗？",
+              "body": "没有。React 只负责把界面搭出来、让画面跟着数据变；网址对应页面、后台接口和数据存储，通常要交给 Next.js 和数据库去管。"
+            },
+            "web-only": {
+              "title": "React 只能用来做网页吗？",
+              "body": "它最常见于网页开发，但用同一套组件和状态思路，也能通过 React Native 做出 iOS 和 Android 手机 App。"
+            }
+          }
+        },
+        "recap": {
+          "heading": "考考你",
+          "question": "在 React 做的点赞按钮里，当你点一下把点赞数从 <code>3</code> 改成 <code>4</code> 时，需要自己手动去擦掉旧数字再写上 <code>4</code> 吗？",
+          "answer": "不需要。",
+          "reason": "你只要告诉 React 点赞数变成了 <code>4</code>，它会自动把按钮上显示的数字更新成 <code>4</code>。",
+          "remember": "记住这一句：<strong>React 把网页拆成可复用的小积木，只要数据变了，画面就会自动更新。</strong>"
+        },
+        "references": {
+          "heading": "想了解更多",
+          "intro": "下面这些官方资料可以接着看。",
+          "links": {
+            "learn": "React 官方入门教程",
+            "describing": "React：用组件描述界面",
+            "state": "React：组件自己的记忆（State）",
+            "reference": "React 官方参考文档"
           }
         }
       }

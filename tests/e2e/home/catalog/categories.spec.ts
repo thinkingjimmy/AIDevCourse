@@ -10,7 +10,6 @@ test('category links keep the selected tab at the same scroll limit', async ({ p
   const tabs = page.getByRole('navigation', { name: '课程', exact: true });
   const beginner = tabs.getByRole('link', { name: '入门', exact: true });
   const intermediate = tabs.getByRole('link', { name: '中级', exact: true });
-  const dictionaries = tabs.getByRole('link', { name: '词典', exact: true });
   await expect(beginner).toHaveAttribute('aria-current', 'location');
   await expect(tabs).toHaveCSS('border-bottom-width', '0px');
 
@@ -33,29 +32,24 @@ test('category links keep the selected tab at the same scroll limit', async ({ p
   })).toBeLessThanOrEqual(1);
   await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
   await expect(intermediate).toHaveAttribute('aria-current', 'location');
-  await expect(dictionaries).not.toHaveAttribute('aria-current');
+  await expect(beginner).not.toHaveAttribute('aria-current');
   const selected = await tabGeometry();
   expect(selected[0].width).toBeCloseTo(selected[0].minimum, 1);
   expect(selected[1].width).toBeGreaterThan(selected[1].minimum);
   await testInfo.attach('Intermediate at the end of the page', { body: await page.screenshot(), contentType: 'image/png' });
 
-  // Keep the same scroll position when clicking the sticky tab in WebKit.
-  const dictionaryTab = (await dictionaries.boundingBox())!;
-  await page.mouse.click(dictionaryTab.x + dictionaryTab.width / 2, dictionaryTab.y + dictionaryTab.height / 2);
-  await expect(dictionaries).toHaveAttribute('aria-current', 'location');
-  const artwork = await dictionaries.locator('.course-category-mini-disk').evaluateAll(cards =>
+  const artwork = await intermediate.locator('.course-category-mini-disk').evaluateAll(cards =>
     cards.map(card => getComputedStyle(card).backgroundImage));
-  const covers = await page.getByRole('region', { name: '词典', exact: true }).locator('.course-disk').evaluateAll(cards =>
+  const covers = await page.getByRole('region', { name: '中级', exact: true }).locator('.course-disk').evaluateAll(cards =>
     cards.map(card => getComputedStyle(card).borderImageSource));
-  expect(artwork).toHaveLength(3);
-  expect(artwork).toEqual(covers);
+  expect(artwork).toEqual([0, 1, 2].map(index => covers[Math.min(index, covers.length - 1)]));
 
-  await page.goBack();
-  await expect(page).toHaveURL(/#home-intermediate-title$/);
-  await expect(intermediate).toHaveAttribute('aria-current', 'location');
   await beginner.press('Enter');
   await expect(beginner).toHaveAttribute('aria-current', 'location');
   await expect(page.getByRole('heading', { name: '入门', exact: true })).toBeFocused();
+  await page.goBack();
+  await expect(page).toHaveURL(/#home-intermediate-title$/);
+  await expect(intermediate).toHaveAttribute('aria-current', 'location');
   await testInfo.attach('Category tab widths', { body: JSON.stringify({ initial, selected }, null, 2), contentType: 'application/json' });
 });
 
@@ -74,8 +68,6 @@ test('manual scrolling tracks the category on a narrow screen with reduced motio
   await expect(page.locator('.course-category-flight, [data-collected]')).toHaveCount(0);
   await testInfo.attach('Narrow category tabs', { body: await page.screenshot(), contentType: 'image/png' });
 
-  await tabs.getByRole('link', { name: '词典', exact: true }).click();
-  await expect(tabs.getByRole('link', { name: '词典', exact: true })).toHaveAttribute('aria-current', 'location');
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
   await expect(tabs.getByRole('link', { name: '入门', exact: true })).toHaveAttribute('aria-current', 'location');
 });

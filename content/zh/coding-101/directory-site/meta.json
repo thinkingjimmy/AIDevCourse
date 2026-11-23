@@ -1,0 +1,10 @@
+{
+  "title": "作品二：用数据生成一个导航站",
+  "pages": [
+    "data-driven-pages",
+    "assemble-ui-components",
+    "validate-content-before-shipping",
+    "verify-workflows-with-playwright",
+    "iterate-with-git-branches"
+  ]
+}

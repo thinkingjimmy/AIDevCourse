@@ -51,7 +51,7 @@ for (const scenario of [
         // WebKit can exclude the scrollbar gutter when it evaluates width queries.
         const columns = await page.evaluate(() => matchMedia('(max-width: 721px)').matches ? 2
           : matchMedia('(max-width: 900px)').matches ? 3 : 4);
-        const grids = await page.locator('[data-slot="course-grid"], [data-slot="dictionary-grid"]').evaluateAll(elements => elements.map(element => ({
+        const grids = await page.locator('[data-slot="course-grid"]').evaluateAll(elements => elements.map(element => ({
           columns: getComputedStyle(element).gridTemplateColumns.split(' ').length,
           bounds: element.getBoundingClientRect().toJSON(),
           cards: [...element.querySelectorAll('.course-disk-link')].map(card => card.getBoundingClientRect().toJSON()),

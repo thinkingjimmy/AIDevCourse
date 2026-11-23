@@ -86,5 +86,37 @@
   {
     "source": "/zh/courses/ai-coding/about-this-course",
     "destination": "/zh/courses/getting-started/about-this-course"
+  },
+  {
+    "source": "/zh/courses/getting-started/changelog",
+    "destination": "/zh/changelog"
+  },
+  {
+    "source": "/zh/courses/coding-101/build-a-submission-api",
+    "destination": "/zh/courses/coding-101/build-a-vote-api"
+  },
+  {
+    "source": "/zh/courses/coding-101/model-resources-categories-and-submissions",
+    "destination": "/zh/courses/coding-101/design-a-vote-table"
+  },
+  {
+    "source": "/zh/courses/coding-101/create-read-update-and-delete",
+    "destination": "/zh/courses/coding-101/insert-update-and-aggregate"
+  },
+  {
+    "source": "/zh/courses/coding-101/authentication-permissions-and-moderation",
+    "destination": "/zh/courses/coding-101/anonymous-identity-and-rate-limiting"
+  },
+  {
+    "source": "/zh/courses/coding-101/migrate-content-to-a-database",
+    "destination": "/zh/courses/coding-101/ship-with-separate-environments"
+  },
+  {
+    "source": "/zh/courses/coding-101/favorites-and-personal-spaces",
+    "destination": "/zh/courses/coding-101"
+  },
+  {
+    "source": "/zh/courses/coding-101/localization-and-model-rankings",
+    "destination": "/zh/courses/coding-101/content-theme-and-bilingual"
   }
 ]

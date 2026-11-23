@@ -25,7 +25,7 @@
 }
 ```
 
-导读课程可在 frontmatter 中设置 `section: introduction`，首页会将其放入难度分组之前的「开始之前」。`level` 仍表示课程难度；未设置 `section` 的课程继续按难度分组。当前中文导读课程「从想法到作品」位于 `content/zh/getting-started/`，卡片和总览复用首页电脑拆解动图；「学前必看」下的 1.1「关于这门课」位于 `before-you-start/about-this-course.mdx`；1.2「常见问题（FAQ）」位于 `before-you-start/faq.mdx`，记录写作原因、是否推出付费教程等常见问题；1.3「致谢与参考资料」位于 `before-you-start/acknowledgements.mdx`，记录读者反馈与写作时参考的教程资料；1.4「更新日志」位于 `before-you-start/changelog.mdx`，正文待补充。Changelog 的中文名称为「更新日志」，稳定 ID 与路径使用 `changelog`。「我的一些碎碎念」的三课位于 `musings/`，由该目录的 `meta.json` 排序；2.3「既然 AI 都能写好代码了，为何还要学习编程？」位于 `why-learn-programming-with-ai.mdx`，正文待补充。课程根目录只放介绍和模块顺序，课时放入对应模块。公开路径使用 `getting-started`，稳定标识 `courseId: ai-coding` 用于关联已有学习记录，旧课程地址通过 `config/content/redirects.json` 跳转。
+导读课程可在 frontmatter 中设置 `section: introduction`，首页会将其放入难度分组之前的「开始之前」。`level` 仍表示课程难度；未设置 `section` 的课程继续按难度分组。当前中文导读课程「从想法到作品」位于 `content/zh/getting-started/`，卡片和总览复用首页电脑拆解动图；「学前必看」下的 1.1「关于这门课」位于 `before-you-start/about-this-course.mdx`；1.2「常见问题（FAQ）」位于 `before-you-start/faq.mdx`，记录写作原因、是否推出付费教程等常见问题；1.3「致谢与参考资料」位于 `before-you-start/acknowledgements.mdx`，记录读者反馈与写作时参考的教程资料。「我的一些碎碎念」的三课位于 `musings/`，由该目录的 `meta.json` 排序；2.3「既然 AI 都能写好代码了，为何还要学习编程？」位于 `why-learn-programming-with-ai.mdx`，正文待补充。课程根目录只放介绍和模块顺序，课时放入对应模块。公开路径使用 `getting-started`，稳定标识 `courseId: ai-coding` 用于关联已有学习记录，旧课程地址通过 `config/content/redirects.json` 跳转。更新日志（Changelog）为与 `courses` 平级的独立页面，位于 `content/zh/changelog.mdx`，使用 `pageId: changelog` 与 `sourceLocale: zh`，公开路径为 `/zh/changelog`，旧地址 `/zh/courses/getting-started/changelog` 通过 `config/content/redirects.json` 永久跳转。
 
 课程介绍不计入课时数量。课程可以先发布介绍，再逐步添加课时。没有课时的课程保留首页卡片和总览，显示「内容更新中」，不显示开始第一课或课时统计。完全没有课程的语言会显示本地化空状态。
 
@@ -428,17 +428,18 @@ DeepSeek 101 是入门课程，已在 `content/zh/deepseek-101/` 发布课程介
 
 ## Coding 101 的课程结构
 
-Coding 101 以 VibeCodingNav 为贯穿项目，按以下顺序组织六个项目模块，并在最前面增加「学前必看」导读模块。标题沿用已确定的大纲；目前「学前必看」的 1.1「关于这门课」和「看懂一个网站」的 2.1「前端、后端、数据库分别做什么」已有正文，其余课时仍待补充，`description` 暂为「内容待补充。」。
+Coding 101 采用「三个真实项目、逐级叠加新知识」的路线：作品一是个人网站，作品二是导航站 VibeCodingNav，后端与数据库模块以本站的「讲解评选」功能为案例，拓展模块收录领域迁移、AI 辅助整理与 `shareyourbestof` 放大版案例。在最前面保留「学前必看」导读模块，在最后保留「补充阅读」模块。共 8 个模块、29 节课时；目前「学前必看」的 1.1、「看懂一个网站」的 2.1 和「补充阅读」的三课为既有正文，其余 24 节已按新大纲写入初稿待审。已移除或改名的旧占位课时路径已写入 `config/content/redirects.json`。
 
 | 目录 | 模块 |
 | --- | --- |
 | `before-you-start/` | 学前必看 |
 | `web-foundations/` | 看懂一个网站 |
-| `frontend/` | 前端：搭出导航站 |
-| `backend/` | 后端：处理用户请求 |
-| `database/` | 数据库：保存与管理资源 |
-| `delivery/` | 把网站交付出去 |
+| `personal-site/` | 作品一：做出你的个人网站 |
+| `directory-site/` | 作品二：用数据生成一个导航站 |
+| `backend/` | 后端：接住读者的一票 |
+| `database/` | 数据库：把票存下来 |
 | `extensions/` | 拓展：做成自己的产品 |
+| `additional-reading/` | 补充阅读 |
 
 `before-you-start/about-this-course.mdx` 是 1.1「关于这门课」的导读：说明贯穿项目会做出什么、课程地图、准备事项、学习方法和自查标准，不声明成就。1.1 在「还需要像从前那样学习编程吗」一节使用独立的 `<HoverGardenDemo />` 展示 hover 交互效果：奶油色点阵画布上，指针经过范围内的点会随机发芽，点与点之间不显示连线——花茎从点上长出，以一条由粗到细的自然弧线向上延伸，茎上互生披针形叶片（带明暗渐变和叶脉）。顶端开出粉色波斯菊、黄色金鸡菊、紫色紫菀或白色雏菊（每种花色对应固定的花瓣数、圆润程度和花心颜色；花瓣带渐变、描边和脉纹，花朵略带倾斜透视），或只留花苞。花瓣逐片展开形成绽放动效。所有花种共用同一尺寸范围，大小随机、与颜色无关，部分花茎会分出侧枝再开一朵小花。花头高度错落，空间不足时先上下移位、再缩小填空，始终保持间距，不互相覆盖。指针离开后植物便收回，每次悬停长出的植物形态都不同。组件无参数、无子内容、无需 import，用 Canvas 和 `requestAnimationFrame` 实现。不发送请求，也不写入学习进度。减少动态效果时生长立即完成、无缓动；无 JavaScript 时显示静态花草示意图。`web-foundations/frontend-backend-and-database.mdx` 是 2.1「前端、后端、数据库分别做什么」的正文：用餐厅分工解释三层职责，用一次搜索请求串起前端、后端和数据库，说明各层的安全和排查边界，并声明成就 `three-layers`。两课都保留稳定的课时 ID 与公开链接。
 

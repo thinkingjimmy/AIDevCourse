@@ -23,22 +23,30 @@ export function publishDocuments<T extends ContentDocument>(documents: T[], orde
       lessonSlugs.set(slugKey, doc);
     }
     if (byURL.has(doc.url)) fail(doc, `Duplicate URL ${doc.url}`);
-    if (doc.data.kind === 'course' && doc.achievements.length) fail(doc, 'Achievements belong in lesson articles');
-    for (const achievement of doc.achievements) {
-      if (achievement.id === courseCompletionAchievementId) fail(doc, 'The course-completion achievement ID is reserved');
-      const achievementKey = `${doc.locale}:${doc.data.courseId}:${achievement.id}`;
-      if (achievementIds.has(achievementKey)) fail(doc, `Duplicate achievement ID ${achievement.id}`);
-      achievementIds.add(achievementKey);
+    if (doc.data.kind !== 'lesson' && doc.achievements.length) fail(doc, 'Achievements belong in lesson articles');
+    if (doc.data.kind === 'lesson') {
+      for (const achievement of doc.achievements) {
+        if (achievement.id === courseCompletionAchievementId) fail(doc, 'The course-completion achievement ID is reserved');
+        const achievementKey = `${doc.locale}:${doc.data.courseId}:${achievement.id}`;
+        if (achievementIds.has(achievementKey)) fail(doc, `Duplicate achievement ID ${achievement.id}`);
+        achievementIds.add(achievementKey);
+      }
     }
     byKey.set(key, doc);
     byURL.set(doc.url, doc);
   }
   const parentOf = (doc: ContentDocument) => {
+    if (doc.data.kind === 'page') throw new Error('Expected course or lesson');
     const parent = byKey.get(`${doc.locale}:${doc.data.courseId}`);
     if (!parent || parent.data.kind !== 'course' || parent.courseSlug !== doc.courseSlug) fail(doc, 'Missing or mismatched course ownership');
     return parent!;
   };
   const sourceOf = (doc: ContentDocument) => {
+    if (doc.data.kind === 'page') {
+      const original = byKey.get(`${doc.data.sourceLocale}:${identity(doc)}`);
+      if (!original || original.data.kind !== 'page') fail(doc, 'Missing original identity');
+      return original!;
+    }
     const parent = parentOf(doc);
     if (parent.data.kind !== 'course') throw new Error('Expected course');
     const original = byKey.get(`${parent.data.sourceLocale}:${identity(doc)}`);
@@ -47,6 +55,12 @@ export function publishDocuments<T extends ContentDocument>(documents: T[], orde
   };
   for (const doc of documents) {
     const original = sourceOf(doc);
+    if (doc.data.kind === 'page') {
+      if (original.data.kind !== 'page' || original.data.sourceLocale !== doc.data.sourceLocale) fail(doc, 'Inconsistent sourceLocale');
+      if (original.slug.join('/') !== doc.slug.join('/')) fail(doc, 'Translation path must match its original');
+      doc.sourceUrl = original.url;
+      continue;
+    }
     const parent = parentOf(doc);
     const originalParent = parentOf(original);
     if (parent.data.kind !== 'course' || originalParent.data.kind !== 'course') throw new Error('Expected course');
@@ -79,7 +93,7 @@ export function publishDocuments<T extends ContentDocument>(documents: T[], orde
 
 export function validateReferences(documents: ContentDocument[], publicRoot: string) {
   const byURL = new Map(documents.map((doc) => [doc.url, doc]));
-  const courseIds = new Set(documents.filter(doc => doc.data.kind === 'course').map(doc => `${doc.locale}:${doc.data.courseId}`));
+  const courseIds = new Set(documents.flatMap(doc => doc.data.kind === 'course' ? [`${doc.locale}:${doc.data.courseId}`] : []));
   const dictionaryIds = new Set<string>(Object.values(vocabularyCollections).map(collection => collection.resourceId));
   for (const doc of documents) {
     for (const id of doc.resourceDiskIds ?? []) {

@@ -20,7 +20,7 @@ import { readingPaths, readingPrefix, type ReadingPane, type ReadingSearch } fro
 
 export async function loadLessonContent(doc: ContentDocument, reference = false) {
   const article = getArticle(doc);
-  if (!article || doc.data.kind !== 'lesson') throw new Error('Lesson unavailable');
+  if (!article || doc.data.kind === 'course') throw new Error('Lesson unavailable');
   const { body: Body, toc } = await article.load();
   const scope = reference ? { prefix: readingPrefix(doc.url), pageUrl: doc.url } : undefined;
   const group = <NoteScope data-slot="lesson-reading-group" className={cn(
@@ -32,8 +32,10 @@ export async function loadLessonContent(doc: ContentDocument, reference = false)
         : <PageTitle variant="lesson">{doc.data.title}</PageTitle>}
       {doc.data.description ? <p className="m-0 mb-5 max-w-none text-base leading-body text-muted-foreground">{doc.data.description}</p> : null}
       <div className="prose course-prose"><Body components={getMDXComponents(doc.achievements, scope)} /></div>
-      <LessonVisit lessonId={doc.data.lessonId} />
-      {!reference && <LessonCompletion lessonId={doc.data.lessonId} />}
+      {doc.data.kind === 'lesson' && <>
+        <LessonVisit lessonId={doc.data.lessonId} />
+        {!reference && <LessonCompletion lessonId={doc.data.lessonId} />}
+      </>}
     </LessonArticle>
     {doc.hasJimmyNotes && <NoteRail className="ml-8" />}
   </NoteScope>;
@@ -60,6 +62,7 @@ export async function loadReadingPanes(search: ReadingSearch, source: string, lo
     const doc = catalog.documents.find(doc => doc.url === path)!;
     const pane = { url: href, title: doc.data.title };
     try {
+      if (doc.data.kind === 'page') return { ...pane, content: (await loadLessonContent(doc, true)).content };
       const course = getCourse(doc.locale, doc.courseSlug);
       if (!course) throw new Error('Course unavailable');
       const body = doc.data.kind === 'lesson' ? (await loadLessonContent(doc, true)).content : await CourseOverview({ course, reference: true });

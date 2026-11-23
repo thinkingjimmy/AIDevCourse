@@ -14,6 +14,8 @@
 @import './macintosh/scrollbars.css';
 @import './macintosh/missing.css';
 @import './vocabulary/layout.css';
+@import './vocabulary/books/theme.css';
+@import './vocabulary/books/shelf.css';
 @import './vocabulary/layout-demos.css';
 @import './vocabulary/interaction-a11y.css';
 @import './vocabulary/practice/ia-copy.css';

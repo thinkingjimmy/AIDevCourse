@@ -1,0 +1,111 @@
+---
+courseId: coding-101
+lessonId: build-a-vote-api
+title: 用 Next.js 编写投票接口
+description: 认识 Next.js 的 Route Handler，看懂如何在一个文件里同时实现「提交投票（POST）」和「读取结果（GET）」两个接口。
+---
+
+上一课我们定好了「讲解评选」的接口契约。很多人一听「写后端」，以为得重新学一门后端语言、再单独租一台服务器。
+
+其实不用。既然我们的网站本身就运行在 **Next.js** 上，你可以直接在项目里新建一个 `route.ts` 文件，它就会自动变成一个运行在服务器上的后端接口——Next.js 把它叫做 **Route Handler**。
+
+<Callout title="草稿说明" type="info">
+本站的「讲解评选」功能正在按需求文档推进。下文展示的接口路径与结构以规划稿为准，功能正式上线后会同步为线上代码里的实际文件位置。
+</Callout>
+
+<KeyTakeaway>
+在 Next.js 里，`page.tsx` 返回给人看的网页，`route.ts` 返回给程序用的 JSON 数据。一个接口文件里导出 `GET` 和 `POST`，就能同时处理「读」和「写」。
+</KeyTakeaway>
+
+## 一、接口文件放在哪里？
+
+和页面一样，Next.js 用文件夹路径决定接口网址。只要在 `src/app/api/explanation-votes/` 下创建一个 `route.ts` 文件，你的网站就立刻多出了 `/api/explanation-votes` 这个接口地址。
+
+打开本站的 `src/app/api/` 目录，你其实已经能看到两个现成的接口：
+
+- `src/app/api/search/[lang]/route.ts`：负责站内搜索。
+- `src/app/api/link-preview/route.ts`：负责外链悬停预览。
+
+投票接口和它们是完全一样的写法，只是除了 `GET`（读取结果）之外，还要多一个 `POST`（接收投票）。
+
+## 二、一个最小投票接口长什么样？
+
+不用逐行死背，只看它的结构——总共就三段动作：**读参数 → 办正事 → 回 JSON**：
+
+```ts
+// src/app/api/explanation-votes/route.ts
+export async function GET(request: Request) {
+  const { searchParams } = new URL(request.url);
+  const courseId = searchParams.get("courseId");
+  const voteId = searchParams.get("voteId");
+
+  // 1. 检查参数是否齐全
+  if (!courseId || !voteId) {
+    return Response.json({ error: "Missing parameters" }, { status: 400 });
+  }
+
+  // 2. 查询汇总结果（数据库模块会补上真实查询）
+  const summary = await getVoteSummary(courseId, voteId);
+  return Response.json(summary, {
+    headers: { "Cache-Control": "no-store" },
+  });
+}
+
+export async function POST(request: Request) {
+  // 1. 解析浏览器寄来的 JSON
+  const body = await request.json();
+
+  // 2. 校验数据并保存这一票
+  const summary = await saveVote(body);
+
+  // 3. 把最新结果发回前端
+  return Response.json(summary, {
+    headers: { "Cache-Control": "no-store" },
+  });
+}
+```
+
+注意响应头里的 `Cache-Control: no-store`。文章页面可以缓存以加快打开速度，但**投票提交和最新票数查询不能被缓存**，否则读者刚投完票刷新页面，看到的还是旧数字。
+
+## 三、前端怎么调用这个接口？
+
+在前端组件里，读者点下按钮时，浏览器通过自带的 `fetch()` 函数把数据发出去：
+
+```ts
+const response = await fetch("/api/explanation-votes", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ courseId, voteId, option, voterId, locale }),
+});
+
+if (response.ok) {
+  const data = await response.json();
+  // 更新界面上的已选状态和票数比例
+}
+```
+
+整个过程不需要安装任何额外的请求库，浏览器原生的 `fetch` 就够用了。
+
+## 四、怎么在不写前端的情况下先测接口？
+
+接口写好后，你可以先用 `curl` 直接给本地服务器发一次请求，确认后端本身通不通：
+
+```bash
+curl -X POST http://localhost:3000/api/explanation-votes \
+  -H "Content-Type: application/json" \
+  -d '{"courseId":"design-101","voteId":"leading-two-ways","option":"breathing","voterId":"test-voter-1","locale":"zh"}'
+```
+
+看到终端返回 `200` 和预期的 JSON，说明后端这一环已经跑通。
+
+## 五、给 AI 的提示词
+
+```text
+请帮我在 Next.js App Router 中创建 `src/app/api/explanation-votes/route.ts`：
+1. 实现 `GET`：读取 query 中的 `courseId` 和 `voteId`，返回当前投票汇总 JSON。
+2. 实现 `POST`：解析 JSON 请求体（courseId、voteId、option、voterId、locale），调用存储层保存或覆盖该读者的一票，并返回最新汇总。
+3. 响应头统一设置 `Cache-Control: no-store`。
+4. 先用清晰的内存存储函数占位，方便下一阶段无缝替换成真实数据库。
+```
+
+不过，上面这段最小代码还很「天真」：万一有人传了一堆乱码、传了一个根本不存在的 `voteId`、或者数据库暂时断了，接口就会直接崩溃。下一课，我们给接口装上防线。

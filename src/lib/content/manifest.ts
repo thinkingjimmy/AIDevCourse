@@ -15,7 +15,7 @@ export function readCatalog(options: { root?: string; publicRoot?: string; inspe
     if (document.data.kind !== 'course') continue;
     const course = document.data;
     const localOrder = scan.order.get(document.locale) ?? [];
-    const lessons = visible.filter((doc) => doc.locale === document.locale && doc.data.courseId === course.courseId && doc.data.kind === 'lesson')
+    const lessons = visible.filter((doc) => doc.data.kind === 'lesson' && doc.locale === document.locale && doc.data.courseId === course.courseId)
       .sort((a, b) => localOrder.indexOf(a.file) - localOrder.indexOf(b.file))
       .map((doc): LessonSummary => {
         if (doc.data.kind !== 'lesson') throw new Error('Expected lesson');
@@ -25,12 +25,12 @@ export function readCatalog(options: { root?: string; publicRoot?: string; inspe
           moduleTitle: scan.labels.get(`${doc.locale}/${doc.courseSlug}${modulePath ? `/${modulePath}` : ''}`) ?? course.title };
       });
     const sourceOrder = scan.order.get(course.sourceLocale) ?? [];
-    const achievements: CourseAchievement[] = visible.filter((doc) => doc.locale === course.sourceLocale && doc.data.courseId === course.courseId && doc.data.kind === 'lesson')
+    const achievements: CourseAchievement[] = visible.filter((doc) => doc.data.kind === 'lesson' && doc.locale === course.sourceLocale && doc.data.courseId === course.courseId)
       .sort((a, b) => sourceOrder.indexOf(a.file) - sourceOrder.indexOf(b.file))
       .flatMap((doc) => doc.achievements.map((achievement) => {
         const lessonId = doc.data.kind === 'lesson' ? doc.data.lessonId : '';
-        const translated = visible.find((item) => item.locale === document.locale && item.data.courseId === course.courseId &&
-          item.data.kind === 'lesson' && item.data.lessonId === lessonId);
+        const translated = visible.find((item) => item.data.kind === 'lesson' && item.locale === document.locale && item.data.courseId === course.courseId &&
+          item.data.lessonId === lessonId);
         const localAchievement = translated?.achievements.find((item) => item.id === achievement.id);
         return { kind: 'exercise' as const, id: achievement.id, lessonId, title: localAchievement?.title ?? achievement.title,
           url: `${localAchievement ? translated!.url : doc.url}#achievement-${achievement.id}` };

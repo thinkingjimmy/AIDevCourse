@@ -14,12 +14,31 @@ export type ProgrammingArticle = {
 
 const gitBook = 'https://git-scm.com/book/en/v2';
 const nodeDocs = 'https://nodejs.org/docs/latest/api/';
+const reactDocs = 'https://react.dev';
 const nextDocs = 'https://nextjs.org/docs';
+const tsDocs = 'https://www.typescriptlang.org/docs/';
 const vercelDocs = 'https://vercel.com/docs';
 const supabaseDocs = 'https://supabase.com/docs';
 const cloudflareDocs = 'https://developers.cloudflare.com/';
 
 export const programmingArticles: Record<ArticleTermId, ProgrammingArticle> = {
+  typescript: {
+    code: {
+      language: 'typescript',
+      source: "function greet(name: string, stars: number) {\n  return `${name} earned ${stars} stars!`;\n}\n\ngreet('Mia', 5);",
+    },
+    steps: ['label', 'check', 'compile', 'run'],
+    points: ['types', 'catch', 'output'],
+    rows: ['timing', 'hints', 'running'],
+    uses: ['projects', 'ai', 'teams'],
+    misconceptions: ['browser-native', 'totally-new', 'no-bugs'],
+    links: [
+      { id: 'docs', href: tsDocs },
+      { id: 'five-minutes', href: `${tsDocs}handbook/typescript-in-5-minutes.html` },
+      { id: 'handbook', href: `${tsDocs}handbook/intro.html` },
+      { id: 'playground', href: 'https://www.typescriptlang.org/play' },
+    ],
+  },
   git: {
     code: {
       language: 'bash',
@@ -52,6 +71,23 @@ export const programmingArticles: Record<ArticleTermId, ProgrammingArticle> = {
       { id: 'about', href: 'https://nodejs.org/en/about' },
       { id: 'docs', href: nodeDocs },
       { id: 'http', href: 'https://nodejs.org/api/http.html' },
+    ],
+  },
+  react: {
+    code: {
+      language: 'tsx',
+      source: "import { useState } from 'react';\n\nexport function LikeButton() {\n  const [likes, setLikes] = useState(0);\n\n  return (\n    <button onClick={() => setLikes(likes + 1)}>\n      Likes: {likes}\n    </button>\n  );\n}",
+    },
+    steps: ['split', 'compose', 'state', 'update'],
+    points: ['component', 'state', 'update'],
+    rows: ['reuse', 'update', 'scale'],
+    uses: ['interactive', 'reusable', 'ecosystem'],
+    misconceptions: ['language', 'whole-site', 'web-only'],
+    links: [
+      { id: 'learn', href: `${reactDocs}/learn` },
+      { id: 'describing', href: `${reactDocs}/learn/describing-the-ui` },
+      { id: 'state', href: `${reactDocs}/learn/state-a-components-memory` },
+      { id: 'reference', href: `${reactDocs}/reference/react` },
     ],
   },
   'next-js': {

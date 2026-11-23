@@ -1,0 +1,10 @@
+{
+  "title": "作品一：做出你的个人网站",
+  "pages": [
+    "plan-pages-and-technical-requirements",
+    "tailwind-layout-and-responsive-design",
+    "content-theme-and-bilingual",
+    "debug-with-screenshots-logs-and-requests",
+    "deploy-domains-and-environment"
+  ]
+}

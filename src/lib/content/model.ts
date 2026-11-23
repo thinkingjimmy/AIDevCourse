@@ -50,6 +50,7 @@ export function globalAchievementCourses(catalog: Catalog, locale: Locale): Achi
   }));
 }
 export function identity(document: ContentDocument) {
+  if (document.data.kind === 'page') return `page:${document.data.pageId}`;
   return document.data.kind === 'course' ? document.data.courseId : `${document.data.courseId}:${document.data.lessonId}`;
 }
 

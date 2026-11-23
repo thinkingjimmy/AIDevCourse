@@ -1,0 +1,75 @@
+---
+courseId: coding-101
+lessonId: design-a-vote-table
+title: 设计一张投票表
+description: 结合「讲解评选」需求，学会设计一张简洁的数据表，理解字段类型、联合唯一约束以及为什么不存汇总计数而是存原始记录。
+---
+
+在[前端、后端、数据库分别做什么](/zh/courses/coding-101/frontend-backend-and-database)里，我们把数据库比作**一张非常巨大的 Excel 表格**。
+
+这一课，我们就为本站的「讲解评选」功能，亲手设计这张表。你会发现，设计好一张表不需要复杂的理论，只要把**要回答哪些问题、要防住哪些脏数据**想清楚，表结构自然就出来了。
+
+<KeyTakeaway>
+先存最干净的「明细记录」（谁在哪场评选里选了哪项），汇总比例靠查询算出来。用数据库的唯一约束兜底，从根上防止同一个人被多算几票。
+</KeyTakeaway>
+
+## 一、这张表里需要哪几列？
+
+在讲解评选里，每一行代表「一位读者对某一场评选的最新选择」。拆开来看，只需要 7 列：
+
+| 列名 | 存什么 | 示例值 | 为什么需要它 |
+| --- | --- | --- | --- |
+| `course_id` | 课程 ID | `design-101` | 区分不同课程 |
+| `vote_id` | 评选 ID | `leading-two-ways` | 区分同一门课里的不同评选 |
+| `voter_id` | 读者匿名 ID | `c21d8b0a-…` | 识别同一位读者，允许改选并覆盖旧票 |
+| `option` | 选中的讲法 | `breathing` | 记录读者投给了哪一个固定 `value` |
+| `locale` | 阅读语言 | `zh` | 不同语言的讲解文字不同，分析结果时要能分开看 |
+| `created_at` | 首次投票时间 | `2026-12-01 10:05` | 方便按时间观察趋势 |
+| `updated_at` | 最后修改时间 | `2026-12-01 10:07` | 读者改选时更新这一列 |
+
+注意我们**故意不存**的三样东西：
+
+- **不存「A / B」字母**：因为页面上的顺序是随机的，数据库只存讲法的固定名字（`ruler` 或 `breathing`）。
+- **不存 IP 地址和账号信息**：既保护读者隐私，也省去额外的合规负担。
+- **不单独存一张「总票数表」**：第一版流量不大，直接从明细表统计总数最准确，不会出现「总票数和明细对不上」的 Bug。
+
+## 二、最关键的一条规矩：联合唯一约束
+
+读者投完票后，可能会觉得「再看一眼，还是另一种讲法更好懂」，于是点改选。这时，数据库里应该是**把原来那一行改掉**，而不是多插一行。
+
+如果只靠前端按钮去挡，挡不住连点两下或脚本请求。最稳妥的办法，是直接把规矩刻在数据库表上——给 `(course_id, vote_id, voter_id)` 这三列加上**联合唯一约束（Primary Key / Unique Constraint）**：
+
+```sql
+CREATE TABLE explanation_votes (
+  course_id  TEXT NOT NULL,
+  vote_id    TEXT NOT NULL,
+  voter_id   TEXT NOT NULL,
+  option     TEXT NOT NULL,
+  locale     TEXT NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  PRIMARY KEY (course_id, vote_id, voter_id)
+);
+```
+
+这句 `PRIMARY KEY (course_id, vote_id, voter_id)` 的意思非常直白：**同一位读者，对同一门课的同一场评选，在表里永远最多只有一行。** 就算两个请求在同一毫秒到达服务器，数据库自己也会保证绝不会插出两行重复票。
+
+## 三、为什么优先选表格型数据库（如 Postgres）？
+
+市面上数据库种类很多，有表格型的（Postgres、SQLite / D1），也有键值型的（Redis）。对于新手和绝大多数业务产品，**表格型关系数据库是最稳妥的默认选择**：
+
+- 它的结构最符合人的直觉（行和列）。
+- 以后想按 `locale` 分语言看结果、按日期筛最近 4 周的票数，一条简单查询就能搞定。
+- 约束能力强（非空、唯一、外键），能替你挡掉大量程序逻辑里的疏漏。
+
+## 四、给 AI 的建表提示词
+
+```text
+请帮我为「讲解评选」功能编写 Postgres 建表迁移脚本：
+1. 表名 `explanation_votes`，包含字段：course_id、vote_id、voter_id、option、locale、created_at、updated_at，全部设为 NOT NULL。
+2. 以 `(course_id, vote_id, voter_id)` 作为联合主键，确保同一读者对同一评选最多存在一条记录。
+3. 为 `(course_id, vote_id, locale)` 建立索引，方便按评选和语言统计票数。
+4. 保持脚本幂等（使用 `CREATE TABLE IF NOT EXISTS`），并说明如何在本地和线上执行。
+```
+
+表建好了，下一课我们就来学对这张表最常用的三个动作：**写入新票、覆盖旧票、统计结果。**

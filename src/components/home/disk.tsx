@@ -90,12 +90,11 @@ function PlayStationCase({ id }: { id: string }) {
   </div>;
 }
 
-export function DiskLink({ item, showDictionaryCount, className, ...props }: {
-  item: GalleryItem; showDictionaryCount?: boolean;
+export function DiskLink({ item, className, ...props }: {
+  item: GalleryItem;
 } & DiskLinkProps) {
   const id = useId();
   const optical = item.kind === 'resource';
-  const status = item.kind === 'course' || showDictionaryCount ? item.labels.status : undefined;
   const titleId = `${id}-${item.kind}-${item.slug}`;
   const descriptionId = `${id}-description-${item.slug}`;
   const stampId = !optical && item.labels.stamp ? `${id}-update-${item.slug}` : undefined;
@@ -106,7 +105,7 @@ export function DiskLink({ item, showDictionaryCount, className, ...props }: {
     data-resource-disk={optical ? item.id : undefined}
     className={cn(optical ? 'optical-disc-link' : 'course-disk-link', className)}>
     {optical ? <OpticalDiscCover id={item.id} title={item.title} titleId={titleId} />
-      : <DiskCover id={item.id} title={item.title} titleId={titleId} labels={{ ...item.labels, status }} level={item.group} dots={item.dots} stampId={stampId} heading />}
+      : <DiskCover id={item.id} title={item.title} titleId={titleId} labels={item.labels} level={item.group} dots={item.dots} stampId={stampId} heading />}
     <span className="sr-only" id={descriptionId}>{item.description}</span>
   </Link>;
 }
@@ -115,7 +114,7 @@ export function BlogArticleLink({ article, ...props }: { article: BlogArticle } 
   const id = useId();
   const titleId = `${id}-title`;
   const descriptionId = `${id}-description`;
-  return <Link {...props} href={article.url} className="blog-article-link" data-blog-article={article.id}
+  return <Link {...props} href={article.url} className="gallery-media-link blog-article-link" data-blog-article={article.id}
     aria-labelledby={titleId} aria-describedby={descriptionId}>
     <PlayStationCase id={article.id} />
     <div>

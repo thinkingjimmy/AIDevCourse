@@ -5,7 +5,7 @@ import { ArrowRightIcon } from '@phosphor-icons/react/dist/ssr/ArrowRight';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
-import { site } from '@/lib/site-config';
+import { author, site } from '@/lib/site-config';
 
 export function SiteShell({ variant = 'framed', className, ...props }: ComponentProps<'div'> & { variant?: 'framed' | 'open' | 'course' | 'reading' }) {
   return <div {...props} data-slot="site-window" data-variant={variant} className={cn(
@@ -79,14 +79,44 @@ export function HeroPrimaryAction({ children, arrow = true, className, ...props 
   </Button>;
 }
 
-export function SiteFooter({ children, meta, tools }: { children: ReactNode; meta: ReactNode; tools?: ReactNode }) {
-  return <footer className="border-t border-border text-caption text-muted-foreground group-data-[variant=open]/site:border-t-0">
-    <PageContainer className="flex items-center justify-between gap-4 py-[18px] max-[721px]:flex-col max-[721px]:items-start max-[721px]:gap-1.5">
-      <span>{children}</span>
-      <div className="flex items-center gap-3 max-[721px]:w-full max-[721px]:justify-between">
-        <a href="https://jimmywong.dev" className="font-mono no-underline underline-offset-4 hover:text-foreground hover:underline">{meta}</a>
-        {tools}
+export type FooterLink = {
+  href: string;
+  label: string;
+  external?: boolean;
+  icon?: ReactNode;
+};
+
+export function SiteFooter({ homeHref = '/', homeLabel, navLabel, links = [], meta, metaHref = author.websiteUrl, newTabLabel, tools }: {
+  homeHref?: string; homeLabel: string; navLabel: string; links?: FooterLink[];
+  meta: ReactNode; metaHref?: string; newTabLabel?: string; tools?: ReactNode;
+}) {
+  return <footer data-slot="site-footer" className="site-footer">
+    <div className="site-footer-inner">
+      <div className="site-footer-rule" aria-hidden="true" />
+      <div className="site-footer-main">
+        <div className="site-footer-brand">
+          <Link href={homeHref} aria-label={homeLabel} className="site-footer-logo">
+            <Image data-slot="brand-mark" src={site.logo} width={28} height={28} alt={site.name} className="size-6 shrink-0" unoptimized />
+            <Image data-slot="brand-wordmark" src={site.wordmark} width={1058.1} height={139.5} alt="" aria-hidden="true" className="h-4 w-auto shrink-0" unoptimized />
+          </Link>
+          <a href={metaHref} className="site-footer-meta">{meta}</a>
+        </div>
+        {(links.length > 0 || tools) && <nav className="site-footer-nav" aria-label={navLabel}>
+          <ul role="list" className="site-footer-links">
+            {links.map(link => <li key={link.href}>
+              {link.external ? <a href={link.href} target="_blank" rel="noopener noreferrer" className="site-footer-link">
+                {link.icon}
+                <span>{link.label}</span>
+                {newTabLabel && <span className="sr-only">{newTabLabel}</span>}
+              </a> : <Link href={link.href} className="site-footer-link">
+                {link.icon}
+                <span>{link.label}</span>
+              </Link>}
+            </li>)}
+            {tools && <li className="site-footer-tool">{tools}</li>}
+          </ul>
+        </nav>}
       </div>
-    </PageContainer>
+    </div>
   </footer>;
 }

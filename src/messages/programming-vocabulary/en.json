@@ -2,6 +2,7 @@
   "title": "Programming glossary",
   "description": "Understand common programming terms through everyday examples and hands-on demos. Start with static websites, then meet Git, Node.js, Next.js, and the services that put sites online.",
   "web-foundations": "Web foundations",
+  "languages": "Languages",
   "version-control": "Version control",
   "runtime-and-framework": "Runtime and framework",
   "deployment-and-cloud": "Deployment and cloud",
@@ -349,6 +350,218 @@
             "about": "Node.js: About",
             "docs": "Node.js API docs",
             "http": "Node.js: HTTP module docs"
+          }
+        }
+      }
+    },
+    "typescript": {
+      "title": "TypeScript",
+      "description": "A version of JavaScript with type labels that catches typos and mismatched values before your website ever goes live.",
+      "article": {
+        "meaning": {
+          "heading": "What is TypeScript?",
+          "definition": "TypeScript is a programming language built on <strong>JavaScript</strong> that adds type checking. You label whether each piece of data should be text, a number, or a list. If you put the wrong kind of thing in or misspell a name, your editor underlines the mistake right away instead of waiting for the website to break.",
+          "analogy": "Think of labeling every pocket in your school bag: a bottle pocket for water only, and a pencil case for pens only. If you try to shove a notebook into the bottle pocket, you catch the mistake before you even walk out the door.",
+          "keyPoint": "<strong>TypeScript does not teach browsers new tricks; it is a safety inspector that catches easy mistakes before your site goes live.</strong>"
+        },
+        "how-it-works": {
+          "heading": "How does TypeScript code actually run?",
+          "intro": "From writing code to running in a browser, TypeScript adds one quick check-and-strip step.",
+          "steps": {
+            "label": "Add type labels: mark whether a value is text (<code>string</code>), a number (<code>number</code>), or true/false (<code>boolean</code>).",
+            "check": "Check as you type: your editor and compiler scan every place that value is used and flag typos or mismatches immediately.",
+            "compile": "Strip labels into JavaScript: once everything passes, the build tool erases the type labels and outputs plain JavaScript.",
+            "run": "Run in the browser or Node.js: visitors’ browsers run that clean JavaScript just like any other website."
+          },
+          "note": "Because the type labels disappear before launch, TypeScript does not slow down your finished website."
+        },
+        "example": {
+          "heading": "Look at a tiny example",
+          "intro": "This small function congratulates a kid for earning stars, using type labels to make sure the name is text and the star count is a number.",
+          "points": {
+            "types": "<code>name: string</code> means the name must be text; <code>stars: number</code> means the star count must be a number.",
+            "catch": "If you accidentally write <code>greet('Mia', 'five')</code>, the editor underlines it right away instead of waiting for someone to open the page.",
+            "output": "Before the code reaches the browser, the build tool removes <code>: string</code> and <code>: number</code>, leaving plain JavaScript."
+          },
+          "codeIntro": "No need to memorize the syntax—just notice the <code>string</code> and <code>number</code> labels after the colons:",
+          "afterCode": "Those two tiny labels stop both you and an AI assistant from accidentally mixing up text and numbers."
+        },
+        "comparison": {
+          "heading": "How is TypeScript different from JavaScript?",
+          "intro": "They are the same bicycle: JavaScript rides bare, while TypeScript adds training wheels and a bell.",
+          "columns": {
+            "aspect": "Compare",
+            "left": "TypeScript",
+            "right": "JavaScript"
+          },
+          "rows": {
+            "timing": {
+              "label": "When mistakes show up",
+              "left": "While you write code or before the site builds",
+              "right": "Often not until a visitor clicks a button and something breaks"
+            },
+            "hints": {
+              "label": "Editor and AI guidance",
+              "left": "Every value has a clear label, so autocomplete and AI edits stay accurate",
+              "right": "Fewer clues, making it easier to guess the wrong field name in bigger projects"
+            },
+            "running": {
+              "label": "Running in a browser",
+              "left": "Needs a quick build step to turn into JavaScript first",
+              "right": "Browsers can run it directly as-is"
+            }
+          },
+          "mixed": "Plain JavaScript is quick for tiny scripts. Once a project grows past a few files—or you rely on AI to edit it—TypeScript saves a lot of headaches."
+        },
+        "uses": {
+          "heading": "When is TypeScript a good fit?",
+          "intro": "Most modern websites and AI-assisted projects pick TypeScript by default.",
+          "items": {
+            "projects": "Growing websites like portfolios and directories: rename one field and TypeScript highlights every file that needs an update.",
+            "ai": "Coding with AI: clear types act like a blueprint, so AI tools make fewer guesses and break fewer pages.",
+            "teams": "Working with others or coming back months later: hover over any value to see exactly what is inside without memorizing everything."
+          },
+          "benefits": "Catches typos and missing fields early so changing code feels much safer.",
+          "limits": "Requires writing a few extra labels and running a build step; for a quick ten-line experiment, plain JavaScript is lighter."
+        },
+        "misconceptions": {
+          "heading": "Common things people get wrong",
+          "items": {
+            "browser-native": {
+              "title": "Can web browsers run TypeScript directly?",
+              "body": "No. Browsers run JavaScript. Frameworks like Next.js automatically strip the TypeScript labels behind the scenes, so you rarely notice the extra step."
+            },
+            "totally-new": {
+              "title": "Do I have to forget JavaScript and learn a brand-new language?",
+              "body": "No. TypeScript wraps around JavaScript—almost everything you already know stays the same, plus a way to label your data."
+            },
+            "no-bugs": {
+              "title": "Does TypeScript guarantee zero bugs?",
+              "body": "No. It stops mix-ups like passing text where a number belongs, but it cannot tell if you wrote subtraction instead of addition or typed the wrong image URL."
+            }
+          }
+        },
+        "recap": {
+          "heading": "Quick quiz",
+          "question": "If TypeScript says a score must be a <code>number</code> and you accidentally pass text instead, when do you find out?",
+          "answer": "While writing code or before publishing.",
+          "reason": "The editor and type checker flag the mismatch right away, long before any visitor opens the page.",
+          "remember": "Remember this: <strong>TypeScript is JavaScript with type labels that catch simple mistakes before your site goes live.</strong>"
+        },
+        "references": {
+          "heading": "Read further",
+          "intro": "Explore these official guides if you want to dig deeper.",
+          "links": {
+            "docs": "TypeScript documentation",
+            "five-minutes": "TypeScript in 5 minutes",
+            "handbook": "The TypeScript Handbook",
+            "playground": "TypeScript Playground"
+          }
+        }
+      }
+    },
+    "react": {
+      "title": "React",
+      "description": "A library for building web interfaces out of reusable LEGO-like pieces whose screen automatically updates whenever data changes.",
+      "article": {
+        "meaning": {
+          "heading": "What is React?",
+          "definition": "React is a <strong>JavaScript library</strong> for building user interfaces. It lets you split a web page into reusable building blocks called components—like buttons, cards, and navigation bars—and automatically refreshes the screen whenever the data inside them changes.",
+          "analogy": "Think of LEGO bricks paired with a digital scoreboard: build one button brick and place it anywhere, and when the score changes from 0 to 1, the scoreboard flips to 1 on its own without you erasing and redrawing it.",
+          "keyPoint": "<strong>With React, you do not redraw the page by hand—you update the data, and React updates the screen for you.</strong>"
+        },
+        "how-it-works": {
+          "heading": "How does React build a page?",
+          "intro": "From one small button to a busy interactive page, React follows four simple steps.",
+          "steps": {
+            "split": "Split the page into bricks: a top bar is one component, a card is another, and a like button is its own tiny component.",
+            "compose": "Snap bricks together: nest small components inside bigger ones to form a full page, reusing the same card brick as many times as you need.",
+            "state": "Give bricks a memory (state): store changing values—such as how many times a button was clicked—as <code>state</code>.",
+            "update": "Refresh only what changed: when a click bumps the count from 3 to 4, React updates just that number instead of rebuilding the whole page."
+          },
+          "note": "Updating only the parts that changed keeps pages snappy and keeps your code tidy."
+        },
+        "example": {
+          "heading": "Look at a tiny brick: a like button",
+          "intro": "This mini component creates a self-contained like button that counts up every time you click it.",
+          "points": {
+            "component": "<code>LikeButton</code> is the name of this brick—you can drop it at the bottom of an article or inside every card.",
+            "state": "<code>useState(0)</code> gives the button a memory called <code>likes</code>, starting at <code>0</code>.",
+            "update": "Clicking the button calls <code>setLikes(likes + 1)</code>; once the number changes, the label on the button updates automatically."
+          },
+          "codeIntro": "Do not worry about memorizing every symbol—just notice how storing the count keeps the button text in sync:",
+          "afterCode": "Notice there is no manual step to hunt down the button, erase the old text, and write the new number—you change the number and React handles the screen."
+        },
+        "comparison": {
+          "heading": "How is React different from updating a page by hand?",
+          "intro": "For a tiny page, hand-editing works fine; once a page has lots of clicks and changing data, React’s brick approach shines.",
+          "columns": {
+            "aspect": "Compare",
+            "left": "React",
+            "right": "Hand-updating (plain JS)"
+          },
+          "rows": {
+            "reuse": {
+              "label": "Reusing UI pieces",
+              "left": "Write a card component once, reuse it everywhere, and edit it in one place",
+              "right": "Often requires copy-pasting the same HTML and remembering to update every copy"
+            },
+            "update": {
+              "label": "Updating when data changes",
+              "left": "Change the data and React figures out which part of the screen to refresh",
+              "right": "You manually find each label, badge, and button and rewrite them one by one"
+            },
+            "scale": {
+              "label": "As pages grow complex",
+              "left": "Each piece manages its own job, keeping dozens of interactions organized",
+              "right": "Easy to update one spot and forget another, leaving the screen out of sync"
+            }
+          },
+          "mixed": "If you only need a short static page, plain HTML is enough. Once you add filters, search, dialogs, or live counters, React makes life much easier."
+        },
+        "uses": {
+          "heading": "When is React a good fit?",
+          "intro": "React shines whenever a page reacts to user clicks or repeats the same layout across many items.",
+          "items": {
+            "interactive": "Interactive screens: chat boxes, shopping carts, filterable lists, and hands-on learning demos.",
+            "reusable": "Repeated layouts: dozens of tool cards in a directory or product tiles in a store.",
+            "ecosystem": "Foundation for full frameworks: powers <strong>Next.js</strong> and pairs with popular component kits like shadcn/ui and Base UI."
+          },
+          "benefits": "Clear component mental model, huge ecosystem of ready-made parts, and AI coding tools know React inside out.",
+          "limits": "React only draws the interface—it does not include URL routing or backend APIs, which is why people pair it with a framework like Next.js."
+        },
+        "misconceptions": {
+          "heading": "Common things people get wrong",
+          "items": {
+            "language": {
+              "title": "Is React a brand-new programming language?",
+              "body": "No. You write React using JavaScript or TypeScript, with a handy HTML-like syntax called JSX for describing what appears on screen."
+            },
+            "whole-site": {
+              "title": "Does installing React alone give you URLs, APIs, and a database?",
+              "body": "No. React focuses on drawing the screen and keeping it in sync with data; routing, server APIs, and storage usually come from tools like Next.js and a database."
+            },
+            "web-only": {
+              "title": "Can React only build websites?",
+              "body": "Websites are its main home, but the same component and state ideas also power iOS and Android apps through React Native."
+            }
+          }
+        },
+        "recap": {
+          "heading": "Quick quiz",
+          "question": "In a React like button, when a click changes the count from <code>3</code> to <code>4</code>, do you manually erase the old text on the button and write <code>4</code>?",
+          "answer": "No.",
+          "reason": "You only update the stored count to <code>4</code>, and React automatically refreshes the button’s label for you.",
+          "remember": "Remember this: <strong>React splits a page into reusable bricks and updates the screen automatically whenever data changes.</strong>"
+        },
+        "references": {
+          "heading": "Read further",
+          "intro": "Explore these official React guides next.",
+          "links": {
+            "learn": "React: Learn React",
+            "describing": "React: Describing the UI",
+            "state": "React: State—A Component’s Memory",
+            "reference": "React Reference"
           }
         }
       }

@@ -1,8 +1,12 @@
 import { defaultLocale, isLocale, type Locale } from './config';
 
 export type HomeView = 'courses' | 'resources';
+export type GalleryView = HomeView | 'dictionaries';
 export const blogSlug = 'blog';
 export const blogRoot = `/${blogSlug}`;
+export const dictionaryRoot = '/dictionaries';
+export const changelogSlug = 'changelog';
+export const changelogRoot = `/${changelogSlug}`;
 
 export function localePath(locale: Locale, path = '/') {
   return locale === defaultLocale ? path : `/${locale}${path === '/' ? '' : path}`;
@@ -18,7 +22,8 @@ export function coursePath(locale: Locale, course: string, article = '') {
   return article ? `${root}/${article}` : root;
 }
 
-export function homePath(locale: Locale, view: HomeView, page = 1) {
+export function homePath(locale: Locale, view: GalleryView, page = 1) {
+  if (view === 'dictionaries') return localePath(locale, dictionaryRoot);
   const params = new URLSearchParams();
   if (view === 'resources') params.set('view', 'resources');
   if (page > 1) params.set('page', String(page));

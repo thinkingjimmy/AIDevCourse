@@ -1,9 +1,9 @@
 {
-  "title": "数据库：保存与管理资源",
+  "title": "数据库：把票存下来",
   "pages": [
-    "model-resources-categories-and-submissions",
-    "migrate-content-to-a-database",
-    "create-read-update-and-delete",
-    "authentication-permissions-and-moderation"
+    "design-a-vote-table",
+    "insert-update-and-aggregate",
+    "anonymous-identity-and-rate-limiting",
+    "ship-with-separate-environments"
   ]
 }

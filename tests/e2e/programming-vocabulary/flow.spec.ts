@@ -42,11 +42,11 @@ for (const scenario of [
       };
       const copy = dictionary('zh');
       const term = copy.terms['static-website'];
-      await page.goto('/zh');
-      const dictionaries = page.getByRole('region', { name: '词典', exact: true });
+      await page.goto('/zh/dictionaries');
+      const dictionaries = page.getByRole('main', { name: '词典', exact: true });
       const card = dictionaries.getByRole('link', { name: copy.title, exact: true });
       await expect(card).toHaveAttribute('href', path);
-      await expect(card.getByText('7 词条', { exact: true })).toBeVisible();
+      await expect(card.getByText('9 词条', { exact: true })).toBeVisible();
       await card.focus();
       await card.press('Enter');
       await expect(page).toHaveURL(path);
@@ -184,7 +184,7 @@ test('every glossary term renders a complete article in all five languages', asy
       evidence.push({ locale, id, url, sections: programmingSections[id].length });
     }
   }
-  for (const [category, target] of [['version-control', 'git'], ['runtime-and-framework', 'node-js'], ['deployment-and-cloud', 'vercel']] as const) {
+  for (const [category, target] of [['languages', 'typescript'], ['version-control', 'git'], ['runtime-and-framework', 'node-js'], ['deployment-and-cloud', 'vercel']] as const) {
     const response = await request.get(localePath('zh', `/programming-vocabulary/${category}`));
     expect(new URL(response.url()).pathname).toBe(`/zh/programming-vocabulary/${target}`);
   }

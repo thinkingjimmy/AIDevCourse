@@ -1,0 +1,51 @@
+.dictionary-book-link {
+  --color-brand: var(--dictionary-accent);
+  position: relative;
+}
+.dictionary-book-link:focus-visible { outline-color: var(--dictionary-accent); outline-offset: 6px; }
+.dictionary-book-link[data-opening] { z-index: 2; }
+.dictionary-book-scene { aspect-ratio: 384 / 584; perspective: 1200px; pointer-events: none; }
+.dictionary-book, .dictionary-book-cover { transform-style: preserve-3d; }
+.dictionary-book { position: relative; height: 100%; }
+.dictionary-book-cover, .dictionary-book-front, .dictionary-book-pages, .dictionary-book-endpaper { position: absolute; inset: 0; }
+.dictionary-book-cover { transform-origin: left center; }
+.dictionary-book-front, .dictionary-book-endpaper { backface-visibility: hidden; }
+.dictionary-book-front { transform: translateZ(1px); }
+.dictionary-book-front img {
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  filter: drop-shadow(2px 4px 0 #382e1b24);
+}
+.dictionary-book-pages, .dictionary-book-endpaper {
+  border: 3px solid var(--dictionary-accent);
+  border-radius: 2px;
+  background: #f8edda;
+}
+.dictionary-book-pages {
+  inset: 2px 2px 3px 0;
+  display: none;
+  box-shadow: inset 6px 0 9px #382e1b32, inset -3px -3px #dfcdb1, inset -6px -6px #ecddc3, 2px 3px 0 #382e1b24;
+}
+.dictionary-book-link[data-opening] .dictionary-book-pages { display: block; }
+.dictionary-book-pages::after {
+  content: '';
+  position: absolute;
+  inset: 16% 14%;
+  background: repeating-linear-gradient(#b8a88b66 0 1px, transparent 1px 16px);
+}
+.dictionary-book-endpaper {
+  transform: rotateY(180deg);
+  background: radial-gradient(#ac987763 .7px, transparent .7px) 0 0 / 4px 4px #ecddc3;
+  box-shadow: inset -6px 0 9px #382e1b2b;
+}
+.dictionary-book-title { color: var(--dictionary-accent); }
+.dictionary-book-count { @apply mb-0 mt-1 font-mono text-caption; color: var(--dictionary-accent); }
+.dictionary-book-description { @apply mb-0 mt-1.5 text-caption leading-copy text-muted-foreground; text-wrap: pretty; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .dictionary-book-scene { transition: transform 150ms ease-out; }
+  @media (hover: hover) and (pointer: fine) {
+    .dictionary-book-link:hover:not([data-opening]) .dictionary-book-scene { transform: translateY(-4px); }
+  }
+}

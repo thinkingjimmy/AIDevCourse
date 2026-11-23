@@ -9,17 +9,17 @@ const route = '/animation-vocabulary/entrances-and-exits';
 const path = `/zh${route}`;
 test.use({ viewport: { width: 1440, height: 1100 }, reducedMotion: 'reduce' });
 
-test('animation and design dictionaries are sibling resources on the homepage and in lessons', async ({ page }, testInfo) => {
+test('animation and design dictionaries are available from the shelf and in lessons', async ({ page }, testInfo) => {
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
-  await page.goto('/zh');
-  const dictionaries = page.getByRole('region', { name: '词典', exact: true });
+  await page.goto('/zh/dictionaries');
+  const dictionaries = page.getByRole('main', { name: '词典', exact: true });
   const animation = dictionaries.getByRole('link', { name: '动画词典', exact: true });
   await expect(dictionaries.getByRole('link', { name: '设计词典', exact: true })).toBeVisible();
   await expect(animation).toHaveAttribute('href', path);
   const count = animationCategories.reduce((total, category) => total + category.terms.length, 0);
   await expect(animation.getByText(`${count} 词条`, { exact: true })).toBeVisible();
-  await testInfo.attach('Sibling dictionary disks', { body: await dictionaries.screenshot(), contentType: 'image/png' });
+  await testInfo.attach('Sibling dictionaries', { body: await dictionaries.screenshot(), contentType: 'image/png' });
   await animation.focus();
   await animation.press('Enter');
   await expect(page).toHaveURL(path);
@@ -28,8 +28,8 @@ test('animation and design dictionaries are sibling resources on the homepage an
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('入场与退场');
   await expect(page.locator('.vocabulary-term')).toHaveCount(7);
   await testInfo.attach('Animation dictionary desktop', { body: await page.screenshot(), contentType: 'image/png' });
-  await page.locator('.site-header-logo').click();
-  await expect(page).toHaveURL('/zh');
+  await page.getByRole('banner').getByRole('link', { name: '词典', exact: true }).click();
+  await expect(page).toHaveURL('/zh/dictionaries');
   await expect(dictionaries).toBeVisible();
   await page.goto('/zh/courses/getting-started/about-this-course');
   const lessonResources = page.locator('[data-component="resource-disks"]');
@@ -107,8 +107,8 @@ test('five languages publish localized cards, metadata, resources and stable ter
     await expect(page).toHaveURL(`${localePath(next, route)}#reveal`);
     await expect(page.locator('#reveal')).toHaveAttribute('data-selected', 'true');
     await page.context().clearCookies();
-    await page.goto(localePath(locale));
-    await expect(page.locator('[data-dictionary-disk="animation-vocabulary"]')).toHaveAccessibleName(copy.title);
+    await page.goto(localePath(locale, '/dictionaries'));
+    await expect(page.getByRole('main').getByRole('link', { name: copy.title, exact: true })).toHaveAttribute('href', localePath(locale, route));
     const entry = await request.get(localePath(locale, '/animation-vocabulary'));
     expect(new URL(entry.url()).pathname).toBe(localePath(locale, route));
     evidence.push({ locale, title: copy.title, route: localePath(locale, route) });

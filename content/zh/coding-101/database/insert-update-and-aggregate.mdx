@@ -1,0 +1,90 @@
+---
+courseId: coding-101
+lessonId: insert-update-and-aggregate
+title: 新增、覆盖和汇总
+description: 用「讲解评选」的真实场景理解数据库的核心操作：Upsert（存在就覆盖、不存在就新增）、分组汇总，以及参数化查询防注入。
+---
+
+上一课我们建好了 `explanation_votes` 这张投票表。表本身只是一个空 Excel，要让它干活，后端代码需要通过 **SQL** 向数据库发指令。
+
+很多教程一上来就背几十条 SQL 语法，其实对我们的投票功能来说，核心操作拢共只有两条：**一条负责把票记进去（新增或覆盖），一条负责把票数算出来（汇总）。**
+
+<KeyTakeaway>
+「第一次投就新增，改选就覆盖」在数据库里只需要一条 **Upsert** 语句；统计各选项有多少票只需要一条 **GROUP BY** 查询。两句加起来不到二十行。
+</KeyTakeaway>
+
+## 一、新增与覆盖合二为一：Upsert
+
+如果按直觉写，你可能会先查一次「这位读者之前投过没有？」，没投过就 `INSERT`（新增），投过就 `UPDATE`（修改）。但在多人同时操作或手抖连点时，「先查再写」容易出并发问题。
+
+因为我们在上一课加了联合主键 `(course_id, vote_id, voter_id)`，Postgres 可以用一条原子操作搞定这件事（行业里叫 **Upsert**）：
+
+```sql
+INSERT INTO explanation_votes (course_id, vote_id, voter_id, option, locale)
+VALUES ($1, $2, $3, $4, $5)
+ON CONFLICT (course_id, vote_id, voter_id)
+DO UPDATE SET
+  option = EXCLUDED.option,
+  locale = EXCLUDED.locale,
+  updated_at = NOW();
+```
+
+用大白话翻译一下：
+
+- 往表里插入这一票；
+- 如果发现这位读者在这一题上**已经有一行了**（触发了主键冲突 `ON CONFLICT`），就别报错，直接把那一行的 `option`、`locale` 和 `updated_at` 更新成最新值。
+
+一条语句，同时搞定了首次投票和改选，干净且不会多算票。
+
+## 二、把散落的行算成结果：分组汇总
+
+当读者投完票，或者再次打开这一课时，后端需要告诉前端「目前每种讲法各有多少票」。用一条分组统计查询就能算出来：
+
+```sql
+SELECT option, COUNT(*)::int AS votes
+FROM explanation_votes
+WHERE course_id = $1 AND vote_id = $2
+GROUP BY option;
+```
+
+数据库会把符合这一场评选的所有行，按 `option` 分成两组，分别数出各有多少行，返回给你一份极小的结果，比如：
+
+| option | votes |
+| --- | --- |
+| `ruler` | 15 |
+| `breathing` | 27 |
+
+后端拿到结果后，顺手做一步产品规则判断：**如果总票数还不到 20 票，不返回具体比例，只告诉前端「票数还少，结果稍后公布」**，避免前几票把后面的读者带偏。
+
+## 三、看见 `$1`、`$2` 了吗？这叫「参数化查询」
+
+你可能会好奇，上面的 SQL 里为什么不直接把用户传来的值拼成字符串，而是写成 `$1`、`$2`？
+
+原因很简单：**防止 SQL 注入攻击。**
+
+如果有人故意把 `voteId` 写成一段带分号和删表命令的文字，直接拼接字符串会把恶意指令当成 SQL 执行；而使用占位符 `$1`、`$2`（参数化查询）时，数据库会严格把它们当成普通文字处理，绝不会执行里面的命令。**写任何数据库查询，永远使用参数化查询或成熟的 ORM（如 Drizzle）。**
+
+## 四、给 Jimmy 用的只读汇总脚本
+
+第一版我们不做复杂的管理后台，只写一个本地运行的只读脚本，按评选和语言把票数、占比打印成表格：
+
+```sql
+SELECT course_id, vote_id, locale, option, COUNT(*)::int AS votes
+FROM explanation_votes
+GROUP BY course_id, vote_id, locale, option
+ORDER BY course_id, vote_id, locale, votes DESC;
+```
+
+想复盘内容优化效果时，在终端敲一行命令，所有试点评选的数据一目了然。
+
+## 五、给 AI 的数据访问层提示词
+
+```text
+请帮我编写 `explanation_votes` 的数据访问模块：
+1. 提供 `upsertVote` 函数：使用参数化 SQL 的 `INSERT ... ON CONFLICT DO UPDATE` 保存或覆盖一票。
+2. 提供 `getVoteSummary` 函数：按 `course_id` 和 `vote_id` 聚合统计各 `option` 票数；总票数小于 20 时隐藏具体分布，只返回 `ready: false`。
+3. 严禁字符串拼接 SQL；数据库未配置时返回明确的未启用状态，不要抛出未捕获异常。
+4. 额外提供一个只读命令行脚本，按 `course_id`、`vote_id`、`locale` 打印各选项票数与占比。
+```
+
+票已经能稳稳存进数据库了。但还有一个现实问题摆在眼前：**既然我们不做账号登录，怎么识别「同一位读者」，又怎么防止有人用脚本疯狂刷票？** 下一课专门解决它。

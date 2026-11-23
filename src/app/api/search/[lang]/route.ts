@@ -12,10 +12,14 @@ export async function GET(_request: Request, { params }: { params: Promise<{ lan
   const indexes = await Promise.all(catalog.documents.filter((doc) => doc.locale === lang).map(async (doc) => {
     const article = getArticle(doc);
     if (!article) throw new Error(`Missing compiled article: ${doc.url}`);
+    const data = doc.data;
+    const breadcrumbs = data.kind === 'page'
+      ? [data.title]
+      : [catalog.courses.find((course) => course.locale === lang && course.id === data.courseId)!.title];
     return { id: doc.url, url: doc.url, title: doc.data.title, description: doc.data.description,
-      breadcrumbs: [catalog.courses.find((course) => course.locale === lang && course.id === doc.data.courseId)!.title],
+      breadcrumbs,
       // Course overviews render metadata and the syllabus, not their MDX body.
-      structuredData: doc.data.kind === 'lesson' ? await article.structuredData() : { headings: [], contents: [] } };
+      structuredData: doc.data.kind === 'course' ? { headings: [], contents: [] } : await article.structuredData() };
   }));
   return createSearchAPI('advanced', { indexes, tokenizer: createSearchTokenizer() }).staticGET();
 }

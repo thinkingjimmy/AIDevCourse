@@ -8,16 +8,16 @@ import { vocabularyCategories } from '../../../src/lib/vocabulary/catalog';
 test.use({ viewport: { width: 1440, height: 960 }, reducedMotion: 'reduce' });
 const path = '/zh/vocabulary/typography';
 
-test('a Mac disk opens the dictionary and returns to the homepage', async ({ page }, testInfo) => {
-  await page.goto('/zh');
-  const dictionaries = page.getByRole('region', { name: '词典', exact: true });
-  const disk = dictionaries.getByRole('link', { name: '设计词典', exact: true });
-  await expect(disk).toHaveAttribute('href', path);
+test('the design book opens with the keyboard and returns to the dictionary shelf', async ({ page }, testInfo) => {
+  await page.goto('/zh/dictionaries');
+  const dictionaries = page.getByRole('main', { name: '词典', exact: true });
+  const book = dictionaries.getByRole('link', { name: '设计词典', exact: true });
+  await expect(book).toHaveAttribute('href', path);
   const count = vocabularyCategories.reduce((total, category) => total + category.terms.length, 0);
-  await expect(disk.getByText(`${count} 词条`, { exact: true })).toBeVisible();
-  await testInfo.attach('Mac dictionary disks', { body: await dictionaries.screenshot(), contentType: 'image/png' });
-  await disk.focus();
-  await disk.press('Enter');
+  await expect(book.getByText(`${count} 词条`, { exact: true })).toBeVisible();
+  await testInfo.attach('Dictionary shelf', { body: await dictionaries.screenshot(), contentType: 'image/png' });
+  await book.focus();
+  await book.press('Enter');
   await expect(page).toHaveURL(path);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('文字排版');
   await expect(page.locator('[data-slot="site-window"]')).toHaveAttribute('data-variant', 'reading');
@@ -25,31 +25,10 @@ test('a Mac disk opens the dictionary and returns to the homepage', async ({ pag
   await expect.poll(() => page.locator('.vocabulary-term[data-demo-loaded="true"]').count()).toBeGreaterThanOrEqual(6);
   await expect(page.locator('.vocabulary-heading h1')).toHaveText('文字排版');
   await testInfo.attach('Typography desktop', { body: await page.screenshot(), contentType: 'image/png' });
-  await page.locator('.site-header-logo').click();
-  await expect(page).toHaveURL('/zh');
+  await page.getByRole('banner').getByRole('link', { name: '词典', exact: true }).click();
+  await expect(page).toHaveURL('/zh/dictionaries');
   await expect(dictionaries).toBeVisible();
 });
-
-for (const width of [1440, 390]) {
-  test(`dictionary disk insertion and return complete at ${width}px`, async ({ page }, testInfo) => {
-    await page.setViewportSize({ width, height: 900 });
-    await page.emulateMedia({ reducedMotion: 'no-preference' });
-    await page.goto('/zh');
-    const disk = page.locator('[data-dictionary-disk="vocabulary"]');
-    await disk.click();
-    await expect(page.locator('.home-gallery')).toHaveAttribute('data-disk-phase', 'lifting');
-    await expect(page.locator('.flying-course-disk')).toBeVisible();
-    await expect(page).toHaveURL(path);
-    await expect(page.locator('html')).not.toHaveAttribute('data-course-zoom');
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('文字排版');
-    await page.locator('.site-header-logo').click();
-    await expect(page).toHaveURL('/zh');
-    await expect(page.locator('html')).not.toHaveAttribute('data-course-zoom');
-    await expect(page.locator('.home-gallery')).not.toHaveAttribute('inert');
-    await expect(disk).toBeVisible();
-    await testInfo.attach(`Dictionary round trip ${width}px`, { body: await page.screenshot({ fullPage: true }), contentType: 'image/png' });
-  });
-}
 
 test('sidebar retains search, loads distant cards, restores history and collapses', async ({ page }, testInfo) => {
   const errors: string[] = [];

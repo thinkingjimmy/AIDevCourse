@@ -24,7 +24,10 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   const courses = getCourses(lang);
   const catalog = getCatalog();
   const shortcut = <SearchShortcut locale={lang} version={catalog.version} lessons={lessonIndex(catalog, lang)} />;
-  const lessonPaths = courses.flatMap((course) => course.lessons.map((lesson) => lesson.url));
+  const lessonPaths = [
+    ...courses.flatMap((course) => course.lessons.map((lesson) => lesson.url)),
+    ...catalog.documents.filter((doc) => doc.locale === lang && doc.data.kind === 'page').map((doc) => doc.url),
+  ];
   // Translation extensions can add root attributes before React hydrates.
   return <html lang={htmlLanguages[lang]} className="light" suppressHydrationWarning><body>
     <Providers locale={lang} messages={clientMessages} translations={fumadocsMessages(messages.Ui as Record<string, string>)}>

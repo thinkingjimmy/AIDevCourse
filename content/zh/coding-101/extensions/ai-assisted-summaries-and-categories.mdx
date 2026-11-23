@@ -2,5 +2,73 @@
 courseId: coding-101
 lessonId: ai-assisted-summaries-and-categories
 title: 用 AI 辅助生成资源简介与分类
-description: 内容待补充。
+description: 学会让 AI 按固定 JSON 结构整理资料、生成简介与分类建议，再用校验脚本和人工复核兜住幻觉与格式错误。
 ---
+
+导航站跑起来之后，最花时间的往往不是改页面，而是**持续维护内容**：每发现一个新工具，都要读它的官网、写一句话简介、归纳优缺点、挑分类、再补一份英文版。
+
+把这些重复整理工作交给 AI 非常合适，但有一个大前提：**绝不能让 AI 凭空编造，也不能不经检查直接上线。** 这一课教你搭一条「人给原始资料 → AI 输出结构化 JSON → 脚本校验 → 人拍板」的半自动流水线。
+
+<KeyTakeaway>
+让 AI 辅助做内容，核心原则只有一句：**你提供真实来源，AI 负责按固定 JSON 格式提炼，脚本负责查格式，你负责查事实。**
+</KeyTakeaway>
+
+## 一、为什么一定要让 AI 输出固定 JSON？
+
+如果你把一篇工具介绍贴给 AI，只说「帮我总结一下」，它每次给你的格式都不一样：有时是三段话，有时是项目符号，有时多出你不需要的废话，你还得手动复制粘贴进代码。
+
+结合我们在[补充阅读：用 JSON 调用 AI API](/zh/courses/coding-101/call-ai-with-json)学过的方法，直接要求 AI 输出**严格符合你项目 `Item` 结构的 JSON**：
+
+```json
+{
+  "slug": "base-ui",
+  "category": "ui-library",
+  "name": "Base UI",
+  "homepage": "https://base-ui.com",
+  "oneLiner": {
+    "zh": "无默认样式的 React 基础组件库，内置完整的键盘与无障碍交互。",
+    "en": "Unstyled React UI primitives with accessible keyboard and focus behavior built in."
+  },
+  "fitFor": {
+    "zh": "想从零定制品牌视觉、又不想手写弹窗和焦点管理的团队。",
+    "en": "Teams building a custom design system without hand-coding dialog and focus behavior."
+  },
+  "whenNot": {
+    "zh": "希望开箱就有现成默认样式时，直接用 shadcn/ui 更快。",
+    "en": "Pick shadcn/ui instead if you want ready-to-use default styling out of the box."
+  }
+}
+```
+
+拿到这样一份 JSON，几乎不需要手工整理就能写进你的数据文件。
+
+## 二、三道防线，挡住 AI 幻觉
+
+AI 帮着整理资料时，最常犯三个毛病：**编造官网里没写的功能、乱造一个分类名、顺手改掉开源协议。** 只要加上三道防线，就能放心用：
+
+1. **只喂原文，禁止自由发挥**：把官网文档或 README 原文粘贴给 AI，并在提示词里明确写「只根据下面提供的材料提取，材料里没有的字段填 `null`，禁止猜测」。
+2. **给它一份允许的分类白名单**：在提示词里直接列出你的合法分类 ID（如 `ui-library`、`icon`、`testing`），并要求 AI 只能从中选择。
+3. **跑一遍 `pnpm content:check` 再人工复核**：脚本自动拦住拼错的分类名和缺字段；你花 30 秒核对链接、协议和 `whenNot` 的判断是否真实，确认后再合入数据文件。
+
+## 三、可以直接复用的整理提示词
+
+```text
+请根据下面提供的工具官方介绍，提取一份严格合法的 JSON（不要输出多余说明或代码块外的文字）。
+
+字段要求：
+- slug：小写英文与连字符
+- category：只能从 ["ui-library", "icon", "testing", "deployment"] 中选一个
+- name：官方名称
+- homepage：必须是原文里出现过的 https 链接，找不到填 null
+- oneLiner：中英文各一句，中文不超过 35 字，不要用空洞的营销形容词
+- fitFor：中英文各一句，说明具体适用场景
+- whenNot：中英文各一句，说明什么情况下不推荐
+
+规则：严格忠于以下原文，不确定的信息一律填 null，不要猜测或编造。
+
+【把官网介绍或 README 粘贴在这里】
+```
+
+这套「人机分工」做好之后，一个人也能轻松维护上百条高质量条目。
+
+课程的最后一篇正文，我们把视野放大一步：看看你在模块 05 和 06 学到的「免注册投票 + 汇总」，放到一个面向全网社区的真实产品里会怎么演进。

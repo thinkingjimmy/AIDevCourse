@@ -6,7 +6,7 @@ import { CheckIcon } from '@phosphor-icons/react/dist/ssr/Check';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { locales, languageNames, htmlLanguages, localeCookie, defaultLocale, type Locale } from '@/lib/i18n/config';
-import { canonicalPath, localePath, stripLocale } from '@/lib/i18n/routing';
+import { canonicalPath, dictionaryRoot, localePath, stripLocale } from '@/lib/i18n/routing';
 import type { Catalog } from '@/lib/content/model';
 import { isDictionaryTerm, vocabularyForPath } from '@/lib/vocabulary/collections';
 import { isProgrammingAnchor } from '@/lib/vocabulary/programming';
@@ -14,7 +14,8 @@ type LanguageProps = { locale: Locale; translations: Catalog['translations'] };
 const languageFlags: Record<Locale, string> = { en: '🇺🇸', zh: '🇨🇳', ja: '🇯🇵', fr: '🇫🇷', es: '🇪🇸' };
 export function HomeLanguageSwitcher({ locale }: Pick<LanguageProps, 'locale'>) {
   const path = canonicalPath(usePathname());
-  return stripLocale(path) === '/' ? <LanguageSwitcher locale={locale} translations={{}} side="top" /> : null;
+  const page = stripLocale(path);
+  return page === '/' || page === dictionaryRoot ? <LanguageSwitcher locale={locale} translations={{}} side="top" /> : null;
 }
 export function LanguageSwitcher({ locale, translations, side = 'bottom' }: LanguageProps & { side?: 'top' | 'bottom' }) {
   const t = useTranslations('Language');
@@ -53,7 +54,7 @@ function LanguageLinks({ locale, translations }: LanguageProps) {
         const coursePage = current && translations[current[0].split(':')[0]]?.find((version) => version.locale === lang);
         const page = stripLocale(pathname);
         const vocabulary = vocabularyForPath(page);
-        const simple = page === '/' || page === '/about' || Boolean(vocabulary);
+        const simple = page === '/' || page === '/about' || page === dictionaryRoot || Boolean(vocabulary);
         const url = samePage?.url ?? (simple ? localePath(lang, page) : coursePage?.url ?? localePath(lang));
         const fallback = current && !samePage ? t(coursePage ? 'courseFallback' : 'listFallback') : undefined;
         // The root otherwise negotiates again, so native English-home links carry the explicit choice.

@@ -16,22 +16,16 @@ for (const scenario of [
   { name: 'enlarged', width: 390, size: 24, javaScriptEnabled: true },
   { name: 'no-js', width: 390, size: 16, javaScriptEnabled: false },
 ]) {
-  test(`lesson resource disks share homepage metadata and navigate on ${scenario.name}`, async ({ browser, baseURL }, testInfo) => {
+  test(`lesson resource disks share dictionary metadata and navigate on ${scenario.name}`, async ({ browser, baseURL }, testInfo) => {
     const context = await browser.newContext({ baseURL, viewport: { width: scenario.width, height: 960 },
       javaScriptEnabled: scenario.javaScriptEnabled, hasTouch: scenario.width < 961, reducedMotion: 'reduce' });
     try {
       const page = await context.newPage();
       const errors: string[] = [];
       page.on('pageerror', error => errors.push(error.message));
-      await page.goto('/zh');
-      await page.waitForLoadState('networkidle');
-      const homeDisk = page.locator('[data-dictionary-disk="vocabulary"]');
-      await expect(homeDisk).toHaveAccessibleName('设计词典');
-      const home = await homeDisk.evaluate(element => ({
-        title: element.querySelector('.disk-title')!.textContent,
-        description: document.getElementById(element.getAttribute('aria-describedby')!)!.textContent,
-        artwork: getComputedStyle(element.querySelector('[data-slot="course-disk"]')!).borderImageSource,
-      }));
+      await page.goto('/zh/dictionaries');
+      const book = page.getByRole('main').getByRole('link', { name: '设计词典', exact: true });
+      const description = await book.locator('.dictionary-book-description').textContent();
       await page.goto(lesson);
       if (scenario.size !== 16) await page.evaluate(size => { document.documentElement.style.fontSize = `${size}px`; }, scenario.size);
       const resources = page.getByRole('list', { name: '学习资源', exact: true });
@@ -39,11 +33,10 @@ for (const scenario of [
       expect(await paragraph.evaluate(element => element.nextElementSibling?.getAttribute('data-component'))).toBe('resource-disks');
       const disk = resources.getByRole('link', { name: '设计词典', exact: true });
       await expect(disk).toHaveAttribute('href', destination);
-      await expect(disk).toHaveAccessibleDescription(home.description!);
-      await expect(disk.locator('.disk-title')).toHaveText(home.title!);
+      await expect(disk).toHaveAccessibleDescription(description!);
+      await expect(disk.locator('.disk-title')).toHaveText('设计词典');
       await expect(resources.getByText(/^\d+ 词条$/)).toHaveCount(0);
-      expect(home.artwork).toContain('/images/home/disks/amber.svg');
-      await expect(disk.locator('[data-slot="course-disk"]')).toHaveCSS('border-image-source', home.artwork);
+      await expect(disk.locator('[data-slot="course-disk"]')).toHaveCSS('border-image-source', /\/images\/home\/disks\/amber\.svg/);
       await expect(resources.getByRole('listitem')).toHaveCount(3);
       await resources.scrollIntoViewIfNeeded();
       const geometry = await resources.evaluate(element => {
@@ -65,7 +58,7 @@ for (const scenario of [
         expect(accessibility.violations).toEqual([]);
       }
       await testInfo.attach('Lesson resource disks', { body: await resources.screenshot({ animations: 'disabled' }), contentType: 'image/png' });
-      await testInfo.attach('Shared homepage metadata', { body: JSON.stringify({ home, geometry }, null, 2), contentType: 'application/json' });
+      await testInfo.attach('Shared dictionary metadata', { body: JSON.stringify({ description, geometry }, null, 2), contentType: 'application/json' });
       await disk.focus();
       await expect(disk).toBeFocused();
       await disk.press('Enter');

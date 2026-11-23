@@ -40,14 +40,11 @@ async function expectFullCamera(page: Page, duration: number, testInfo: TestInfo
   await expect(page.locator('[data-course-zoom],.home-gallery[inert]')).toHaveCount(0);
 }
 
-for (const source of ['home', 'overview', 'lesson', 'design dictionary', 'animation dictionary'] as const) {
+for (const source of ['home', 'overview', 'lesson'] as const) {
   test(`a slow route still plays the complete ${source} camera`, async ({ page }, testInfo) => {
     await recordCamera(page);
-    const dictionary = source === 'design dictionary' ? 'vocabulary'
-      : source === 'animation dictionary' ? 'animation-vocabulary' : undefined;
-    const entering = source === 'home' || Boolean(dictionary);
-    const destination = dictionary ? `/zh/${dictionary}/${dictionary === 'vocabulary' ? 'typography' : 'entrances-and-exits'}`
-      : entering ? '/zh/courses/llm-101' : '/zh';
+    const entering = source === 'home';
+    const destination = entering ? '/zh/courses/llm-101' : '/zh';
     let release!: () => void;
     const response = new Promise<void>(resolve => { release = resolve; });
     await page.route(url => url.pathname === destination && url.searchParams.has('_rsc'), async route => {
@@ -61,8 +58,7 @@ for (const source of ['home', 'overview', 'lesson', 'design dictionary', 'animat
         await expect(page.locator('article h1')).toBeVisible();
       }
       const original = page.url();
-      const trigger = dictionary ? `[data-dictionary-disk="${dictionary}"]`
-        : entering ? '[data-course-disk="llm-101"]' : '.site-header-logo';
+      const trigger = entering ? '[data-course-disk="llm-101"]' : '.site-header-logo';
       await page.locator(trigger).click();
       await page.waitForFunction(() => (window as MotionWindow).cameras?.length === 1);
       // Keep the response pending beyond the removed 180ms animation cutoff.
@@ -73,16 +69,6 @@ for (const source of ['home', 'overview', 'lesson', 'design dictionary', 'animat
       await expect(page).toHaveURL(destination);
       await expectFullCamera(page, entering ? 420 : 320, testInfo);
       await testInfo.attach('Destination after delayed navigation', { body: await page.screenshot(), contentType: 'image/png' });
-      if (dictionary) {
-        const search = page.locator('[data-slot="sidebar-inner"] input');
-        await search.fill('test');
-        await expect(search).toHaveValue('test');
-        await search.fill('');
-        await page.locator('.site-header-logo').click();
-        await expect(page).toHaveURL('/zh');
-        await expectFullCamera(page, 320, testInfo, 1);
-        await expect(page.getByRole('region', { name: '词典', exact: true })).toBeVisible();
-      }
     } finally { release(); }
   });
 }

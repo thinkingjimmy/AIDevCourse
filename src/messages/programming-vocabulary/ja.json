@@ -2,6 +2,7 @@
   "title": "プログラミング用語辞典",
   "description": "身近なたとえと触って試せるデモで、プログラミングの定番用語をわかりやすく解説します。静的サイトから始めて、Git、Node.js、Next.js、公開用サービスまで順に学べます。",
   "web-foundations": "Web の基礎",
+  "languages": "プログラミング言語",
   "version-control": "バージョン管理",
   "runtime-and-framework": "ランタイムとフレームワーク",
   "deployment-and-cloud": "デプロイとクラウド",
@@ -349,6 +350,218 @@
             "about": "Node.js：概要",
             "docs": "Node.js API ドキュメント",
             "http": "Node.js：HTTP モジュールのドキュメント"
+          }
+        }
+      }
+    },
+    "typescript": {
+      "title": "TypeScript",
+      "description": "JavaScript に「種類のラベル」を付けた言語。文字と数字の取り違えや打ち間違いを、公開前に見つけてくれます。",
+      "article": {
+        "meaning": {
+          "heading": "TypeScript ってなに？",
+          "definition": "TypeScript は、<strong>JavaScript</strong> に「型チェック（種類の確認）」を加えたプログラミング言語です。それぞれの箱に文字・数字・リストのどれを入れるか先に書いておくと、違うものを入れたり名前を打ち間違えたりした瞬間に、ページを開く前に赤い線で教えてくれます。",
+          "analogy": "ランドセルやリュックのポケットに「水筒ポケット」「ふでばこポケット」とラベルを貼るようなもの。水筒ポケットにノートを入れようとしたら、家を出る前にすぐ気づけます。",
+          "keyPoint": "<strong>TypeScript はブラウザに新しい魔法を教えるのではなく、公開前にうっかりミスを見つけてくれる安全チェッカーです。</strong>"
+        },
+        "how-it-works": {
+          "heading": "TypeScript のコードはどう動く？",
+          "intro": "コードを書いてページで動くまで、TypeScript は「チェックしてラベルを外す」ひと手間が入ります。",
+          "steps": {
+            "label": "種類のラベルを書く：文字（<code>string</code>）・数字（<code>number</code>）・はい/いいえ（<code>boolean</code>）などを書いておきます。",
+            "check": "書きながらチェック：エディタやチェッカーが使い方を全部見比べて、間違いがあればすぐ赤線で知らせます。",
+            "compile": "ラベルを外して JavaScript にする：問題なければ、公開準備のツールがラベルを消して普通の JavaScript に変換します。",
+            "run": "ブラウザや Node.js で動かす：実際にページで動くのは、いつもの JavaScript です。"
+          },
+          "note": "ラベルは公開前に消えるので、サイトが重くなることはありません。"
+        },
+        "example": {
+          "heading": "いちばん小さな例を見てみよう",
+          "intro": "星をもらった数を表示する小さな関数です。名前は文字、星の数は数字と決めています。",
+          "points": {
+            "types": "<code>name: string</code> は文字だけ、<code>stars: number</code> は数字だけを受け取る印です。",
+            "catch": "うっかり <code>greet('Mia', '五つ')</code> と書くと、実行する前にエディタが「ここは数字にして」と赤線で止めてくれます。",
+            "output": "ブラウザへ送る前に <code>: string</code> と <code>: number</code> は取り除かれ、普通の JavaScript になります。"
+          },
+          "codeIntro": "文法を覚える必要はありません。コロンの後ろの <code>string</code> と <code>number</code> のラベルだけ見てみましょう：",
+          "afterCode": "この小さなラベルがあるだけで、自分でも AI でも「文字と数字を混ぜてしまう」ミスをぐっと減らせます。"
+        },
+        "comparison": {
+          "heading": "TypeScript と JavaScript はどこが違う？",
+          "intro": "同じ自転車でも、そのまま乗るのが JavaScript、補助輪とベルを付けたのが TypeScript です。",
+          "columns": {
+            "aspect": "くらべてみよう",
+            "left": "TypeScript",
+            "right": "JavaScript"
+          },
+          "rows": {
+            "timing": {
+              "label": "ミスに気づくタイミング",
+              "left": "書いている途中や公開前のビルドですぐ気づける",
+              "right": "ボタンを押して壊れるまで気づかないことが多い"
+            },
+            "hints": {
+              "label": "エディタや AI へのヒント",
+              "left": "データの形がはっきりしているので補完や AI の修正が正確",
+              "right": "手がかりが少なく、ファイルが増えると名前を勘違いしやすい"
+            },
+            "running": {
+              "label": "ブラウザでそのまま動く？",
+              "left": "ラベルを外して JavaScript に変換してから動かす",
+              "right": "ブラウザでそのまま動く"
+            }
+          },
+          "mixed": "短いお試しコードは JavaScript が手軽です。ファイルが増えてきたり、AI と一緒に長く育てたりするサイトなら TypeScript が安心です。"
+        },
+        "uses": {
+          "heading": "どんなときに TypeScript が向いている？",
+          "intro": "いまの Web 開発や AI コーディングでは、最初から TypeScript を選ぶのが定番です。",
+          "items": {
+            "projects": "少しずつ大きくなるサイト：名前をひとつ変えたとき、直すべき場所を自動で全部教えてくれます。",
+            "ai": "AI と一緒にコードを書くとき：はっきりした型が設計図になり、AI が別の場所を壊しにくくなります。",
+            "teams": "チーム開発や数か月後の見直し：中身を暗記しなくても、カーソルを合わせるだけでどんなデータか分かります。"
+          },
+          "benefits": "打ち間違いや入れ忘れを公開前に止められるので、安心してコードを直せます。",
+          "limits": "少しだけラベルを書く手間と変換ステップが必要です。10 行だけの実験なら JavaScript の方が身軽です。"
+        },
+        "misconceptions": {
+          "heading": "まちがえやすいポイント",
+          "items": {
+            "browser-native": {
+              "title": "ブラウザは TypeScript をそのまま動かせるの？",
+              "body": "いいえ。ブラウザが動かすのは JavaScript です。Next.js などのフレームワークが裏で自動変換してくれるので、ふだんはあまり意識せずに使えます。"
+            },
+            "totally-new": {
+              "title": "JavaScript を全部忘れて最初から覚え直すの？",
+              "body": "いいえ。TypeScript は JavaScript に安全カバーをかぶせたようなもので、これまでの書き方はほとんどそのまま使えます。"
+            },
+            "no-bugs": {
+              "title": "TypeScript を使えばバグはゼロになる？",
+              "body": "なりません。文字と数字の取り違えや打ち間違いは防げますが、足し算を引き算と書くような考え方のミスや通信エラーまでは防げません。"
+            }
+          }
+        },
+        "recap": {
+          "heading": "ミニクイズ",
+          "question": "TypeScript で星の数は数字（<code>number</code>）と決めたのに、うっかり文字を渡してしまいました。いつ気づけますか？",
+          "answer": "書いている途中や公開前。",
+          "reason": "エディタや型チェッカーがその場ですぐエラーを出してくれるので、公開して壊れる前に直せます。",
+          "remember": "ひとことで覚えると：<strong>TypeScript は種類のラベルが付いた JavaScript。うっかりミスを公開前に止めてくれます。</strong>"
+        },
+        "references": {
+          "heading": "もっと知りたい人へ",
+          "intro": "公式のガイドもあわせて見てみてください。",
+          "links": {
+            "docs": "TypeScript 公式ドキュメント",
+            "five-minutes": "5 分でわかる TypeScript",
+            "handbook": "TypeScript ハンドブック",
+            "playground": "TypeScript Playground（ブラウザで試す）"
+          }
+        }
+      }
+    },
+    "react": {
+      "title": "React",
+      "description": "レゴブロックのように部品を組み合わせて画面を作り、データが変わると見た目も自動で更新してくれるライブラリです。",
+      "article": {
+        "meaning": {
+          "heading": "React ってなに？",
+          "definition": "React は Web ページの画面を作るための <strong>JavaScript ライブラリ</strong>です。ボタンやカードなどの部品（「コンポーネント」と呼びます）に分けて繰り返し使え、中のデータが変わると、画面の見た目も自動で最新に書き換えてくれます。",
+          "analogy": "レゴブロックと電光掲示板の組み合わせのようなもの。ボタン部品を 1 つ作ればどこにでも置けて、点数が 0 から 1 に変わると、手で書き直さなくても掲示板の数字が自動で 1 に変わります。",
+          "keyPoint": "<strong>React では画面を手で少しずつ書き換えるかわりに、データを変えるだけで画面が自動でついてきます。</strong>"
+        },
+        "how-it-works": {
+          "heading": "React はどうやってページを作る？",
+          "intro": "小さなボタン 1 つから動きのある画面まで、React はこの 4 ステップで動きます。",
+          "steps": {
+            "split": "ページを部品に分ける：上のメニュー、紹介カード、いいねボタンなどをそれぞれ「コンポーネント」にします。",
+            "compose": "部品を組み合わせて画面にする：小さな部品を大きな部品の中に入れてページを完成させます。同じカード部品は何枚でも並べられます。",
+            "state": "部品に記憶（状態）を持たせる：「いま何回押されたか」など変わる数字を <code>state</code>（状態）として覚えます。",
+            "update": "変わった場所だけ自動で更新する：ボタンが押されて 3 から 4 に増えると、React は変わった数字の部分だけをすばやく書き換えます。"
+          },
+          "note": "変わった部分だけを書き換えるので動きが軽くなり、コードも整理しやすくなります。"
+        },
+        "example": {
+          "heading": "いちばん小さな部品：いいねボタン",
+          "intro": "押すたびに数字が 1 ずつ増える、小さな「いいねボタン」部品の例です。",
+          "points": {
+            "component": "<code>LikeButton</code> がこの部品の名前。記事の下にもカードの隅にも何度でも置けます。",
+            "state": "<code>useState(0)</code> で現在のいいね数 <code>likes</code> を覚え、最初は <code>0</code> から始まります。",
+            "update": "ボタンを押すと <code>setLikes(likes + 1)</code> が動き、数字が変わるとボタンの文字も自動で変わります。"
+          },
+          "codeIntro": "記号を全部覚える必要はありません。「数字を覚えて変えるだけで表示も変わる」流れを見てみましょう：",
+          "afterCode": "「ボタンを探して古い数字を消して 4 と書き直す」という手作業を書いていないことに注目してください。数字を増やすだけであとは React がやってくれます。"
+        },
+        "comparison": {
+          "heading": "React と「手で画面を書き換える方法」の違い",
+          "intro": "小さなページなら手作業でも足りますが、操作や部品が増えるほど React が楽になります。",
+          "columns": {
+            "aspect": "くらべてみよう",
+            "left": "React",
+            "right": "手で書き換える（素の JS）"
+          },
+          "rows": {
+            "reuse": {
+              "label": "同じ部品の使い回し",
+              "left": "カードを 1 回作ればどこでも使え、1 か所直せば全部そろう",
+              "right": "同じ HTML を何度もコピペして直し漏れが起きやすい"
+            },
+            "update": {
+              "label": "データが変わったとき",
+              "left": "データを変えるだけで、必要な場所を自動で更新",
+              "right": "文字やバッジやボタンを自分で 1 つずつ探して書き換える"
+            },
+            "scale": {
+              "label": "画面が複雑になったとき",
+              "left": "部品ごとに役割が分かれていて整理しやすい",
+              "right": "あちこち書き換え忘れて表示とデータがずれやすい"
+            }
+          },
+          "mixed": "動きの少ない短いページなら素の HTML で十分です。検索、絞り込み、モーダル、カウンターなど動きが増えたら React が大活躍します。"
+        },
+        "uses": {
+          "heading": "どんなときに React が向いている？",
+          "intro": "クリックで画面がよく変わるサイトや、同じ形のカードがたくさん並ぶサイトに向いています。",
+          "items": {
+            "interactive": "よく動く画面：チャット、買い物かご、絞り込みリスト、触って学べるデモ。",
+            "reusable": "同じ形が何度も出るページ：ツール一覧のカードや商品リスト。",
+            "ecosystem": "フレームワークの土台：<strong>Next.js</strong> と組み合わせたり、shadcn/ui や Base UI などの部品集を使ったりできます。"
+          },
+          "benefits": "部品に分ける考え方がわかりやすく、既成の部品や資料が豊富で、AI も得意としています。",
+          "limits": "React 自体は画面づくり専門なので、URL の仕組みやサーバー側の処理は Next.js など別の道具と組み合わせます。"
+        },
+        "misconceptions": {
+          "heading": "まちがえやすいポイント",
+          "items": {
+            "language": {
+              "title": "React はまったく別のプログラミング言語なの？",
+              "body": "いいえ。書く言葉は JavaScript や TypeScript です。画面の見た目を HTML のように書ける JSX という書き方を一緒に使います。"
+            },
+            "whole-site": {
+              "title": "React だけ入れれば URL もデータベースも全部そろう？",
+              "body": "いいえ。React は画面の表示と更新に特化しています。URL 管理や裏側の API、データベースは Next.js や専用サービスと組み合わせます。"
+            },
+            "web-only": {
+              "title": "React は Web サイトしか作れないの？",
+              "body": "メインは Web サイトですが、同じ部品と状態の考え方で、React Native を使ってスマホアプリも作れます。"
+            }
+          }
+        },
+        "recap": {
+          "heading": "ミニクイズ",
+          "question": "React のいいねボタンで、いいね数が <code>3</code> から <code>4</code> に増えたとき、ボタンの古い文字を自分で消して <code>4</code> と書き直す必要はありますか？",
+          "answer": "ありません。",
+          "reason": "覚えている数字を <code>4</code> に変えるだけで、React がボタンの表示を自動で <code>4</code> に更新してくれます。",
+          "remember": "ひとことで覚えると：<strong>React はページを部品に分けて、データが変わると画面を自動で更新してくれる道具箱です。</strong>"
+        },
+        "references": {
+          "heading": "もっと知りたい人へ",
+          "intro": "公式ガイドでさらに詳しく見られます。",
+          "links": {
+            "learn": "React 公式チュートリアル",
+            "describing": "React：UI を記述する",
+            "state": "React：State（コンポーネントの記憶）",
+            "reference": "React リファレンス"
           }
         }
       }

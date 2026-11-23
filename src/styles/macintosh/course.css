@@ -44,7 +44,25 @@ body:has([data-slot=site-window]:is([data-variant=course],[data-variant=reading]
 [data-variant=reading] [data-slot=sidebar-inner] { background: var(--color-sidebar); }
 [data-variant=reading] [data-slot=sidebar-menu-sub-button] { border-radius: 2px; }
 [data-variant=reading] [data-slot=sidebar-menu-sub-button][data-active=true] { color: var(--color-brand); background: var(--color-sidebar-active); }
-[data-slot=course-overview-body] > footer > div { left: 0; width: min(56rem,100%); padding-right: 32px; padding-left: 32px; }
+[data-slot=course-overview-body] > .site-footer > .site-footer-inner { inline-size: min(56rem,100%); padding-inline: 32px; }
+.site-footer { @apply text-caption text-muted-foreground; border-block-start: 0; }
+.site-footer-inner { inline-size: min(64rem,100%); margin-inline: auto; padding-inline: 28px; padding-block: 0 28px; }
+.site-footer-rule { block-size: 9px; margin-block-end: 24px; background: repeating-linear-gradient(to bottom,var(--color-window-rule) 0 1px,transparent 1px 4px); }
+.site-footer-main { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; }
+.site-footer-brand { display: flex; min-inline-size: 0; flex: 1 1 16rem; flex-wrap: wrap; align-items: center; column-gap: 14px; }
+.site-footer-logo { display: inline-flex; min-block-size: 44px; align-items: center; gap: 8px; text-decoration: none; border-radius: var(--radius); }
+.site-footer-logo [data-slot=brand-wordmark] { filter: var(--site-wordmark-filter, none); }
+.site-footer-logo:focus-visible { outline-color: var(--color-brand); outline-offset: 2px; }
+.site-footer-nav { min-inline-size: 0; }
+.site-footer-links { display: flex; flex-wrap: wrap; flex-wrap: balance; align-items: safe center; gap: 2px 4px; margin: 0 -10px 0 0; padding: 0; list-style: none; }
+.site-footer-link { @apply text-caption font-medium text-reading; display: inline-flex; min-block-size: 44px; align-items: center; gap: 6px; padding-inline: 10px; border-radius: var(--radius); text-decoration: none; white-space: nowrap; }
+.site-footer-link:hover { color: var(--color-brand); background: var(--color-brand-soft); }
+.site-footer-link:focus-visible { outline-color: var(--color-brand); outline-offset: -2px; }
+.site-footer-meta { @apply font-mono text-xs text-muted-foreground; display: inline-flex; min-block-size: 44px; align-items: center; text-decoration: none; text-underline-offset: 4px; border-radius: var(--radius); }
+.site-footer-meta:hover { color: var(--color-brand); text-decoration: underline; }
+.site-footer-meta:focus-visible { outline-color: var(--color-brand); outline-offset: 2px; }
+/* The language switcher only renders on some routes; drop its slot when it is empty. */
+.site-footer-tool:empty { display: none; }
 @media (max-width: 841px) {
   .site-header:is([data-course],[data-vocabulary]) .site-header-logo [data-slot=brand-wordmark] { display: none; }
   .mac-window-heading { gap: 10px; padding: 0 4px; }
@@ -65,9 +83,17 @@ body:has([data-slot=site-window]:is([data-variant=course],[data-variant=reading]
   .course-overview-hero h1 { @apply text-title; }
   .course-overview-hero .course-disk-cover { display: none; }
   .course-directory-group a { padding-right: 8px; padding-left: 8px; }
-  [data-slot=course-overview-body] > footer > div { padding-right: 20px; padding-left: 20px; }
+  .site-footer-inner { padding-inline: 20px; padding-block-end: 24px; }
+  .site-footer-rule { margin-block-end: 20px; }
+  .site-footer-links { margin-inline: -10px 0; }
+  /* Wrapped links can leave the picker anywhere in its row, so its menu anchors to the link block instead. */
+  .site-footer-links { position: relative; }
+  .site-footer-tool .language-picker { position: static; }
+  .site-footer-tool .language-options { right: auto; left: 10px; }
+  [data-slot=course-overview-body] > .site-footer > .site-footer-inner { padding-inline: 20px; }
 }
 @media (max-width: 359px) {
   .site-header:not([data-course],[data-vocabulary]) .site-header-inner { padding-right: 16px; padding-left: 16px; }
   .site-header:not([data-course],[data-vocabulary]) .site-header-logo [data-slot=brand-wordmark] { height: 15px; }
+  .site-footer-inner { padding-inline: 16px; }
 }

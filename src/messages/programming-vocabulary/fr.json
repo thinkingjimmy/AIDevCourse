@@ -2,6 +2,7 @@
   "title": "Glossaire de programmation",
   "description": "Comprendre les mots courants de la programmation avec des exemples du quotidien et des démos interactives. Commencez par les sites statiques, puis découvrez Git, Node.js, Next.js et les services qui mettent un site en ligne.",
   "web-foundations": "Fondamentaux du Web",
+  "languages": "Langages",
   "version-control": "Gestion de versions",
   "runtime-and-framework": "Environnement d’exécution et framework",
   "deployment-and-cloud": "Déploiement et cloud",
@@ -349,6 +350,218 @@
             "about": "Node.js : à propos",
             "docs": "Documentation de l’API Node.js",
             "http": "Node.js : documentation du module HTTP"
+          }
+        }
+      }
+    },
+    "typescript": {
+      "title": "TypeScript",
+      "description": "Une version de JavaScript avec des étiquettes de type qui repère les fautes de frappe et les mélanges de valeurs avant la mise en ligne.",
+      "article": {
+        "meaning": {
+          "heading": "Qu’est-ce que TypeScript ?",
+          "definition": "TypeScript est un langage basé sur <strong>JavaScript</strong> qui ajoute la vérification des types. Vous indiquez si chaque donnée doit être du texte, un nombre ou une liste ; si vous glissez le mauvais type ou faites une faute de frappe, l’éditeur souligne l’erreur tout de suite au lieu d’attendre que le site plante.",
+          "analogy": "Imaginez des étiquettes sur chaque poche de votre sac d’école : une poche uniquement pour la gourde, une trousse uniquement pour les stylos. Si vous essayez de mettre un cahier dans la poche de la gourde, vous vous en rendez compte avant même de sortir de chez vous.",
+          "keyPoint": "<strong>TypeScript n’apprend pas de nouveaux tours au navigateur ; c’est un inspecteur de sécurité qui attrape les erreurs simples avant la mise en ligne.</strong>"
+        },
+        "how-it-works": {
+          "heading": "Comment un code TypeScript s’exécute-t-il ?",
+          "intro": "Entre l’écriture du code et son exécution dans le navigateur, TypeScript ajoute une étape rapide de vérification puis de nettoyage.",
+          "steps": {
+            "label": "Ajouter des étiquettes de type : préciser si une valeur est du texte (<code>string</code>), un nombre (<code>number</code>) ou vrai/faux (<code>boolean</code>).",
+            "check": "Vérifier en écrivant : l’éditeur et le vérificateur relisent chaque usage et signalent immédiatement toute erreur de nom ou de type.",
+            "compile": "Retirer les étiquettes pour obtenir du JavaScript : une fois tout validé, l’outil de build efface les types et produit du JavaScript classique.",
+            "run": "Exécuter dans le navigateur ou Node.js : le navigateur des visiteurs fait tourner ce JavaScript tout simplement."
+          },
+          "note": "Comme les étiquettes disparaissent avant la publication, TypeScript ne ralentit pas votre site."
+        },
+        "example": {
+          "heading": "Voir un tout petit exemple",
+          "intro": "Cette petite fonction félicite un enfant pour ses étoiles en vérifiant que le prénom est du texte et le nombre d’étoiles un nombre.",
+          "points": {
+            "types": "<code>name: string</code> impose un texte pour le prénom ; <code>stars: number</code> impose un nombre pour les étoiles.",
+            "catch": "Si vous écrivez par erreur <code>greet('Mia', 'cinq')</code>, l’éditeur souligne le problème aussitôt sans attendre d’ouvrir la page.",
+            "output": "Avant d’arriver dans le navigateur, l’outil retire <code>: string</code> et <code>: number</code> pour laisser du JavaScript ordinaire."
+          },
+          "codeIntro": "Pas besoin de retenir la syntaxe — regardez juste les petites étiquettes <code>string</code> et <code>number</code> après les deux-points :",
+          "afterCode": "Ces deux étiquettes empêchent aussi bien vous qu’un assistant IA de confondre du texte et un nombre."
+        },
+        "comparison": {
+          "heading": "Quelle différence entre TypeScript et JavaScript ?",
+          "intro": "C’est le même vélo : JavaScript roule nu, TypeScript ajoute des petites roues et une sonnette.",
+          "columns": {
+            "aspect": "Comparer",
+            "left": "TypeScript",
+            "right": "JavaScript"
+          },
+          "rows": {
+            "timing": {
+              "label": "Quand on repère une erreur",
+              "left": "En écrivant le code ou avant la mise en ligne",
+              "right": "Souvent seulement quand un visiteur clique et que la page casse"
+            },
+            "hints": {
+              "label": "Aide pour l’éditeur et l’IA",
+              "left": "Chaque donnée a un mode d’emploi clair, ce qui rend l’autocomplétion et l’IA plus précises",
+              "right": "Moins d’indices, donc plus facile de se tromper de nom dans un gros projet"
+            },
+            "running": {
+              "label": "Exécution dans le navigateur",
+              "left": "Passe par une étape rapide de conversion en JavaScript",
+              "right": "Le navigateur l’exécute directement"
+            }
+          },
+          "mixed": "JavaScript pur est très rapide pour un mini-script. Dès qu’un projet grandit ou que vous travaillez avec une IA, TypeScript évite bien des soucis."
+        },
+        "uses": {
+          "heading": "Quand TypeScript est-il un bon choix ?",
+          "intro": "La plupart des sites modernes et des projets aidés par l’IA choisissent TypeScript par défaut.",
+          "items": {
+            "projects": "Des sites qui évoluent : si vous renommez un champ, TypeScript surligne tous les fichiers à mettre à jour.",
+            "ai": "Coder avec l’IA : des types clairs servent de plan, l’IA devine moins et casse moins de pages.",
+            "teams": "Travailler à plusieurs ou revenir des mois plus tard : passez la souris sur une donnée pour voir exactement ce qu’elle contient."
+          },
+          "benefits": "Bloque tôt les fautes de frappe et les champs oubliés, ce qui rassure au moment de modifier le code.",
+          "limits": "Demande quelques annotations en plus et une étape de build ; pour dix lignes de test rapide, JavaScript suffit."
+        },
+        "misconceptions": {
+          "heading": "Quelques idées fausses courantes",
+          "items": {
+            "browser-native": {
+              "title": "Le navigateur exécute-t-il TypeScript directement ?",
+              "body": "Non. Les navigateurs exécutent du JavaScript. Des frameworks comme Next.js retirent automatiquement les types en coulisses, sans effort de votre part."
+            },
+            "totally-new": {
+              "title": "Faut-il oublier JavaScript et repartir de zéro ?",
+              "body": "Non. TypeScript s’ajoute par-dessus JavaScript : presque tout ce que vous savez déjà reste valable, avec des étiquettes en plus."
+            },
+            "no-bugs": {
+              "title": "TypeScript supprime-t-il absolument tous les bugs ?",
+              "body": "Non. Il empêche de confondre texte et nombre, mais ne sait pas si vous avez écrit une soustraction au lieu d’une addition ou saisi une mauvaise adresse d’image."
+            }
+          }
+        },
+        "recap": {
+          "heading": "Petit quiz",
+          "question": "Si TypeScript exige un nombre (<code>number</code>) pour un score et que vous passez du texte par erreur, quand le découvrez-vous ?",
+          "answer": "En écrivant le code ou avant de publier.",
+          "reason": "L’éditeur et le vérificateur signalent aussitôt l’erreur, bien avant qu’un visiteur n’ouvre la page.",
+          "remember": "À retenir : <strong>TypeScript est du JavaScript avec des étiquettes de type pour arrêter les erreurs simples avant la mise en ligne.</strong>"
+        },
+        "references": {
+          "heading": "Pour aller plus loin",
+          "intro": "Voici les guides officiels si vous voulez creuser.",
+          "links": {
+            "docs": "Documentation TypeScript",
+            "five-minutes": "TypeScript en 5 minutes",
+            "handbook": "Manuel TypeScript",
+            "playground": "TypeScript Playground"
+          }
+        }
+      }
+    },
+    "react": {
+      "title": "React",
+      "description": "Une bibliothèque pour bâtir des interfaces web avec des briques réutilisables dont l’écran se met à jour tout seul quand les données changent.",
+      "article": {
+        "meaning": {
+          "heading": "Qu’est-ce que React ?",
+          "definition": "React est une <strong>bibliothèque JavaScript</strong> dédiée aux interfaces web. Elle permet de découper une page en briques réutilisables appelées composants — boutons, cartes, menus — et met automatiquement l’écran à jour dès que les données changent.",
+          "analogy": "Imaginez des briques LEGO combinées à un tableau d’affichage électronique : vous fabriquez une brique bouton une fois pour la placer partout, et quand le score passe de 0 à 1, le tableau affiche 1 tout seul sans que vous ayez à effacer et réécrire.",
+          "keyPoint": "<strong>Avec React, vous ne redessinez pas la page à la main : vous modifiez les données, et React rafraîchit l’écran pour vous.</strong>"
+        },
+        "how-it-works": {
+          "heading": "Comment React construit-il une page ?",
+          "intro": "D’un simple bouton à une page très interactive, React suit quatre étapes simples.",
+          "steps": {
+            "split": "Découper la page en briques : la barre du haut est un composant, une carte en est un autre, un bouton J’aime aussi.",
+            "compose": "Assembler les briques : imbriquez des petits composants dans de plus grands pour former la page, et réutilisez la même carte autant de fois que voulu.",
+            "state": "Donner une mémoire (état) aux briques : gardez les valeurs qui changent — comme le nombre de clics — dans un <code>state</code>.",
+            "update": "Mettre à jour uniquement ce qui change : quand un clic fait passer le compteur de 3 à 4, React ne rafraîchit que ce chiffre, pas toute la page."
+          },
+          "note": "En ne rafraîchissant que la partie modifiée, la page reste fluide et le code reste propre."
+        },
+        "example": {
+          "heading": "Voir une petite brique : un bouton J’aime",
+          "intro": "Ce mini-composant fabrique un bouton autonome qui augmente son compteur à chaque clic.",
+          "points": {
+            "component": "<code>LikeButton</code> est le nom de cette brique : vous pouvez la poser en bas d’un article ou sur chaque carte.",
+            "state": "<code>useState(0)</code> donne au bouton une mémoire appelée <code>likes</code>, qui démarre à <code>0</code>.",
+            "update": "Cliquer appelle <code>setLikes(likes + 1)</code> ; dès que le nombre change, le texte du bouton se met à jour tout seul."
+          },
+          "codeIntro": "Inutile de mémoriser chaque symbole — observez simplement comment changer le nombre garde le texte synchronisé :",
+          "afterCode": "Remarquez qu’on n’écrit jamais « trouve le bouton, efface l’ancien chiffre et écris le nouveau » : vous changez la donnée et React s’occupe de l’écran."
+        },
+        "comparison": {
+          "heading": "Quelle différence entre React et modifier la page à la main ?",
+          "intro": "Pour une toute petite page, modifier à la main suffit ; dès que les clics et les données se multiplient, les briques de React simplifient tout.",
+          "columns": {
+            "aspect": "Comparer",
+            "left": "React",
+            "right": "À la main (JS pur)"
+          },
+          "rows": {
+            "reuse": {
+              "label": "Réutiliser des morceaux d’interface",
+              "left": "Écrivez une carte une fois, placez-la partout, modifiez-la à un seul endroit",
+              "right": "Souvent besoin de copier-coller le même HTML en risquant d’oublier une copie"
+            },
+            "update": {
+              "label": "Mettre à jour quand une donnée change",
+              "left": "Changez la donnée et React choisit quoi rafraîchir à l’écran",
+              "right": "Vous devez retrouver chaque texte, badge et bouton un par un pour les réécrire"
+            },
+            "scale": {
+              "label": "Quand la page devient complexe",
+              "left": "Chaque brique gère son propre rôle, tout reste lisible",
+              "right": "Facile de mettre à jour un endroit et d’en oublier un autre"
+            }
+          },
+          "mixed": "Pour une petite page statique, du HTML simple suffit. Dès qu’il y a des filtres, une recherche, des fenêtres ou des compteurs, React fait gagner beaucoup de temps."
+        },
+        "uses": {
+          "heading": "Quand React est-il un bon choix ?",
+          "intro": "React est idéal dès qu’une page réagit beaucoup aux clics ou répète la même mise en page sur de nombreux éléments.",
+          "items": {
+            "interactive": "Interfaces interactives : messageries, paniers d’achat, listes filtrables et démos pédagogiques.",
+            "reusable": "Éléments répétés : dizaines de cartes dans un annuaire d’outils ou fiches produits.",
+            "ecosystem": "Base d’un framework complet : propulse <strong>Next.js</strong> et s’associe à des kits prêts à l’emploi comme shadcn/ui ou Base UI."
+          },
+          "benefits": "Modèle de briques très clair, immense écosystème de composants prêts à l’emploi, et les outils d’IA maîtrisent très bien React.",
+          "limits": "React ne gère que l’interface : il n’inclut ni les URL ni les API serveur, d’où l’intérêt de l’associer à un framework comme Next.js."
+        },
+        "misconceptions": {
+          "heading": "Quelques idées fausses courantes",
+          "items": {
+            "language": {
+              "title": "React est-il un tout nouveau langage de programmation ?",
+              "body": "Non. On écrit React en JavaScript ou en TypeScript, avec une écriture proche du HTML appelée JSX pour décrire l’écran."
+            },
+            "whole-site": {
+              "title": "Installer React suffit-il à avoir les URL, le serveur et la base de données ?",
+              "body": "Non. React s’occupe d’afficher et de rafraîchir l’écran ; les routes, les API et le stockage viennent généralement de Next.js et d’une base de données."
+            },
+            "web-only": {
+              "title": "React sert-il uniquement aux sites web ?",
+              "body": "Le Web est son terrain principal, mais la même logique de composants permet aussi de créer des applications iOS et Android avec React Native."
+            }
+          }
+        },
+        "recap": {
+          "heading": "Petit quiz",
+          "question": "Dans un bouton J’aime en React, quand un clic fait passer le compteur de <code>3</code> à <code>4</code>, devez-vous effacer à la main l’ancien texte pour écrire <code>4</code> ?",
+          "answer": "Non.",
+          "reason": "Il suffit de mettre le nombre en mémoire à <code>4</code>, et React met automatiquement à jour le texte du bouton.",
+          "remember": "À retenir : <strong>React découpe la page en briques réutilisables et met l’écran à jour tout seul dès que les données changent.</strong>"
+        },
+        "references": {
+          "heading": "Pour aller plus loin",
+          "intro": "Continuez avec les guides officiels de React.",
+          "links": {
+            "learn": "React : apprendre React",
+            "describing": "React : décrire l’interface",
+            "state": "React : l’état, mémoire d’un composant",
+            "reference": "Référence officielle React"
           }
         }
       }

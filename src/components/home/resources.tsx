@@ -3,26 +3,17 @@ import { getLocale, getTranslations } from 'next-intl/server';
 import { parseResourceDiskIds } from '@/lib/content/resource-disks';
 import { getCourses } from '@/lib/content/source';
 import type { Locale } from '@/lib/i18n/config';
-import { localePath } from '@/lib/i18n/routing';
 import { blogCourseId } from '@/lib/site-config';
-import { vocabularyCollections, vocabularyPagePaths } from '@/lib/vocabulary/collections';
+import { vocabularyCollections } from '@/lib/vocabulary/collections';
+import { getDictionaryBooks } from '@/lib/vocabulary/books';
 import { DiskLink, type GalleryItem } from './disk';
 
-export const getGalleryCatalog = cache(async (locale: Locale) => {
-  const [home, course, ui, vocabulary] = await Promise.all([
+export const getCourseDisks = cache(async (locale: Locale) => {
+  const [home, course, ui] = await Promise.all([
     getTranslations({ locale, namespace: 'Home' }),
     getTranslations({ locale, namespace: 'Course' }),
     getTranslations({ locale, namespace: 'Ui' }),
-    getTranslations({ locale, namespace: 'Vocabulary' }),
   ]);
-  const dictionaries: GalleryItem[] = await Promise.all(Object.values(vocabularyCollections).map(async collection => {
-    const copy = await getTranslations({ locale, namespace: collection.namespace });
-    return {
-      id: collection.resourceId, slug: collection.resourceId, title: copy('title'), description: copy('description'),
-      url: localePath(locale, vocabularyPagePaths(collection.id)[0]), kind: 'dictionary', group: 'dictionaries', dots: 0,
-      labels: { level: vocabulary('tool'), status: vocabulary('termCount', { count: collection.categories.reduce((total, category) => total + category.terms.length, 0) }) },
-    };
-  }));
   const courses: GalleryItem[] = [];
   let blogDisk: GalleryItem | undefined;
   for (const { id, slug, title, description, url, level, section, updating, lessons } of getCourses(locale)) {
@@ -39,16 +30,25 @@ export const getGalleryCatalog = cache(async (locale: Locale) => {
         status: lessons.length ? ui('lessonCount', { count: lessons.length }) : stamp ? undefined : course('updating'),
         stamp } });
   }
-  return { label: vocabulary('resources'), items: { courses, dictionaries }, blogDisk };
+  return { courses, blogDisk };
 });
 
 export async function ResourceDisks({ items }: { items?: string }) {
-  const { label, items: { courses, dictionaries }, blogDisk } = await getGalleryCatalog(await getLocale() as Locale);
+  const locale = await getLocale() as Locale;
+  const [vocabulary, books, { courses, blogDisk }] = await Promise.all([
+    getTranslations({ locale, namespace: 'Vocabulary' }),
+    getDictionaryBooks(locale),
+    getCourseDisks(locale),
+  ]);
+  const dictionaries: GalleryItem[] = books.map(({ kind, title, description, url }) => {
+    const id = vocabularyCollections[kind].resourceId;
+    return { id, slug: id, title, description, url, kind: 'dictionary', group: 'dictionaries', dots: 0, labels: { level: vocabulary('tool') } };
+  });
   const catalog = [...courses, ...dictionaries, ...(blogDisk ? [blogDisk] : [])];
   const selected = items === undefined ? dictionaries
     : parseResourceDiskIds(items).flatMap(id => catalog.find(item => item.id === id) ?? []);
   if (!selected.length) return null;
-  return <ul data-component="resource-disks" role="list" aria-label={label}
+  return <ul data-component="resource-disks" role="list" aria-label={vocabulary('resources')}
     className="resource-disks not-prose my-8 flex list-none flex-wrap p-0">
     {selected.map(item => <li key={item.id} className="m-0 p-0"><DiskLink item={item} /></li>)}
   </ul>;

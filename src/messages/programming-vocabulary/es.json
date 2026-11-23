@@ -2,6 +2,7 @@
   "title": "Glosario de programación",
   "description": "Entiende palabras habituales de programación con ejemplos de la vida diaria y demos interactivas. Empieza por los sitios web estáticos y sigue con Git, Node.js, Next.js y los servicios que los publican.",
   "web-foundations": "Fundamentos de la web",
+  "languages": "Lenguajes",
   "version-control": "Control de versiones",
   "runtime-and-framework": "Entorno de ejecución y framework",
   "deployment-and-cloud": "Despliegue y nube",
@@ -349,6 +350,218 @@
             "about": "Node.js: acerca de",
             "docs": "Documentación de la API de Node.js",
             "http": "Node.js: documentación del módulo HTTP"
+          }
+        }
+      }
+    },
+    "typescript": {
+      "title": "TypeScript",
+      "description": "Una versión de JavaScript con etiquetas de tipo que detecta errores de escritura y datos mezclados antes de publicar tu sitio.",
+      "article": {
+        "meaning": {
+          "heading": "¿Qué es TypeScript?",
+          "definition": "TypeScript es un lenguaje construido sobre <strong>JavaScript</strong> que añade comprobación de tipos. Te permite indicar si cada dato debe ser texto, un número o una lista; si metes algo que no encaja o escribes mal un nombre, el editor subraya el fallo al instante en lugar de esperar a que la web se rompa.",
+          "analogy": "Es como poner etiquetas a cada bolsillo de tu mochila: uno solo para la botella de agua y un estuche solo para lápices. Si intentas meter un cuaderno en el bolsillo de la botella, te das cuenta antes de salir de casa.",
+          "keyPoint": "<strong>TypeScript no enseña trucos nuevos al navegador; es un inspector de seguridad que atrapa fallos sencillos antes de publicar.</strong>"
+        },
+        "how-it-works": {
+          "heading": "¿Cómo funciona el código de TypeScript?",
+          "intro": "Desde que escribes el código hasta que se ejecuta en el navegador, TypeScript añade un paso rápido de revisión y limpieza.",
+          "steps": {
+            "label": "Poner etiquetas de tipo: indica si un dato es texto (<code>string</code>), número (<code>number</code>) o verdadero/falso (<code>boolean</code>).",
+            "check": "Revisar mientras escribes: el editor y el comprobador vigilan cada uso y marcan al instante faltas de ortografía o tipos equivocados.",
+            "compile": "Quitar las etiquetas para obtener JavaScript: cuando todo está bien, la herramienta borra los tipos y deja JavaScript normal.",
+            "run": "Ejecutar en el navegador o Node.js: el navegador de los visitantes ejecuta ese JavaScript limpio como en cualquier otro sitio."
+          },
+          "note": "Como las etiquetas se quitan antes de publicar, TypeScript no hace más lenta tu página web."
+        },
+        "example": {
+          "heading": "Mira un ejemplo muy pequeño",
+          "intro": "Esta pequeña función felicita a alguien por sus estrellas y usa etiquetas para asegurar que el nombre sea texto y las estrellas un número.",
+          "points": {
+            "types": "<code>name: string</code> indica que el nombre debe ser texto; <code>stars: number</code> indica que las estrellas deben ser un número.",
+            "catch": "Si por error escribes <code>greet('Mia', 'cinco')</code>, el editor lo subraya de inmediato sin esperar a abrir la página.",
+            "output": "Antes de llegar al navegador, la herramienta quita <code>: string</code> y <code>: number</code> y deja JavaScript normal."
+          },
+          "codeIntro": "No hace falta memorizar la sintaxis: fíjate solo en las etiquetas <code>string</code> y <code>number</code> detrás de los dos puntos:",
+          "afterCode": "Esas dos pequeñas etiquetas evitan que tanto tú como una IA mezcléis texto con números sin querer."
+        },
+        "comparison": {
+          "heading": "¿En qué se diferencia TypeScript de JavaScript?",
+          "intro": "Son la misma bicicleta: JavaScript va sola, y TypeScript lleva ruedines y timbre.",
+          "columns": {
+            "aspect": "Comparar",
+            "left": "TypeScript",
+            "right": "JavaScript"
+          },
+          "rows": {
+            "timing": {
+              "label": "Cuándo aparecen los errores",
+              "left": "Mientras escribes o antes de publicar el sitio",
+              "right": "Muchas veces solo cuando alguien hace clic y algo falla"
+            },
+            "hints": {
+              "label": "Pistas para el editor y la IA",
+              "left": "Cada dato tiene su etiqueta clara, así que el autocompletado y la IA aciertan más",
+              "right": "Hay menos pistas y es más fácil equivocar un nombre en proyectos grandes"
+            },
+            "running": {
+              "label": "Ejecutar en el navegador",
+              "left": "Necesita un paso rápido para convertirse en JavaScript",
+              "right": "El navegador lo ejecuta directamente"
+            }
+          },
+          "mixed": "JavaScript puro es muy rápido para scripts pequeños. En cuanto el proyecto crece o usas IA para editarlo, TypeScript ahorra muchos problemas."
+        },
+        "uses": {
+          "heading": "¿Cuándo encaja bien TypeScript?",
+          "intro": "La mayoría de los sitios modernos y los proyectos hechos con IA eligen TypeScript desde el principio.",
+          "items": {
+            "projects": "Sitios que crecen con el tiempo: si cambias el nombre de un campo, TypeScript te marca todos los archivos que debes actualizar.",
+            "ai": "Programar con IA: los tipos claros funcionan como planos, así la IA adivina menos y rompe menos páginas.",
+            "teams": "Trabajar en equipo o volver meses después: basta pasar el cursor por encima de un dato para ver qué contiene."
+          },
+          "benefits": "Atrapa despistes y campos faltantes muy pronto, así que editar el código da mucha más seguridad.",
+          "limits": "Requiere escribir algunas etiquetas extra y un paso de compilación; para diez líneas de prueba rápida, JavaScript es más ligero."
+        },
+        "misconceptions": {
+          "heading": "Errores muy comunes",
+          "items": {
+            "browser-native": {
+              "title": "¿El navegador puede ejecutar TypeScript directamente?",
+              "body": "No. Los navegadores ejecutan JavaScript. Frameworks como Next.js quitan las etiquetas de TypeScript automáticamente entre bastidores, así que apenas lo notas."
+            },
+            "totally-new": {
+              "title": "¿Tengo que olvidar JavaScript y aprender un lenguaje totalmente distinto?",
+              "body": "No. TypeScript se apoya encima de JavaScript: casi todo lo que ya sabes sigue sirviendo, solo añades etiquetas para describir los datos."
+            },
+            "no-bugs": {
+              "title": "¿Usar TypeScript garantiza cero fallos?",
+              "body": "No. Evita confusiones como usar texto donde iba un número, pero no sabe si escribiste una resta en lugar de una suma o una dirección de imagen equivocada."
+            }
+          }
+        },
+        "recap": {
+          "heading": "Mini prueba",
+          "question": "Si TypeScript exige que una puntuación sea un número (<code>number</code>) y pasas texto por error, ¿cuándo te enteras?",
+          "answer": "Al escribir el código o antes de publicar.",
+          "reason": "El editor y el comprobador de tipos señalan el fallo de inmediato, mucho antes de que alguien abra la página.",
+          "remember": "Quédate con esto: <strong>TypeScript es JavaScript con etiquetas de tipo para frenar errores sencillos antes de salir en línea.</strong>"
+        },
+        "references": {
+          "heading": "Para seguir leyendo",
+          "intro": "Puedes continuar con estas guías oficiales.",
+          "links": {
+            "docs": "Documentación de TypeScript",
+            "five-minutes": "TypeScript en 5 minutos",
+            "handbook": "Manual de TypeScript",
+            "playground": "TypeScript Playground"
+          }
+        }
+      }
+    },
+    "react": {
+      "title": "React",
+      "description": "Una biblioteca para armar interfaces web con piezas reutilizables tipo LEGO cuya pantalla se actualiza sola cuando cambian los datos.",
+      "article": {
+        "meaning": {
+          "heading": "¿Qué es React?",
+          "definition": "React es una <strong>biblioteca de JavaScript</strong> para construir interfaces web. Te deja dividir una página en piezas reutilizables llamadas componentes —como botones, tarjetas y menús— y actualiza la pantalla automáticamente cada vez que cambian los datos.",
+          "analogy": "Piensa en piezas de LEGO junto a un marcador electrónico: armas una pieza de botón y la colocas donde quieras, y cuando el puntaje pasa de 0 a 1, el marcador cambia a 1 solo sin que tengas que borrarlo y volverlo a escribir.",
+          "keyPoint": "<strong>Con React no redibujas la página a mano: cambias los datos y React actualiza la pantalla por ti.</strong>"
+        },
+        "how-it-works": {
+          "heading": "¿Cómo arma React una página?",
+          "intro": "Desde un pequeño botón hasta una pantalla llena de interacción, React sigue cuatro pasos claros.",
+          "steps": {
+            "split": "Dividir la página en piezas: la barra superior es un componente, una tarjeta es otro y un botón de Me gusta también.",
+            "compose": "Encajar las piezas: metes componentes pequeños dentro de otros más grandes hasta formar la página y reutilizas la misma tarjeta tantas veces como quieras.",
+            "state": "Dar memoria (estado) a las piezas: guardas valores que cambian —como cuántas veces se pulsó un botón— en un <code>state</code>.",
+            "update": "Actualizar solo lo que cambió: cuando un clic sube el contador de 3 a 4, React cambia solo ese número en lugar de rehacer toda la página."
+          },
+          "note": "Actualizar solo las partes que cambiaron mantiene la página rápida y el código ordenado."
+        },
+        "example": {
+          "heading": "Mira una pieza pequeña: un botón de Me gusta",
+          "intro": "Este mini componente crea un botón independiente que suma uno cada vez que haces clic.",
+          "points": {
+            "component": "<code>LikeButton</code> es el nombre de esta pieza: puedes ponerla al final de un artículo o en cada tarjeta.",
+            "state": "<code>useState(0)</code> le da al botón una memoria llamada <code>likes</code> que empieza en <code>0</code>.",
+            "update": "Al hacer clic se llama a <code>setLikes(likes + 1)</code>; en cuanto cambia el número, el texto del botón se actualiza solo."
+          },
+          "codeIntro": "No memorices cada símbolo: fíjate solo en cómo guardar el número mantiene sincronizado el texto del botón:",
+          "afterCode": "Fíjate en que nunca escribimos «busca el botón, borra el número viejo y pon el nuevo»: solo cambias el dato y React se encarga de la pantalla."
+        },
+        "comparison": {
+          "heading": "¿En qué se diferencia React de actualizar la página a mano?",
+          "intro": "Para una página diminuta vale hacerlo a mano; en cuanto hay muchos clics y datos cambiantes, las piezas de React brillan.",
+          "columns": {
+            "aspect": "Comparar",
+            "left": "React",
+            "right": "A mano (JS puro)"
+          },
+          "rows": {
+            "reuse": {
+              "label": "Reutilizar piezas de interfaz",
+              "left": "Escribes una tarjeta una vez, la usas en todas partes y la editas en un solo sitio",
+              "right": "Suele obligar a copiar y pegar el mismo HTML con riesgo de olvidar alguna copia"
+            },
+            "update": {
+              "label": "Actualizar al cambiar un dato",
+              "left": "Cambias el dato y React decide qué parte de la pantalla refrescar",
+              "right": "Tienes que buscar cada texto, insignia y botón uno por uno para reescribirlos"
+            },
+            "scale": {
+              "label": "Cuando la página se vuelve compleja",
+              "left": "Cada pieza cuida su propia tarea y todo sigue ordenado",
+              "right": "Es fácil actualizar un sitio y olvidar otro, dejando la pantalla desincronizada"
+            }
+          },
+          "mixed": "Si solo necesitas una página corta sin cambios, HTML sencillo basta. Cuando añades filtros, búsqueda, ventanas o contadores, React hace todo mucho más cómodo."
+        },
+        "uses": {
+          "heading": "¿Cuándo encaja bien React?",
+          "intro": "React funciona genial cuando la pantalla responde a muchos clics o repite el mismo diseño en muchos elementos.",
+          "items": {
+            "interactive": "Pantallas interactivas: chats, carritos de compra, listas con filtros y demos para aprender jugando.",
+            "reusable": "Diseños repetidos: decenas de tarjetas en un directorio de herramientas o fichas de productos.",
+            "ecosystem": "Base para frameworks completos: impulsa <strong>Next.js</strong> y combina con kits de componentes como shadcn/ui o Base UI."
+          },
+          "benefits": "Forma muy clara de pensar en piezas, enorme colección de componentes listos y gran dominio por parte de las herramientas de IA.",
+          "limits": "React solo dibuja la interfaz: no incluye rutas de URL ni APIs de servidor, por eso suele combinarse con un framework como Next.js."
+        },
+        "misconceptions": {
+          "heading": "Errores muy comunes",
+          "items": {
+            "language": {
+              "title": "¿React es un lenguaje de programación totalmente nuevo?",
+              "body": "No. React se escribe con JavaScript o TypeScript, usando una sintaxis parecida a HTML llamada JSX para describir lo que se ve."
+            },
+            "whole-site": {
+              "title": "¿Instalar solo React ya incluye URLs, servidor y base de datos?",
+              "body": "No. React se centra en dibujar y actualizar la pantalla; las rutas, las APIs y el almacenamiento suelen venir de Next.js y una base de datos."
+            },
+            "web-only": {
+              "title": "¿React solo sirve para páginas web?",
+              "body": "La web es su casa principal, pero con las mismas ideas de componentes y estado también se crean apps para iOS y Android con React Native."
+            }
+          }
+        },
+        "recap": {
+          "heading": "Mini prueba",
+          "question": "En un botón de Me gusta hecho con React, cuando un clic cambia el número de <code>3</code> a <code>4</code>, ¿tienes que borrar a mano el texto anterior del botón y escribir <code>4</code>?",
+          "answer": "No.",
+          "reason": "Solo cambias el número guardado a <code>4</code>, y React actualiza automáticamente el texto que muestra el botón.",
+          "remember": "Quédate con esto: <strong>React divide la página en piezas reutilizables y actualiza la pantalla sola cada vez que cambian los datos.</strong>"
+        },
+        "references": {
+          "heading": "Para seguir leyendo",
+          "intro": "Sigue explorando con las guías oficiales de React.",
+          "links": {
+            "learn": "React: aprende React",
+            "describing": "React: describir la interfaz",
+            "state": "React: estado, la memoria de un componente",
+            "reference": "Referencia oficial de React"
           }
         }
       }

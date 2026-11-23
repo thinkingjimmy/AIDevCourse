@@ -2,5 +2,70 @@
 courseId: coding-101
 lessonId: data-driven-pages
 title: 用结构化数据驱动列表、搜索和详情
-description: 内容待补充。
+description: 以 VibeCodingNav 的工具目录为例，学会用一份结构化数据自动生成分类页、搜索列表和几十个详情页。
 ---
+
+做个人网站时，你只有 3 到 4 个作品，放在首页一个列表里就够了。但如果我们要做一个 **AI 工具导航站**，里面有 50 个工具、6 个分类，而且每个工具都要有独立的详情页，难道要手动建 50 个页面文件吗？
+
+当然不用。这一课我们参考真实项目 **VibeCodingNav** 的工具目录部分，看它是怎么用「**一份数据 + 一套模板**」，自动生出整站页面的。
+
+<KeyTakeaway>
+先定好每条工具的数据长什么样（字段），再写一套列表模板和一套详情模板。以后每新增一个工具，只加一条数据，详情页和分类页自动出现。
+</KeyTakeaway>
+
+## 一、先设计一条工具长什么样
+
+在 VibeCodingNav 里，每个工具、组件库或插件都按统一字段写在 `src/content/items.ts` 里，就像一张规整的表格：
+
+```ts
+export interface Item {
+  slug: string;       // 网址里的唯一短名，例如 "shadcn-ui"
+  type: "library" | "skill" | "plugin" | "prompt" | "tool";
+  name: string;       // 显示名称，例如 "shadcn/ui"
+  homepage: string;   // 官网链接
+  oneLiner: { zh: string; en: string }; // 一句话介绍
+  fitFor: { zh: string; en: string };   // 适合什么场景
+  whyPick: { zh: string; en: string };  // 为什么选它
+}
+```
+
+这里面最重要的字段是 **`slug`**。它就是这条工具在网址里的身份证，比如 `shadcn-ui` 会对应 `/libraries/shadcn-ui`。只要 `slug` 唯一且不乱改，别人收藏的链接就永远不会失效。
+
+## 二、一份数据，自动生出所有详情页
+
+在 Next.js 里，如果文件夹名带方括号，比如 `src/app/libraries/[slug]/page.tsx`，它就代表一个**动态路由模板**。
+
+```mermaid
+flowchart LR
+  accTitle: 一份数据生成列表页与多个详情页
+  accDescr: 结构化工具数组同时驱动分类列表页和按 slug 自动生成的多个详情页。
+  A["src/content/items.ts"] --> B["分类列表页 /tools"]
+  A --> C["详情模板 libraries/slug"]
+  C --> D["/libraries/shadcn-ui"]
+  C --> E["/libraries/base-ui"]
+  C --> F["更多工具详情页"]
+```
+
+配合 Next.js 的 `generateStaticParams`，网站在构建时会把所有 `slug` 遍历一遍，提前生成几十个独立的静态详情页：
+
+- 打开速度飞快，不需要数据库查询。
+- 每个工具都有独立的标题、描述和网址，搜索引擎能直接收录。
+- 以后想统一改详情页的排版，只需要改这一个模板文件，几十个页面一起更新。
+
+## 三、导航站为什么能做成纯静态网站？
+
+很多人一听「导航站」，以为一定得买数据库。其实 VibeCodingNav 整个站都是纯静态导出的（`output: "export"`），原因很简单：**它的内容由站长维护，更新频率不高，读者只是浏览、筛选和点击跳转。**
+
+只有在「读者自己要提交数据、投票或跨设备保存记录」时，才真的需要后端和数据库——那是下一个模块要解决的事。
+
+## 四、给 AI 的提示词：先搭数据与详情骨架
+
+```text
+请帮我为一个工具导航站搭建「数据驱动」的页面骨架：
+1. 在 `src/content/items.ts` 中定义 TypeScript 类型 `Item`（包含 slug、category、name、oneLiner、fitFor、homepage、tags），先填入 6 条真实工具作为示例。
+2. 列表页 `/tools` 从这份数据渲染所有卡片。
+3. 详情页 `/tools/[slug]` 使用 `generateStaticParams` 根据 slug 生成所有静态详情页；如果访问不存在的 slug，返回 404。
+4. 先不用做复杂样式，确保从列表点击卡片能进入对应详情页并返回。
+```
+
+数据和路由骨架通了之后，下一课我们用组件库把卡片、筛选器和弹窗组装得像模像样。

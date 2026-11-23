@@ -1,11 +1,12 @@
-import { courseRootPath, localePath } from '@/lib/i18n/routing';
+import { blogSlug, changelogSlug, courseRootPath, dictionaryRoot, homePath, localePath } from '@/lib/i18n/routing';
 import type { ReactNode } from 'react';
-import { PageContainer, SiteFooter, SiteLogo } from './page-primitives';
+import { PageContainer, SiteFooter, SiteLogo, type FooterLink } from './page-primitives';
 import { getTranslations } from 'next-intl/server';
 import type { Locale } from '@/lib/i18n/config';
-import { getCatalog } from '@/lib/content/source';
-import { site } from '@/lib/site-config';
+import { getCatalog, getCourse, getPage } from '@/lib/content/source';
+import { author, site } from '@/lib/site-config';
 import { HomeLanguageSwitcher, LanguageSwitcher } from './language-switcher';
+import { AuthorBrandIcon } from '../author/author-actions';
 import { AuthorDialog } from '../author/author-card';
 import { SiteHeader } from './site-header';
 export function SiteBar({ locale, homeLabel, navLabel, children }: {
@@ -23,18 +24,41 @@ export async function HomeHeader({ locale }: { locale: Locale }) {
   const animationVocabulary = await getTranslations({ locale, namespace: 'AnimationVocabulary' });
   const programmingVocabulary = await getTranslations({ locale, namespace: 'ProgrammingVocabulary' });
   const catalog = getCatalog();
-  const courses = catalog.courses.filter(course => course.locale === locale)
-    .map(({ slug, title }) => ({ path: courseRootPath(locale, slug), title }));
+  const courses = [
+    ...catalog.courses.filter(course => course.locale === locale)
+      .map(({ slug, title }) => ({ path: courseRootPath(locale, slug), title })),
+    ...catalog.documents.filter(doc => doc.locale === locale && doc.data.kind === 'page')
+      .map(({ url, data }) => ({ path: url, title: data.title })),
+  ];
   return <SiteHeader locale={locale} courses={courses}
-    labels={{ home: ui('home'), navigation: t('navLabel'), vocabulary: { design: vocabulary('title'), animation: animationVocabulary('title'), programming: programmingVocabulary('title') } }}>
+    labels={{ home: ui('home'), navigation: t('navLabel'), dictionaries: t('dictionaries'), vocabulary: { design: vocabulary('title'), animation: animationVocabulary('title'), programming: programmingVocabulary('title') } }}>
     <AuthorDialog />
     <LanguageSwitcher locale={locale} translations={catalog.translations} />
   </SiteHeader>;
 }
 
 export async function HomeFooter({ locale }: { locale: Locale }) {
-  const t = await getTranslations({ locale, namespace: 'Home' });
-  return <SiteFooter meta={t('footerMeta')} tools={<HomeLanguageSwitcher locale={locale} />}>
-    {t('footerLead')}
-  </SiteFooter>;
+  const [t, ui] = await Promise.all([
+    getTranslations({ locale, namespace: 'Home' }),
+    getTranslations({ locale, namespace: 'Ui' }),
+  ]);
+  const blog = getCourse(locale, blogSlug);
+  const changelog = getPage(locale, changelogSlug);
+  const links: FooterLink[] = [
+    { href: localePath(locale), label: t('coursesView') },
+    { href: localePath(locale, dictionaryRoot), label: t('dictionaries') },
+    ...(blog ? [{ href: homePath(locale, 'resources'), label: blog.title }] : []),
+    ...(changelog ? [{ href: changelog.url, label: changelog.data.title }] : []),
+    { href: localePath(locale, '/about'), label: ui('about') },
+    { href: author.projectUrl, label: 'GitHub', external: true, icon: <AuthorBrandIcon brand="github" className="size-4" /> },
+  ];
+  return <SiteFooter
+    homeHref={localePath(locale)}
+    homeLabel={`${site.name} · ${ui('home')}`}
+    navLabel={t('footerNav')}
+    links={links}
+    meta={t('footerMeta')}
+    newTabLabel={ui('opensInNewTab')}
+    tools={<HomeLanguageSwitcher locale={locale} />}
+  />;
 }

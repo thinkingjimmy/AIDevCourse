@@ -1,10 +1,11 @@
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { frontmatter } from 'fumadocs-core/content/md/frontmatter';
-import { courseSchema, lessonSchema, metaSchema } from './schema';
+import { courseSchema, lessonSchema, metaSchema, pageSchema } from './schema';
 import { inspectMarkdown } from './mdx';
 import { isLocale, type Locale } from '../i18n/config';
-import { coursePath } from '../i18n/routing';
+import { blogSlug, coursePath, localePath } from '../i18n/routing';
+import { vocabularyForPath } from '../vocabulary/collections';
 import type { ContentDocument } from './model';
 import { contentMode } from '../../../config/content/content-mode.mjs';
 const relativePath = (root: string, path: string) => relative(root, path).replaceAll('\\', '/');
@@ -44,24 +45,28 @@ export function scanContent(root: string, inspections?: InspectionCache) {
       const file = join(dir, entry.name);
       const parsed = frontmatter(readFileSync(file, 'utf8'));
       const parts = relativePath(root, file).replace(/\.(md|mdx)$/, '').split('/');
-      if (parts.length < 3 || parts.some((part) => !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(part))) {
-        throw new Error(`${file}: use language/course/ASCII-slug paths`);
+      if (parts.length < 2 || parts.some((part) => !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(part))) {
+        throw new Error(`${file}: use language/slug or language/course/ASCII-slug paths`);
+      }
+      const isPage = parts.length === 2;
+      if (isPage && (['about', 'courses', blogSlug, 'unavailable'].includes(parts[1]) || vocabularyForPath(`/${parts[1]}`))) {
+        throw new Error(`${file}: reserved top-level page slug ${parts[1]}`);
       }
       const isIndex = parts.length === 3 && name === 'index';
-      const parsedData = (isIndex ? courseSchema : lessonSchema).safeParse(parsed.data);
+      const parsedData = (isPage ? pageSchema : isIndex ? courseSchema : lessonSchema).safeParse(parsed.data);
       if (!parsedData.success) throw new Error(`${file}: ${parsedData.error.message}`);
       const data = parsedData.data;
       if (!ordered || !meta.pages.includes(name)) throw new Error(`${file}: content missing from explicit directory order`);
-      const slug = isIndex ? [] : parts.slice(2);
+      const slug = isPage ? [parts[1]] : isIndex ? [] : parts.slice(2);
       const publicSlug = isIndex ? '' : slug[slug.length - 1];
-      const url = coursePath(locale, parts[1], publicSlug);
+      const url = isPage ? localePath(locale, `/${parts[1]}`) : coursePath(locale, parts[1], publicSlug);
       const path = relativePath(root, file);
       const offset = (parsed.matter.match(/\n/g) ?? []).length;
       const cached = inspections?.get(path);
       const result = cached?.body === parsed.content && cached.offset === offset
         ? cached.result : inspectMarkdown(parsed.content, file, offset);
       inspections?.set(path, { body: parsed.content, offset, result });
-      documents.push({ file: path, locale, courseSlug: parts[1], slug, url, data, body: parsed.content, ...result, sourceUrl: '' });
+      documents.push({ file: path, locale, courseSlug: isPage ? '' : parts[1], slug, url, data, body: parsed.content, ...result, sourceUrl: '' });
     }
     for (const page of meta.pages) {
       const entry = byName.get(page)!;

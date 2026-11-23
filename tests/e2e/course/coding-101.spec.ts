@@ -14,10 +14,10 @@ test('discover the curriculum, complete supplemental JSON exercises, and retain 
   await expect(page).toHaveURL(courseUrl);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Coding 101');
   const directory = page.locator('#course-catalog').locator('..');
-  await expect(directory.getByRole('listitem')).toHaveCount(28);
+  await expect(directory.getByRole('listitem')).toHaveCount(29);
   await expect(directory.getByRole('heading', { level: 3 })).toHaveText([
-    '01学前必看', '02看懂一个网站', '03前端：搭出导航站', '04后端：处理用户请求',
-    '05数据库：保存与管理资源', '06把网站交付出去', '07拓展：做成自己的产品', '08补充阅读',
+    '01学前必看', '02看懂一个网站', '03作品一：做出你的个人网站', '04作品二：用数据生成一个导航站',
+    '05后端：接住读者的一票', '06数据库：把票存下来', '07拓展：做成自己的产品', '08补充阅读',
   ]);
   await testInfo.attach('coding-101-curriculum', { body: await directory.screenshot(), contentType: 'image/png' });
   await page.getByRole('link', { name: '开始第一课', exact: true }).click();

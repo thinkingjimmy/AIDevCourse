@@ -1,10 +1,12 @@
 export const webTerms = [['static-website', 'Static website']] as const;
+export const languageTerms = [['typescript', 'TypeScript']] as const;
 export const versionControlTerms = [['git', 'Git']] as const;
-export const runtimeTerms = [['node-js', 'Node.js'], ['next-js', 'Next.js']] as const;
+export const runtimeTerms = [['node-js', 'Node.js'], ['react', 'React'], ['next-js', 'Next.js']] as const;
 export const cloudTerms = [['vercel', 'Vercel'], ['cloudflare', 'Cloudflare'], ['supabase', 'Supabase']] as const;
 
 export const programmingCategories = [
   { id: 'web-foundations', terms: webTerms },
+  { id: 'languages', terms: languageTerms },
   { id: 'version-control', terms: versionControlTerms },
   { id: 'runtime-and-framework', terms: runtimeTerms },
   { id: 'deployment-and-cloud', terms: cloudTerms },
@@ -29,8 +31,10 @@ const articleSections = ['meaning', 'how-it-works', 'example', 'comparison', 'us
 
 export const programmingSections = {
   'static-website': ['meaning', 'how-it-works', 'example', 'interaction', 'comparison', 'uses', 'misconceptions', 'recap', 'references'],
+  typescript: articleSections,
   git: articleSections,
   'node-js': articleSections,
+  react: articleSections,
   'next-js': articleSections,
   vercel: articleSections,
   cloudflare: articleSections,

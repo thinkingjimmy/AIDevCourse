@@ -1,28 +1,50 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import type { KeyboardEvent, MouseEvent } from 'react';
-import type { HomeView } from '@/lib/i18n/routing';
+import type { Locale } from '@/lib/i18n/config';
+import { homePath, type GalleryView } from '@/lib/i18n/routing';
 import { Macintosh } from './macintosh';
 
 export type SwitchDirection = -1 | 1;
 export type HomeOrbit = { animations: Animation[]; start: number; end: number };
+type StageLabels = {
+  switchView: string;
+  views: Record<GalleryView, string>;
+  switchTo: Record<GalleryView, { previous: string; next: string }>;
+};
 
 export const playStationArtwork = '/images/home/pixel-playstation.webp';
-const halfTurn = Math.PI;
+const galleryViews = ['courses', 'resources', 'dictionaries'] as const satisfies readonly GalleryView[];
+const fullTurn = 2 * Math.PI;
+const step = fullTurn / galleryViews.length;
+// Stage-width (cqi) ring. The tilt puts the left rear slot nearer than the right one, so the three rest at distinct depths.
+const ring = { spreadLeft: 32, spreadRight: 40, lift: 34, shrink: .5, fade: .5, tilt: .3, booksSpread: .68, booksLift: .7 };
 
-function restAngle(view: HomeView) { return view === 'resources' ? halfTurn : 0; }
+export function adjacentView(view: GalleryView, direction: SwitchDirection) {
+  return galleryViews[(galleryViews.indexOf(view) + direction + galleryViews.length) % galleryViews.length];
+}
 
-function deviceFrame(device: HomeView, angle: number) {
-  // The devices share one ellipse and stay half a turn apart.
-  const phase = angle + restAngle(device);
-  const depth = (Math.cos(phase) + 1) / 2;
-  const bend = Math.sin(phase);
-  const x = -11 + 30 * depth + 8 * bend;
-  const y = -19 + 19 * depth - 10 * bend;
+function restAngle(view: GalleryView) { return galleryViews.indexOf(view) * step; }
+
+function smoothstep(from: number, to: number, value: number) {
+  const t = Math.min(1, Math.max(0, (value - from) / (to - from)));
+  return t * t * (3 - 2 * t);
+}
+
+function deviceFrame(device: GalleryView, angle: number) {
+  const phase = angle - restAngle(device);
+  const side = Math.sin(phase);
+  const distance = (1 - Math.cos(phase)) / 2 * (1 + ring.tilt * side);
+  // The low book stack hides less of the rear devices, so the ring tightens as it comes forward.
+  const booksFront = smoothstep(-.5, 1, Math.cos(angle - restAngle('dictionaries')));
+  const x = side * (side < 0 ? ring.spreadLeft : ring.spreadRight) * (1 - (1 - ring.booksSpread) * booksFront);
+  const lift = ring.lift * (1 - (1 - ring.booksLift) * booksFront);
+  // Fade only toward the back so crossing devices stay opaque instead of ghosting through each other.
+  const haze = smoothstep(.2, 1, distance);
   return {
-    transform: `translate(${x.toFixed(3)}%, ${y.toFixed(3)}%) scale(${(.82 + .18 * depth).toFixed(4)})`,
-    opacity: .44 + .56 * depth,
-    zIndex: depth >= .5 ? 2 : 1,
+    transform: `translate(calc(-50% + ${x.toFixed(3)}cqi), ${(-lift * distance).toFixed(3)}cqi) scale(${(1 - ring.shrink * distance).toFixed(4)})`,
+    opacity: Number((1 - ring.fade * haze).toFixed(3)),
+    zIndex: 1 + Math.round((1.2 - distance) * 50),
   };
 }
 
@@ -31,19 +53,18 @@ function motionFrame(element: Element) {
   return { transform, opacity, visibility, zIndex };
 }
 
-export function orbitDevices(home: HTMLElement, from: HomeView, to: HomeView, direction: SwitchDirection, previous?: HomeOrbit) {
+export function orbitDevices(home: HTMLElement, from: GalleryView, to: GalleryView, direction: SwitchDirection, previous?: HomeOrbit) {
   const progress = previous?.animations[0].effect?.getComputedTiming().progress ?? 0;
   const start = previous ? previous.start + (previous.end - previous.start) * progress : restAngle(from);
-  const fullTurn = 2 * halfTurn;
   const rest = restAngle(to);
   const turns = (start - rest) / fullTurn;
-  const round = direction > 0 ? Math.floor(turns + 1e-6) + 1 : Math.ceil(turns - 1e-6) - 1;
+  const round = direction > 0 ? Math.ceil(turns - 1e-6) : Math.floor(turns + 1e-6);
   const end = rest + round * fullTurn;
-  const duration = Math.max(190, Math.min(590, 510 * Math.abs(end - start) / halfTurn));
-  const timing: KeyframeAnimationOptions = { duration, easing: 'cubic-bezier(.34,.06,.26,1)', fill: 'both' };
+  const duration = Math.max(220, Math.min(620, 480 * Math.abs(end - start) / step));
+  const timing: KeyframeAnimationOptions = { duration, easing: 'cubic-bezier(.45,0,.15,1)', fill: 'both' };
   const frames = [...home.querySelectorAll<HTMLElement>('[data-home-device]')].map(device => {
-    const view = device.dataset.homeDevice as HomeView;
-    const poses: Keyframe[] = Array.from({ length: 21 }, (_, step) => deviceFrame(view, start + (end - start) * step / 20));
+    const view = device.dataset.homeDevice as GalleryView;
+    const poses: Keyframe[] = Array.from({ length: 21 }, (_, frame) => deviceFrame(view, start + (end - start) * frame / 20));
     if (previous) poses[0] = motionFrame(device);
     return { element: device, poses };
   });
@@ -77,30 +98,38 @@ function PlayStation({ title, status }: { title?: string; status?: string }) {
   </div>;
 }
 
-export function HomeDeviceStage({ view, title, status, href, labels, onSwitch, onKeyDown }: {
-  view: HomeView; title?: string; status?: string; href: string;
-  labels: { group: string; previous: string; next: string; rear: string };
-  onSwitch: (event: MouseEvent<HTMLAnchorElement>, direction: SwitchDirection) => void;
+export function HomeDeviceStage({ view, title, status, locale, labels, onSwitch, onKeyDown }: {
+  view: GalleryView; title?: string; status?: string; locale: Locale;
+  labels: StageLabels;
+  onSwitch: (event: MouseEvent<HTMLAnchorElement>, target: GalleryView, direction: SwitchDirection) => void;
   onKeyDown: (event: KeyboardEvent<HTMLDivElement>) => void;
 }) {
   const angle = restAngle(view);
-  const rear = view === 'courses' ? 'resources' : 'courses';
-  return <div data-slot="home-hero-art" className="gallery-computer" role="group" aria-label={labels.group} onKeyDown={onKeyDown}>
-    <Link className="gallery-view-arrow" data-direction="previous" href={href} aria-label={labels.previous}
-      scroll={false} prefetch={false} onClick={event => onSwitch(event, -1)}><span aria-hidden>&lt;</span></Link>
+  const previous = adjacentView(view, -1);
+  const next = adjacentView(view, 1);
+  const artwork = {
+    courses: <Macintosh title={view === 'courses' ? title : undefined} status={status} />,
+    resources: <PlayStation title={view === 'resources' ? title : undefined} status={status} />,
+    dictionaries: <Image className="pixel-books" src="/images/dictionaries/stack.webp" alt="" width={448} height={246} loading="eager" unoptimized />,
+  };
+  return <div data-slot="home-hero-art" className="gallery-computer" role="group" aria-label={labels.switchView} onKeyDown={onKeyDown}>
+    <Link className="gallery-view-arrow" data-direction="previous" href={homePath(locale, previous)} aria-label={labels.switchTo[previous].previous}
+      scroll={false} prefetch={false} onClick={event => onSwitch(event, previous, -1)}><span aria-hidden>&lt;</span></Link>
     <div className="gallery-device-stage">
-      <div className="gallery-device" data-home-device="courses" data-front={view === 'courses' ? '' : undefined} style={deviceFrame('courses', angle)} aria-hidden>
-        <Macintosh title={view === 'courses' ? title : undefined} status={status} />
-      </div>
-      <div className="gallery-device" data-home-device="resources" data-front={view === 'resources' ? '' : undefined} style={deviceFrame('resources', angle)} aria-hidden>
-        <PlayStation title={view === 'resources' ? title : undefined} status={status} />
-      </div>
-      <Link className="gallery-device-switch" data-slot="rear-device-switch" data-switch-view={rear}
-        style={{ transform: deviceFrame(rear, angle).transform }}
-        href={href} aria-label={`${rear === 'resources' ? 'PS2' : 'Macintosh'} · ${labels.rear}`}
-        scroll={false} prefetch={false} onClick={event => onSwitch(event, -1)} />
+      {galleryViews.map(device => {
+        const active = device === view;
+        const books = device === 'dictionaries';
+        const label = books ? labels.views[device] : `${device === 'courses' ? 'Macintosh' : 'PS2'} · ${labels.views[device]}`;
+        return <div key={device} className="gallery-device" data-home-device={device} data-front={active ? '' : undefined} style={deviceFrame(device, angle)}>
+          <div aria-hidden>{artwork[device]}</div>
+          {(!active || books) && <Link className="gallery-device-switch" data-slot={books ? 'home-dictionary-link' : 'rear-device-switch'}
+            data-switch-view={device} href={active ? '#dictionary-catalog-title' : homePath(locale, device)}
+            aria-label={label} aria-current={active ? 'page' : undefined} scroll={active} prefetch={false}
+            onClick={active ? undefined : event => onSwitch(event, device, device === next ? 1 : -1)} />}
+        </div>;
+      })}
     </div>
-    <Link className="gallery-view-arrow" data-direction="next" href={href} aria-label={labels.next}
-      scroll={false} prefetch={false} onClick={event => onSwitch(event, 1)}><span aria-hidden>&gt;</span></Link>
+    <Link className="gallery-view-arrow" data-direction="next" href={homePath(locale, next)} aria-label={labels.switchTo[next].next}
+      scroll={false} prefetch={false} onClick={event => onSwitch(event, next, 1)}><span aria-hidden>&gt;</span></Link>
   </div>;
 }

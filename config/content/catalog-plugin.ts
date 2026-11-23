@@ -3,14 +3,14 @@ import { basename, join, resolve, sep } from 'node:path';
 import type { EmitEntry, Plugin } from 'fumadocs-mdx';
 import type { InspectionCache } from '../../src/lib/content/scan';
 import { locales } from '../../src/lib/i18n/config';
-import { localePath } from '../../src/lib/i18n/routing';
+import { dictionaryRoot, localePath } from '../../src/lib/i18n/routing';
 import { hasDocumentPage } from '../../src/lib/content/model';
 import { vocabularyPaths } from '../../src/lib/vocabulary/collections';
 import { contentMode } from './content-mode.mjs';
 
 const fixedRoutes = [
   '/unavailable', '/design', '/design/a', '/design/b', '/design/c', '/design/components',
-  ...locales.flatMap(locale => [localePath(locale), localePath(locale, '/about'), localePath(locale, '/unavailable'),
+  ...locales.flatMap(locale => [localePath(locale), localePath(locale, '/about'), localePath(locale, '/unavailable'), localePath(locale, dictionaryRoot),
     ...vocabularyPaths.map(path => localePath(locale, path))]),
 ];
 

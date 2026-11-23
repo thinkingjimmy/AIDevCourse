@@ -5,7 +5,8 @@ test.skip(process.env.CONTENT_TEST === '1', 'Uses the published introduction cou
 const title = '从想法到作品';
 const url = '/zh/courses/getting-started';
 const lessonUrl = `${url}/about-this-course`;
-const changelogUrl = `${url}/changelog`;
+const changelogUrl = '/zh/changelog';
+const legacyChangelogUrl = `${url}/changelog`;
 const acknowledgementsUrl = `${url}/acknowledgements`;
 const faqUrl = `${url}/faq`;
 const programmingTitle = '既然 AI 都能写好代码了，为何还要学习编程？';
@@ -30,10 +31,10 @@ for (const scenario of [
       const intermediate = catalog.getByRole('region', { name: '中级', exact: true });
       const card = beginner.getByRole('link', { name: title, exact: true });
       await expect(card).toHaveAttribute('href', url);
-      await expect(card.locator('.disk-meta')).toHaveText('起步7 课');
+      await expect(card.locator('.disk-meta')).toHaveText('起步6 课');
       await expect(page.locator('[data-slot="hero-primary-action"]')).toHaveAttribute('href', url);
-      await expect(catalog.getByRole('heading', { level: 2 })).toHaveText(['入门', '中级', '词典']);
-      await expect(beginner.getByRole('heading', { level: 3 })).toHaveText([title, 'LLM 101', 'DeepSeek 101', '设计 101']);
+      await expect(catalog.getByRole('heading', { level: 2 })).toHaveText(['入门', '中级']);
+      await expect(beginner.getByRole('heading', { level: 3 })).toHaveText([title, 'LLM 101', 'DeepSeek 101', '设计 101', '动效 101']);
       await expect(intermediate.getByRole('heading', { level: 3 })).toHaveText(['Coding 101', 'Agent 101']);
       await expect(intermediate.getByRole('link', { name: 'Coding 101', exact: true }).locator('.disk-level')).toHaveText('中级');
       await expect(catalog.locator('[data-slot="course-update-stamp"]')).toHaveCount(3);
@@ -56,24 +57,19 @@ for (const scenario of [
       await expect(page.getByRole('link', { name: '1.1 关于这门课', exact: true })).toHaveAttribute('href', lessonUrl);
       await expect(page.getByRole('link', { name: '1.2 常见问题（FAQ）', exact: true })).toHaveAttribute('href', faqUrl);
       await expect(page.getByRole('link', { name: '1.3 致谢与参考资料', exact: true })).toHaveAttribute('href', acknowledgementsUrl);
-      await expect(page.getByRole('link', { name: '1.4 更新日志', exact: true })).toHaveAttribute('href', changelogUrl);
+      await expect(page.locator('.course-directory').getByRole('link', { name: /更新日志/ })).toHaveCount(0);
       await expect(page.getByRole('link', { name: '2.1 AI 时代，我们到底要学什么?', exact: true })).toHaveAttribute('href', `${url}/what-to-learn-in-the-ai-era`);
       await expect(page.getByRole('link', { name: '2.2 很焦虑怎么办？', exact: true })).toHaveAttribute('href', `${url}/what-to-do-when-anxious`);
       await expect(page.getByRole('link', { name: `2.3 ${programmingTitle}`, exact: true })).toHaveAttribute('href', programmingUrl);
       await expect(page.locator('[role="tablist"]')).toHaveCount(0);
       await expect(page.getByRole('heading', { name: /你将学会|适合谁学/ })).toHaveCount(0);
       await testInfo.attach('Independent course directory', { body: await page.screenshot({ fullPage: true }), contentType: 'image/png' });
-      for (const lesson of [
-        { number: '1.4', title: '更新日志', url: changelogUrl, evidence: 'Changelog placeholder' },
-        { number: '2.3', title: programmingTitle, url: programmingUrl, evidence: 'Programming lesson placeholder' },
-      ]) {
-        await page.getByRole('link', { name: `${lesson.number} ${lesson.title}`, exact: true }).click();
-        await expect(page).toHaveURL(lesson.url);
-        await expect(page.locator('article h1')).toHaveText(lesson.title);
-        await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-        await testInfo.attach(lesson.evidence, { body: await page.screenshot(), contentType: 'image/png' });
-        await page.goto(url);
-      }
+      await page.getByRole('link', { name: `2.3 ${programmingTitle}`, exact: true }).click();
+      await expect(page).toHaveURL(programmingUrl);
+      await expect(page.locator('article h1')).toHaveText(programmingTitle);
+      await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+      await testInfo.attach('Programming lesson placeholder', { body: await page.screenshot(), contentType: 'image/png' });
+      await page.goto(url);
       await page.getByRole('link', { name: '开始第一课', exact: true }).click();
       await expect(page).toHaveURL(lessonUrl);
       await expect(page.locator('article h1')).toHaveText('关于这门课');
@@ -90,7 +86,7 @@ for (const scenario of [
         await expect(sidebar.locator('.course-navigation > ul > li > p')).toHaveText(['01 学前必看', '02 我的一些碎碎念']);
       }
       await expect(sidebar.locator('[data-sidebar="menu-sub-button"]')).toHaveText([
-        '1.1 关于这门课', '1.2 常见问题（FAQ）', '1.3 致谢与参考资料', '1.4 更新日志', '2.1 AI 时代，我们到底要学什么?', '2.2 很焦虑怎么办？', `2.3 ${programmingTitle}`,
+        '1.1 关于这门课', '1.2 常见问题（FAQ）', '1.3 致谢与参考资料', '2.1 AI 时代，我们到底要学什么?', '2.2 很焦虑怎么办？', `2.3 ${programmingTitle}`,
       ]);
       await expect(sidebar.locator('a[aria-current="page"]')).toHaveText('1.1 关于这门课');
       await testInfo.attach('Reordered course navigation', { body: await sidebar.screenshot({ animations: 'disabled' }), contentType: 'image/png' });
@@ -112,7 +108,7 @@ test('untranslated introduction courses stay out of the catalog', async ({ page 
   for (const path of ['/', '/ja', '/fr', '/es']) {
     await page.goto(path);
     await expect(page.locator('[data-course-disk="ai-coding"]')).toHaveCount(0);
-    await expect(page.locator('#catalog').getByRole('heading', { level: 2 })).toHaveCount(2);
+    await expect(page.locator('#catalog').getByRole('heading', { level: 2 })).toHaveCount(1);
     await expect(page.getByRole('link', { name: 'LLM 101', exact: true })).toBeVisible();
   }
   await testInfo.attach('Localized catalog', { body: await page.screenshot({ fullPage: true }), contentType: 'image/png' });
@@ -139,4 +135,72 @@ test('renamed introduction redirects saved links and restores completion', async
   expect(await page.evaluate(key => localStorage.getItem(key), key)).toBe(value);
   await testInfo.attach('Redirected course links', { body: JSON.stringify(evidence, null, 2), contentType: 'application/json' });
   await testInfo.attach('Restored lesson completion', { body: await page.screenshot(), contentType: 'image/png' });
+});
+
+test('changelog lives outside courses at /zh/changelog and redirects the legacy course URL', async ({ page, request, baseURL }, testInfo) => {
+  const errors: string[] = [];
+  page.on('pageerror', error => errors.push(error.message));
+
+  const redirect = await request.get(`${legacyChangelogUrl}?from=bookmark`, { maxRedirects: 0 });
+  expect(redirect.status()).toBe(308);
+  const location = new URL(redirect.headers().location, baseURL);
+  expect(location.pathname + location.search).toBe(`${changelogUrl}?from=bookmark`);
+  expect((await request.get('/changelog', { maxRedirects: 0 })).status()).toBe(404);
+
+  const sitemap = await (await request.get('/sitemap.xml')).text();
+  expect(sitemap).toMatch(new RegExp(`<loc>[^<]+${changelogUrl}</loc>`));
+  expect(sitemap).not.toContain(legacyChangelogUrl);
+
+  for (const width of [1440, 320]) {
+    await page.setViewportSize({ width, height: 960 });
+    const response = await page.goto(changelogUrl);
+    expect(response?.status()).toBe(200);
+    await expect(page.locator('article h1')).toHaveText('更新日志');
+    await expect(page.locator('.mac-window-heading span')).toHaveText('更新日志');
+    await expect(page.locator('article > .prose')).toContainText('LLM 101');
+    await expect(page.locator('article > .prose')).toContainText('Agent 101');
+    await expect(page.locator('[data-slot="sidebar-wrapper"], [data-slot="mobile-course-navigation"], [data-slot="lesson-completion"]')).toHaveCount(0);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', new RegExp(`${changelogUrl}$`));
+    await expect(page.locator('link[hreflang="zh-Hans"]')).toHaveAttribute('href', new RegExp(`${changelogUrl}$`));
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    expect((await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze()).violations).toEqual([]);
+    await testInfo.attach(`Standalone changelog (${width}px)`, { body: await page.screenshot({ animations: 'disabled' }), contentType: 'image/png' });
+  }
+
+  await page.setViewportSize({ width: 1440, height: 960 });
+  await page.goto('/zh');
+  const footer = page.getByRole('contentinfo');
+  const footerChangelog = footer.getByRole('link', { name: '更新日志', exact: true });
+  await expect(footerChangelog).toHaveAttribute('href', changelogUrl);
+  await footer.scrollIntoViewIfNeeded();
+  await testInfo.attach('Redesigned footer (zh desktop)', { body: await footer.screenshot({ animations: 'disabled' }), contentType: 'image/png' });
+  await footerChangelog.click();
+  await expect(page).toHaveURL(changelogUrl);
+  await expect(page.locator('article h1')).toHaveText('更新日志');
+  await page.getByRole('banner').locator('.site-header-logo').click();
+  await expect(page).toHaveURL('/zh');
+  await page.waitForLoadState('networkidle');
+  await page.keyboard.press('Control+k');
+  await page.getByRole('dialog').getByRole('textbox').fill('更新日志');
+  const result = page.locator(`.search-result[href^="${changelogUrl}"]`).first();
+  await expect(result).toBeVisible();
+  await result.click();
+  await expect.poll(() => new URL(page.url()).pathname).toBe(changelogUrl);
+  await page.getByRole('banner').locator('.site-header-logo').click();
+  await expect(page).toHaveURL('/zh');
+  await page.goto('/zh?view=resources');
+  const ps2Footer = page.getByRole('contentinfo');
+  await ps2Footer.scrollIntoViewIfNeeded();
+  await testInfo.attach('Redesigned footer (ps2 desktop)', { body: await ps2Footer.screenshot({ animations: 'disabled' }), contentType: 'image/png' });
+  await page.setViewportSize({ width: 320, height: 960 });
+  await page.goto('/zh');
+  const mobileFooter = page.getByRole('contentinfo');
+  await expect(mobileFooter.getByRole('link', { name: '更新日志', exact: true })).toHaveAttribute('href', changelogUrl);
+  await mobileFooter.scrollIntoViewIfNeeded();
+  await testInfo.attach('Redesigned footer (zh 320px)', { body: await mobileFooter.screenshot({ animations: 'disabled' }), contentType: 'image/png' });
+  expect(errors).toEqual([]);
+  await testInfo.attach('Standalone changelog evidence', {
+    body: JSON.stringify({ legacyUrl: legacyChangelogUrl, url: changelogUrl, redirectStatus: redirect.status(), footerLink: changelogUrl }, null, 2),
+    contentType: 'application/json',
+  });
 });
