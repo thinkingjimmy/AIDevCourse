@@ -63,7 +63,12 @@
     "moduleNumber": "Module {number}",
     "more": "More",
     "thinkingStatus": "Thinking",
-    "thought": "Thought"
+    "thought": "Thought",
+    "imageCompareTitle": "Before and after comparison",
+    "imageCompareBefore": "Before",
+    "imageCompareAfter": "After",
+    "imageCompareSlider": "Compare {before} and {after}",
+    "imageComparePosition": "{percent}% {before}, {afterPercent}% {after}"
   },
   "Language": {
     "label": "Choose language",

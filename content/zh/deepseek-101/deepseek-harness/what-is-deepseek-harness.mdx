@@ -7,18 +7,26 @@ description: 看懂 DeepSeek Harness 这个开源 Agent 工作台能做什么、
 
 ## 一、DeepSeek Harness 是什么
 
-DeepSeek Harness 是 DeepSeek 开源的 Agent 工具，目前是预览版，面向全球开放测试。官方对它的定位很直接：**开箱即用**，日常办公、写代码、构建自己的 Harness 都可以从它开始。
+DeepSeek Harness 是 DeepSeek 开源的 Agent 工具，目前是预览版，面向全球开放测试：开箱即用，日常办公、写代码、构建自己的 Harness 都可以从它开始。
 
-「harness」原本是挽具的意思，在这里可以理解成「把模型装进一个能真正执行任务的框架」：模型不再只是回一段文字，而是可以读文件、改代码、运行命令、安装插件，把一件事连续做完。
+<JimmyNoteAnchor id="001">「harness」</JimmyNoteAnchor>原本是挽具的意思，在这里可以理解成「把模型装进一个能真正执行任务的框架」：模型不再只是回一段文字，而是可以读文件、改代码、运行命令、安装插件，把一件事连续做完。
+
+<JimmyNote anchor="001">
+  如果你对它感兴趣，可以查阅 [Agent 101](/zh/courses/agent-101) 课程。
+</JimmyNote>
 
 它有两种打开方式：
 
-- **桌面端**：从[官方页面](https://www.deepseek.com/harness/)下载 macOS（Apple 芯片）或 Windows（64 位）版本。
+- <JimmyNoteAnchor id="002">**桌面端**</JimmyNoteAnchor>：从[官方页面](https://www.deepseek.com/harness/)下载 macOS（Apple 芯片）或 Windows（64 位）版本。
 - **网页版**：安装 Node.js 后，用 `npx @deepseek-ai/dsh web` 启动 Web UI。
 
-源码和插件生态都在 [GitHub](https://github.com/deepseek-ai/deepseek-harness) 上，采用 MIT 许可。
+<JimmyNote anchor="002">
+  我推荐各位仅使用桌面端。
+</JimmyNote>
 
 ## 二、它和 DeepSeek Chat 有什么不同
+
+DeepSeek Harness 更像「把活交给一个会用电脑的助手」，而不是「只会一问一答的聊天工具」。
 
 | | DeepSeek Chat | DeepSeek Harness |
 | --- | --- | --- |
@@ -26,8 +34,6 @@ DeepSeek Harness 是 DeepSeek 开源的 Agent 工具，目前是预览版，面�
 | 能碰到什么 | 你贴进去的文字和文件 | 工作区里的文件、命令、插件、后台任务 |
 | 结果在哪 | 聊天记录里 | 工作区的文件改动、执行轨迹里 |
 | 风险 | 说错话 | 可能真的改文件、跑命令 |
-
-所以，Harness 更像「把活交给一个会用电脑的助手」，而不是「问一个更聪明的聊天窗口」。
 
 ## 三、它能做什么
 

@@ -118,5 +118,9 @@
   {
     "source": "/zh/courses/coding-101/localization-and-model-rankings",
     "destination": "/zh/courses/coding-101/content-theme-and-bilingual"
+  },
+  {
+    "source": "/zh/courses/coding-101/run-and-explore-the-project",
+    "destination": "/zh/courses/coding-101/plan-pages-and-technical-requirements"
   }
 ]

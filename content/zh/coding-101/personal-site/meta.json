@@ -5,6 +5,8 @@
     "tailwind-layout-and-responsive-design",
     "content-theme-and-bilingual",
     "debug-with-screenshots-logs-and-requests",
+    "git-and-github",
+    "open-source-and-licenses",
     "deploy-domains-and-environment"
   ]
 }

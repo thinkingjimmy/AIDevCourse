@@ -25,7 +25,7 @@ test('the design book opens with the keyboard and returns to the dictionary shel
   await expect.poll(() => page.locator('.vocabulary-term[data-demo-loaded="true"]').count()).toBeGreaterThanOrEqual(6);
   await expect(page.locator('.vocabulary-heading h1')).toHaveText('文字排版');
   await testInfo.attach('Typography desktop', { body: await page.screenshot(), contentType: 'image/png' });
-  await page.getByRole('banner').getByRole('link', { name: '词典', exact: true }).click();
+  await page.getByRole('banner').locator('.site-header-logo').click();
   await expect(page).toHaveURL('/zh/dictionaries');
   await expect(dictionaries).toBeVisible();
 });

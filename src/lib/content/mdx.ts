@@ -15,7 +15,7 @@ import { isEmbedOnlyNote } from './note-numbers';
 import { validateCodeFolds } from './code-folds';
 import { parseResourceDiskIds } from './resource-disks';
 import { isDictionaryTerm } from '../vocabulary/collections';
-export const supportedComponents = ['Callout', 'JimmyNote', 'JimmyNoteAnchor', 'KeyTakeaway', 'ResourceDisks', 'VocabularyCard', 'Chat', 'ChatMessage', 'ChatThinking', 'ChatToolCall', 'InlineCitation', 'ChatMessageSequence', 'ChatEditMessageDemo', 'XEmbed', 'YouTube', 'WebsitePreview', 'XProfile', 'XProfiles', 'Steps', 'Step', 'LLMGenerationDemo', 'MenuComparisonDemo', 'NewtonSecondLawDemo', 'AnimationDemo', 'FrontendLayersDemo', 'FrontendInspectorDemo', 'FrontendInspectorPractice', 'TokenizationDiagram', 'TokenProbabilityDiagram', 'LLMPretrainingOverview', 'LLMSingleRoundTrainingDemo', 'LLMMultiRoundTrainingDemo', 'HoverGardenDemo', 'Achievement', 'AchievementOption'] as const;
+export const supportedComponents = ['Callout', 'JimmyNote', 'JimmyNoteAnchor', 'KeyTakeaway', 'ResourceDisks', 'VocabularyCard', 'Chat', 'ChatMessage', 'ChatThinking', 'ChatToolCall', 'InlineCitation', 'ChatMessageSequence', 'ChatEditMessageDemo', 'XEmbed', 'YouTube', 'WebsitePreview', 'ImageCompare', 'XProfile', 'XProfiles', 'Steps', 'Step', 'LLMGenerationDemo', 'MenuComparisonDemo', 'NewtonSecondLawDemo', 'AnimationDemo', 'FrontendLayersDemo', 'FrontendInspectorDemo', 'FrontendInspectorPractice', 'TokenizationDiagram', 'TokenProbabilityDiagram', 'LLMPretrainingOverview', 'LLMSingleRoundTrainingDemo', 'LLMMultiRoundTrainingDemo', 'HoverGardenDemo', 'Achievement', 'AchievementOption'] as const;
 type Element = {
   name: string; attributes: { type: string; name: string; value: unknown }[];
   children: { type: string; value?: string; name?: string; children?: Element['children'] }[];
@@ -104,6 +104,7 @@ export function inspectMarkdown(body: string, file: string, lineOffset = 0) {
       }
       const embed = element.name === 'XEmbed' || element.name === 'YouTube';
       const allowed: readonly string[] = element.name === 'WebsitePreview' ? ['url', 'title', 'height']
+        : element.name === 'ImageCompare' ? ['beforeLabel', 'afterLabel', 'title']
         : element.name === 'Chat' ? ['input']
         : embed ? ['url', 'title'] : element.name === 'XProfile' ? ['username', 'name', 'avatar', 'bio'] : element.name === 'JimmyNoteAnchor' ? ['id', 'variant'] : element.name === 'JimmyNote' ? ['anchor'] : element.name === 'Achievement' ? achievementFields : element.name === 'AchievementOption' ? ['value'] : element.name === 'ChatMessage' ? ['from', 'state'] : element.name === 'ChatToolCall' ? ['name', 'title', 'defaultOpen'] : element.name === 'ChatThinking' ? ['defaultOpen'] : element.name === 'InlineCitation' ? ['url', 'title', 'description'] : element.name === 'ResourceDisks' ? ['items'] : element.name === 'VocabularyCard' ? ['id', 'collection'] : ['title', 'type'];
       const attributes: Record<string, string> = {};
@@ -152,6 +153,15 @@ export function inspectMarkdown(body: string, file: string, lineOffset = 0) {
           .filter(child => child.type !== 'text' || child.value?.trim());
         if (images.length !== 1 || images[0].type !== 'image') fail('WebsitePreview requires exactly one Markdown image');
         links.push({ url: attributes.url, image: false, label: attributes.title });
+      }
+      if (element.name === 'ImageCompare') {
+        if (node.type !== 'mdxJsxFlowElement') fail('ImageCompare must be a standalone block');
+        for (const field of ['beforeLabel', 'afterLabel', 'title']) {
+          if (attributes[field] !== undefined && !attributes[field].trim()) fail(`ImageCompare ${field} must not be empty`);
+        }
+        const images = element.children.flatMap(child => child.type === 'paragraph' ? child.children ?? [] : [child])
+          .filter(child => child.type !== 'text' || child.value?.trim());
+        if (images.length !== 2 || images.some(child => child.type !== 'image')) fail('ImageCompare requires exactly two Markdown images');
       }
       if (element.name === 'XProfile') {
         if (node.type !== 'mdxJsxFlowElement') fail('XProfile must be a standalone block');

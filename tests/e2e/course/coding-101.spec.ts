@@ -341,3 +341,29 @@ for (const scenario of [
     } finally { await context.close(); }
   });
 }
+
+test('personal-site sequence starts right after 2.2, renders open-source lesson, and redirects removed lesson', async ({ page }, testInfo) => {
+  await page.goto(`${courseUrl}/frameworks-components-and-tailwindcss`);
+  await page.getByRole('button', { name: '标记为已完成', exact: true }).click();
+  await expect(page).toHaveURL(`${courseUrl}/plan-pages-and-technical-requirements`);
+  await expect(page.locator('article h1')).toHaveText('拆解页面，用 AI 从零生成并跑起第一版');
+
+  for (const [slug, heading] of [
+    ['tailwind-layout-and-responsive-design', 'Tailwind CSS 基础：看懂类名、布局与页面微调'],
+    ['git-and-github', 'Git 与 GitHub：给网站存档并上传代码'],
+    ['open-source-and-licenses', '开源不是「随便免费用」：看懂开源与常见协议'],
+    ['deploy-domains-and-environment', '部署网站，配置域名'],
+  ]) {
+    expect((await page.goto(`${courseUrl}/${slug}`))?.status()).toBe(200);
+    await expect(page.locator('article h1')).toHaveText(heading);
+    await expect(page.locator('article > .prose')).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    if (slug === 'open-source-and-licenses') {
+      await expect(page.locator('article svg').first()).toBeVisible();
+      await testInfo.attach('coding-101-open-source-lesson', { body: await page.screenshot({ fullPage: true, animations: 'disabled' }), contentType: 'image/png' });
+    }
+  }
+
+  await page.goto(`${courseUrl}/run-and-explore-the-project`);
+  await expect(page).toHaveURL(`${courseUrl}/plan-pages-and-technical-requirements`);
+});

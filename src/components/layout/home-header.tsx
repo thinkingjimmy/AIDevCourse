@@ -31,7 +31,7 @@ export async function HomeHeader({ locale }: { locale: Locale }) {
       .map(({ url, data }) => ({ path: url, title: data.title })),
   ];
   return <SiteHeader locale={locale} courses={courses}
-    labels={{ home: ui('home'), navigation: t('navLabel'), dictionaries: t('dictionaries'), vocabulary: { design: vocabulary('title'), animation: animationVocabulary('title'), programming: programmingVocabulary('title') } }}>
+    labels={{ home: ui('home'), navigation: t('navLabel'), vocabulary: { design: vocabulary('title'), animation: animationVocabulary('title'), programming: programmingVocabulary('title') } }}>
     <AuthorDialog />
     <LanguageSwitcher locale={locale} translations={catalog.translations} />
   </SiteHeader>;

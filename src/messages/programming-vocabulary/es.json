@@ -6,6 +6,7 @@
   "version-control": "Control de versiones",
   "runtime-and-framework": "Entorno de ejecución y framework",
   "deployment-and-cloud": "Despliegue y nube",
+  "open-source-and-licensing": "Código abierto y licencias",
   "source": "Referencia de términos: MDN",
   "search": "Buscar términos",
   "searchPlaceholder": "Buscar términos o nombres en inglés",
@@ -986,6 +987,960 @@
             "database": "Supabase: base de datos",
             "auth": "Supabase: autenticación",
             "rls": "Supabase: seguridad a nivel de fila"
+          }
+        }
+      }
+    },
+    "mit-license": {
+      "title": "Licencia MIT",
+      "description": "Una licencia de código abierto corta y permisiva: casi cualquiera puede usar, modificar o vender tu código, siempre que conserve tu aviso de derechos de autor y de licencia y acepte que no incluye garantía.",
+      "article": {
+        "meaning": {
+          "heading": "¿Qué es la licencia MIT?",
+          "definition": "La licencia MIT (MIT License) es una <strong>licencia permisiva de software de código abierto</strong> originada en el Instituto Tecnológico de Massachusetts (MIT). Incluirla en un proyecto le dice claramente a todo el mundo: puedes usar, copiar, modificar, combinar, publicar, distribuir e incluso vender este código dentro de productos de pago.",
+          "analogy": "Es como colgar tu receta en un tablón público con una nota: «Cocínala, cámbiala o véndela en tu restaurante si quieres; solo deja mi nombre y este aviso, y no me reclames si se te quema la sartén».",
+          "keyPoint": "<strong>La licencia MIT se resume en dos reglas: conservar el aviso original de derechos de autor y de licencia, y aceptar que el autor no ofrece garantía ni asume responsabilidad.</strong>"
+        },
+        "how-it-works": {
+          "heading": "¿Cómo funciona la licencia MIT en un proyecto?",
+          "intro": "No necesitas registrarla ni pagar ninguna cuota. En la práctica funciona en cuatro pasos sencillos:",
+          "steps": {
+            "add-file": "Añadir el archivo de licencia: el autor crea un archivo llamado <code>LICENSE</code> en la raíz del proyecto con el año, su nombre y el texto estándar MIT.",
+            "use-freely": "Reutilizar con tranquilidad: quien encuentra el repositorio sabe que tiene permiso legal para aprender del código, editarlo o integrarlo en apps personales o comerciales.",
+            "keep-notice": "Conservar el aviso al compartir: cada vez que alguien redistribuye el software (o una parte sustancial), incluye la línea original de copyright y el texto de permiso MIT.",
+            "no-warranty": "Usar bajo tu propia responsabilidad: el código se entrega «tal cual». Si un fallo causa problemas después, el autor original no responde por daños."
+          },
+          "note": "La línea <code>\"license\": \"MIT\"</code> en <code>package.json</code> sirve para que las herramientas identifiquen la licencia. El respaldo legal real es el archivo completo <code>LICENSE</code> en el repositorio."
+        },
+        "example": {
+          "heading": "Ver un archivo real de licencia MIT",
+          "intro": "La licencia MIT es famosa por ser diminuta: el acuerdo completo ocupa solo tres párrafos breves.",
+          "points": {
+            "header": "La primera línea <code>Copyright (c) 2026 Alex Chen</code> indica quién es el titular y desde qué año.",
+            "condition": "Los párrafos centrales conceden amplios derechos (usar, copiar, modificar, distribuir, vender) con una condición principal: incluir el aviso de copyright y permiso en las copias.",
+            "disclaimer": "El bloque en mayúsculas que empieza con <code>THE SOFTWARE IS PROVIDED \"AS IS\"</code> aclara que no hay garantía y limita la responsabilidad legal del autor."
+          },
+          "codeIntro": "Aquí tienes un archivo <code>LICENSE</code> completo listo para poner en la raíz de un proyecto (solo cambia el año y el nombre por los tuyos):",
+          "afterCode": "Mantener intactos esos párrafos estándar con tu propio año y nombre basta para publicar un proyecto bajo la licencia MIT."
+        },
+        "comparison": {
+          "heading": "¿En qué se diferencia la licencia MIT de la GPL?",
+          "intro": "Las licencias de código abierto suelen dividirse en dos familias: permisivas (como MIT) y copyleft (como GPL).",
+          "columns": {
+            "aspect": "Comparar",
+            "left": "Licencia MIT (permisiva)",
+            "right": "Licencia GPL (copyleft)"
+          },
+          "rows": {
+            "closed-source": {
+              "label": "Uso en apps cerradas",
+              "left": "Permitido: tu app modificada o combinada puede seguir siendo cerrada",
+              "right": "Al distribuir software derivado, suele exigir publicarlo también bajo GPL"
+            },
+            "obligation": {
+              "label": "Obligación principal",
+              "left": "Conservar el aviso original de copyright y el texto de la licencia MIT",
+              "right": "Conservar los avisos y compartir el código fuente de tus cambios"
+            },
+            "length": {
+              "label": "Extensión y lectura",
+              "left": "Tres párrafos cortos fáciles de leer en pocos minutos",
+              "right": "Texto mucho más largo que detalla distribución y patentes"
+            }
+          },
+          "mixed": "Otra licencia permisiva muy usada es Apache 2.0: también permite software cerrado y comercial, pero añade una concesión explícita de patentes. Y recuerda: <strong>un repositorio público SIN licencia queda por defecto como «todos los derechos reservados», así que legalmente no se puede copiar ni reutilizar.</strong>"
+        },
+        "uses": {
+          "heading": "¿Cuándo encaja bien la licencia MIT?",
+          "intro": "Elige MIT cuando quieras que la mayor cantidad posible de personas y empresas adopten tu código sin trabas legales.",
+          "items": {
+            "libraries": "Librerías y frameworks de código abierto: proyectos como React, Next.js o Vue usan MIT para que cualquiera pueda adoptarlos con confianza.",
+            "templates": "Plantillas iniciales y componentes de interfaz: código pensado para copiarse y adaptarse libremente.",
+            "learning": "Ejemplos de cursos, demos y herramientas personales: proyectos que quieres que otros modifiquen y reutilicen sin fricción."
+          },
+          "benefits": "Es breve, conocida por desarrolladores y equipos legales en todo el mundo, y compatible con casi cualquier otra licencia.",
+          "limits": "No obliga a nadie a devolver sus mejoras al proyecto y, a diferencia de Apache 2.0, no incluye una cláusula explícita sobre patentes."
+        },
+        "misconceptions": {
+          "heading": "Errores muy comunes",
+          "items": {
+            "no-license": {
+              "title": "Si un código es público en GitHub sin archivo LICENSE, ¿se puede usar libremente como MIT?",
+              "body": "No. Sin licencia se aplica el derecho de autor por defecto («todos los derechos reservados»). Puedes leer el repositorio, pero legalmente no puedes copiar, modificar ni redistribuir el código. Añadir un archivo <code>LICENSE</code> es lo que otorga ese permiso."
+            },
+            "no-attribution": {
+              "title": "¿La licencia MIT permite borrar el nombre del autor y el texto de la licencia?",
+              "body": "No. MIT es permisiva, no dominio público. Su condición clave es mantener el aviso original de copyright y permiso en las copias o partes sustanciales; por eso muchas apps muestran una sección de «Licencias de código abierto»."
+            },
+            "commercial-ban": {
+              "title": "¿Está prohibido usar código MIT en productos de pago o comerciales?",
+              "body": "Para nada. El texto concede expresamente el derecho de usar, modificar, sublicenciar e incluso vender (<code>sell</code>) copias del software, siempre que conserves el aviso y aceptes que no hay garantía."
+            }
+          }
+        },
+        "recap": {
+          "heading": "Mini prueba",
+          "question": "Tu empresa crea una app de pago que usa una librería de componentes con licencia MIT. ¿Tiene que abrir el código fuente de toda la app? ¿Qué debe incluir?",
+          "answer": "No, no tiene que abrir el código de la app.",
+          "reason": "MIT es una licencia permisiva que permite productos comerciales y cerrados. Solo hace falta conservar el aviso original de copyright y el texto de permiso MIT de esa librería en la distribución.",
+          "remember": "Recuerda esto: <strong>la licencia MIT significa «casi todo está permitido, solo conserva mi copyright y este aviso, y no me responsabilices si algo falla».</strong>"
+        },
+        "references": {
+          "heading": "Para seguir leyendo",
+          "intro": "Estas guías oficiales son ideales para consultar el texto exacto o comparar licencias.",
+          "links": {
+            "osi": "Open Source Initiative (OSI): texto oficial de la licencia MIT",
+            "spdx": "Lista de licencias SPDX: MIT",
+            "choosealicense": "Choose a License: resumen de la licencia MIT",
+            "github": "GitHub Docs: añadir una licencia a un repositorio"
+          }
+        }
+      }
+    },
+    "apache-2-0": {
+      "title": "Licencia Apache 2.0",
+      "description": "Una licencia de código abierto permisiva y pensada para empresas: permite modificar, cerrar y vender el código, añadiendo concesión explícita de patentes y límites claros sobre marcas.",
+      "article": {
+        "meaning": {
+          "heading": "¿Qué es la licencia Apache 2.0?",
+          "definition": "Apache 2.0 (Apache License, Version 2.0) es una <strong>licencia permisiva de software de código abierto</strong> creada por la Apache Software Foundation. Igual que MIT, permite usar, modificar, cerrar el código y venderlo en productos comerciales, pero además incluye una <strong>concesión explícita de patentes</strong>, registro de <strong>cambios</strong> y una regla clara de <strong>no cesión de marcas</strong>.",
+          "analogy": "Si MIT es una nota amistosa que dice «usa mi receta como quieras», Apache 2.0 es un acuerdo escrito más completo: «Vende el plato en tu restaurante, prometo no demandarte por mis patentes culinarias; solo anota tus cambios y no uses mi marca ni mi cartel».",
+          "keyPoint": "<strong>Apache 2.0 sigue siendo muy amigable para uso comercial como MIT, pero deja claros los derechos de patentes, avisos y marcas.</strong>"
+        },
+        "how-it-works": {
+          "heading": "¿Cómo funciona Apache 2.0 en un proyecto?",
+          "intro": "Al usar o redistribuir código Apache 2.0, normalmente sigues cuatro pasos:",
+          "steps": {
+            "add-license": "Incluir la licencia completa: conserva el archivo <code>LICENSE</code> de Apache 2.0 en la raíz e incluye una copia cuando distribuyas el software.",
+            "patent-grant": "Recibir concesión de patentes: los colaboradores conceden derechos de patente sobre su código; si alguien demanda por patentes de esa obra, su permiso de patentes termina automáticamente.",
+            "keep-notice": "Conservar copyright y NOTICE: mantén los avisos de autoría y, si el proyecto tiene un archivo <code>NOTICE</code>, incluye sus atribuciones en tu distribución.",
+            "mark-changes": "Señalar tus cambios: si editas archivos fuente originales, añade un aviso claro en esos archivos indicando que los modificaste."
+          },
+          "note": "Apache 2.0 establece expresamente que <strong>no concede derechos de marca</strong>. Puedes usar el código en una app comercial, pero no el nombre ni el logotipo del proyecto original."
+        },
+        "example": {
+          "heading": "Ver un encabezado estándar de Apache 2.0",
+          "intro": "Como el texto completo es largo, los proyectos guardan las condiciones completas en <code>LICENSE</code> y ponen este breve encabezado al inicio de los archivos:",
+          "points": {
+            "copyright": "<code>Copyright 2026 Alex Chen</code> indica el titular y el año.",
+            "license-url": "El enlace <code>http://www.apache.org/licenses/LICENSE-2.0</code> remite a la versión exacta de la licencia.",
+            "disclaimer": "Igual que MIT, aclara que el software se entrega «tal cual» (AS IS), sin garantía."
+          },
+          "codeIntro": "Este es el encabezado oficial recomendado por Apache:",
+          "afterCode": "En un proyecto real debes conservar el archivo <code>LICENSE</code> completo en la raíz y nunca borrar el archivo <code>NOTICE</code> si existe."
+        },
+        "comparison": {
+          "heading": "¿En qué se diferencia Apache 2.0 de MIT?",
+          "intro": "Ambas son licencias permisivas muy populares que permiten software comercial cerrado; la diferencia está en el detalle jurídico.",
+          "columns": {
+            "aspect": "Comparar",
+            "left": "Apache 2.0",
+            "right": "Licencia MIT"
+          },
+          "rows": {
+            "patent": {
+              "label": "Cláusula de patentes",
+              "left": "Incluye concesión explícita de patentes y cláusula de defensa ante demandas",
+              "right": "No menciona expresamente las patentes"
+            },
+            "changes": {
+              "label": "Cambios y NOTICE",
+              "left": "Exige marcar archivos modificados y conservar cualquier archivo <code>NOTICE</code>",
+              "right": "Solo pide conservar el aviso de copyright y el texto MIT"
+            },
+            "trademark": {
+              "label": "Límite de marcas",
+              "left": "Declara expresamente que no se ceden marcas ni nombres comerciales",
+              "right": "No lo menciona en el texto (la ley de marcas sigue aplicándose aparte)"
+            }
+          },
+          "mixed": "Las herramientas pequeñas suelen elegir MIT por su brevedad; las grandes empresas y proyectos colaborativos suelen preferir Apache 2.0 por la seguridad de su cláusula de patentes."
+        },
+        "uses": {
+          "heading": "¿Cuándo encaja bien Apache 2.0?",
+          "intro": "Apache 2.0 brilla cuando buscas gran adopción comercial junto con reglas claras de patentes y marcas.",
+          "items": {
+            "enterprise": "Infraestructura cloud y empresarial: Kubernetes, Android, TypeScript y TensorFlow usan Apache 2.0.",
+            "infrastructure": "Colaboraciones entre varias empresas: las cláusulas de patentes reducen riesgos legales.",
+            "sdk": "SDK y plugins comerciales: los clientes pueden integrarlos en apps cerradas respetando tu marca."
+          },
+          "benefits": "Muy conocida y aceptada por equipos legales de todo el mundo, amigable con el comercio y clara sobre patentes.",
+          "limits": "Es más larga que MIT y exige recordar el archivo <code>NOTICE</code> y marcar los archivos modificados."
+        },
+        "misconceptions": {
+          "heading": "Errores muy comunes",
+          "items": {
+            "trademark": {
+              "title": "Si un proyecto es Apache 2.0, ¿puedo vender mi versión modificada usando su nombre y logotipo?",
+              "body": "No. La sección 6 de Apache 2.0 excluye expresamente el uso de marcas, nombres comerciales o nombres del producto original. Reutilizas el código, no la marca."
+            },
+            "must-open-source": {
+              "title": "¿Usar una librería Apache 2.0 me obliga a abrir todo mi producto?",
+              "body": "No. Es una licencia permisiva que permite software cerrado y de pago: basta con mantener <code>LICENSE</code>, <code>NOTICE</code> y señalar los archivos modificados."
+            },
+            "ignore-notice": {
+              "title": "¿Puedo dejar LICENSE y borrar el archivo NOTICE original?",
+              "body": "No. Si el repositorio original incluye un archivo <code>NOTICE</code>, Apache 2.0 obliga a conservar sus avisos de atribución en tu distribución, documentación o pantalla «Acerca de»."
+            }
+          }
+        },
+        "recap": {
+          "heading": "Mini prueba",
+          "question": "Editas 3 archivos de un repositorio Apache 2.0 (que tiene LICENSE y NOTICE) y los incluyes en una app cerrada de pago. ¿Tienes que abrir tu app y qué debes conservar?",
+          "answer": "No tienes que abrir tu app.",
+          "reason": "Apache 2.0 permite apps cerradas y comerciales. Incluye los avisos de <code>LICENSE</code> y <code>NOTICE</code>, marca los 3 archivos editados y no uses la marca del proyecto original.",
+          "remember": "Recuerda esto: <strong>Apache 2.0 es «MIT con protección de patentes y algo más de registro»: conserva NOTICE, marca tus cambios y respeta la marca.</strong>"
+        },
+        "references": {
+          "heading": "Para seguir leyendo",
+          "intro": "Consulta el texto oficial y los resúmenes de Apache 2.0 abajo.",
+          "links": {
+            "apache": "Apache Software Foundation: Apache License 2.0",
+            "osi": "Open Source Initiative: Apache 2.0",
+            "spdx": "Lista de licencias SPDX: Apache-2.0",
+            "choosealicense": "Choose a License: resumen de Apache 2.0"
+          }
+        }
+      }
+    },
+    "bsd-license": {
+      "title": "Licencia BSD",
+      "description": "Una familia clásica de licencias permisivas nacida en la Universidad de Berkeley. Permite uso comercial y código cerrado; la versión 3-Clause además prohíbe usar el nombre del autor para promocionar tu producto.",
+      "article": {
+        "meaning": {
+          "heading": "¿Qué es la licencia BSD?",
+          "definition": "La licencia BSD (BSD License) es una familia de <strong>licencias de código abierto permisivas</strong> creada en la Universidad de California en Berkeley. Permite usar, modificar, cerrar y vender el código siempre que conserves el aviso de copyright y la exclusión de garantía. La variante más popular, <strong>BSD 3-Clause</strong>, añade una regla: no puedes usar el nombre del autor ni de su organización para respaldar o promocionar tu producto sin permiso escrito.",
+          "analogy": "Imagina un laboratorio universitario que regala una herramienta útil —incluso para empresas comerciales— con una pegatina: «Conserva nuestro crédito y no pongas “Recomendado oficialmente por nuestra universidad” en tus anuncios».",
+          "keyPoint": "<strong>Las licencias BSD son tan permisivas como MIT, y BSD 3-Clause prohíbe expresamente usar el nombre del autor para respaldar productos derivados.</strong>"
+        },
+        "how-it-works": {
+          "heading": "¿Cómo funciona la licencia BSD?",
+          "intro": "Como BSD tiene varias variantes, revisa estos cuatro pasos:",
+          "steps": {
+            "pick-variant": "Revisar la variante exacta: las más habituales son <code>BSD-2-Clause</code> y <code>BSD-3-Clause</code> (también existe <code>0BSD</code>, aún más simple).",
+            "keep-source": "Mantener avisos en el código fuente: al compartir el fuente, conserva el copyright, las condiciones y la exención de garantía.",
+            "keep-binary": "Mantener avisos en binarios: si distribuyes apps compiladas, reproduce esos avisos en la documentación o en la pantalla «Licencias».",
+            "no-endorsement": "Sin respaldo publicitario (3-Clause): nunca uses el nombre del titular ni de los colaboradores para promocionar tu producto sin permiso escrito."
+          },
+          "note": "En <code>package.json</code> o auditorías evita escribir solo «BSD»: especifica el identificador exacto, como <code>BSD-3-Clause</code> o <code>BSD-2-Clause</code>."
+        },
+        "example": {
+          "heading": "Leer las 3 cláusulas de BSD 3-Clause",
+          "intro": "Aquí tienes las tres condiciones centrales de <strong>BSD 3-Clause</strong> (o BSD modificada):",
+          "points": {
+            "source-rule": "La cláusula 1 cubre la distribución de código fuente: mantener copyright, condiciones y exención de garantía.",
+            "binary-rule": "La cláusula 2 cubre los binarios: reproducir el mismo aviso en la documentación que acompaña la app.",
+            "endorse-rule": "La cláusula 3 prohíbe el respaldo implícito: no usar el nombre del autor ni de colaboradores para promocionar derivados."
+          },
+          "codeIntro": "Estas son las tres cláusulas numeradas de BSD 3-Clause (en el archivo completo les sigue el aviso de no garantía en mayúsculas):",
+          "afterCode": "Sin la cláusula 3 tienes prácticamente <code>BSD-2-Clause</code>. Ambas permiten modificar, cerrar el código y vender."
+        },
+        "comparison": {
+          "heading": "¿En qué se diferencia BSD 3-Clause de MIT?",
+          "intro": "En la práctica, BSD 2-Clause, BSD 3-Clause y MIT ofrecen la misma libertad comercial; cambian sobre todo en redacción.",
+          "columns": {
+            "aspect": "Comparar",
+            "left": "BSD 3-Clause",
+            "right": "Licencia MIT"
+          },
+          "rows": {
+            "endorsement": {
+              "label": "Cláusula de no respaldo",
+              "left": "Escrita explícitamente en la cláusula 3 contra uso promocional del nombre",
+              "right": "No aparece como cláusula aparte (las leyes de marcas siguen vigentes)"
+            },
+            "variants": {
+              "label": "Número de variantes",
+              "left": "Es una familia (2-Clause, 3-Clause, 0BSD, etc.)",
+              "right": "Suele referirse a un único texto estándar"
+            },
+            "length": {
+              "label": "Reglas de fuente y binario",
+              "left": "Separa la distribución en código fuente y en binario en dos cláusulas",
+              "right": "Cubre todas las copias en una sola frase más breve"
+            }
+          },
+          "mixed": "Ten cuidado con la antigua «BSD 4-Clause» en código muy viejo: tenía una cláusula publicitaria incompatible con GPL. Los proyectos actuales usan 2-Clause o 3-Clause."
+        },
+        "uses": {
+          "heading": "¿Dónde se usa habitualmente BSD?",
+          "intro": "Las licencias BSD son un pilar en sistemas operativos, universidades y grandes ecosistemas de software.",
+          "items": {
+            "systems": "Sistemas y herramientas base: FreeBSD y el lenguaje Go usan licencias BSD.",
+            "academic": "Proyectos universitarios y de investigación: permiten adopción comercial sin que nadie use el nombre de la institución como aval.",
+            "libraries": "Grandes librerías web y científicas: Django y NumPy usan BSD 3-Clause."
+          },
+          "benefits": "Breve, muy probada, apta para productos comerciales y, en 3-Clause, protege al autor frente a publicidad engañosa.",
+          "limits": "Igual que MIT, no incluye concesión explícita de patentes, y sus variantes exigen verificar siempre cuál usa el repositorio."
+        },
+        "misconceptions": {
+          "heading": "Errores muy comunes",
+          "items": {
+            "one-license": {
+              "title": "¿Existe una sola licencia BSD?",
+              "body": "No. Es una familia: las más comunes son <code>BSD-2-Clause</code>, <code>BSD-3-Clause</code> y <code>0BSD</code>. Comprueba siempre cuántas cláusulas tiene."
+            },
+            "no-commercial": {
+              "title": "¿La cláusula de no respaldo impide vender productos comerciales?",
+              "body": "Para nada. La cláusula 3 solo prohíbe afirmar que el autor o su institución respaldan tu producto; vender software creado con código BSD está totalmente permitido."
+            },
+            "name-promotion": {
+              "title": "Si compilo código BSD en una app binaria, ¿puedo omitir el aviso de licencia?",
+              "body": "No. La cláusula 2 exige reproducir el aviso de copyright, las condiciones y la exención de garantía en la documentación o pantalla «Licencias»."
+            }
+          }
+        },
+        "recap": {
+          "heading": "Mini prueba",
+          "question": "Creas una app de pago con una librería gráfica BSD 3-Clause y quieres poner en grande «Recomendada por el equipo de la librería» en tu web. ¿Está permitido?",
+          "answer": "No.",
+          "reason": "BSD 3-Clause te permite vender una app cerrada, pero su cláusula 3 prohíbe usar el nombre del titular o colaboradores para promocionar tu producto sin permiso escrito.",
+          "remember": "Recuerda esto: <strong>BSD es tan amigable para uso comercial como MIT, y la 3-Clause añade: «usa el código, pero no mi nombre para hacer publicidad».</strong>"
+        },
+        "references": {
+          "heading": "Para seguir leyendo",
+          "intro": "Consulta los textos oficiales de las principales variantes BSD abajo.",
+          "links": {
+            "osi-3": "Open Source Initiative: BSD 3-Clause",
+            "osi-2": "Open Source Initiative: BSD 2-Clause",
+            "spdx": "Lista de licencias SPDX: BSD-3-Clause",
+            "choosealicense": "Choose a License: resumen de BSD 3-Clause"
+          }
+        }
+      }
+    },
+    "isc-license": {
+      "title": "Licencia ISC",
+      "description": "Una licencia permisiva ultracorta y moderna que funciona igual que MIT y BSD 2-Clause, y es la licencia predeterminada que añade npm init.",
+      "article": {
+        "meaning": {
+          "heading": "¿Qué es la licencia ISC?",
+          "definition": "La licencia ISC (ISC License) es una <strong>licencia de código abierto permisiva minimalista</strong> creada por el Internet Systems Consortium. En la práctica equivale a MIT y BSD 2-Clause: cualquiera puede usar, copiar, modificar, distribuir y vender el código siempre que conserve el aviso de copyright y permiso y acepte que no hay garantía.",
+          "analogy": "Es como reescribir la licencia MIT en dos frases modernas y directas: las mismas libertades y reglas, pero con menos palabras jurídicas antiguas.",
+          "keyPoint": "<strong>En el día a día y en auditorías de dependencias, puedes tratar la licencia ISC igual que una versión más breve de MIT.</strong>"
+        },
+        "how-it-works": {
+          "heading": "¿Cómo funciona la licencia ISC?",
+          "intro": "Sigue exactamente los mismos cuatro pasos que MIT:",
+          "steps": {
+            "add-file": "Añadir un archivo LICENSE: crea un <code>LICENSE</code> en la raíz con el año, el autor y los dos párrafos breves de ISC.",
+            "use-freely": "Reutilizar libremente: otros pueden estudiar, modificar, cerrar en una app comercial o vender el software sin pedir permiso.",
+            "keep-notice": "Conservar el aviso: toda copia o redistribución debe mantener el aviso de copyright y permiso.",
+            "no-warranty": "Sin garantía: el código se ofrece «tal cual», sin responsabilidad del autor por fallos o daños."
+          },
+          "note": "Ejecutar <code>npm init</code> coloca <code>\"license\": \"ISC\"</code> por defecto en <code>package.json</code>. Si realmente quieres publicarlo en código abierto bajo ISC, añade también un archivo <code>LICENSE</code> completo."
+        },
+        "example": {
+          "heading": "Leer la licencia ISC completa",
+          "intro": "Con unas 115 palabras en inglés, es una de las licencias abiertas más cortas del mundo:",
+          "points": {
+            "copyright": "La primera línea <code>Copyright (c) 2026 Alex Chen</code> identifica al autor y el año.",
+            "permission": "El primer párrafo concede permiso para usar, copiar, modificar y distribuir con cualquier fin (gratuito o de pago), conservando el aviso en todas las copias.",
+            "disclaimer": "El bloque en mayúsculas descarta toda garantía."
+          },
+          "codeIntro": "Aquí tienes el texto íntegro de la licencia ISC:",
+          "afterCode": "Frente a MIT, ISC elimina términos legales redundantes conservando las mismas libertades permisivas."
+        },
+        "comparison": {
+          "heading": "¿En qué se diferencia ISC de MIT?",
+          "intro": "Ambas otorgan los mismos derechos prácticos; solo cambian el estilo del texto y dónde suelen aparecer.",
+          "columns": {
+            "aspect": "Comparar",
+            "left": "Licencia ISC",
+            "right": "Licencia MIT"
+          },
+          "rows": {
+            "permissions": {
+              "label": "Usos permitidos",
+              "left": "Modificar, cerrar y vender conservando copyright y permiso",
+              "right": "Prácticamente iguales: modificar, cerrar y vender conservando avisos"
+            },
+            "wording": {
+              "label": "Estilo de redacción",
+              "left": "Texto moderno y mínimo, sin redundancias",
+              "right": "Texto clásico que enumera copiar, modificar, combinar, publicar y vender"
+            },
+            "ecosystem": {
+              "label": "Dónde suele verse",
+              "left": "Predeterminada en <code>npm init</code>, OpenBSD y herramientas de red",
+              "right": "Mayoría de repositorios en GitHub, React, Next.js y Vue"
+            }
+          },
+          "mixed": "En las revisiones de dependencias de empresas, MIT, BSD-2-Clause, BSD-3-Clause e ISC suelen agruparse juntas como licencias permisivas de luz verde."
+        },
+        "uses": {
+          "heading": "¿Dónde se ve habitualmente la licencia ISC?",
+          "intro": "Es muy común en paquetes de JavaScript y software de red.",
+          "items": {
+            "npm-packages": "Paquetes npm y utilidades CLI: muchísimas librerías pequeñas mantienen el valor ISC de <code>npm init</code>.",
+            "utilities": "Scripts y utilidades pequeñas: ideal cuando un autor busca el texto permisivo más corto.",
+            "networking": "Proyectos de sistemas y red: OpenBSD y BIND la utilizan ampliamente."
+          },
+          "benefits": "Se lee en segundos, cuenta con aprobación de la OSI y la FSF, y es compatible con casi cualquier licencia.",
+          "limits": "Es algo menos conocida por nombre que MIT fuera del desarrollo y, como MIT, no incluye cláusula explícita de patentes."
+        },
+        "misconceptions": {
+          "heading": "Errores muy comunes",
+          "items": {
+            "not-open-source": {
+              "title": "Se habla poco de ISC: ¿es una licencia de código abierto oficial?",
+              "body": "Sí. Cuenta con la aprobación oficial de la Open Source Initiative (OSI) y la Free Software Foundation (FSF), al mismo nivel que MIT y BSD."
+            },
+            "less-safe-than-mit": {
+              "title": "¿Al ser más corta que MIT le faltan protecciones legales importantes?",
+              "body": "No. Solo simplifica frases legales que resultaban redundantes, manteniendo intactos el aviso obligatorio y la exención de garantías."
+            },
+            "npm-default-trap": {
+              "title": "Si npm init escribió \"license\": \"ISC\" en package.json, ¿ya no necesito archivo LICENSE?",
+              "body": "Ese campo es solo metadato para herramientas. Si quieres publicar en código abierto añade un archivo <code>LICENSE</code> real; si el proyecto es privado, retira la etiqueta de licencia abierta."
+            }
+          }
+        },
+        "recap": {
+          "heading": "Mini prueba",
+          "question": "Encuentras una librería auxiliar con licencia ISC en tus dependencias y la incluyes en una web comercial de pago. ¿Tienes que abrir el código de tu web?",
+          "answer": "No.",
+          "reason": "ISC equivale en la práctica a MIT: permite uso comercial y cerrado siempre que conserves su aviso de copyright y permiso.",
+          "remember": "Recuerda esto: <strong>la licencia ISC es una «MIT simplificada»: luz verde para uso comercial conservando el aviso.</strong>"
+        },
+        "references": {
+          "heading": "Para seguir leyendo",
+          "intro": "Consulta el texto oficial y detalles de ISC abajo.",
+          "links": {
+            "osi": "Open Source Initiative: licencia ISC",
+            "spdx": "Lista de licencias SPDX: ISC",
+            "choosealicense": "Choose a License: resumen de ISC",
+            "isc": "Internet Systems Consortium: sobre la licencia ISC"
+          }
+        }
+      }
+    },
+    "gpl": {
+      "title": "Licencia GPL",
+      "description": "La gran licencia de código abierto «copyleft fuerte»: puedes usar, modificar y vender el código, pero si distribuyes una app derivada, también debes publicar su código fuente bajo GPL.",
+      "article": {
+        "meaning": {
+          "heading": "¿Qué es la licencia GPL?",
+          "definition": "GPL (GNU General Public License) es una <strong>licencia de código abierto con copyleft fuerte</strong> creada por la Free Software Foundation (FSF). Cualquiera puede usar, estudiar, modificar e incluso vender software GPL, pero con una regla firme: si distribuyes un programa modificado o combinado a otras personas, <strong>debes</strong> entregar el código fuente completo de la obra derivada bajo la misma GPL.",
+          "analogy": "Es como unas «semillas compartidas»: puedes plantarlas, mejorar la cosecha y vender la fruta; pero si repartes o vendes esas nuevas semillas, debes permitir que quien las reciba también pueda plantarlas y compartirlas en libertad.",
+          "keyPoint": "<strong>El objetivo de la GPL es que cualquier software derivado de código libre siga siendo libre cuando se distribuye.</strong>"
+        },
+        "how-it-works": {
+          "heading": "¿Cómo se activa el copyleft de la GPL?",
+          "intro": "La clave de la GPL es entender qué momento activa la obligación de abrir el código:",
+          "steps": {
+            "adopt-gpl": "Integrar código GPL: tu proyecto modifica un programa GPL o incorpora una librería GPL.",
+            "modify": "Usar en privado: mientras solo pruebes y uses los cambios en tu equipo o dentro de tu empresa sin distribuirlos, no tienes que publicar nada.",
+            "distribute": "Distribuir el programa: en cuanto entregas la app combinada a usuarios externos (gratis o de pago), se activa el copyleft.",
+            "share-source": "Compartir el fuente bajo GPL: debes ofrecer el código fuente completo de la app derivada bajo la misma licencia GPL."
+          },
+          "note": "Las versiones principales son <code>GPLv2</code> (núcleo Linux, Git) y <code>GPLv3</code> (añade reglas explícitas de patentes y contra bloqueos de hardware). Su variante más flexible, <code>LGPL</code>, permite a apps cerradas enlazar una librería bajo ciertas condiciones."
+        },
+        "example": {
+          "heading": "Leer un encabezado fuente GPLv3",
+          "intro": "Como el texto íntegro de GPLv3 es extenso, los proyectos guardan el texto completo en <code>LICENSE</code> (o <code>COPYING</code>) y añaden un aviso corto en cada archivo:",
+          "points": {
+            "freedom": "«Free software» significa software libre (para ver, modificar y compartir), no necesariamente gratuito.",
+            "version": "Indica la versión exacta (version 3) y si se permiten versiones posteriores (<code>or any later version</code>).",
+            "no-warranty": "Incluye la exención habitual de garantías."
+          },
+          "codeIntro": "Este es el encabezado oficial recomendado por GNU para GPLv3:",
+          "afterCode": "Cuando una revisión de dependencias marque <code>GPL-2.0</code> o <code>GPL-3.0</code>, detente y comprueba si tu proyecto está dispuesto a publicarse bajo GPL."
+        },
+        "comparison": {
+          "heading": "¿En qué se diferencia GPL de MIT?",
+          "intro": "GPL y MIT representan dos visiones del código abierto: proteger la libertad en cadena frente a facilitar la reutilización sin trabas.",
+          "columns": {
+            "aspect": "Comparar",
+            "left": "GPL (copyleft fuerte)",
+            "right": "Licencia MIT (permisiva)"
+          },
+          "rows": {
+            "derivative": {
+              "label": "Distribuir una app derivada",
+              "left": "Toda la app derivada suele tener que abrirse bajo GPL",
+              "right": "Puede mantenerse cerrada"
+            },
+            "internal-use": {
+              "label": "Uso privado o solo interno",
+              "left": "No exige publicar el código si nunca se distribuye",
+              "right": "No exige publicar el código"
+            },
+            "goal": {
+              "label": "Objetivo central",
+              "left": "Evitar que las mejoras se cierren y asegurar que vuelvan a la comunidad",
+              "right": "Hacer la adopción lo más sencilla y amplia posible"
+            }
+          },
+          "mixed": "Un límite famoso de la GPL clásica: si modificas código GPL y solo lo ejecutas en tu servidor como web sin repartir binarios, la GPL no obliga a abrir ese código de servidor. Justamente para cerrar esa brecha nació AGPL."
+        },
+        "uses": {
+          "heading": "¿Cuándo encaja bien la GPL?",
+          "intro": "Elige GPL si quieres que las mejoras hechas sobre tu proyecto sigan abiertas en lugar de convertirse en competidores cerrados.",
+          "items": {
+            "os-tools": "Sistemas operativos y herramientas clave: el núcleo Linux y Git usan GPLv2 para que las mejoras de toda la industria beneficien a todos.",
+            "desktop-apps": "Software libre y CMS: WordPress, Blender y GIMP son ejemplos emblemáticos.",
+            "community": "Doble licencia: gratis bajo GPL para la comunidad y licencia comercial de pago para empresas que quieran integrarlo en productos cerrados."
+          },
+          "benefits": "Garantiza que el proyecto siga siendo abierto a largo plazo e incentiva contribuir mejoras.",
+          "limits": "Muchas empresas con productos cerrados evitan librerías GPL por cumplimiento legal, lo que puede reducir su adopción frente a MIT o Apache 2.0."
+        },
+        "misconceptions": {
+          "heading": "Errores muy comunes",
+          "items": {
+            "no-commercial": {
+              "title": "¿Está prohibido vender software GPL por dinero?",
+              "body": "No. «Libre» habla de libertad, no de precio. Puedes vender copias o soporte, siempre que quien compra reciba también el código fuente y las libertades de la GPL."
+            },
+            "private-must-share": {
+              "title": "Si modifico código GPL solo para herramientas internas de mi empresa, ¿debo publicarlo?",
+              "body": "No. La obligación de compartir el fuente se activa al distribuir el software fuera de la organización."
+            },
+            "closed-bundle": {
+              "title": "Si mi app de escritorio cerrada solo incluye una librería pequeña GPL, ¿el resto sigue privado?",
+              "body": "Normalmente no. Combinar código GPL en una app distribuida suele exigir licenciar toda la app bajo GPL. En productos cerrados se busca una librería MIT/Apache o una licencia comercial."
+            }
+          }
+        },
+        "recap": {
+          "heading": "Mini prueba",
+          "question": "Tu equipo vende una app de escritorio descargable que incluye una librería de gráficos GPLv3. ¿Pueden mantener el resto de la app cerrado?",
+          "answer": "No.",
+          "reason": "Distribuir una app combinada con una librería GPLv3 activa el copyleft y exige licenciar el código de toda la app bajo GPLv3. Conviene cambiar a una librería MIT/Apache o comprar una licencia comercial.",
+          "remember": "Recuerda esto: <strong>GPL permite usar y vender, pero distribuir una app derivada obliga a compartir todo su código bajo GPL.</strong>"
+        },
+        "references": {
+          "heading": "Para seguir leyendo",
+          "intro": "Consulta el texto oficial y guías de GPLv3 abajo.",
+          "links": {
+            "gnu": "GNU: texto completo de GPLv3",
+            "osi": "Open Source Initiative: GPL-3.0",
+            "spdx": "Lista de licencias SPDX: GPL-3.0-only",
+            "choosealicense": "Choose a License: resumen de GPLv3"
+          }
+        }
+      }
+    },
+    "agpl": {
+      "title": "Licencia AGPL",
+      "description": "Una licencia de código abierto «copyleft en red» más estricta que GPL: aunque ejecutes el código modificado solo en tu servidor como web o SaaS, debes ofrecer el código fuente a los usuarios.",
+      "article": {
+        "meaning": {
+          "heading": "¿Qué es la licencia AGPL?",
+          "definition": "AGPL (GNU Affero General Public License) es la <strong>licencia de código abierto con copyleft más fuerte</strong> de la Free Software Foundation. Toma la GPLv3 y añade la sección 13: aunque nunca envíes instaladores a nadie y solo ejecutes el código modificado en tu propio servidor como web o API (SaaS), <strong>debes</strong> ofrecer el código fuente completo a cada usuario que interactúe con el servicio por red.",
+          "analogy": "Si GPL dice «comparte la receta cuando vendas tarros de salsa», AGPL añade: «Aunque nunca vendas tarros y solo sirvas platos desde tu cocina en la nube, cada cliente que haga un pedido tiene derecho a recibir la receta completa».",
+          "keyPoint": "<strong>AGPL cierra la «brecha SaaS» de GPL: alojar un servicio modificado en tu propio servidor también obliga a compartir el código fuente.</strong>"
+        },
+        "how-it-works": {
+          "heading": "¿Cómo se activa la regla de red en AGPL?",
+          "intro": "Con AGPL no basta con dejar el código en el servidor. El proceso funciona en cuatro pasos:",
+          "steps": {
+            "take-agpl": "Usar un proyecto AGPL: partes de un backend, web o base de datos bajo AGPLv3.",
+            "modify-backend": "Modificar o integrar: cambias el código o lo combinas con tu propia lógica de servidor.",
+            "host-service": "Publicar como servicio web: lo despliegas en la nube para que los usuarios accedan desde navegador o API, sin descargas.",
+            "offer-source": "Ofrecer el código fuente: la sección 13 se activa y te obliga a facilitar a los usuarios en red el código fuente completo del servicio modificado bajo AGPLv3."
+          },
+          "note": "Por esa sección 13, <code>AGPL-3.0</code> suele encender alertas en revisiones de empresas: o publicas el servicio bajo AGPL o compras una licencia comercial al autor."
+        },
+        "example": {
+          "heading": "Identificar un aviso AGPLv3",
+          "intro": "AGPLv3 comparte casi todo el texto de GPLv3; las pistas clave son la palabra <code>Affero</code> y la sección 13:",
+          "points": {
+            "affero-name": "Ver <code>GNU Affero General Public License</code> (AGPL) avisa enseguida de que es más estricta que la GPL normal.",
+            "network-rule": "La sección 13 (Remote Network Interaction) exige ofrecer el código fuente si los usuarios interactúan por red con una versión modificada.",
+            "no-warranty": "Mantiene todas las reglas de copyright, patentes y no garantía de GPLv3."
+          },
+          "codeIntro": "Aquí tienes un encabezado resumen que resalta la regla clave de AGPLv3:",
+          "afterCode": "Al revisar dependencias, nunca pases por alto esa <code>A</code> inicial de <code>AGPL</code>: para webs y SaaS cambia por completo las reglas."
+        },
+        "comparison": {
+          "heading": "¿En qué se diferencia AGPL de GPL?",
+          "intro": "Ambas son de copyleft fuerte; la diferencia clave está en los servicios alojados en servidor.",
+          "columns": {
+            "aspect": "Comparar",
+            "left": "AGPL (AGPLv3)",
+            "right": "GPL (GPLv3)"
+          },
+          "rows": {
+            "web-service": {
+              "label": "Web o SaaS en tu propio servidor",
+              "left": "Modificar y ofrecer por red <strong>obliga</strong> a compartir el código fuente",
+              "right": "No hay distribución de copias, así que el servidor suele quedarse privado"
+            },
+            "distribution": {
+              "label": "Entregar instaladores o paquetes",
+              "left": "Compartir el fuente derivado bajo AGPL",
+              "right": "Compartir el fuente derivado bajo GPL"
+            },
+            "dual-license": {
+              "label": "Modelo habitual",
+              "left": "Muy popular en herramientas SaaS abiertas con doble licencia (AGPL + comercial)",
+              "right": "Habitual en sistemas operativos, CLI y software de escritorio"
+            }
+          },
+          "mixed": "Proyectos web conocidos como Mastodon, Plausible Analytics y Grafana usan AGPLv3 para evitar que grandes proveedores cloud lancen versiones cerradas sin contribuir de vuelta."
+        },
+        "uses": {
+          "heading": "¿Cuándo encaja bien AGPL?",
+          "intro": "AGPL está pensada específicamente para software que vive en servidores.",
+          "items": {
+            "saas-projects": "Apps web abiertas: Mastodon o Plausible aseguran que toda instancia modificada siga siendo transparente.",
+            "dual-licensing": "Startups de código abierto: gratis bajo AGPL para la comunidad y licencia comercial de pago para empresas con despliegues cerrados.",
+            "web-apps": "Freno a clones cloud cerrados: impide que un tercero modifique tu backend para venderlo como SaaS propietario."
+          },
+          "benefits": "Mantiene vigente el copyleft en la era cloud y permite un modelo claro de doble licencia.",
+          "limits": "Sus estrictas reglas sobre servicios alojados hacen que muchas empresas bloqueen dependencias AGPL por defecto."
+        },
+        "misconceptions": {
+          "heading": "Errores muy comunes",
+          "items": {
+            "server-safe": {
+              "title": "Si mi código solo corre en mi servidor y la gente usa su navegador, ¿no tengo que abrirlo?",
+              "body": "Incorrecto. Eso ocurre con la GPL clásica, pero cerrar justo esa puerta trasera es la razón de ser de AGPL: un servicio modificado accesible en red debe ofrecer su código fuente."
+            },
+            "no-commercial": {
+              "title": "¿Las empresas comerciales nunca pueden usar software AGPL?",
+              "body": "Sí pueden: o bien publican su servicio bajo AGPL, o bien compran una licencia comercial aparte al titular (doble licencia). Lo prohibido es usarlo en cerrado sin licencia comercial."
+            },
+            "unmodified-check": {
+              "title": "Si no modifico ni una línea, ¿puedo olvidarme de la AGPL?",
+              "body": "Conviene seguir atento. Ejecutar una herramienta independiente sin cambios es mucho menos arriesgado, pero integrarla a fondo con tu backend cerrado o hacer pequeños retoques puede activar el copyleft."
+            }
+          }
+        },
+        "recap": {
+          "heading": "Mini prueba",
+          "question": "Haces fork de un backend AGPLv3, cambias la interfaz y la facturación, y lo alojas en tu servidor como web de pago sin descargas. ¿Debes ofrecer el código fuente modificado a tus usuarios?",
+          "answer": "Sí.",
+          "reason": "Según la sección 13 de AGPLv3, permitir a los usuarios interactuar por red con una versión modificada obliga a ofrecerles el código fuente correspondiente.",
+          "remember": "Recuerda esto: <strong>con AGPL, «solo corre en mi servidor» no sirve de atajo: si modificas un servicio web, debes compartir el código.</strong>"
+        },
+        "references": {
+          "heading": "Para seguir leyendo",
+          "intro": "Consulta el texto oficial y guías de AGPLv3 abajo.",
+          "links": {
+            "gnu": "GNU: texto completo de AGPLv3",
+            "osi": "Open Source Initiative: AGPL-3.0",
+            "spdx": "Lista de licencias SPDX: AGPL-3.0-only",
+            "choosealicense": "Choose a License: resumen de AGPLv3"
+          }
+        }
+      }
+    },
+    "cc-by-nc": {
+      "title": "Licencia CC BY-NC",
+      "description": "Una licencia Creative Commons para contenidos: permite compartir gratis sin fines comerciales (NC) citando al autor (BY). No es una licencia de software de código abierto.",
+      "article": {
+        "meaning": {
+          "heading": "¿Qué es CC BY-NC?",
+          "definition": "CC BY-NC (Creative Commons Atribución-NoComercial, normalmente versión 4.0) es una <strong>licencia para contenidos creativos</strong> muy usada en artículos, tutoriales, ilustraciones, iconos, fotos y conjuntos de datos. Sus siglas lo resumen todo: <code>BY</code> exige <strong>dar crédito al autor</strong> y <code>NC</code> restringe el uso a <strong>fines no comerciales</strong>.",
+          "analogy": "Es como una ilustradora que comparte pegatinas gratis en internet: «Úsalas en tus apuntes o carteles escolares citando mi nombre, pero no las imprimas en productos que vendas sin comprar una licencia comercial».",
+          "keyPoint": "<strong>Como prohíbe el uso comercial, CC BY-NC NO es una licencia de código abierto OSI, y Creative Commons desaconseja aplicarla a código fuente.</strong>"
+        },
+        "how-it-works": {
+          "heading": "¿Cómo cumplir CC BY-NC en 4 pasos?",
+          "intro": "Cada vez que veas CC BY-NC en iconos, tutoriales o datos, comprueba estos pasos:",
+          "steps": {
+            "check-scope": "Comprobar qué cubre: distingue si CC BY-NC se aplica a imágenes, textos o iconos, aparte de la licencia del código del repositorio.",
+            "non-commercial": "Confirmar uso no comercial: estudio personal o trabajos educativos suelen entrar; apps de pago, webs de empresa, sitios con anuncios o cursos de pago suelen contar como comerciales.",
+            "give-credit": "Dar crédito correcto (BY): incluso en usos no comerciales debes nombrar al autor, enlazar la licencia e indicar si hiciste cambios.",
+            "ask-for-commercial": "Pedir permiso para uso comercial: si quieres usarlo en un producto comercial, contacta al creador para obtener una licencia aparte."
+          },
+          "note": "Creative Commons recomienda expresamente <strong>no usar licencias CC para código de software</strong>, porque no contemplan distribución de código fuente ni patentes."
+        },
+        "example": {
+          "heading": "Leer un aviso CC BY-NC 4.0",
+          "intro": "Las licencias Creative Commons combinan etiquetas cortas fáciles de interpretar:",
+          "points": {
+            "by-tag": "<code>BY</code> (Atribución): citar siempre al autor, enlazar la licencia y señalar si hubo cambios.",
+            "nc-tag": "<code>NC</code> (NoComercial): no usar el material principalmente con fines comerciales o compensación económica.",
+            "link": "El enlace <code>creativecommons.org/licenses/by-nc/4.0/</code> lleva al resumen claro y al texto legal completo."
+          },
+          "codeIntro": "Así suele verse un aviso CC BY-NC 4.0 en recursos creativos o guías:",
+          "afterCode": "A veces verás etiquetas extra como <code>SA</code> (CompartirIgual) o <code>ND</code> (SinDerivadas)."
+        },
+        "comparison": {
+          "heading": "¿En qué se diferencia CC BY-NC de MIT?",
+          "intro": "Muchos confunden «CC» con una licencia abierta como MIT, pero su finalidad y permisos comerciales son completamente distintos.",
+          "columns": {
+            "aspect": "Comparar",
+            "left": "CC BY-NC 4.0",
+            "right": "Licencia MIT"
+          },
+          "rows": {
+            "target": {
+              "label": "Pensada para",
+              "left": "Contenidos creativos (artículos, arte, iconos, fotos, datos)",
+              "right": "Código fuente y librerías de software"
+            },
+            "commercial": {
+              "label": "Uso comercial",
+              "left": "Prohibido sin permiso adicional del autor",
+              "right": "Permitido expresamente"
+            },
+            "open-source": {
+              "label": "¿Es código abierto?",
+              "left": "No (porque restringe el uso comercial)",
+              "right": "Sí, licencia permisiva aprobada por la OSI"
+            }
+          },
+          "mixed": "Ojo con un fallo muy común: en una plantilla web el <strong>código</strong> puede ser MIT, pero las <strong>ilustraciones, fuentes o fotos</strong> pueden ser CC BY-NC o de pago. Revisa siempre código y recursos por separado."
+        },
+        "uses": {
+          "heading": "¿Dónde suele usarse CC BY-NC?",
+          "intro": "Los autores eligen CC BY-NC para compartir aprendizaje gratis sin que terceros revendan su trabajo.",
+          "items": {
+            "tutorials": "Tutoriales gratuitos, libros digitales y apuntes: se leen y comparten gratis, pero nadie puede revenderlos.",
+            "assets": "Packs de iconos, ilustraciones y modelos 3D: gratis para proyectos personales, licencia de pago para empresas.",
+            "research": "Conjuntos de datos académicos: abiertos para docencia e investigación sin ánimo de lucro."
+          },
+          "benefits": "Fácil de leer por sus siglas, diseñada para obras creativas y respaldada por resúmenes multilingües.",
+          "limits": "La frontera entre uso comercial y no comercial puede ser gris (como un blog personal con anuncios), y no es adecuada para código fuente."
+        },
+        "misconceptions": {
+          "heading": "Errores muy comunes",
+          "items": {
+            "free-means-nc": {
+              "title": "Si mi web es gratis para los visitantes, ¿es automáticamente no comercial?",
+              "body": "No siempre. Si se financia con anuncios, patrocinios, suscripciones o promociona una empresa, suele considerarse comercial aunque leerla sea gratis."
+            },
+            "good-for-code": {
+              "title": "¿Puedo poner CC BY-NC en mi repositorio de código para limitar el uso comercial?",
+              "body": "Creative Commons lo desaconseja. Para código no comercial conviene una licencia pensada para software, como PolyForm Noncommercial."
+            },
+            "skip-credit": {
+              "title": "Si mi proyecto de estudiante no gana dinero, ¿puedo omitir el nombre del autor?",
+              "body": "No. La etiqueta <code>BY</code> exige siempre atribución, enlace a la licencia e indicar si modificaste la obra."
+            }
+          }
+        },
+        "recap": {
+          "heading": "Mini prueba",
+          "question": "Encuentras un pack de iconos con licencia CC BY-NC 4.0 y quieres ponerlo en la portada de tu SaaS de pago. ¿Puedes usarlo directamente?",
+          "answer": "No.",
+          "reason": "La etiqueta <code>NC</code> prohíbe usos comerciales, y la portada de un producto de pago lo es. Compra una licencia comercial al autor o usa iconos con licencia MIT o CC0.",
+          "remember": "Recuerda esto: <strong>CC BY-NC significa «cita al autor (BY), prohibido uso comercial (NC), y es para contenidos, no para software open source».</strong>"
+        },
+        "references": {
+          "heading": "Para seguir leyendo",
+          "intro": "Consulta las guías oficiales de Creative Commons abajo.",
+          "links": {
+            "cc-deed": "Creative Commons: resumen CC BY-NC 4.0",
+            "cc-faq": "Creative Commons: preguntas frecuentes",
+            "cc-software": "Creative Commons: por qué no usar CC para software",
+            "spdx": "Lista de licencias SPDX: CC-BY-NC-4.0"
+          }
+        }
+      }
+    },
+    "bsl": {
+      "title": "Licencia BSL",
+      "description": "Una licencia de «código disponible hoy, código abierto después»: puedes leer el código y a menudo usarlo en interno, pero bloquea servicios comerciales competidores hasta una fecha de conversión automática a código abierto.",
+      "article": {
+        "meaning": {
+          "heading": "¿Qué es la licencia BSL?",
+          "definition": "BSL (Business Source License, código SPDX <code>BUSL-1.1</code>), creada originalmente por MariaDB, es una <strong>licencia de código disponible (source-available) con conversión diferida a código abierto</strong>. Durante los primeros años puedes leer el código y a menudo usarlo en interno, pero no ofrecer servicios alojados competidores; al llegar una <strong>fecha de cambio (Change Date)</strong> fija (suele ser de 3 a 4 años), esa versión se convierte automáticamente en código abierto real (como Apache 2.0 o GPL).",
+          "analogy": "Es como un chef que cuelga su receta en la pared: «Léela y cocínala en casa gratis, pero no abras una cadena competidora durante cuatro años; pasada esa fecha, queda abierta para todo el mundo».",
+          "keyPoint": "<strong>Hasta que llega su fecha de cambio, BSL es una licencia «source-available» y NO una licencia open source aprobada por la OSI.</strong>"
+        },
+        "how-it-works": {
+          "heading": "¿Cómo funciona la BSL?",
+          "intro": "Para entender cualquier licencia BSL, revisa estos cuatro pasos:",
+          "steps": {
+            "read-grant": "Leer el Additional Use Grant: cada fabricante detalla qué usos en producción son gratuitos (por ejemplo, uso interno sí, servicio alojado competidor no).",
+            "check-use": "Comparar con tu caso: si tu uso entra en la concesión, es gratis; si queda fuera, necesitas una licencia comercial de pago.",
+            "wait-change-date": "Fijarse en la Change Date: el archivo fija una fecha concreta (normalmente 3 o 4 años tras el lanzamiento).",
+            "auto-convert": "Conversión automática: al pasar esa fecha, esa versión concreta cambia automáticamente a la <code>Change License</code> indicada (Apache 2.0, GPL, etc.)."
+          },
+          "note": "Cada proyecto BSL define su propio <code>Additional Use Grant</code> y su <code>Change Date</code>: nunca supongas que dos repos <code>BUSL-1.1</code> tienen reglas idénticas; lee siempre el archivo <code>LICENSE</code>."
+        },
+        "example": {
+          "heading": "Leer el bloque de parámetros de BSL 1.1",
+          "intro": "BSL 1.1 coloca las condiciones clave de cada proyecto en un bloque claro al comienzo del archivo:",
+          "points": {
+            "use-grant": "<code>Additional Use Grant</code> aclara qué usos en producción se permiten y qué servicios competidores se bloquean.",
+            "change-date": "<code>Change Date</code> señala el día exacto en que caducan las restricciones de esa versión.",
+            "change-license": "<code>Change License</code> indica la licencia open source que entra en vigor en esa fecha."
+          },
+          "codeIntro": "Aquí tienes un ejemplo típico de cabecera BSL 1.1:",
+          "afterCode": "En este ejemplo se bloquea ofrecer un servicio gestionado competidor hasta el 1 de enero de 2030, fecha en que la versión 2.0 pasa automáticamente a Apache 2.0."
+        },
+        "comparison": {
+          "heading": "¿En qué se diferencia BSL de Apache 2.0?",
+          "intro": "Muchos proveedores de infraestructura comparan BSL con Apache 2.0 para equilibrar transparencia y protección frente a competidores cloud.",
+          "columns": {
+            "aspect": "Comparar",
+            "left": "BSL 1.1 (source-available)",
+            "right": "Apache 2.0 (código abierto)"
+          },
+          "rows": {
+            "open-source": {
+              "label": "¿Es open source desde el día uno?",
+              "left": "No: es source-available hasta la Change Date",
+              "right": "Sí: código abierto aprobado por la OSI desde el inicio"
+            },
+            "competing-saas": {
+              "label": "Servicio alojado competidor",
+              "left": "Suele estar restringido salvo que compres licencia comercial",
+              "right": "Permitido respetando copyright, NOTICE y marcas"
+            },
+            "future-change": {
+              "label": "Cambio futuro de licencia",
+              "left": "Se convierte automáticamente en la Change License en la fecha fijada",
+              "right": "Sigue siendo Apache 2.0 para siempre"
+            }
+          },
+          "mixed": "Empresas como MariaDB, Sentry o HashiCorp han usado BSL para mantener el código visible y útil en interno, evitando al mismo tiempo que grandes nubes revendan servicios gestionados rivales."
+        },
+        "uses": {
+          "heading": "¿Dónde suele aparecer BSL?",
+          "intro": "BSL aparece sobre todo en infraestructura comercial y plataformas para desarrolladores con fuerte inversión.",
+          "items": {
+            "cloud-infra": "Infraestructura cloud y herramientas DevOps: uso interno gratuito sin reventa competidora como servicio gestionado.",
+            "databases": "Bases de datos y motores de datos: MariaDB creó BSL precisamente para este sector.",
+            "dev-tools": "Monitorización y plataformas dev: como Sentry, que permite autoalojamiento mientras protege su SaaS."
+          },
+          "benefits": "Equilibra transparencia con protección comercial, y la conversión automática reduce el miedo a quedar atrapado para siempre.",
+          "limits": "No es open source OSI durante el periodo inicial, así que organizaciones estrictamente open source la evitan y sus cláusulas varían según el repositorio."
+        },
+        "misconceptions": {
+          "heading": "Errores muy comunes",
+          "items": {
+            "is-open-source": {
+              "title": "Si puedo leer todo el código en GitHub, ¿no es BSL código abierto?",
+              "body": "No hasta la Change Date. La definición de código abierto prohíbe restringir campos comerciales, así que durante la ventana protegida es «source-available»."
+            },
+            "cannot-use-free": {
+              "title": "¿BSL significa que ninguna empresa puede usar el software gratis en producción?",
+              "body": "No necesariamente. Muchos proyectos BSL permiten uso interno gratuito en producción mediante el <code>Additional Use Grant</code> y solo bloquean servicios competidores."
+            },
+            "same-rules": {
+              "title": "¿Todos los proyectos BSL 1.1 tienen exactamente las mismas reglas?",
+              "body": "No. BSL 1.1 es una plantilla: cada fabricante personaliza su concesión, su fecha de cambio y su licencia final."
+            }
+          }
+        },
+        "recap": {
+          "heading": "Mini prueba",
+          "question": "Una base de datos usa BSL 1.1: uso interno gratis, servicios gestionados competidores prohibidos y paso a Apache 2.0 en 4 años. ¿Puede una nube rival lanzar hoy mismo un servicio gestionado de pago con esta versión?",
+          "answer": "No.",
+          "reason": "Hasta que pasen los 4 años, ofrecer un servicio gestionado competidor incumple el Additional Use Grant. El rival debe comprar licencia comercial o esperar a la conversión a Apache 2.0.",
+          "remember": "Recuerda esto: <strong>BSL = código visible + ventana anticompetidor + código abierto automático después; lee siempre el Additional Use Grant.</strong>"
+        },
+        "references": {
+          "heading": "Para seguir leyendo",
+          "intro": "Consulta el texto oficial de BSL 1.1 y la definición de código abierto abajo.",
+          "links": {
+            "mariadb": "MariaDB: texto de BSL 1.1",
+            "mariadb-faq": "MariaDB: preguntas frecuentes sobre BSL",
+            "spdx": "Lista de licencias SPDX: BUSL-1.1",
+            "osi-osd": "Open Source Initiative: definición de código abierto"
+          }
+        }
+      }
+    },
+    "polyform": {
+      "title": "Licencia PolyForm",
+      "description": "Una familia de licencias «source-available» escritas en lenguaje claro para software (como Noncommercial y Shield), pensadas para compartir código públicamente restringiendo el uso comercial o competidor.",
+      "article": {
+        "meaning": {
+          "heading": "¿Qué es PolyForm?",
+          "definition": "PolyForm es una familia de <strong>licencias de código disponible (source-available) para software</strong> —como <code>PolyForm Noncommercial</code>, <code>PolyForm Shield</code> y <code>PolyForm Small Business</code>— redactadas en lenguaje moderno y claro. No son licencias open source OSI: sirven para publicar código legible marcando límites claros contra el uso comercial o los competidores directos.",
+          "analogy": "Es como poner etiquetas muy claras en un taller compartido: una dice «gratis para aprender, no para negocio» (Noncommercial) y otra dice «úsalo en tu empresa, pero no fabriques una herramienta rival para competir conmigo» (Shield).",
+          "keyPoint": "<strong>PolyForm es una familia de licencias source-available hechas para código: revisa siempre qué variante (Noncommercial, Shield, Small Business) usa el proyecto.</strong>"
+        },
+        "how-it-works": {
+          "heading": "¿Cómo funciona una licencia PolyForm?",
+          "intro": "PolyForm deja las fronteras muy claras en cuatro pasos:",
+          "steps": {
+            "pick-variant": "Elegir la variante: el autor escoge su límite —<code>Noncommercial</code> (solo no comercial), <code>Shield</code> (comercial permitido salvo competidores) o <code>Small Business</code> (gratis para equipos pequeños).",
+            "add-license": "Añadir el archivo LICENSE: se coloca el texto completo de la variante elegida en la raíz del repositorio con el copyright.",
+            "check-purpose": "Revisar el Permitted Purpose: quien quiera usar el código comprueba si su caso entra en los usos gratuitos.",
+            "buy-commercial": "Comprar licencia si hace falta: cualquier uso fuera de ese límite (por ejemplo, una empresa usando una librería Noncommercial) requiere licencia de pago."
+          },
+          "note": "Al restringir usos comerciales o a competidores, PolyForm es <strong>source-available</strong>, no una licencia open source aprobada por la OSI."
+        },
+        "example": {
+          "heading": "Leer un resumen de PolyForm Noncommercial",
+          "intro": "Las licencias PolyForm evitan la jerga legal densa y detallan por apartados qué está permitido:",
+          "points": {
+            "variant-name": "Revisa primero el nombre completo: <code>PolyForm Noncommercial 1.0.0</code> prohíbe todo uso comercial, mientras que <code>Shield</code> permite usos comerciales no competidores.",
+            "purpose-rule": "<code>Permitted Purpose</code> deja claro qué usos son gratuitos (estudio personal, afición o fines sin lucro).",
+            "license-link": "El enlace oficial apunta a las definiciones y condiciones completas."
+          },
+          "codeIntro": "Aquí tienes un extracto breve que muestra lo esencial de PolyForm Noncommercial 1.0.0:",
+          "afterCode": "Un repositorio real incluye el texto íntegro de su variante: cada vez que veas «PolyForm», lee con atención la palabra que le sigue."
+        },
+        "comparison": {
+          "heading": "¿En qué se diferencia PolyForm Noncommercial de MIT?",
+          "intro": "Ambas publican código legible con textos breves, pero adoptan posturas opuestas sobre el uso comercial.",
+          "columns": {
+            "aspect": "Comparar",
+            "left": "PolyForm Noncommercial",
+            "right": "Licencia MIT"
+          },
+          "rows": {
+            "commercial": {
+              "label": "Uso comercial gratuito",
+              "left": "No permitido: exige licencia de pago aparte",
+              "right": "Permitido gratis, incluso en productos cerrados"
+            },
+            "open-source": {
+              "label": "¿Es código abierto?",
+              "left": "Source-available (no es open source OSI)",
+              "right": "Código abierto permisivo aprobado por la OSI"
+            },
+            "audience": {
+              "label": "Perfil habitual",
+              "left": "Herramientas independientes que comparten código protegiendo ingresos",
+              "right": "Librerías y frameworks que buscan adopción sin fricción"
+            }
+          },
+          "mixed": "Si buscas una licencia no comercial para <strong>código de software</strong>, PolyForm Noncommercial suele encajar mucho mejor que CC BY-NC porque contempla patentes, modificaciones y distribución de software."
+        },
+        "uses": {
+          "heading": "¿Dónde suele usarse PolyForm?",
+          "intro": "Creadores independientes y pequeños equipos eligen la variante que encaja con su modelo de negocio:",
+          "items": {
+            "indie-tools": "<code>PolyForm Noncommercial</code>: gratis para aprendizaje personal, ocio y ONG; de pago para uso comercial.",
+            "anti-competitor": "<code>PolyForm Shield</code>: gratis también para empresas, excepto para crear un producto competidor directo.",
+            "small-biz": "<code>PolyForm Small Business</code>: gratis para independientes y equipos pequeños bajo cierto tamaño; de pago para grandes corporaciones."
+          },
+          "benefits": "Redactada por abogados en lenguaje moderno específicamente para software, mucho más sólida que escribir reglas caseras o usar CC en código.",
+          "limits": "No es open source OSI, así que las empresas suelen revisarla aparte y no puede mezclarse libremente con código GPL."
+        },
+        "misconceptions": {
+          "heading": "Errores muy comunes",
+          "items": {
+            "single-license": {
+              "title": "¿PolyForm es una única licencia?",
+              "body": "No. Es una familia de licencias distintas: <code>Noncommercial</code>, <code>Shield</code> y <code>Small Business</code> tienen reglas muy diferentes."
+            },
+            "is-open-source": {
+              "title": "¿Un repositorio público en GitHub con PolyForm es código abierto?",
+              "body": "No. Al limitar usos comerciales o competidores no cumple la definición de código abierto: es «source-available»."
+            },
+            "same-as-cc-nc": {
+              "title": "¿Por qué usar PolyForm Noncommercial en vez de CC BY-NC para código?",
+              "body": "CC BY-NC se creó para textos e imágenes y deja vacíos en binarios y patentes; PolyForm Noncommercial está redactada expresamente para software."
+            }
+          }
+        },
+        "recap": {
+          "heading": "Mini prueba",
+          "question": "Encuentras en GitHub una librería de animaciones bajo PolyForm Noncommercial 1.0.0. ¿Puedes añadirla gratis directamente al SaaS de pago de tu empresa?",
+          "answer": "No.",
+          "reason": "PolyForm Noncommercial prohíbe el uso comercial. Debes comprar una licencia comercial al autor o elegir una alternativa permisiva como MIT o Apache 2.0.",
+          "remember": "Recuerda esto: <strong>cuando veas PolyForm, mira la variante (Noncommercial, Shield, Small Business): es source-available, no código abierto comercial libre.</strong>"
+        },
+        "references": {
+          "heading": "Para seguir leyendo",
+          "intro": "Consulta la familia completa y los textos de PolyForm abajo.",
+          "links": {
+            "polyform": "Proyecto PolyForm: todas las licencias",
+            "noncommercial": "Texto de PolyForm Noncommercial 1.0.0",
+            "shield": "Texto de PolyForm Shield 1.0.0",
+            "spdx": "Lista de licencias SPDX: PolyForm-Noncommercial-1.0.0"
           }
         }
       }

@@ -63,7 +63,12 @@
     "moduleNumber": "模块 {number}",
     "more": "更多",
     "thinkingStatus": "Thinking",
-    "thought": "Thought"
+    "thought": "Thought",
+    "imageCompareTitle": "前后对比",
+    "imageCompareBefore": "对比前",
+    "imageCompareAfter": "对比后",
+    "imageCompareSlider": "拖动对比：{before} 与 {after}",
+    "imageComparePosition": "{before}占 {percent}%，{after}占 {afterPercent}%"
   },
   "Language": {
     "label": "选择语言",

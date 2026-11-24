@@ -26,6 +26,7 @@ import { LinkPreview } from './link-preview/link-preview';
 import { XEmbed } from './embeds/x-embed';
 import { YouTube } from './embeds/youtube';
 import { WebsitePreview } from './embeds/website-preview';
+import { ImageCompare } from './image-compare/image-compare';
 import { XProfile, XProfiles } from './profiles/x-profile';
 import { getAchievementComponents } from './achievement/components';
 import { ResourceDisks } from '@/components/home/resources';
@@ -99,7 +100,7 @@ export function getMDXComponents(achievements: readonly AchievementDefinition[] 
   return {
     ...defaults, Steps, Step, Callout, JimmyNote, JimmyNoteAnchor, KeyTakeaway, ResourceDisks, VocabularyCard,
     Chat, ChatMessage, ChatThinking, ChatToolCall, InlineCitation, ChatMessageSequence, ChatEditMessageDemo,
-    XEmbed, YouTube, WebsitePreview, XProfile, XProfiles, TokenizationDiagram, TokenProbabilityDiagram, MermaidDiagram,
+    XEmbed, YouTube, WebsitePreview, ImageCompare, XProfile, XProfiles, TokenizationDiagram, TokenProbabilityDiagram, MermaidDiagram,
     AnimationDemo, FrontendInspectorDemo, FrontendInspectorPractice, FrontendLayersDemo, HoverGardenDemo,
     LLMGenerationDemo, LLMMultiRoundTrainingDemo, LLMPretrainingOverview, LLMSingleRoundTrainingDemo,
     MenuComparisonDemo, NewtonSecondLawDemo, ...getAchievementComponents(achievements, scope?.prefix),

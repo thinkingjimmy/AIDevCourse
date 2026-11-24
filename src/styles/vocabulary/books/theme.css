@@ -17,10 +17,3 @@
 :root:has([data-slot='site-window'][data-dictionary='design']), .dictionary-book-link[data-dictionary='design'] { --dictionary-accent: #35513c; }
 :root:has([data-slot='site-window'][data-dictionary='animation']), .dictionary-book-link[data-dictionary='animation'] { --dictionary-accent: #345376; }
 :root:has([data-slot='site-window'][data-dictionary='programming']), .dictionary-book-link[data-dictionary='programming'] { --dictionary-accent: #784337; }
-
-.dictionary-back-link {
-  @apply inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 rounded-sm px-2 text-caption font-medium text-brand no-underline;
-}
-.dictionary-back-link:hover { background: var(--color-brand-soft); }
-.dictionary-back-link:focus-visible { outline-color: var(--color-brand); outline-offset: -2px; }
-@media (max-width: 721px) { .dictionary-back-link span { display: none; } }

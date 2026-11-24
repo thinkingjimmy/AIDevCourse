@@ -46,7 +46,7 @@ for (const scenario of [
       const dictionaries = page.getByRole('main', { name: '词典', exact: true });
       const card = dictionaries.getByRole('link', { name: copy.title, exact: true });
       await expect(card).toHaveAttribute('href', path);
-      await expect(card.getByText('9 词条', { exact: true })).toBeVisible();
+      await expect(card.getByText('18 词条', { exact: true })).toBeVisible();
       await card.focus();
       await card.press('Enter');
       await expect(page).toHaveURL(path);
@@ -162,6 +162,7 @@ test('all five languages expose the article, redirects, references, and metadata
 });
 
 test('every glossary term renders a complete article in all five languages', async ({ page, request }, testInfo) => {
+  test.slow();
   const evidence = [];
   for (const locale of locales) {
     const copy = dictionary(locale);
@@ -184,7 +185,7 @@ test('every glossary term renders a complete article in all five languages', asy
       evidence.push({ locale, id, url, sections: programmingSections[id].length });
     }
   }
-  for (const [category, target] of [['languages', 'typescript'], ['version-control', 'git'], ['runtime-and-framework', 'node-js'], ['deployment-and-cloud', 'vercel']] as const) {
+  for (const [category, target] of [['languages', 'typescript'], ['version-control', 'git'], ['runtime-and-framework', 'node-js'], ['deployment-and-cloud', 'vercel'], ['open-source-and-licensing', 'mit-license']] as const) {
     const response = await request.get(localePath('zh', `/programming-vocabulary/${category}`));
     expect(new URL(response.url()).pathname).toBe(`/zh/programming-vocabulary/${target}`);
   }

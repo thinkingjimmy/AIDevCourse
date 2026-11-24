@@ -2,10 +2,10 @@
 import { createContext, useContext, type ReactNode } from 'react';
 import { SiteShell } from './page-primitives';
 import { usePathname } from 'next/navigation';
-import { blogRoot, canonicalPath, dictionaryRoot, stripLocale, type HomeView } from '@/lib/i18n/routing';
+import { blogRoot, canonicalPath, dictionaryRoot, stripLocale, type GalleryView } from '@/lib/i18n/routing';
 import { vocabularyForPath } from '@/lib/vocabulary/collections';
 const ErrorPageContext = createContext<ReactNode>(null);
-const HomeDestinationContext = createContext<HomeView>('courses');
+const HomeDestinationContext = createContext<GalleryView>('courses');
 export function useErrorPage() { return useContext(ErrorPageContext); }
 export function useHomeDestination() { return useContext(HomeDestinationContext); }
 export function SiteFrame({ lessonPaths, header, shortcut, footer, errorPage, children }: {
@@ -23,7 +23,7 @@ export function SiteFrame({ lessonPaths, header, shortcut, footer, errorPage, ch
 
   const recovery = open ? <>{header}{errorPage}</> : reading ? <>{errorPage}{footer}</> : errorPage;
   return <ErrorPageContext value={recovery}>
-    <HomeDestinationContext value={blog ? 'resources' : 'courses'}>
+    <HomeDestinationContext value={blog ? 'resources' : vocabulary ? 'dictionaries' : 'courses'}>
       <SiteShell variant={reading ? 'reading' : course ? 'course' : open ? 'open' : 'framed'} data-site-theme={theme} data-dictionary={vocabulary?.id}>
         {!open && header}
         {!vocabulary && shortcut}

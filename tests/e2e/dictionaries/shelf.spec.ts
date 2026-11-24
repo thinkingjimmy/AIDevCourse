@@ -120,7 +120,7 @@ test('each reader uses its own cover accent and links back without JavaScript', 
       await expect(page.locator('[data-slot="site-window"]')).toHaveCSS('background-color', 'rgb(251, 246, 234)');
       await expect(page.getByRole('banner')).toHaveCSS('border-bottom-color', color);
       await testInfo.attach(title, { body: await page.screenshot(), contentType: 'image/png' });
-      await page.getByRole('banner').getByRole('link', { name: '词典', exact: true }).press('Enter');
+      await page.getByRole('banner').locator('.site-header-logo').press('Enter');
       await expect(page).toHaveURL(shelf);
     }
   } finally { await context.close(); }

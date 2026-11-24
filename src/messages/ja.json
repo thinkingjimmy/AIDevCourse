@@ -63,7 +63,12 @@
     "moduleNumber": "モジュール {number}",
     "more": "その他",
     "thinkingStatus": "考え中",
-    "thought": "思考"
+    "thought": "思考",
+    "imageCompareTitle": "変更前後の比較",
+    "imageCompareBefore": "変更前",
+    "imageCompareAfter": "変更後",
+    "imageCompareSlider": "{before}と{after}を比較",
+    "imageComparePosition": "{before} {percent}%、{after} {afterPercent}%"
   },
   "Language": {
     "label": "言語を選択",

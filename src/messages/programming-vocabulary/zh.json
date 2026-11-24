@@ -6,6 +6,7 @@
   "version-control": "版本控制",
   "runtime-and-framework": "运行时与框架",
   "deployment-and-cloud": "部署与云服务",
+  "open-source-and-licensing": "开源与许可",
   "source": "术语参考：MDN",
   "search": "搜索词条",
   "searchPlaceholder": "搜索词条，中英文均可",
@@ -986,6 +987,960 @@
             "database": "Supabase：数据库",
             "auth": "Supabase：登录与用户管理",
             "rls": "Supabase：行级安全"
+          }
+        }
+      }
+    },
+    "mit-license": {
+      "title": "MIT 许可",
+      "description": "一种很短、很宽松的开源软件许可协议：别人几乎可以随便用、改甚至商用你的代码，只要保留原作者的版权和许可声明，并且自己承担使用风险。",
+      "article": {
+        "meaning": {
+          "heading": "MIT 许可是什么？",
+          "definition": "MIT 许可（MIT License）是一种<strong>宽松型开源软件许可协议</strong>，最早起源于麻省理工学院（MIT）。作者在代码仓库里放一份 MIT 许可，等于公开告诉所有人：这份代码你可以免费拿去用、复制、修改、合并、发布，甚至放进收费的商业软件里卖。",
+          "analogy": "就像你把一份自己写的菜谱贴在公告栏上，并在下面加了一句说明：「大家随便照着做、随便改配方，拿去开店卖也行；只要留着我的署名和这张说明，万一做糊了别找我赔钱。」",
+          "keyPoint": "<strong>MIT 许可的核心只有两条：保留原作者的版权和许可声明，且作者不提供任何担保也不承担赔偿责任。</strong>"
+        },
+        "how-it-works": {
+          "heading": "给项目加上 MIT 许可，是怎么生效的？",
+          "intro": "MIT 许可不需要去机构申请或付费登记，通常只要下面四步就能跑通：",
+          "steps": {
+            "add-file": "放进许可文件：作者在项目根目录新建一个叫 <code>LICENSE</code> 的文本文件，填上年份、版权人名字，再贴入标准 MIT 许可全文。",
+            "use-freely": "别人按许可使用：看到仓库的人就知道这份代码是合法开源的，可以放心拿去学习、修改、集成到自己的个人或商业项目里。",
+            "keep-notice": "分发时保留声明：只要把这份代码（或其中主要部分）打包发给别人，就必须原样带上原作者的版权声明和 MIT 许可全文。",
+            "no-warranty": "风险自负：代码按「现状」提供。如果以后程序出 bug 导致损失，使用者不能因此要求原作者免费修理或赔钱。"
+          },
+          "note": "你在 <code>package.json</code> 里常看到的 <code>\"license\": \"MIT\"</code> 只是方便工具识别的标签；真正具有法律效力的授权依据，是仓库里那份完整的 <code>LICENSE</code> 文件。"
+        },
+        "example": {
+          "heading": "看一份真实的 MIT 许可文件",
+          "intro": "MIT 许可最出名的地方就是特别短——整份协议只有三段话，一页纸都占不满。",
+          "points": {
+            "header": "开头一行 <code>Copyright (c) 2026 Alex Chen</code>：写明版权归谁、从哪一年开始。",
+            "condition": "中间两段：先写明允许做什么（使用、复制、修改、发布、销售等），紧接着写唯一的条件——分发副本时必须保留版权声明和许可声明。",
+            "disclaimer": "最后全大写的 <code>THE SOFTWARE IS PROVIDED \"AS IS\"</code> 一段：免责声明，说明软件按现状提供、不附带任何保证，作者不对使用产生的损失负责。"
+          },
+          "codeIntro": "下面是一份可以直接放进项目根目录、命名为 <code>LICENSE</code> 的完整 MIT 许可示例（把年份和名字换成你自己的即可）：",
+          "afterCode": "只要保留这段文字里的标准条款、把年份和名字改成作者本人，这份许可就已经完整生效了。"
+        },
+        "comparison": {
+          "heading": "MIT 许可和 GPL 许可有什么不同？",
+          "intro": "开源协议大致分「宽松型」和「传染型（著佐权 / Copyleft）」两派。MIT 是宽松型的代表，GPL 是传染型的代表。",
+          "columns": {
+            "aspect": "比一比",
+            "left": "MIT 许可（宽松型）",
+            "right": "GPL 许可（著佐权）"
+          },
+          "rows": {
+            "closed-source": {
+              "label": "放进闭源商业软件",
+              "left": "可以，改完后的项目不必跟着开源",
+              "right": "对外分发衍生软件时，通常要求整个衍生作品也按 GPL 开源"
+            },
+            "obligation": {
+              "label": "最核心的义务",
+              "left": "保留原作者版权声明和 MIT 许可全文",
+              "right": "保留声明的同时，还要向使用者公开修改后的源代码"
+            },
+            "length": {
+              "label": "条款长短",
+              "left": "只有三段话，几分钟就能读明白",
+              "right": "条款很长很细，覆盖源代码提供方式和专利等细节"
+            }
+          },
+          "mixed": "除了 MIT 和 GPL，你还会常看到 Apache 2.0——它和 MIT 一样宽松可闭源商用，但额外写明了专利授权和改动说明。还要特别注意：<strong>如果一个公开仓库根本没有放任何许可文件，默认是「保留所有权利」，别人不能随便复制商用。</strong>"
+        },
+        "uses": {
+          "heading": "什么时候适合选 MIT 许可？",
+          "intro": "如果你希望越多人用你的代码越好、不想让使用者因为复杂的法律条款却步，MIT 通常是默认首选。",
+          "items": {
+            "libraries": "开源库与前端框架：比如 React、Next.js、Vue 等，都采用 MIT 许可，方便个人和公司放心引入。",
+            "templates": "脚手架模板和组件片段：本来就是写给大家复制、改造成自己项目的代码。",
+            "learning": "课程示例、开源教程和个人小工具：希望读者能零门槛拿去练手、二次创作或用在工作里。"
+          },
+          "benefits": "条款极短、全球开发者和公司法务都很熟悉，几乎能和所有其他开源协议和平共处。",
+          "limits": "它不会强制别人把改进后的代码回馈给你；如果你的项目涉及软件专利问题，Apache 2.0 这类自带明确专利条款的协议会更稳妥。"
+        },
+        "misconceptions": {
+          "heading": "容易弄错的几件事",
+          "items": {
+            "no-license": {
+              "title": "代码公开放在 GitHub 上但没写 LICENSE，是不是就和 MIT 一样随便用？",
+              "body": "不是！按版权法默认原则，没有许可协议的公开代码等于「保留所有权利」。你可以看它、给它点 Star，但在法律上不能复制、修改或拿去商用。只有作者明确放上 MIT 这类许可，才等于给了大家使用权。"
+            },
+            "no-attribution": {
+              "title": "用了 MIT 许可的代码，可以把原作者名字和许可删掉吗？",
+              "body": "不可以。MIT 许可虽然很宽松，但它明确要求：只要分发代码或其中主要部分，就必须保留原作者的版权声明和 MIT 许可文本。很多 App 会在「关于 / 开源许可」页面集中列出这些声明。"
+            },
+            "commercial-ban": {
+              "title": "MIT 开源的代码不能拿来做收费产品吗？",
+              "body": "完全可以。MIT 许可正文里清清楚楚写着允许 <code>sell</code>（销售）和再许可。你可以把它放进收费 App 或公司内部系统里，只要遵守保留版权与许可声明这一条就行。"
+            }
+          }
+        },
+        "recap": {
+          "heading": "考考你",
+          "question": "你们公司做了一款收费软件，里面用到了一个 MIT 许可的开源组件库。公司必须把整款收费软件的源代码也开源吗？发布时需要做什么？",
+          "answer": "不需要把公司软件开源。",
+          "reason": "MIT 属于宽松型开源协议，允许闭源和商业使用。公司只需要在发布的软件或文档里，保留该开源组件库原有的版权声明和 MIT 许可全文即可。",
+          "remember": "记住这一句：<strong>MIT 许可就是「几乎随便用，但别删我的版权和许可声明，出了问题也别找我兜底」。</strong>"
+        },
+        "references": {
+          "heading": "想了解更多",
+          "intro": "下面这些权威资料可以帮你进一步了解 MIT 许可和开源协议选择。",
+          "links": {
+            "osi": "OSI（开放源代码促进会）：MIT 许可官方全文",
+            "spdx": "SPDX 许可清单：MIT",
+            "choosealicense": "Choose a License：MIT 许可简明指南",
+            "github": "GitHub Docs：如何为代码仓库添加许可协议"
+          }
+        }
+      }
+    },
+    "apache-2-0": {
+      "title": "Apache 2.0 许可",
+      "description": "一种宽松、条款严谨的开源协议：允许修改、闭源和商用，同时自带明确的专利授权，并明确区分代码授权与商标权。",
+      "article": {
+        "meaning": {
+          "heading": "Apache 2.0 许可是什么？",
+          "definition": "Apache 2.0（Apache License 2.0）是由 Apache 软件基金会发布的<strong>宽松型开源软件许可协议</strong>。它和 MIT 一样允许免费使用、修改、闭源和商业售卖，但条款写得更细，特别补上了明确的<strong>专利授权</strong>、<strong>修改说明</strong>和<strong>商标不授权</strong>条款。",
+          "analogy": "如果 MIT 是口头写在一张便签上的「菜谱随便用」，Apache 2.0 就像一份条理清晰的正式授权书：不仅允许你把菜端上自家餐厅卖，还白纸黑字保证「我不会拿菜谱专利告你」，同时也写明「你不能挂我的招牌」。",
+          "keyPoint": "<strong>Apache 2.0 既方便商业使用，又通过明确的专利和商标边界保护作者与使用者双方。</strong>"
+        },
+        "how-it-works": {
+          "heading": "使用 Apache 2.0 代码时，需要做什么？",
+          "intro": "无论个人项目还是公司产品，按 Apache 2.0 使用或发布代码通常对应下面四步：",
+          "steps": {
+            "add-license": "附上完整协议：仓库根目录放置 Apache 2.0 完整 <code>LICENSE</code> 文件，并在对外分发时附带这份协议副本。",
+            "patent-grant": "获得明确专利授权：只要合规使用代码，原作者同步授予相关专利许可；但如果你反过来起诉别人侵犯该代码的专利，这份专利授权会自动终止。",
+            "keep-notice": "保留版权与 NOTICE：保留原有版权声明，如果原仓库带有 <code>NOTICE</code> 声明文件，发布软件时也必须原样带上。",
+            "mark-changes": "标明自己的修改：如果你改动了原项目的源码文件，需要在改过的文件里加上醒目说明，标出自己做了修改。"
+          },
+          "note": "Apache 2.0 白纸黑字写明<strong>不授予商标权</strong>。你可以把代码放进商业软件里，但不能借用原项目的名称或 Logo 做宣传。"
+        },
+        "example": {
+          "heading": "看一段 Apache 2.0 文件头声明",
+          "intro": "因为 Apache 2.0 完整协议有上百行，项目通常把完整正文放在根目录 <code>LICENSE</code> 里，在单个源码文件顶部写一段简短声明：",
+          "points": {
+            "copyright": "<code>Copyright 2026 Alex Chen</code>：写清版权归属和年份。",
+            "license-url": "附带官方协议网址 <code>http://www.apache.org/licenses/LICENSE-2.0</code>，告诉使用者具体遵守哪一版条款。",
+            "disclaimer": "同样包含「按原样提供（AS IS）」的免责声明，不附带任何明示或暗示的担保。"
+          },
+          "codeIntro": "这是 Apache 官方推荐贴在文件开头的标准模板：",
+          "afterCode": "在实际项目中，根目录需要放完整的 <code>LICENSE</code> 文本；如果项目带有 <code>NOTICE</code> 文件，分发产物时也要一并保留。"
+        },
+        "comparison": {
+          "heading": "Apache 2.0 和 MIT 许可有什么不同？",
+          "intro": "两者都是最受欢迎的宽松型开源协议，都可以用于闭源和商业软件，主要差别在法律条款的细致程度。",
+          "columns": {
+            "aspect": "比一比",
+            "left": "Apache 2.0",
+            "right": "MIT 许可"
+          },
+          "rows": {
+            "patent": {
+              "label": "专利条款",
+              "left": "自带明确专利授权，并包含反专利诉讼终止条款",
+              "right": "正文未明确提及专利授权"
+            },
+            "changes": {
+              "label": "修改记录与 NOTICE",
+              "left": "改动原文件须标明修改，且须保留原 <code>NOTICE</code> 文件",
+              "right": "只需保留版权声明和 MIT 协议全文"
+            },
+            "trademark": {
+              "label": "商标边界",
+              "left": "条文白纸黑字写明不授予商标和商号使用权",
+              "right": "未单独写入条文（但商标法本身依然适用）"
+            }
+          },
+          "mixed": "小工具或模板想图省事，很多人优先选 MIT；大公司、基础架构或多人长期协作的项目，往往更偏爱 Apache 2.0，因为它的专利和贡献者条款让企业法务更放心。"
+        },
+        "uses": {
+          "heading": "什么时候适合用 Apache 2.0？",
+          "intro": "当项目希望被企业大规模采用，又想把专利、商标和修改归属提前说清楚时，Apache 2.0 非常合适。",
+          "items": {
+            "enterprise": "企业级开源项目与云基础设施：比如 Kubernetes、Android、TypeScript、TensorFlow 都采用 Apache 2.0。",
+            "infrastructure": "多人或多家公司共建的底层工具：明确的专利授权能避免未来扯皮。",
+            "sdk": "面向商业客户的 SDK 和插件：允许客户闭源集成，同时保护原项目的品牌和商标。"
+          },
+          "benefits": "大厂法务熟悉度极高，既给足了商业自由度，又堵上了专利诉讼和冒用商标的常见漏洞。",
+          "limits": "协议全文较长，且改动原文件时要记得标明修改、分发时别漏掉 <code>NOTICE</code> 文件，合规细节比 MIT 稍微多一点。"
+        },
+        "misconceptions": {
+          "heading": "容易弄错的几件事",
+          "items": {
+            "trademark": {
+              "title": "用了 Apache 2.0 的项目，能不能直接用它的名字和 Logo 做宣传？",
+              "body": "不能。Apache 2.0 第 6 条明确规定不授予任何商标、商号或产品名称的使用权。你可以说「基于某某项目构建」，但不能伪装成官方产品。"
+            },
+            "must-open-source": {
+              "title": "商业产品里引入了 Apache 2.0 代码，整个产品要开源吗？",
+              "body": "不需要。Apache 2.0 属于宽松型协议，允许闭源和商用，只要保留 <code>LICENSE</code>、<code>NOTICE</code> 声明并在修改过的文件中注明改动即可。"
+            },
+            "ignore-notice": {
+              "title": "分发软件时只留 LICENSE，把原仓库的 NOTICE 文件删掉行不行？",
+              "body": "不行。如果原项目包含 <code>NOTICE</code> 文件，Apache 2.0 明确要求在你的分发包、文档或软件「关于」页面中保留其中的归属声明。"
+            }
+          }
+        },
+        "recap": {
+          "heading": "考考你",
+          "question": "你修改了一个 Apache 2.0 项目的 3 个文件，并集成进自家闭源收费软件。原仓库里除了 LICENSE 还有一个 NOTICE 文件。你需要把自家软件开源吗？需要保留哪些内容？",
+          "answer": "不需要开源自家软件。",
+          "reason": "Apache 2.0 允许闭源商用。你只需在发布软件时附带原 <code>LICENSE</code> 和 <code>NOTICE</code> 声明，在改动过的 3 个文件中注明修改，且不要冒用原项目商标。",
+          "remember": "记住这一句：<strong>Apache 2.0 就像「商业加强版 MIT」：同样允许闭源商用，但自带专利保护，且要求保留 NOTICE 和修改说明。</strong>"
+        },
+        "references": {
+          "heading": "想了解更多",
+          "intro": "可以查看下面这些权威资料来核对 Apache 2.0 的原文和义务。",
+          "links": {
+            "apache": "Apache 软件基金会：Apache License 2.0 官方全文",
+            "osi": "OSI：Apache 2.0 许可页面",
+            "spdx": "SPDX 许可清单：Apache-2.0",
+            "choosealicense": "Choose a License：Apache 2.0 简明指南"
+          }
+        }
+      }
+    },
+    "bsd-license": {
+      "title": "BSD 许可",
+      "description": "起源于加州大学伯克利分校的经典宽松开源协议家族，允许商用和闭源，常见的 3-Clause 版本还特别禁止未经许可拿原作者名字背书宣传。",
+      "article": {
+        "meaning": {
+          "heading": "BSD 许可是什么？",
+          "definition": "BSD 许可（BSD License）是一组历史悠久的<strong>宽松型开源软件协议</strong>，最早源于加州大学伯克利分校的 BSD 系统。它允许别人自由使用、修改、闭源和商用代码，只要在源码和编译后的成品说明里保留版权与免责声明；最常见的 <strong>BSD 3-Clause</strong> 版本还多了一条「不得拿原作者名义做宣传背书」。",
+          "analogy": "就像一位大学教授把实验工具免费送给大家用，甚至拿去开公司卖也行，只在箱子上贴了张纸条：「用完留好我的署名，另外别在广告里写『本产品由某某教授官方推荐』。」",
+          "keyPoint": "<strong>BSD 许可和 MIT 一样宽松可商用，最鲜明的特点是 3-Clause 版本明确禁止借用原作者或机构名义做推广背书。</strong>"
+        },
+        "how-it-works": {
+          "heading": "BSD 许可在项目里怎么用？",
+          "intro": "因为 BSD 有几个不同版本，使用和发布时重点盯住下面四步：",
+          "steps": {
+            "pick-variant": "先看清具体版本：常见有 <code>BSD-2-Clause</code>（两条）和 <code>BSD-3-Clause</code>（三条），此外还有连署名都不强制的 <code>0BSD</code>。",
+            "keep-source": "源码分发保留声明：直接把源代码传给别人时，保留原版权声明、条件列表和免责条款。",
+            "keep-binary": "成品分发也带声明：如果把代码编译成 App、安装包或二进制程序发给用户，要在文档或「关于」页面中带上同样的声明。",
+            "no-endorsement": "不借名背书（3-Clause）：未经书面许可，不能拿原作者或贡献者的名字来替你的衍生产品做宣传背书。"
+          },
+          "note": "在写 <code>package.json</code> 或查看合规清单时，不要只写模糊的 <code>BSD</code>，最好精确标成 <code>BSD-3-Clause</code> 或 <code>BSD-2-Clause</code>。"
+        },
+        "example": {
+          "heading": "看一份 BSD 3-Clause 许可条款",
+          "intro": "下面是最常见的 <strong>BSD 3-Clause（新 BSD / 修正版 BSD）</strong> 核心条款，一眼就能看清三条规则分别管什么：",
+          "points": {
+            "source-rule": "第 1 条管「源码分发」：分享源代码时，原样保留版权、条件和免责声明。",
+            "binary-rule": "第 2 条管「成品分发」：发布编译后的程序时，在随附文档或说明材料里附上同样的声明。",
+            "endorse-rule": "第 3 条管「禁止背书」：不能用版权人或贡献者的名字来为衍生产品站台宣传。"
+          },
+          "codeIntro": "这是 BSD 3-Clause 的核心正文（后面通常会紧跟一段全大写的免责声明）：",
+          "afterCode": "如果把第 3 条去掉，就基本对应 <code>BSD-2-Clause</code>；两者都允许自由修改、闭源和商用。"
+        },
+        "comparison": {
+          "heading": "BSD 3-Clause 和 MIT 许可有什么不同？",
+          "intro": "日常开发里，BSD 2-Clause / 3-Clause 和 MIT 的宽松程度几乎在同一档，差别主要在细节写法。",
+          "columns": {
+            "aspect": "比一比",
+            "left": "BSD 3-Clause",
+            "right": "MIT 许可"
+          },
+          "rows": {
+            "endorsement": {
+              "label": "禁止借名背书条款",
+              "left": "明确写在第 3 条里，禁止拿作者或贡献者名字做推广",
+              "right": "正文未单独写这条（但仍受商标法与反不正当竞争法约束）"
+            },
+            "variants": {
+              "label": "版本数量",
+              "left": "是一个家族（常见 2-Clause、3-Clause、0BSD 等）",
+              "right": "通常指唯一一份标准 MIT 文本"
+            },
+            "length": {
+              "label": "源码与成品分发说明",
+              "left": "把源码分发和二进制成品分发拆成两条分别写明",
+              "right": "合并用一句话要求所有副本保留声明"
+            }
+          },
+          "mixed": "如果你看到老项目写着「BSD 4-Clause（原始 BSD）」，要注意它多了一条广告条款，和 GPL 不兼容；现代项目几乎都已改用 2-Clause 或 3-Clause。"
+        },
+        "uses": {
+          "heading": "什么时候常见 BSD 许可？",
+          "intro": "BSD 许可在系统底层软件、高校科研项目和大型基础库里非常普遍。",
+          "items": {
+            "systems": "操作系统与基础工具：比如 FreeBSD、Go 语言标准库和许多网络工具都使用 BSD 许可。",
+            "academic": "高校与研究机构项目：研究团队希望成果被产业界自由使用，但不希望外界拿大学名义做商业背书。",
+            "libraries": "Python / Web 生态核心库：像 Django、NumPy 等知名项目也采用 BSD 3-Clause。"
+          },
+          "benefits": "短小精悍、商业友好，3-Clause 版本还帮作者和机构多加了一道防止被蹭名气背书的防线。",
+          "limits": "和 MIT 一样，正文没有专门的专利授权条款；此外由于存在多个变体，标注时必须写清是 2-Clause 还是 3-Clause。"
+        },
+        "misconceptions": {
+          "heading": "容易弄错的几件事",
+          "items": {
+            "one-license": {
+              "title": "BSD 许可只有一种吗？",
+              "body": "不是。它是一个协议家族，最常见的是 <code>BSD-2-Clause</code> 和 <code>BSD-3-Clause</code>，还有几乎零条件的 <code>0BSD</code>。只说「BSD 协议」容易产生歧义，一定要看清具体版本。"
+            },
+            "no-commercial": {
+              "title": "有「禁止背书」条款，是不是就不能商用？",
+              "body": "完全可以商用。第 3 条只禁止你「拿原作者或机构的名字打广告、假装对方给你站台」，并不限制你把代码放进收费产品里卖。"
+            },
+            "name-promotion": {
+              "title": "把代码打包成安装包后，还需要保留 BSD 声明吗？",
+              "body": "需要。BSD 许可的第 2 条专门针对二进制成品：虽然用户看不到源代码，但你依然要在随附文档、关于页或第三方许可清单里放上版权和免责声明。"
+            }
+          }
+        },
+        "recap": {
+          "heading": "考考你",
+          "question": "你用了一个 BSD 3-Clause 的图形库做出一款付费软件，想在官网大标题写「由原图形库团队强力推荐」来吸引付费用户。这样可以吗？",
+          "answer": "不可以。",
+          "reason": "BSD 3-Clause 允许你把库放进付费闭源软件，但第 3 条明确禁止在未经书面许可的情况下，用版权人或贡献者的名字来为衍生产品背书宣传。",
+          "remember": "记住这一句：<strong>BSD 许可和 MIT 一样对商用非常友好，但 3-Clause 特别提醒你「代码拿去用，别拿我的名字打广告」。</strong>"
+        },
+        "references": {
+          "heading": "想了解更多",
+          "intro": "下面这些官方页面列出了不同 BSD 版本的标准原文。",
+          "links": {
+            "osi-3": "OSI：BSD 3-Clause 许可原文",
+            "osi-2": "OSI：BSD 2-Clause 许可原文",
+            "spdx": "SPDX 许可清单：BSD-3-Clause",
+            "choosealicense": "Choose a License：BSD 3-Clause 简明指南"
+          }
+        }
+      }
+    },
+    "isc-license": {
+      "title": "ISC 许可",
+      "description": "比 MIT 更短、措辞更现代的宽松开源许可，功能上和 MIT、BSD 2-Clause 几乎完全等价，也是 npm init 默认填入的协议。",
+      "article": {
+        "meaning": {
+          "heading": "ISC 许可是什么？",
+          "definition": "ISC 许可（ISC License）是由互联网系统协会（Internet Systems Consortium）起草的<strong>极简宽松型开源协议</strong>。它的实际效果和 MIT、BSD 2-Clause 几乎一模一样：允许免费使用、复制、修改、分发和商用，只要保留版权和许可声明，并且作者不提供担保。",
+          "analogy": "就像把 MIT 许可里略显绕口的法律长句重新润色成两句大白话——规矩一点没变，只是读起来更短、更直白。",
+          "keyPoint": "<strong>在日常开发和合规判断里，可以把 ISC 许可直接视为「更精简版的 MIT 许可」。</strong>"
+        },
+        "how-it-works": {
+          "heading": "ISC 许可怎么生效？",
+          "intro": "它的使用流程和 MIT 完全一致，核心就是下面四步：",
+          "steps": {
+            "add-file": "放进 LICENSE 文件：在项目根目录创建 <code>LICENSE</code>，填上年份、版权人和短短两段 ISC 正文。",
+            "use-freely": "自由使用与商用：别人可以免费学习、修改、闭源打包甚至拿去卖，不用向原作者报备。",
+            "keep-notice": "复制分发时保留声明：只要对外分发副本，就必须保留上面的版权声明和许可文本。",
+            "no-warranty": "免责无担保：软件按「原样」提供，作者不对使用过程中的故障或损失负责。"
+          },
+          "note": "用 <code>npm init</code> 初始化前端项目时，生成的 <code>package.json</code> 里默认会写 <code>\"license\": \"ISC\"</code>。如果这真是你要选的协议，记得同时在根目录补一份真实的 <code>LICENSE</code> 文件。"
+        },
+        "example": {
+          "heading": "看一份完整的 ISC 许可",
+          "intro": "整份 ISC 许可只有大约一百个英文词，是目前主流开源协议里最短的一批：",
+          "points": {
+            "copyright": "首行 <code>Copyright (c) 2026 Alex Chen</code> 标明作者与年份。",
+            "permission": "第一段一句话授予使用、复制、修改和分发权（无论是否收费），条件是所有副本都保留版权与许可声明。",
+            "disclaimer": "第二段全大写免责声明，说明软件按现状提供、不提供任何担保。"
+          },
+          "codeIntro": "下面就是完整的 ISC 许可全文：",
+          "afterCode": "你会发现它删掉了 MIT 里像「merge、publish、sublicense」这类重复罗列的词，直接用更干净的措辞表达了同样的宽松授权。"
+        },
+        "comparison": {
+          "heading": "ISC 许可和 MIT 许可有什么不同？",
+          "intro": "两者几乎可以互换理解，差别只在于行文风格和常见生态。",
+          "columns": {
+            "aspect": "比一比",
+            "left": "ISC 许可",
+            "right": "MIT 许可"
+          },
+          "rows": {
+            "permissions": {
+              "label": "允许的用途",
+              "left": "允许修改、闭源和商用，只需保留版权与许可声明",
+              "right": "几乎完全相同：允许修改、闭源和商用，只需保留声明"
+            },
+            "wording": {
+              "label": "文字风格",
+              "left": "去掉了历史冗余法条措辞，更短更直接",
+              "right": "更经典，逐一列举了复制、修改、合并、销售等动作"
+            },
+            "ecosystem": {
+              "label": "常见出现位置",
+              "left": "<code>npm init</code> 默认值、OpenBSD、网络基础软件",
+              "right": "GitHub 最常见、React / Next.js / Vue 等前端生态主力"
+            }
+          },
+          "mixed": "在公司做第三方依赖合规审计时，MIT、BSD-2-Clause、BSD-3-Clause 和 ISC 通常都会被划入同一档「绿灯宽松协议」，可以放心使用。"
+        },
+        "uses": {
+          "heading": "什么时候常见 ISC 许可？",
+          "intro": "你最常在 JavaScript 工具包和开源网络软件里遇到 ISC。",
+          "items": {
+            "npm-packages": "npm 生态工具包：大量轻量级命令行工具和小库直接沿用了 <code>npm init</code> 的 ISC 默认协议。",
+            "utilities": "短小精悍的开源脚本和组件：作者想要最短、零废话的宽松许可。",
+            "networking": "系统与网络项目：OpenBSD、BIND 等老牌网络与安全项目广泛采用 ISC。"
+          },
+          "benefits": "全文极短、读一遍不用一分钟，获得 OSI 和 FSF 双重认可，与几乎所有开源和商业项目兼容。",
+          "limits": "知名度略低于 MIT，部分非技术背景的合作方第一次看到「ISC」时可能需要你多解释一句「它和 MIT 是一回事」；同样不含明确专利授权条款。"
+        },
+        "misconceptions": {
+          "heading": "容易弄错的几件事",
+          "items": {
+            "not-open-source": {
+              "title": "ISC 没怎么听说过，它是正规开源协议吗？",
+              "body": "是的。ISC 许可早就通过了 OSI（开放源代码促进会）和 FSF（自由软件基金会）的正式认证，和 MIT、BSD 属于同一级别的成熟宽松开源协议。"
+            },
+            "less-safe-than-mit": {
+              "title": "ISC 比 MIT 短那么多，是不是漏掉了什么重要保护？",
+              "body": "没有。ISC 只是去掉了老式协议里在现代法律下重复的词句，同样完整保留了「保留声明」和「无担保免责」两大核心条款。"
+            },
+            "npm-default-trap": {
+              "title": "npm init 自动写了 \"license\": \"ISC\"，是不是就不用放 LICENSE 文件了？",
+              "body": "最好还是要放。<code>package.json</code> 里的字段只是机器可读的元数据；如果打算开源，建议在根目录放一份完整的 <code>LICENSE</code> 文件；如果不打算开源，应改成私有项目并删掉开源标识。"
+            }
+          }
+        },
+        "recap": {
+          "heading": "考考你",
+          "question": "你检查项目依赖时发现一个实用工具库写着 ISC 许可，打算把它放进付费网站里。这会迫使你的网站开源吗？需要做什么？",
+          "answer": "不会迫使你的网站开源。",
+          "reason": "ISC 是和 MIT 功能等价的宽松开源协议，允许商业和闭源使用。你只需在分发产物中按要求保留它的版权和许可声明即可。",
+          "remember": "记住这一句：<strong>ISC 许可就是「更精简的 MIT」，绿灯放行商用，留好版权和许可声明就行。</strong>"
+        },
+        "references": {
+          "heading": "想了解更多",
+          "intro": "下面这些官方页面提供了 ISC 许可的完整原文与说明。",
+          "links": {
+            "osi": "OSI：ISC 许可官方原文",
+            "spdx": "SPDX 许可清单：ISC",
+            "choosealicense": "Choose a License：ISC 许可简明指南",
+            "isc": "ISC 官网：关于 ISC 许可"
+          }
+        }
+      }
+    },
+    "gpl": {
+      "title": "GPL 许可",
+      "description": "最具代表性的「传染型（强著佐权）」开源协议：允许免费用、修改甚至售卖，但只要对外分发衍生软件，整个作品也必须用 GPL 开源。",
+      "article": {
+        "meaning": {
+          "heading": "GPL 许可是什么？",
+          "definition": "GPL（GNU General Public License，GNU 通用公共许可证）是由自由软件基金会（FSF）推出的<strong>强著佐权（Copyleft）开源协议</strong>。它允许任何人使用、修改甚至收费售卖软件，但立了一条铁规矩：只要你把基于 GPL 代码改写或整合出的软件分发给别人，就<strong>必须</strong>把整个衍生作品的源代码也按 GPL 公开。",
+          "analogy": "就像一粒「共享种子」：你可以免费拿去种、改良品种，甚至卖结出来的果子；但只要把改良后的新种子分享或卖给别人，你也必须允许对方继续自由种植和分享，不能把品种锁起来变成独家私有。",
+          "keyPoint": "<strong>GPL 追求的不是「随便拿去闭源」，而是「用开源做出来的衍生软件，永远保持开源」。</strong>"
+        },
+        "how-it-works": {
+          "heading": "GPL 的「传染」机制是怎么触发的？",
+          "intro": "理解 GPL 的关键在于看清「何时触发开源义务」，整个过程分四步：",
+          "steps": {
+            "adopt-gpl": "引入 GPL 代码：你的项目直接修改了一个 GPL 软件，或者把 GPL 代码库静态/动态整合进自己的程序里。",
+            "modify": "开发与修改：在自己电脑或公司内部修改、运行、测试这段代码。只要不对外分发，此时还不需要公开代码。",
+            "distribute": "对外分发软件：一旦你把包含 GPL 代码的软件打包发给外部用户（无论免费下载还是收费售卖），GPL 义务立刻触发。",
+            "share-source": "同等协议公开源码：你必须把整个衍生软件的完整对应源代码提供给拿到软件的用户，且同样采用 GPL 授权。"
+          },
+          "note": "GPL 最常见的版本是 <code>GPLv2</code>（如 Linux 内核、Git）和 <code>GPLv3</code>（增加了专利授权和反硬件锁定条款）。另有一个较温和的近亲叫 <code>LGPL</code>，允许闭源软件在满足动态链接条件下调用它。"
+        },
+        "example": {
+          "heading": "看一段 GPLv3 源码文件头",
+          "intro": "GPLv3 完整协议很长，项目除了在根目录放完整的 <code>LICENSE</code>（或 <code>COPYING</code>）文件外，通常会在源码顶部写明这样一段声明：",
+          "points": {
+            "freedom": "开头 <code>This program is free software</code> 里的 free 指的是「自由（可查看、修改、分享源码）」，而不是「不能收费」。",
+            "version": "明确写清版本号（如 version 3）以及是否允许升级到后续版本（<code>or any later version</code>）。",
+            "no-warranty": "同样包含无担保免责声明，作者不承担使用风险。"
+          },
+          "codeIntro": "这是 GNU 官方推荐的 GPLv3 文件头示例：",
+          "afterCode": "只要在依赖清单里看到 <code>GPL-2.0</code> 或 <code>GPL-3.0</code>，就一定要先停下来确认：你的项目是否准备跟着开源。"
+        },
+        "comparison": {
+          "heading": "GPL 许可和 MIT 许可有什么不同？",
+          "intro": "GPL 和 MIT 代表了开源世界的两种价值观：一个保护下游用户的长期自由，一个追求最大化的无摩擦复用。",
+          "columns": {
+            "aspect": "比一比",
+            "left": "GPL 许可（强著佐权）",
+            "right": "MIT 许可（宽松型）"
+          },
+          "rows": {
+            "derivative": {
+              "label": "对外分发衍生软件",
+              "left": "整个衍生作品通常必须按 GPL 开源",
+              "right": "可以闭源，不要求公开你的业务代码"
+            },
+            "internal-use": {
+              "label": "只在自己电脑或公司内部用",
+              "left": "不对外分发时，不需要公开源代码",
+              "right": "不需要公开源代码"
+            },
+            "goal": {
+              "label": "设计初衷",
+              "left": "防止开源成果被拿去闭源圈地，确保改进回流社区",
+              "right": "降低门槛，让个人和企业用最少顾虑采用代码"
+            }
+          },
+          "mixed": "GPL 有一个著名的边界：如果你改了 GPL 代码，只部署在自己服务器上做网站（不把安装包发给用户），传统 GPL 并不强制公开服务端代码——正是为了堵上这个「云服务缺口」，后来才诞生了更严格的 AGPL。"
+        },
+        "uses": {
+          "heading": "什么时候适合选 GPL 许可？",
+          "intro": "当你希望自己的开源作品不被商业公司直接拿去改成闭源竞品、而是要求衍生改进同样惠及社区时，GPL 是经典选择。",
+          "items": {
+            "os-tools": "操作系统与开发工具：Linux 内核和 Git 都采用 GPLv2，保证各家厂商的改进持续回馈生态。",
+            "desktop-apps": "开源桌面软件与建站系统：比如 WordPress、Blender、GIMP 都是 GPL 生态的代表。",
+            "community": "双许可商业模式：不少开源产品默认给社区用 GPL，同时向想闭源集成的企业出售单独的商业授权。"
+          },
+          "benefits": "强力保护项目持续开源，避免大公司「白拿代码做闭源替代品却不回馈社区」。",
+          "limits": "绝大多数闭源商业软件和很多企业项目出于合规考虑会直接避开 GPL 依赖，因此采用率可能不如 MIT 或 Apache 2.0 广。"
+        },
+        "misconceptions": {
+          "heading": "容易弄错的几件事",
+          "items": {
+            "no-commercial": {
+              "title": "GPL 软件是不是绝对不能收钱、不能商用？",
+              "body": "不是。GPL 里的 Free Software 强调的是「自由」而非「免费」。你可以收费售卖 GPL 软件或提供付费支持，只是买家拿到软件的同时也有权拿到对应源代码并按 GPL 自由分发。"
+            },
+            "private-must-share": {
+              "title": "我在自己电脑或公司内网改了 GPL 代码，也必须立刻开源吗？",
+              "body": "不需要。GPL 的开源义务只有在「对外分发软件」时才会触发；只要代码完全留在内部自用、不发给外部人，就不需要公开。"
+            },
+            "closed-bundle": {
+              "title": "我的闭源桌面 App 只引用了一个 GPL 小库，应该不影响主程序吧？",
+              "body": "影响很大！只要把 GPL 代码整合进对外分发的 App 里，按 GPL 规则整个联合作品通常都被视为衍生作品，必须整体按 GPL 开源。闭源产品遇到 GPL 依赖时，通常要换成 MIT/Apache 替代库，或向原作者购买商业授权。"
+            }
+          }
+        },
+        "recap": {
+          "heading": "考考你",
+          "question": "你的团队开发了一款下载安装到电脑上的收费闭源软件，顺手集成了一个 GPLv3 的图表库。团队能继续保持软件闭源吗？",
+          "answer": "不能直接保持闭源。",
+          "reason": "对外分发整合了 GPLv3 代码的软件会触发强著佐权义务，要求整个软件也按 GPLv3 公开源码。如果必须闭源，应该换成 MIT/Apache 等宽松协议的图表库，或联系作者购买商业许可。",
+          "remember": "记住这一句：<strong>GPL 允许用和卖，但一旦对外分发衍生软件，就必须把整份衍生代码继续按 GPL 开源。</strong>"
+        },
+        "references": {
+          "heading": "想了解更多",
+          "intro": "下面这些官方页面提供 GPLv3 全文与常见问答。",
+          "links": {
+            "gnu": "GNU 官方：GPLv3 许可全文",
+            "osi": "OSI：GPL-3.0 许可页面",
+            "spdx": "SPDX 许可清单：GPL-3.0-only",
+            "choosealicense": "Choose a License：GPLv3 简明指南"
+          }
+        }
+      }
+    },
+    "agpl": {
+      "title": "AGPL 许可",
+      "description": "比 GPL 更严格的「网络传染型」开源协议：哪怕你把代码藏在自己服务器上做成网页服务（SaaS），只要改过并提供给用户访问，也必须把源码开源。",
+      "article": {
+        "meaning": {
+          "heading": "AGPL 许可是什么？",
+          "definition": "AGPL（GNU Affero General Public License）是自由软件基金会推出的<strong>最强著佐权开源协议</strong>。它在 GPLv3 的基础上多加了一条关键规则（第 13 条）：即使你没有把软件打包发给用户，只是把修改后的代码部署在自己服务器上做成网站或云服务（SaaS），也<strong>必须</strong>向通过网络使用服务的用户提供完整源代码。",
+          "analogy": "如果 GPL 规定「发给别人的菜必须附带配方」，AGPL 则进一步规定：「哪怕你只开网店或堂食、不把半成品卖出去，只要客人通过网络享用了你改良过的菜，也得把完整配方公开给客人。」",
+          "keyPoint": "<strong>AGPL 专门堵住 GPL 的「云服务 / SaaS 缺口」：放到服务器上提供网络服务，同样触发开源义务。</strong>"
+        },
+        "how-it-works": {
+          "heading": "AGPL 的「网络触发」是怎么发生的？",
+          "intro": "许多开发者以为「不发安装包就没事」，但在 AGPL 下会经历下面四步：",
+          "steps": {
+            "take-agpl": "使用 AGPL 项目：你拿了一个 AGPLv3 开源项目作为网站后台、数据库工具或核心引擎。",
+            "modify-backend": "修改或整合业务代码：你在原项目基础上改动功能，或把自己的闭源服务端代码和它整合在一起。",
+            "host-service": "上线成网络服务：你把改好的程序部署到云服务器，用户通过浏览器或 API 访问，虽然用户没下载安装包，但发生了「远程网络交互」。",
+            "offer-source": "必须向用户提供源码：AGPL 第 13 条立刻生效——你必须在服务界面等醒目位置，让所有网络用户都能免费获取修改后整套服务的对应源代码。"
+          },
+          "note": "正因为这条规则极具约束力，很多企业内部的法务合规清单会把 <code>AGPL-3.0</code> 标成高风险警报：要么整体接受 AGPL 开源，要么直接购买厂商的商业许可。"
+        },
+        "example": {
+          "heading": "看一段 AGPLv3 核心声明",
+          "intro": "AGPLv3 几乎全文沿用 GPLv3，最关键的差别集中在名称里的 <code>Affero</code> 和专门管远程网络交互的第 13 条：",
+          "points": {
+            "affero-name": "看到 <code>GNU Affero General Public License</code>（简称 AGPL），立刻就能识别出它比普通 GPL 更严格。",
+            "network-rule": "第 13 条（Remote Network Interaction）明确规定：修改后通过网络提供交互服务，必须向用户提供对应源代码。",
+            "no-warranty": "同样包含免责声明，且保留所有 GPLv3 的版权与专利条款。"
+          },
+          "codeIntro": "下面是一个便于快速识别 AGPLv3 关键点的声明示例：",
+          "afterCode": "写项目体检清单时，千万别把 <code>AGPL</code> 当成 <code>GPL</code> 或 <code>Apache</code> 一笔带过——开头多了一个 <code>A</code>，对做网站和 SaaS 的影响天差地别。"
+        },
+        "comparison": {
+          "heading": "AGPL 许可和 GPL 许可有什么不同？",
+          "intro": "两者同属强著佐权家族，决定性的区别就在于「只跑在自己服务器上的网页服务」算不算触发开源。",
+          "columns": {
+            "aspect": "比一比",
+            "left": "AGPL（AGPLv3）",
+            "right": "GPL（GPLv3）"
+          },
+          "rows": {
+            "web-service": {
+              "label": "部署在自己服务器做网页/SaaS",
+              "left": "修改后提供网络服务，<strong>必须</strong>向网络用户公开源码",
+              "right": "没有向外分发软件副本，通常不触发公开源码义务"
+            },
+            "distribution": {
+              "label": "对外分发安装包或代码",
+              "left": "必须按 AGPL 公开衍生作品源码",
+              "right": "必须按 GPL 公开衍生作品源码"
+            },
+            "dual-license": {
+              "label": "常见商业策略",
+              "left": "很多开源 SaaS 工具借此推行「社区 AGPL + 企业付费商业许可」",
+              "right": "广泛用于操作系统、命令行和传统桌面开源软件"
+            }
+          },
+          "mixed": "很多知名开源云工具（比如 Mastodon、Plausible Analytics、Grafana）都使用 AGPLv3：既保证普通用户和开源社区自由使用，又防止云大厂直接拿去改一改就包装成闭源托管服务卖钱。"
+        },
+        "uses": {
+          "heading": "什么时候会用到 AGPL 许可？",
+          "intro": "AGPL 主要出现在「天生运行在服务器端」的开源软件里。",
+          "items": {
+            "saas-projects": "开源网站与应用：比如去中心化社交平台 Mastodon、网站统计工具 Plausible，确保所有托管版本都透明开源。",
+            "dual-licensing": "商业开源公司（双许可）：个人和开源社区按 AGPL 免费用；不想开源自家系统的商业公司，向原作者购买商业授权。",
+            "web-apps": "防止云厂商白嫖的服务端软件：避免别人把你的后端服务改完直接开成闭源云产品竞争。"
+          },
+          "benefits": "在云计算时代真正守住了「改了就得回馈开源」的底线，也为开源创业团队留出了清晰的商业授权路径。",
+          "limits": "因为对商业闭源 SaaS 限制极强，许多企业和云服务商默认禁止在业务代码里引入 AGPL 组件。"
+        },
+        "misconceptions": {
+          "heading": "容易弄错的几件事",
+          "items": {
+            "server-safe": {
+              "title": "代码只跑在我自己服务器上，用户只用浏览器访问，是不是不用开源？",
+              "body": "错！普通 GPL 确实管不到纯服务端运行，但 AGPL 存在的全部意义就是管住这一条。只要你修改并把服务开放给网络用户使用，就必须提供源码。"
+            },
+            "no-commercial": {
+              "title": "商业公司完全不能碰 AGPL 软件吗？",
+              "body": "不是。商业公司有两条合规路：要么接受条款、把对应服务按 AGPL 开源；要么联系版权方购买一份独立的商业许可（双许可）。不能做的是「既不买商业许可，又偷偷闭源商用」。"
+            },
+            "unmodified-check": {
+              "title": "如果我一行都没改，只是原封不动部署，就完全不用操心 AGPL 了吗？",
+              "body": "仍要小心。原样独立运行某个工具通常风险较低，但只要你的闭源业务代码和 AGPL 代码深度整合、或者对它做了哪怕很小的定制修改，就可能触发整套系统的开源义务，上线前最好请法务或团队确认边界。"
+            }
+          }
+        },
+        "recap": {
+          "heading": "考考你",
+          "question": "你 Fork 了一个 AGPLv3 开源网站后台，改了界面和计费逻辑，然后只部署在自己的云服务器上做付费网站（不提供下载包）。你需要向用户提供修改后的源码吗？",
+          "answer": "需要。",
+          "reason": "AGPLv3 第 13 条明确覆盖远程网络交互：哪怕不发安装包，只要用户通过网络访问你修改后的服务，你就必须向他们提供完整对应源码。",
+          "remember": "记住这一句：<strong>看到 AGPL 一定要多留心——就算只部署在自己服务器上做网站，改了也得开源。</strong>"
+        },
+        "references": {
+          "heading": "想了解更多",
+          "intro": "下面这些官方资料可以查看 AGPLv3 的完整条文与第 13 条说明。",
+          "links": {
+            "gnu": "GNU 官方：AGPLv3 许可全文",
+            "osi": "OSI：AGPL-3.0 许可页面",
+            "spdx": "SPDX 许可清单：AGPL-3.0-only",
+            "choosealicense": "Choose a License：AGPLv3 简明指南"
+          }
+        }
+      }
+    },
+    "cc-by-nc": {
+      "title": "CC BY-NC 许可",
+      "description": "知识共享（Creative Commons）的非商用内容协议：可以免费分享和改编，但必须署名（BY），且禁止用于商业用途（NC）；它不是开源软件协议。",
+      "article": {
+        "meaning": {
+          "heading": "CC BY-NC 许可是什么？",
+          "definition": "CC BY-NC（Creative Commons Attribution-NonCommercial，通常指 4.0 版）是一种<strong>知识共享内容许可协议</strong>，常见于教程、文章、插画、图标、照片和数据集。名字里的两个缩写说清了全部规矩：<code>BY</code> 代表<strong>必须署名</strong>，<code>NC</code> 代表<strong>仅限非商业使用</strong>。",
+          "analogy": "就像一位插画师把一套精美贴纸发到网上：「大家拿去做学习笔记、公益海报都免费，只要写上我的名字；但别印到你卖钱的商品包装上，想商用得另外找我买授权。」",
+          "keyPoint": "<strong>CC BY-NC 禁止商业用途，因此它不是 OSI 定义的「开源协议」，而且官方也不建议拿它给软件代码授权。</strong>"
+        },
+        "how-it-works": {
+          "heading": "遇到 CC BY-NC 素材时，怎么合规使用？",
+          "intro": "看到网站、图标库或教程标着 CC BY-NC，先按下面四步核对一遍：",
+          "steps": {
+            "check-scope": "看清授权对象：确认这份 CC BY-NC 管的是文章、图片、图标还是数据集，不要和仓库里的代码协议混为一谈。",
+            "non-commercial": "判断是不是非商用：个人学习、校园作业、无盈利公益分享一般属于非商用；但收费产品、公司官网、挂广告变现或用来卖课，通常都算商业用途，不能直接用。",
+            "give-credit": "按要求署名（BY）：即便在非商用场景下使用，也必须写明原作者名字、贴上 CC BY-NC 协议链接，并说明你有没有改过原作品。",
+            "ask-for-commercial": "商用必须另拿授权：如果真的想放进商业产品里，需要联系原作者单独购买或获取商业授权。"
+          },
+          "note": "Creative Commons 官方明确建议<strong>不要把 CC 协议用在软件源代码上</strong>，因为 CC 没有涵盖源码分发、编译产物和软件专利等关键问题。"
+        },
+        "example": {
+          "heading": "看懂一条标准的 CC BY-NC 声明",
+          "intro": "Creative Commons 的协议组合像积木一样直观，从名字就能拆解出所有条件：",
+          "points": {
+            "by-tag": "<code>BY</code>（Attribution，署名）：无论怎么用，都要给原作者清晰署名，并标明是否做过修改。",
+            "nc-tag": "<code>NC</code>（NonCommercial，非商用）：不得主要用于获取商业利益或金钱报酬。",
+            "link": "附带官方协议网址 <code>creativecommons.org/licenses/by-nc/4.0/</code>，方便任何人点开核对完整细则。"
+          },
+          "codeIntro": "这是内容作品或素材包里常见的 CC BY-NC 4.0 声明写法：",
+          "afterCode": "如果名字后面还多了一个 <code>SA</code>（如 <code>CC BY-NC-SA</code>），代表改编后的新作品也必须用同样协议分享；多了 <code>ND</code> 则表示禁止修改改编。"
+        },
+        "comparison": {
+          "heading": "CC BY-NC 和 MIT 许可有什么不同？",
+          "intro": "很多新手看到「CC」就以为和 MIT 一样是开源协议，其实两者的适用对象和商用权限完全不同。",
+          "columns": {
+            "aspect": "比一比",
+            "left": "CC BY-NC 4.0",
+            "right": "MIT 许可"
+          },
+          "rows": {
+            "target": {
+              "label": "适用对象",
+              "left": "文章、教程、插画、图标、照片、数据集等创意内容",
+              "right": "软件源代码与程序库"
+            },
+            "commercial": {
+              "label": "能不能商用",
+              "left": "不可以（未经作者单独许可禁止用于商业用途）",
+              "right": "可以，明确允许修改和商业销售"
+            },
+            "open-source": {
+              "label": "是否属于开源协议",
+              "left": "不是（因为限制了商业使用领域）",
+              "right": "是 OSI 认证的宽松型开源协议"
+            }
+          },
+          "mixed": "记住这个常见坑：一个开源网站仓库的<strong>代码</strong>可能是 MIT，但里面附带的<strong>插画、字体或文章</strong>却可能是 CC BY-NC 或商业版权。复用模板时，代码和素材要分开检查许可。"
+        },
+        "uses": {
+          "heading": "什么时候常见 CC BY-NC？",
+          "intro": "CC BY-NC 广泛用于希望读者免费学习、但不愿被别人拿去直接打包卖钱的创作内容。",
+          "items": {
+            "tutorials": "公开教程、电子书与课程讲义：读者可以免费阅读、做笔记分享，但培训机构不能拿去印书卖钱。",
+            "assets": "插画、图标和 3D 模型素材包：独立创作者允许个人非盈利项目免费试用，商业团队则需购买商用授权。",
+            "research": "学术研究和开放数据集：方便高校师生免费做科研和教学，同时限制商业公司直接拿去盈利。"
+          },
+          "benefits": "用几个字母就把权限说得一清二楚，对文字、图片和课程内容非常友好，还自带全球多语言官方摘要页。",
+          "limits": "「商业用途」在现实中常有灰色地带（比如个人博客挂少量广告算不算商用）；且不适合拿来给程序代码授权。"
+        },
+        "misconceptions": {
+          "heading": "容易弄错的几件事",
+          "items": {
+            "free-means-nc": {
+              "title": "我的网站或 App 对用户免费，那是不是就一定算「非商用」？",
+              "body": "不一定！CC 的 NC 看的是「用途是否主要指向商业利益或报酬」。如果网站靠广告变现、挂付费会员、或者本身是某家商业公司的官网宣传页，哪怕浏览免费，通常也属于商业用途。"
+            },
+            "good-for-code": {
+              "title": "写了一个开源小工具，能不能直接选 CC BY-NC 当代码协议？",
+              "body": "不建议。Creative Commons 官方明确说明 CC 协议不是为软件设计的。如果真想让代码「仅限非商用」，更适合看专门面向软件起草的 PolyForm Noncommercial 等源码可用协议。"
+            },
+            "skip-credit": {
+              "title": "我只是做非盈利的个人学习网页，用 CC BY-NC 图片就可以不写作者名字了吧？",
+              "body": "不行。只要协议里有 <code>BY</code>，哪怕完全不赚钱，也必须按要求标出作者署名、协议链接以及是否做过修改。"
+            }
+          }
+        },
+        "recap": {
+          "heading": "考考你",
+          "question": "你在网上找到一套标着 CC BY-NC 4.0 的精美图标，打算放进你即将上线收费的 SaaS 产品首页里。可以直接用吗？",
+          "answer": "不可以。",
+          "reason": "<code>NC</code> 明确禁止商业用途，收费产品首页属于典型的商业场景。你需要联系作者购买商业授权，或者改用 MIT、Apache 2.0、CC0 等允许商用的图标库。",
+          "remember": "记住这一句：<strong>看到 CC BY-NC 立刻盯住两个词——BY 要署名，NC 禁商用，且它管内容不管开源软件。</strong>"
+        },
+        "references": {
+          "heading": "想了解更多",
+          "intro": "下面这些官方页面用通俗语言解释了 CC BY-NC 的边界。",
+          "links": {
+            "cc-deed": "Creative Commons：CC BY-NC 4.0 简明摘要",
+            "cc-faq": "Creative Commons：常见问题（含非商用界定）",
+            "cc-software": "Creative Commons：为什么不建议把 CC 协议用于软件",
+            "spdx": "SPDX 许可清单：CC-BY-NC-4.0"
+          }
+        }
+      }
+    },
+    "bsl": {
+      "title": "BSL 许可",
+      "description": "「源码可用 + 到期自动转开源」的商业源码许可：代码公开可读、通常允许内部自用，但在转换日期前禁止做成商业竞品服务，到期后自动变成开源协议。",
+      "article": {
+        "meaning": {
+          "heading": "BSL 许可是什么？",
+          "definition": "BSL（Business Source License，商业源码许可，SPDX 简称 <code>BUSL-1.1</code>）最早由 MariaDB 提出，是一种<strong>源码可用（Source-Available）且带定时转开源机制</strong>的软件协议。在发布后的前几年里，你可以免费看代码、通常也能在公司内部自用，但不能拿去做成和原作者竞争的托管服务；等到了写死的<strong>转换日期（Change Date）</strong>，那个版本就会自动变成 Apache 2.0 或 GPL 等真正的开源协议。",
+          "analogy": "就像一位厨师把独门秘方贴在厨房墙上：你可以看、可以自己在家做着吃，但头四年不许开一家一模一样的连锁店抢生意；四年到期一过，秘方自动彻底公开，人人自由开店。",
+          "keyPoint": "<strong>BSL 在转换日期到来之前不是 OSI 意义上的「开源协议」，而是「源码可用 + 延迟开源」协议。</strong>"
+        },
+        "how-it-works": {
+          "heading": "BSL 协议是怎么运转的？",
+          "intro": "读懂任何一份 BSL 许可，只需盯紧文件最前面填好的几个参数：",
+          "steps": {
+            "read-grant": "读清附加使用授权（Additional Use Grant）：每个项目都会在这里写明哪些免费场景允许用（例如允许非生产测试，或允许公司内部自用但不许对外卖同类托管服务）。",
+            "check-use": "核对自己的用途：如果不踩到禁区（比如没拿去做竞品云服务），就能免费用；如果踩到了，就需要向版权方购买商业授权。",
+            "wait-change-date": "记住转换日期（Change Date）：条款里会写死一个具体日期（通常是版本发布后的 3 到 4 年）。",
+            "auto-convert": "到期自动转开源：一过转换日期，该版本自动切换成预先指定的 <code>Change License</code>（如 Apache 2.0 或 GPL），从此成为标准开源软件。"
+          },
+          "note": "因为每个 BSL 项目的「附加使用授权」和「转换日期」都可以自己定，看到 <code>BUSL-1.1</code> 时不能凭印象猜，必须点开该仓库的 <code>LICENSE</code> 文件亲眼核对。"
+        },
+        "example": {
+          "heading": "看一份 BSL 1.1 的核心参数块",
+          "intro": "BSL 1.1 最有特色的设计，就是把关键规则集中写在文件开头的几个清晰字段里：",
+          "points": {
+            "use-grant": "<code>Additional Use Grant</code>：写明除了非生产环境外，还额外放行哪些用途（以及明确禁止哪些竞争性托管服务）。",
+            "change-date": "<code>Change Date</code>：写清这个版本在哪一天自动解除商业限制。",
+            "change-license": "<code>Change License</code>：写清到期后自动切换成哪一份标准开源协议（常见如 Apache 2.0 或 GPL）。"
+          },
+          "codeIntro": "下面是一份典型 BSL 1.1 文件开头参数示例：",
+          "afterCode": "在这个例子里，2030 年 1 月 1 日之前不能拿它开托管数据库云服务抢生意；到了 2030 年 1 月 1 日，2.0 这一版就会自动变成 Apache 2.0。"
+        },
+        "comparison": {
+          "heading": "BSL 和 Apache 2.0 有什么不同？",
+          "intro": "很多基础设施项目（如部分数据库、运维工具）会在 Apache 2.0 和 BSL 之间做取舍，核心差别在于是否防范云厂商直接拿去做竞品。",
+          "columns": {
+            "aspect": "比一比",
+            "left": "BSL 1.1（源码可用）",
+            "right": "Apache 2.0（开源协议）"
+          },
+          "rows": {
+            "open-source": {
+              "label": "发布当天是否属于开源",
+              "left": "不属于 OSI 开源（属于源码可用，到期后才转开源）",
+              "right": "从发布第一天起就是 OSI 认证的开源协议"
+            },
+            "competing-saas": {
+              "label": "拿去做竞争性托管云服务",
+              "left": "通常被附加授权条款禁止，需另买商业许可",
+              "right": "完全允许，只要遵守版权、NOTICE 和商标边界"
+            },
+            "future-change": {
+              "label": "协议以后会不会变",
+              "left": "到达 Change Date 后，该版本自动转为指定开源协议",
+              "right": "永久保持 Apache 2.0"
+            }
+          },
+          "mixed": "业内像 MariaDB、Sentry、HashiCorp（Terraform 等产品）都采用过 BSL：既让开发者继续免费看源码、内部自用，又给自己留出几年商业窗口，防止巨头直接复制托管业务。"
+        },
+        "uses": {
+          "heading": "什么时候会见到 BSL 许可？",
+          "intro": "BSL 几乎专门出现在需要长期重投入研发的商业基础软件领域。",
+          "items": {
+            "cloud-infra": "云基础设施与运维编排工具：企业用户通常可以免费自建内部使用，但第三方云厂商不能直接拿去包装成托管云服务售卖。",
+            "databases": "数据库与数据引擎：MariaDB 最初发明 BSL 就是为了解决数据库开源与商业化之间的矛盾。",
+            "dev-tools": "错误监控与开发者平台：比如 Sentry 等工具，既允许自托管调试，又保护官方 SaaS 业务不被直接照搬。"
+          },
+          "benefits": "在「完全闭源」和「完全免费让巨头白拿」之间找了一个折中点，还通过到期转开源减少了用户的长期锁定担忧。",
+          "limits": "因为不属于开源协议，无法进入很多只接纳 OSI 开源软件的发行版或公司白名单；而且每个项目的附加条款不一样，法务审核成本比 MIT 高。"
+        },
+        "misconceptions": {
+          "heading": "容易弄错的几件事",
+          "items": {
+            "is-open-source": {
+              "title": "BSL 的代码在 GitHub 上全都能看，它算开源协议吗？",
+              "body": "在转换日期之前不算。OSI 开源定义要求不能限制使用领域或商业用途；BSL 限制了生产或竞品托管使用，所以转换日期前属于「源码可用（Source-Available）」。"
+            },
+            "cannot-use-free": {
+              "title": "看到 BSL 是不是就意味着个人或公司完全不能免费用？",
+              "body": "未必。很多采用 BSL 的项目会在 <code>Additional Use Grant</code> 里允许个人和公司免费在内部生产环境使用，只是禁止把它包装成竞品服务对外售卖。一定要读具体项目的条款。"
+            },
+            "same-rules": {
+              "title": "所有用 BSL 1.1 的项目，允许和禁止的范围都一样吗？",
+              "body": "不一样！BSL 1.1 更像一个可填空的模板，不同公司的附加授权写法差别很大——有的只允许测试，有的允许内部自用但不许对外托管，必须逐个项目核对。"
+            }
+          }
+        },
+        "recap": {
+          "heading": "考考你",
+          "question": "某数据库采用 BSL 1.1，附加条款允许公司内部自用，但禁止对外提供托管数据库服务，4 年后自动转为 Apache 2.0。另一家云厂商现在能直接拿它的最新版推出收费托管云服务吗？",
+          "answer": "不可以。",
+          "reason": "在 4 年转换日期到来之前，对外提供竞争性托管服务违反了附加使用授权。云厂商必须先向版权方购买商业许可，或者等到那个旧版本超过转换日期变成 Apache 2.0 后再用。",
+          "remember": "记住这一句：<strong>BSL = 源码能看 + 条款防竞品 + 到期自动转开源，用之前一定要读 Additional Use Grant。</strong>"
+        },
+        "references": {
+          "heading": "想了解更多",
+          "intro": "下面这些官方页面解释了 BSL 1.1 的正文和开源定义边界。",
+          "links": {
+            "mariadb": "MariaDB：BSL 1.1 协议全文",
+            "mariadb-faq": "MariaDB：BSL 常见问题",
+            "spdx": "SPDX 许可清单：BUSL-1.1",
+            "osi-osd": "OSI：什么是真正的开源定义（OSD）"
+          }
+        }
+      }
+    },
+    "polyform": {
+      "title": "PolyForm 许可",
+      "description": "一组用现代大白话写成的「源码可用」软件协议家族（如 Noncommercial 非商用、Shield 防竞品），专门用来给想公开代码但限制商用或竞品的项目授权。",
+      "article": {
+        "meaning": {
+          "heading": "PolyForm 许可是什么？",
+          "definition": "PolyForm 是一组由律师与开源社区人士联合起草的<strong>源码可用（Source-Available）软件协议家族</strong>，包括 <code>PolyForm Noncommercial</code>（非商用）、<code>PolyForm Shield</code>（防直接竞品）、<code>PolyForm Small Business</code>（小团队免费）等版本。它们不是 OSI 开源协议，而是专门用来清晰表达「代码欢迎看、欢迎个人或非竞品用，但商用或抢饭碗需要另买授权」。",
+          "analogy": "就像工具箱上几张写得清清楚楚的借用贴纸：有的写着「个人练手免费，赚钱不行」（Noncommercial），有的写着「赚钱也行，但别做一模一样的工具来跟我抢生意」（Shield）。",
+          "keyPoint": "<strong>PolyForm 是专门为软件代码量身定制的「非开源 / 源码可用」协议家族，读之前一定要看清具体子版本。</strong>"
+        },
+        "how-it-works": {
+          "heading": "PolyForm 许可在项目里怎么运转？",
+          "intro": "和 BSL 一样，PolyForm 强调把边界提前摊开说清楚，流程通常分四步：",
+          "steps": {
+            "pick-variant": "挑对子版本：作者根据自己的底线挑选具体协议——完全禁商用选 <code>Noncommercial</code>，只防竞品选 <code>Shield</code>，按公司规模收费选 <code>Small Business</code>。",
+            "add-license": "放进 LICENSE 文件：把对应版本的完整 PolyForm 条文放到仓库根目录，并写明版权人信息。",
+            "check-purpose": "使用者核对用途：拿代码的人先对照「Permitted Purpose（允许用途）」检查自己是不是在免费范围内。",
+            "buy-commercial": "超范围就买商业授权：一旦用途超出免费范围（比如商业公司想用 Noncommercial 的库），就需要联系作者购买单独的商业许可。"
+          },
+          "note": "因为 PolyForm 明确限制了商业用途或特定人群，它<strong>不属于</strong> OSI 认证的开源协议，但在独立开发者和商业工具仓库里越来越常见。"
+        },
+        "example": {
+          "heading": "看懂一份 PolyForm Noncommercial 许可",
+          "intro": "PolyForm 协议的一大特点是尽量不用晦涩的古旧法律英语，直接按小标题分条写清「允许做什么」「必须做什么」：",
+          "points": {
+            "variant-name": "第一行先看清具体名字——<code>PolyForm Noncommercial 1.0.0</code> 代表仅限非商业用途，和 <code>Shield</code> 的规则完全不同。",
+            "purpose-rule": "<code>Permitted Purpose</code>（允许用途）直白写明哪些场景免费可用（如个人学习、兴趣项目、非盈利组织）。",
+            "license-link": "附带官方版本链接，方便使用者直接核对完整定义（比如什么是「商业用途」）。"
+          },
+          "codeIntro": "下面是一段便于快速理解 PolyForm Noncommercial 1.0.0 核心意思的摘要示例：",
+          "afterCode": "在实际仓库里，根目录会放对应 PolyForm 版本的完整官方法律文本；遇到任何 PolyForm 协议，第一步都是看清它后面跟的是哪一个词。"
+        },
+        "comparison": {
+          "heading": "PolyForm Noncommercial 和 MIT 许可有什么不同？",
+          "intro": "两者都会把代码公开放在网上，也都很短、容易读懂，但背后的授权边界截然相反。",
+          "columns": {
+            "aspect": "比一比",
+            "left": "PolyForm Noncommercial",
+            "right": "MIT 许可"
+          },
+          "rows": {
+            "commercial": {
+              "label": "能不能直接商用",
+              "left": "不可以，商业用途必须另行取得付费授权",
+              "right": "可以，允许免费用于商业和闭源软件"
+            },
+            "open-source": {
+              "label": "是否属于开源协议",
+              "left": "不属于（属于源码可用协议）",
+              "right": "是 OSI 认证的宽松型开源协议"
+            },
+            "audience": {
+              "label": "适合哪类作者",
+              "left": "想公开代码方便学习，同时保护商业变现的独立开发者或团队",
+              "right": "希望个人和公司零门槛大规模采用的通用开源库"
+            }
+          },
+          "mixed": "如果你需要给<strong>软件代码</strong>设置「仅限非商用」，PolyForm Noncommercial 通常比 CC BY-NC 更合适——因为 PolyForm 专门覆盖了软件专利、修改和分发等代码场景。"
+        },
+        "uses": {
+          "heading": "什么时候常见 PolyForm 许可？",
+          "intro": "独立开发者和中小软件团队最常按不同商业模式选用对应的 PolyForm 子版本。",
+          "items": {
+            "indie-tools": "<code>PolyForm Noncommercial</code>：个人学习、开源爱好者和非盈利项目免费用，商业公司使用需购买授权。",
+            "anti-competitor": "<code>PolyForm Shield</code>：允许商业公司内部正常使用，但禁止拿去做成和作者直接竞争的同类产品。",
+            "small-biz": "<code>PolyForm Small Business</code>：个人和达到一定规模以下的小微团队免费商用，大公司按商业许可付费。"
+          },
+          "benefits": "语言现代清晰、无需自己找律师从零写非标条款，还能比 CC 协议更准确地保护软件代码。",
+          "limits": "不属于开源协议，企业法务通常需要单独审批，而且不像 MIT 那样能和 GPL 等开源代码自由混编发布。"
+        },
+        "misconceptions": {
+          "heading": "容易弄错的几件事",
+          "items": {
+            "single-license": {
+              "title": "PolyForm 只是某一种固定的协议吗？",
+              "body": "不是。它是一个包含多个版本的协议家族，<code>Noncommercial</code>（禁商用）、<code>Shield</code>（防竞品）、<code>Small Business</code>（小微免费）规则差距极大，必须看清具体后缀。"
+            },
+            "is-open-source": {
+              "title": "GitHub 上用了 PolyForm 的公开项目算开源软件吗？",
+              "body": "不算。因为 PolyForm 限制了商业用途或特定使用人群，不符合 OSI 的开源定义，准确叫法是「源码可用（Source-Available）」。"
+            },
+            "same-as-cc-nc": {
+              "title": "既然都是禁止商用，PolyForm Noncommercial 和 CC BY-NC 一样吗？",
+              "body": "定位不同。CC BY-NC 面向文章、图片等创意内容，官方不建议用来授权软件；PolyForm Noncommercial 则是专门针对软件源代码、二进制和专利问题设计的。"
+            }
+          }
+        },
+        "recap": {
+          "heading": "考考你",
+          "question": "你在 GitHub 上看到一个好用的动画组件库，根目录的 LICENSE 写着 PolyForm Noncommercial 1.0.0。能直接把它装进公司收费的 SaaS 产品里吗？",
+          "answer": "不可以。",
+          "reason": "PolyForm Noncommercial 明确禁止商业用途。如果你想放进公司收费产品里，需要联系作者购买商业授权，或者改选 MIT、Apache 2.0 等宽松开源协议的替代组件。",
+          "remember": "记住这一句：<strong>看到 PolyForm 先看后缀（Noncommercial / Shield / Small Business）——它是「源码可用」而非免费商用开源。</strong>"
+        },
+        "references": {
+          "heading": "想了解更多",
+          "intro": "下面这些官方页面列出了 PolyForm 家族的全部子版本与条款正文。",
+          "links": {
+            "polyform": "PolyForm 项目官网：全部协议清单",
+            "noncommercial": "PolyForm Noncommercial 1.0.0 全文",
+            "shield": "PolyForm Shield 1.0.0 全文",
+            "spdx": "SPDX 许可清单：PolyForm-Noncommercial-1.0.0"
           }
         }
       }

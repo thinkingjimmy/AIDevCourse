@@ -28,7 +28,7 @@ test('animation and design dictionaries are available from the shelf and in less
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('入场与退场');
   await expect(page.locator('.vocabulary-term')).toHaveCount(7);
   await testInfo.attach('Animation dictionary desktop', { body: await page.screenshot(), contentType: 'image/png' });
-  await page.getByRole('banner').getByRole('link', { name: '词典', exact: true }).click();
+  await page.getByRole('banner').locator('.site-header-logo').click();
   await expect(page).toHaveURL('/zh/dictionaries');
   await expect(dictionaries).toBeVisible();
   await page.goto('/zh/courses/getting-started/about-this-course');
