@@ -1,0 +1,23 @@
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities) source(none);
+
+@source './client.js';
+@source './ui.js';
+
+@theme {
+  --color-tr-bg: var(--dsw-alias-bg-base, #ffffff);
+  --color-tr-fg: var(--dsw-alias-label-primary, #18181b);
+  --color-tr-secondary: var(--dsw-alias-label-secondary, #52525b);
+  --color-tr-tertiary: var(--dsw-alias-label-tertiary, #8b8b93);
+  --color-tr-muted: var(--dsw-alias-bg-layer-1, #f6f6f7);
+  --color-tr-surface: var(--dsw-alias-bg-layer-2, #f0f0f2);
+  --color-tr-border: var(--dsw-alias-border-l2, rgba(0, 0, 0, 0.1));
+  --color-tr-border-strong: var(--dsw-alias-border-l3, rgba(0, 0, 0, 0.16));
+  --color-tr-accent: var(--dsw-alias-brand-primary, #2563eb);
+  --color-tr-accent-fg: var(--dsw-alias-label-primary-foreground, #ffffff);
+  --color-tr-danger: var(--dsw-alias-state-error-primary, #dc2626);
+  --color-tr-warn: var(--dsw-alias-state-warn-primary, #d97706);
+  --color-tr-success: var(--dsw-alias-state-success-primary, #16a34a);
+  --radius-card: var(--dsw-radius-lg, 10px);
+  --font-tr: var(--dsw-font-base-16-font-family, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
+}

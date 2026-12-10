@@ -13,7 +13,6 @@ playwright-report/
 coverage/
 .artifacts/
 assets/
-plugins/
 
 # Local agent and preview configuration.
 .claude/

@@ -1,0 +1,333 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": "rfc8259",
+      "title": "RFC 8259: The JavaScript Object Notation (JSON) Data Interchange Format",
+      "url": "https://www.rfc-editor.org/rfc/rfc8259",
+      "publisher": "IETF",
+      "keywords": ["json", "双引号", "字符串", "格式", "语法", "rfc", "interchange"],
+      "summary": "JSON 的正式规范，明确字符串必须使用 U+0022 双引号，并规定对象、数组和值类型。"
+    },
+    {
+      "id": "ecma404",
+      "title": "ECMA-404: The JSON Data Interchange Syntax",
+      "url": "https://ecma-international.org/publications-and-standards/standards/ecma-404/",
+      "publisher": "Ecma International",
+      "keywords": ["json", "标准", "语法", "ecma", "字符串"],
+      "summary": "JSON 语法的 Ecma 标准，可作为 RFC 8259 之外的规范参考。"
+    },
+    {
+      "id": "mdn-json",
+      "title": "MDN：JSON",
+      "url": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/JSON",
+      "publisher": "MDN Web Docs",
+      "keywords": ["json", "javascript", "解析", "字符串", "格式"],
+      "summary": "MDN 的中文 JSON 参考，涵盖 JSON 解析、序列化和常见语法限制。"
+    },
+    {
+      "id": "json-org",
+      "title": "Introducing JSON",
+      "url": "https://www.json.org/json-en.html",
+      "publisher": "JSON.org",
+      "keywords": ["json", "语法", "入门", "对象", "数组"],
+      "summary": "JSON 的简明语法总览，适合作为入门后的快速查表。"
+    },
+    {
+      "id": "mdn-http",
+      "title": "MDN：HTTP 概述",
+      "url": "https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Overview",
+      "publisher": "MDN Web Docs",
+      "keywords": ["http", "请求", "响应", "api", "网络", "接口"],
+      "summary": "HTTP 请求与响应的基础说明，适合解释 API 调用时实际发生了什么。"
+    },
+    {
+      "id": "deepseek-api",
+      "title": "DeepSeek API 文档",
+      "url": "https://api-docs.deepseek.com/",
+      "publisher": "DeepSeek",
+      "keywords": ["deepseek", "api", "模型", "调用", "token", "价格"],
+      "summary": "DeepSeek 官方 API 文档，包含请求格式、模型列表、计费与上下文缓存说明。"
+    },
+    {
+      "id": "openai-tokenizer",
+      "title": "OpenAI Tokenizer",
+      "url": "https://platform.openai.com/tokenizer",
+      "publisher": "OpenAI",
+      "keywords": ["token", "tokenizer", "词元", "分词", "编码"],
+      "summary": "OpenAI 的可视化分词工具，可观察同一段文本如何被切成 Token。"
+    },
+    {
+      "id": "tiktoken",
+      "title": "openai/tiktoken",
+      "url": "https://github.com/openai/tiktoken",
+      "publisher": "OpenAI",
+      "keywords": ["token", "tokenizer", "分词", "bpe", "tiktoken"],
+      "summary": "OpenAI 开源的 BPE 分词库，适合进一步了解 Tokenizer 的实现。"
+    },
+    {
+      "id": "hf-tokenizers",
+      "title": "Hugging Face Tokenizers",
+      "url": "https://huggingface.co/docs/tokenizers/index",
+      "publisher": "Hugging Face",
+      "keywords": ["tokenizer", "分词", "token", "bpe", "wordpiece"],
+      "summary": "Hugging Face 的分词器文档，介绍 BPE、WordPiece 等常见分词算法。"
+    },
+    {
+      "id": "illustrated-gpt2",
+      "title": "The Illustrated GPT-2",
+      "url": "https://jalammar.github.io/illustrated-gpt2/",
+      "publisher": "Jay Alammar",
+      "keywords": ["gpt", "语言模型", "生成", "注意力", "transformer", "概率"],
+      "summary": "用图解解释 GPT-2 如何根据上下文逐个生成 Token，适合建立直观理解。"
+    },
+    {
+      "id": "wikipedia-llm",
+      "title": "Large language model",
+      "url": "https://en.wikipedia.org/wiki/Large_language_model",
+      "publisher": "Wikipedia",
+      "keywords": ["大语言模型", "llm", "预训练", "transformer", "生成"],
+      "summary": "大语言模型的概念总览，可作为术语和历史的背景参考。"
+    },
+    {
+      "id": "wikipedia-softmax",
+      "title": "Softmax function",
+      "url": "https://en.wikipedia.org/wiki/Softmax_function",
+      "publisher": "Wikipedia",
+      "keywords": ["softmax", "概率", "logit", "分数", "归一化"],
+      "summary": "Softmax 的数学定义与性质，适合解释候选分数如何变成概率分布。"
+    },
+    {
+      "id": "attention-is-all-you-need",
+      "title": "Attention Is All You Need",
+      "url": "https://arxiv.org/abs/1706.03762",
+      "publisher": "arXiv",
+      "keywords": ["transformer", "attention", "注意力", "模型架构", "论文"],
+      "summary": "提出 Transformer 架构的原始论文，是理解现代语言模型结构的基础文献。"
+    },
+    {
+      "id": "gpt3-paper",
+      "title": "Language Models are Few-Shot Learners",
+      "url": "https://arxiv.org/abs/2005.14165",
+      "publisher": "arXiv",
+      "keywords": ["gpt-3", "few-shot", "上下文学习", "预训练", "提示"],
+      "summary": "GPT-3 论文，系统讨论了大规模预训练与少样本上下文学习。"
+    },
+    {
+      "id": "chinchilla",
+      "title": "Training Compute-Optimal Large Language Models",
+      "url": "https://arxiv.org/abs/2203.15556",
+      "publisher": "arXiv",
+      "keywords": ["训练", "计算最优", "参数量", "数据量", "chinchilla"],
+      "summary": "Chinchilla 论文，讨论参数量与训练数据量之间的计算最优配比。"
+    },
+    {
+      "id": "deepseek-v3",
+      "title": "DeepSeek-V3 Technical Report",
+      "url": "https://arxiv.org/abs/2412.19437",
+      "publisher": "arXiv",
+      "keywords": ["deepseek", "moe", "专家", "训练", "参数", "v3"],
+      "summary": "DeepSeek-V3 技术报告，包含 MoE 结构、训练成本和推理激活参数等信息。"
+    },
+    {
+      "id": "llama3-paper",
+      "title": "The Llama 3 Herd of Models",
+      "url": "https://arxiv.org/abs/2407.21783",
+      "publisher": "arXiv",
+      "keywords": ["llama", "开源", "开放权重", "训练", "模型"],
+      "summary": "Llama 3 技术报告，介绍开放权重模型的训练、数据与评测方法。"
+    },
+    {
+      "id": "deepseek-r1",
+      "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
+      "url": "https://arxiv.org/abs/2501.12948",
+      "publisher": "arXiv",
+      "keywords": ["deepseek", "r1", "推理", "强化学习", "思维链", "reasoning"],
+      "summary": "DeepSeek-R1 论文，说明推理模型如何通过强化学习获得长链推理能力。"
+    },
+    {
+      "id": "chain-of-thought",
+      "title": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
+      "url": "https://arxiv.org/abs/2201.11903",
+      "publisher": "arXiv",
+      "keywords": ["思维链", "推理", "提示", "chain-of-thought", "cot"],
+      "summary": "思维链提示的原始论文，解释让模型写出中间步骤为何能改善推理任务。"
+    },
+    {
+      "id": "openai-o1",
+      "title": "OpenAI o1 System Card",
+      "url": "https://openai.com/index/openai-o1-system-card/",
+      "publisher": "OpenAI",
+      "keywords": ["o1", "推理模型", "thinking", "系统卡", "安全"],
+      "summary": "OpenAI o1 的系统卡，介绍推理模型的能力、限制与安全评估。"
+    },
+    {
+      "id": "anthropic-extended-thinking",
+      "title": "Anthropic: Extended thinking",
+      "url": "https://docs.anthropic.com/en/docs/build-with-claude/extended-thinking",
+      "publisher": "Anthropic",
+      "keywords": ["thinking", "extended thinking", "推理", "模型", "claude"],
+      "summary": "Anthropic 关于扩展思考的官方文档，说明推理 Token 与产品交互方式。"
+    },
+    {
+      "id": "clip",
+      "title": "Learning Transferable Visual Models From Natural Language Supervision",
+      "url": "https://arxiv.org/abs/2103.00020",
+      "publisher": "arXiv",
+      "keywords": ["clip", "多模态", "图像", "文本", "视觉编码器"],
+      "summary": "CLIP 论文，介绍如何用自然语言监督学习可迁移的视觉表示。"
+    },
+    {
+      "id": "whisper",
+      "title": "Robust Speech Recognition via Large-Scale Weak Supervision",
+      "url": "https://arxiv.org/abs/2212.04356",
+      "publisher": "arXiv",
+      "keywords": ["whisper", "语音", "转写", "asr", "音频"],
+      "summary": "Whisper 论文，说明大规模弱监督语音识别模型的训练与能力边界。"
+    },
+    {
+      "id": "vit",
+      "title": "An Image is Worth 16x16 Words",
+      "url": "https://arxiv.org/abs/2010.11929",
+      "publisher": "arXiv",
+      "keywords": ["vit", "视觉", "transformer", "图像", "patch"],
+      "summary": "Vision Transformer 论文，解释图像如何被切成 patch 后送入 Transformer。"
+    },
+    {
+      "id": "llama-docs",
+      "title": "Llama Documentation",
+      "url": "https://www.llama.com/docs/",
+      "publisher": "Meta",
+      "keywords": ["llama", "开源", "开放权重", "本地部署", "模型"],
+      "summary": "Meta Llama 的官方文档，包含模型卡、许可证与部署说明。"
+    },
+    {
+      "id": "ollama",
+      "title": "Ollama",
+      "url": "https://ollama.com/",
+      "publisher": "Ollama",
+      "keywords": ["本地运行", "部署", "开源模型", "量化", "ollama"],
+      "summary": "在本地运行开放权重模型的工具，适合了解量化与硬件需求。"
+    },
+    {
+      "id": "hf-models",
+      "title": "Hugging Face Models",
+      "url": "https://huggingface.co/models",
+      "publisher": "Hugging Face",
+      "keywords": ["开源模型", "模型库", "权重", "下载", "hugging face"],
+      "summary": "开放权重模型的集中目录，可查看模型卡、许可证和社区评测。"
+    },
+    {
+      "id": "lmarena",
+      "title": "LMArena",
+      "url": "https://lmarena.ai/",
+      "publisher": "LMArena",
+      "keywords": ["模型评测", "榜单", "对比", "arena", "人类偏好"],
+      "summary": "基于人类偏好的模型对战榜单，适合了解模型的相对表现。"
+    },
+    {
+      "id": "artificial-analysis",
+      "title": "Artificial Analysis",
+      "url": "https://artificialanalysis.ai/",
+      "publisher": "Artificial Analysis",
+      "keywords": ["模型评测", "价格", "速度", "延迟", "对比"],
+      "summary": "汇总模型质量、价格、速度和延迟的独立分析站点。"
+    },
+    {
+      "id": "openai-prompting",
+      "title": "OpenAI: Prompt engineering",
+      "url": "https://platform.openai.com/docs/guides/prompt-engineering",
+      "publisher": "OpenAI",
+      "keywords": ["提示词", "prompt", "上下文", "指令", "优化"],
+      "summary": "OpenAI 的提示工程指南，介绍清晰指令、参考文本和任务拆分等策略。"
+    },
+    {
+      "id": "anthropic-prompting",
+      "title": "Anthropic: Prompt engineering overview",
+      "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview",
+      "publisher": "Anthropic",
+      "keywords": ["提示词", "prompt", "上下文", "示例", "指令"],
+      "summary": "Anthropic 的提示工程总览，强调明确、结构化和给出示例。"
+    },
+    {
+      "id": "openai-function-calling",
+      "title": "OpenAI: Function calling",
+      "url": "https://platform.openai.com/docs/guides/function-calling",
+      "publisher": "OpenAI",
+      "keywords": ["工具调用", "function calling", "tool", "api", "参数"],
+      "summary": "OpenAI 的函数调用指南，说明模型如何生成结构化工具调用请求。"
+    },
+    {
+      "id": "anthropic-tool-use",
+      "title": "Anthropic: Tool use",
+      "url": "https://docs.anthropic.com/en/docs/build-with-claude/tool-use/overview",
+      "publisher": "Anthropic",
+      "keywords": ["工具调用", "tool use", "agent", "函数", "参数"],
+      "summary": "Anthropic 的工具使用文档，说明工具定义、调用与结果回传流程。"
+    },
+    {
+      "id": "react-paper",
+      "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+      "url": "https://arxiv.org/abs/2210.03629",
+      "publisher": "arXiv",
+      "keywords": ["agent", "react", "工具调用", "推理", "行动"],
+      "summary": "ReAct 论文，展示模型如何交替进行推理与工具行动，是 Agent 循环的重要参考。"
+    },
+    {
+      "id": "mcp",
+      "title": "Model Context Protocol",
+      "url": "https://modelcontextprotocol.io/",
+      "publisher": "Model Context Protocol",
+      "keywords": ["mcp", "工具", "上下文", "协议", "agent"],
+      "summary": "Model Context Protocol 官方站点，介绍模型与外部工具、数据源的标准化连接方式。"
+    },
+    {
+      "id": "mdn-css-animations",
+      "title": "MDN：使用 CSS 动画",
+      "url": "https://developer.mozilla.org/zh-CN/docs/Web/CSS/CSS_animations/Using_CSS_animations",
+      "publisher": "MDN Web Docs",
+      "keywords": ["css", "动画", "animation", "关键帧", "缓动"],
+      "summary": "MDN 的 CSS 动画指南，包含关键帧、时长、缓动和重复等基础。"
+    },
+    {
+      "id": "motion-docs",
+      "title": "Motion documentation",
+      "url": "https://motion.dev/docs",
+      "publisher": "Motion",
+      "keywords": ["动画", "motion", "framer motion", "spring", "transition"],
+      "summary": "Motion（原 Framer Motion）的官方文档，包含 spring、stagger 等动效参数。"
+    },
+    {
+      "id": "react-spring",
+      "title": "react-spring",
+      "url": "https://react-spring.dev/",
+      "publisher": "react-spring",
+      "keywords": ["动画", "spring", "react", "阻尼", "物理"],
+      "summary": "react-spring 的官方文档，解释弹簧动画的刚度、阻尼和质量参数。"
+    },
+    {
+      "id": "wcag",
+      "title": "WCAG 2.2 Quick Reference",
+      "url": "https://www.w3.org/WAI/WCAG22/quickref/",
+      "publisher": "W3C WAI",
+      "keywords": ["可访问性", "设计", "对比度", "wcag", "界面"],
+      "summary": "WCAG 2.2 的快速参考，列出可读性、对比度和交互无障碍要求。"
+    },
+    {
+      "id": "material-design",
+      "title": "Material Design 3",
+      "url": "https://m3.material.io/",
+      "publisher": "Google",
+      "keywords": ["设计", "布局", "组件", "material", "界面"],
+      "summary": "Google 的 Material Design 3 规范，包含布局、排版、颜色和组件指南。"
+    },
+    {
+      "id": "apple-hig",
+      "title": "Human Interface Guidelines",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/",
+      "publisher": "Apple",
+      "keywords": ["设计", "界面", "交互", "排版", "hig"],
+      "summary": "Apple 的人机界面指南，覆盖布局、字体、颜色和交互模式。"
+    }
+  ]
+}
