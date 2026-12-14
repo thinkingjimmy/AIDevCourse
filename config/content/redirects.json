@@ -81,7 +81,11 @@
   },
   {
     "source": "/zh/courses/ai-coding/what-to-do-when-anxious",
-    "destination": "/zh/courses/getting-started/what-to-do-when-anxious"
+    "destination": "/zh/courses/getting-started"
+  },
+  {
+    "source": "/zh/courses/getting-started/what-to-do-when-anxious",
+    "destination": "/zh/courses/getting-started"
   },
   {
     "source": "/zh/courses/ai-coding/about-this-course",

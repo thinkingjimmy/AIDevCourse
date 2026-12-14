@@ -93,15 +93,19 @@ async function verifyCard(page: Page, locale = 'zh') {
   const starIcon = (await star.locator('[data-slot="author-brand-icon"]').boundingBox())!;
   const starText = (await star.locator('span').last().boundingBox())!;
   expect(Math.abs(starIcon.y + starIcon.height / 2 - starText.y - starText.height / 2)).toBeLessThanOrEqual(1.5);
-  await expect(card.getByRole('img', { name: t.qrPlaceholderLabel })).toBeVisible();
-  const image = card.locator('img');
-  await image.scrollIntoViewIfNeeded();
-  await expect.poll(() => image.evaluate((element: HTMLImageElement) => element.complete && element.naturalWidth > 0)).toBe(true);
+  const qrLink = card.getByRole('link', { name: t.openWechatQr, exact: true });
+  const qr = qrLink.getByRole('img', { name: t.wechatQrAlt });
+  await expect(qrLink).toHaveAttribute('href', '/images/social/wechat-qr.png');
+  await expect(qrLink).toHaveAttribute('target', '_blank');
+  await expect(qr).toHaveAttribute('src', '/images/social/wechat-qr.png');
+  await qrLink.scrollIntoViewIfNeeded();
+  await expect(qr).toBeVisible();
+  await expect.poll(() => card.evaluate(element => [...element.querySelectorAll('img')].every(image => image.complete && image.naturalWidth > 0))).toBe(true);
   const geometry = await card.evaluate(element => {
     const frame = element.closest('[data-author-dialog]')!;
     const bounds = frame.getBoundingClientRect();
     const frameStyle = getComputedStyle(frame);
-    const radii = [...element.querySelectorAll('[data-slot="button"], [data-slot="author-wechat"], [role="img"]')].map(item => getComputedStyle(item).borderRadius);
+    const radii = [...element.querySelectorAll('[data-slot="button"], [data-slot="author-wechat"], .author-wechat-qr')].map(item => getComputedStyle(item).borderRadius);
     return {
       width: bounds.width,
       radius: frameStyle.borderRadius,
@@ -173,6 +177,70 @@ test('author dialog opens from the header and preserves working links', async ({
   await toc.locator('a').last().click();
   await expect(page.locator('article h2').last()).toBeInViewport();
   await test.info().attach('Author dialog geometry', { body: JSON.stringify(geometry, null, 2), contentType: 'application/json' });
+});
+
+test('the course and author card open the same image viewer and keep their place', async ({ page, context }) => {
+  const path = '/zh/courses/getting-started/about-this-course';
+  const imagePath = '/images/social/wechat-qr.png';
+  await page.goto(path);
+  const account = page.locator('article').getByRole('button', { name: '微信公众号', exact: true });
+  await account.scrollIntoViewIfNeeded();
+  const position = (await account.boundingBox())!.y;
+  await account.press('Enter');
+  const link = page.locator('[data-slot="wechat-popover"]').getByRole('link', { name: dictionary('zh').openWechatQr });
+  await expect(link).toBeInViewport({ ratio: 0.99 });
+  await link.press('Enter');
+  const viewer = page.getByRole('dialog', { name: dictionary('zh').wechatQrAlt, exact: true });
+  const image = viewer.locator('img');
+  await expect(image).toHaveAttribute('src', imagePath);
+  await expect(image).toBeInViewport({ ratio: .99 });
+  expect(context.pages()).toHaveLength(1);
+  const [download] = await Promise.all([page.waitForEvent('download'), viewer.getByRole('link', { name: '保存图片' }).click()]);
+  expect(readFileSync(await download.path()).equals(readFileSync(`public${imagePath}`))).toBe(true);
+  await viewer.getByRole('button', { name: '查看实际大小' }).click();
+  await expect(image).toHaveCSS('width', '1074px');
+  await expect(image).toHaveCSS('height', '1431px');
+  const beforeDrag = (await image.boundingBox())!.y;
+  const { width, height } = page.viewportSize()!;
+  await page.mouse.move(width / 2, height / 2);
+  await page.mouse.down();
+  await page.mouse.move(width / 2, height / 2 + 60, { steps: 4 });
+  await page.mouse.up();
+  expect((await image.boundingBox())!.y).toBeGreaterThan(beforeDrag + 40);
+  await viewer.getByRole('button', { name: '适应窗口' }).click();
+  await expect(image).toBeInViewport({ ratio: .99 });
+  await page.keyboard.press('Escape');
+  await expect(viewer).toHaveCount(0);
+  await expect(link).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(account).toBeFocused();
+  expect((await account.boundingBox())!.y).toBeCloseTo(position, 0);
+  await expect(page).toHaveURL(path);
+
+  await openAuthor(page);
+  const dialog = page.locator('[data-author-dialog]');
+  const trigger = dialog.getByRole('link', { name: dictionary('zh').openWechatQr });
+  await trigger.click();
+  await expect(image).toHaveAttribute('src', imagePath);
+  await page.locator('[data-slot="dialog-overlay"]').last().click({ position: { x: 16, y: 16 } });
+  await expect(viewer).toHaveCount(0);
+  await expect(trigger).toBeFocused();
+  await expect(dialog).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(dialog).toHaveCount(0);
+});
+
+test('the WeChat link still opens the original image without JavaScript', async ({ browser, baseURL }) => {
+  const page = await browser.newPage({ baseURL, javaScriptEnabled: false });
+  try {
+    await page.goto('/zh/courses/getting-started/about-this-course');
+    const link = page.locator('article').getByRole('link', { name: '微信公众号', exact: true });
+    const [original] = await Promise.all([page.waitForEvent('popup'), link.click()]);
+    await expect(original).toHaveURL('/images/social/wechat-qr.png');
+    await original.close();
+  } finally {
+    await page.close();
+  }
 });
 
 test('author dialog remains reachable on narrow and short screens', async ({ page }) => {

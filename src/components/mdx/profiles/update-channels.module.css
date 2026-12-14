@@ -1,0 +1,33 @@
+.actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.625rem;
+}
+
+@container updates (15.5rem <= width < 32rem) {
+  .actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .actions > div { grid-column: 1 / -1; }
+}
+
+@container updates (width >= 32rem) {
+  .actions {
+    grid-template-columns: minmax(0, 3fr);
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 2fr);
+  }
+}
+
+.actions button[aria-expanded=true] {
+  border-color: var(--color-brand);
+  background: var(--color-window-panel);
+  box-shadow: inset 1px 1px 0 var(--color-window-shadow);
+}
+
+.popover {
+  z-index: 71;
+  width: min(196px, calc(100vw - 24px), var(--radix-popover-content-available-height, 196px));
+  border-radius: 2px;
+  background: white;
+  filter: drop-shadow(0 4px 10px var(--color-window-shadow));
+  outline: none;
+}

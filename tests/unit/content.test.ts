@@ -69,4 +69,13 @@ describe('publication catalog', () => {
     expect(() => inspectMarkdown('```tsx\n<Quiz onClick={() => eval("x")} />\n```', 'example.mdx')).not.toThrow();
   });
 
+  it('keeps update links in the catalog and rejects unsupported channel content', () => {
+    const inspect = (list: string) => inspectMarkdown(`<UpdateChannels>\n\nFollow along.\n\n${list}\n\n</UpdateChannels>`, 'example.mdx');
+    const website = '- [Website](https://example.com): News';
+    const wechat = '- <WechatQrLink>WeChat</WechatQrLink>';
+    expect(inspect(`${website}\n${wechat}`).links).toEqual([{ label: 'Website', url: 'https://example.com', image: false }]);
+    expect(() => inspect(`${website}\n${website}`)).toThrow('WechatQrLink');
+    expect(() => inspect(`- No link\n${wechat}`)).toThrow('requires a link');
+  });
+
 });

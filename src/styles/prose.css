@@ -23,6 +23,7 @@
     & :where(h2, h3, h4):not(:where(.not-prose, .not-prose *)) { @apply font-sans font-semibold tracking-tight text-foreground; }
     & :where(h1, h2, h3):not(:where(.not-prose, .not-prose *)) { @apply text-brand; }
     & :where(h2):not(:where(.not-prose, .not-prose *)) { @apply mt-10 mb-4 border-b border-brand/20 pb-2 text-3xl leading-heading first:mt-0; }
+    & :where(h2:has(+ [data-component="update-channels"])) { @apply text-balance max-[22rem]:text-2xl; }
     & :where(h3):not(:where(.not-prose, .not-prose *)) { @apply mt-8 mb-3 text-2xl leading-tight; }
     & :where(h4):not(:where(.not-prose, .not-prose *)) { @apply mt-6 mb-2 text-xl; }
     & :where(h1, h2, h3, h4) button { @apply [font:inherit] text-inherit; }

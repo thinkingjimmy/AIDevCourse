@@ -3,10 +3,8 @@
 import { useId, useLayoutEffect, type RefObject } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslations } from 'next-intl';
-import { ChatCircleIcon } from '@phosphor-icons/react/dist/ssr/ChatCircle';
-import { PencilSimpleLineIcon } from '@phosphor-icons/react/dist/ssr/PencilSimpleLine';
-import { Button } from '@/components/ui/button';
 import { createIssueLinks } from './issue-links';
+import { SelectionAction, selectionMenuClass } from './selection-action';
 import type { LessonSelection } from './selection';
 
 type Props = {
@@ -46,16 +44,10 @@ export function SelectionMenu({ title, pageUrl, selection, menuRef }: Props) {
 
   return createPortal(<div ref={menuRef} role="group" aria-label={t('selectionActions')} data-slot="selection-feedback"
     style={{ left: 0, top: 0, visibility: 'hidden' }}
-    className="fixed z-[75] w-max overflow-y-auto rounded-md border border-border bg-background p-0.5 font-sans text-foreground shadow-md"
+    className={`fixed z-[75] overflow-y-auto ${selectionMenuClass}`}
     onMouseDown={event => { if (event.button === 0) event.preventDefault(); }}>
     <div className="flex">
-      {links.map(link => <Button asChild variant="ghost" size="sm" key={link.kind}
-        className="gap-1 rounded-sm px-2 text-xs has-[>svg]:px-2 focus-visible:-outline-offset-2">
-        <a href={link.href} target="_blank" rel="noopener noreferrer" aria-describedby={`${hintId}${truncated ? ` ${noticeId}` : ''}`}>
-          {link.kind === 'question' ? <ChatCircleIcon size={14} aria-hidden /> : <PencilSimpleLineIcon size={14} aria-hidden />}
-          {t(link.kind === 'question' ? 'selectionQuestion' : 'selectionCorrection')}
-        </a>
-      </Button>)}
+      {links.map(link => <SelectionAction key={link.kind} {...link} describedBy={`${hintId}${truncated ? ` ${noticeId}` : ''}`} />)}
     </div>
     <span id={hintId} className="sr-only">{t('selectionDestination')}</span>
     {truncated && <p id={noticeId} className="m-0 max-w-56 px-3 pb-2 text-xs leading-copy text-muted-foreground">{t('selectionExcerpt')}</p>}

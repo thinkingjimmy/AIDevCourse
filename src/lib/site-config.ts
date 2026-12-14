@@ -17,6 +17,5 @@ export const author = {
   xUrl: 'https://x.com/thinkingjimmy',
   bilibiliUrl: 'https://space.bilibili.com/1409205119',
   xiaohongshuUrl: 'https://www.xiaohongshu.com/user/profile/6073d38d00000000010068a6',
-  // Replace the placeholder when the QR image is available.
-  wechatQrImage: '',
+  wechatQrImage: '/images/social/wechat-qr.png',
 };

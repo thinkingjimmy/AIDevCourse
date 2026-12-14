@@ -9,6 +9,9 @@
     "collapseSidebar": "Contraer barra lateral",
     "expandSidebar": "Expandir barra lateral",
     "close": "Cerrar",
+    "actualImageSize": "Ver a tamaño real",
+    "fitImage": "Ajustar a la ventana",
+    "saveImage": "Guardar imagen",
     "toc": "En esta página",
     "markComplete": "Marcar como completada",
     "nextChapter": "Siguiente capítulo",
@@ -202,9 +205,7 @@
     "wechatTitle": "También estoy en WeChat",
     "wechatPrompt": "Escanea para seguir mi cuenta",
     "wechatNote": "Aprende a tu ritmo.",
-    "wechatQrAlt": "Código QR de la cuenta de WeChat de Jimmy",
-    "qrPlaceholder": "QR pendiente",
-    "qrPlaceholderLabel": "Espacio para el código QR de WeChat; aún no se puede escanear"
+    "wechatQrAlt": "Código QR de la cuenta de WeChat de Jimmy"
   },
   "Generation": {
     "label": "Demostración de generación de texto",

@@ -100,11 +100,8 @@ test('completion follows module boundaries and returns from the final lesson to 
   await expect(page).toHaveURL(course.url);
   await page.goto('/zh/courses/getting-started/what-to-learn-in-the-ai-era');
   await button(page).click();
-  await expect(page).toHaveURL('/zh/courses/getting-started/what-to-do-when-anxious');
-  await expect(page.locator('article h1')).toHaveText('很焦虑怎么办？');
-  await button(page).click();
-  const introduction = readCatalog().courses.find((entry) => entry.id === 'ai-coding' && entry.locale === 'zh')!;
-  await expect(page).toHaveURL(introduction.lessons.at(-1)!.url);
+  await expect(page).toHaveURL('/zh/courses/getting-started/why-learn-programming-with-ai');
+  await expect(page.locator('article h1')).toHaveText('既然 AI 都能写好代码了，为何还要学习编程？');
   await button(page).click();
   await expect(page).toHaveURL('/zh/courses/getting-started');
   await expect(page.locator('main h1')).toHaveText('从想法到作品');

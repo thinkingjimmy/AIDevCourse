@@ -22,7 +22,8 @@ async function verifyAuthor(page: Page) {
     ['关注哔哩哔哩', 'https://space.bilibili.com/1409205119'],
   ];
   for (const [name, href] of links) await expect(dialog.getByRole('link', { name, exact: true })).toHaveAttribute('href', href);
-  await expect(dialog.getByRole('img', { name: '公众号二维码占位，暂不可扫描' })).toBeVisible();
+  const qr = dialog.getByRole('link', { name: '查看公众号二维码' });
+  await expect(qr.getByRole('img', { name: '关注 Jimmy 公众号的二维码' })).toHaveAttribute('src', '/images/social/wechat-qr.png');
   const accessibility = await new AxeBuilder({ page }).include('[data-author-dialog]').withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
   expect(accessibility.violations).toEqual([]);
 }
@@ -99,7 +100,7 @@ test.describe('JimmyNote author entry', () => {
     });
   }
 
-  test('provides a reachable 44px waving-hand target on touch devices', async ({ browser, baseURL }) => {
+  test('opens the WeChat viewer from a touch note and restores each layer on close', async ({ browser, baseURL }) => {
     const context = await browser.newContext({ baseURL, hasTouch: true, viewport: { width: 390, height: 844 } });
     try {
       const page = await context.newPage();
@@ -111,6 +112,15 @@ test.describe('JimmyNote author entry', () => {
       expect(bounds.height).toBeGreaterThanOrEqual(44);
       await trigger.tap();
       await verifyAuthor(page);
+      const qr = authorDialog(page).getByRole('link', { name: '查看公众号二维码' });
+      await qr.tap();
+      const viewer = page.locator('[data-image-viewer]');
+      await expect(viewer.locator('img')).toBeInViewport({ ratio: 0.99 });
+      await viewer.locator('img').tap();
+      await expect(viewer.getByRole('button', { name: '适应窗口' })).toBeVisible();
+      await viewer.getByRole('button', { name: '关闭', exact: true }).tap();
+      await expect(viewer).toHaveCount(0);
+      await expect(qr).toBeFocused();
       await authorDialog(page).getByRole('button', { name: '关闭', exact: true }).tap();
       await expect(trigger).toBeFocused();
       await capture(page, 'touch-author-entry');

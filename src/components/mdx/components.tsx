@@ -11,7 +11,7 @@ import { MermaidDiagram } from './mermaid-diagram';
 import {
   AnimationDemo, ChatEditMessageDemo, ChatMessageSequence, FrontendInspectorDemo, FrontendInspectorPractice,
   FrontendLayersDemo, HoverGardenDemo, LLMGenerationDemo, LLMMultiRoundTrainingDemo,
-  LLMPretrainingOverview, LLMSingleRoundTrainingDemo, MenuComparisonDemo, NewtonSecondLawDemo,
+  LLMPretrainingOverview, LLMSingleRoundTrainingDemo, MenuComparisonDemo, NewtonSecondLawDemo, SelectionFeedbackDemo,
 } from './demos/interactive';
 import { Heading } from './heading';
 import { JimmyNote } from './notes/jimmy-note';
@@ -28,8 +28,10 @@ import { YouTube } from './embeds/youtube';
 import { WebsitePreview } from './embeds/website-preview';
 import { ImageCompare } from './image-compare/image-compare';
 import { XProfile, XProfiles } from './profiles/x-profile';
+import { UpdateChannels } from './profiles/update-channels';
 import { getAchievementComponents } from './achievement/components';
 import { ResourceDisks } from '@/components/home/resources';
+import { WechatQrCode, WechatQrLink } from '@/components/author/wechat-qr';
 import { VocabularyCard } from '@/components/vocabulary/embedded-card';
 import type { AchievementDefinition } from '@/lib/content/model';
 import type { MDXComponents } from 'mdx/types';
@@ -98,12 +100,12 @@ export function getMDXComponents(achievements: readonly AchievementDefinition[] 
   const headingProps = (props: ComponentProps<'h1'>) => scope && props.id
     ? { ...props, id: `${scope.prefix}${props.id}`, 'data-heading-url': `${scope.pageUrl}#${props.id}` } : props;
   return {
-    ...defaults, Steps, Step, Callout, JimmyNote, JimmyNoteAnchor, KeyTakeaway, ResourceDisks, VocabularyCard,
+    ...defaults, Steps, Step, Callout, JimmyNote, JimmyNoteAnchor, KeyTakeaway, ResourceDisks, VocabularyCard, WechatQrLink, WechatQrCode,
     Chat, ChatMessage, ChatThinking, ChatToolCall, InlineCitation, ChatMessageSequence, ChatEditMessageDemo,
-    XEmbed, YouTube, WebsitePreview, ImageCompare, XProfile, XProfiles, TokenizationDiagram, TokenProbabilityDiagram, MermaidDiagram,
+    XEmbed, YouTube, WebsitePreview, ImageCompare, XProfile, XProfiles, UpdateChannels, TokenizationDiagram, TokenProbabilityDiagram, MermaidDiagram,
     AnimationDemo, FrontendInspectorDemo, FrontendInspectorPractice, FrontendLayersDemo, HoverGardenDemo,
     LLMGenerationDemo, LLMMultiRoundTrainingDemo, LLMPretrainingOverview, LLMSingleRoundTrainingDemo,
-    MenuComparisonDemo, NewtonSecondLawDemo, ...getAchievementComponents(achievements, scope?.prefix),
+    MenuComparisonDemo, NewtonSecondLawDemo, SelectionFeedbackDemo, ...getAchievementComponents(achievements, scope?.prefix),
     pre: LocalizedCodeBlock,
     a: scope ? props => <LinkPreview {...props} href={props.href?.startsWith('#') ? `${scope.pageUrl}${props.href}` : props.href} /> : LinkPreview,
     ...(scope ? {

@@ -9,6 +9,9 @@
     "collapseSidebar": "Collapse sidebar",
     "expandSidebar": "Expand sidebar",
     "close": "Close",
+    "actualImageSize": "View at actual size",
+    "fitImage": "Fit to window",
+    "saveImage": "Save image",
     "toc": "On this page",
     "markComplete": "Mark as complete",
     "nextChapter": "Next chapter",
@@ -202,9 +205,7 @@
     "wechatTitle": "Find me on WeChat",
     "wechatPrompt": "Scan to follow my channel",
     "wechatNote": "Learn at your own pace.",
-    "wechatQrAlt": "QR code for Jimmy’s WeChat channel",
-    "qrPlaceholder": "QR coming soon",
-    "qrPlaceholderLabel": "WeChat QR placeholder; not scannable yet"
+    "wechatQrAlt": "QR code for Jimmy’s WeChat channel"
   },
   "Generation": {
     "label": "Text continuation demo",

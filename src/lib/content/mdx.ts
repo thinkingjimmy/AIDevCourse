@@ -15,7 +15,7 @@ import { isEmbedOnlyNote } from './note-numbers';
 import { validateCodeFolds } from './code-folds';
 import { parseResourceDiskIds } from './resource-disks';
 import { isDictionaryTerm } from '../vocabulary/collections';
-export const supportedComponents = ['Callout', 'JimmyNote', 'JimmyNoteAnchor', 'KeyTakeaway', 'ResourceDisks', 'VocabularyCard', 'Chat', 'ChatMessage', 'ChatThinking', 'ChatToolCall', 'InlineCitation', 'ChatMessageSequence', 'ChatEditMessageDemo', 'XEmbed', 'YouTube', 'WebsitePreview', 'ImageCompare', 'XProfile', 'XProfiles', 'Steps', 'Step', 'LLMGenerationDemo', 'MenuComparisonDemo', 'NewtonSecondLawDemo', 'AnimationDemo', 'FrontendLayersDemo', 'FrontendInspectorDemo', 'FrontendInspectorPractice', 'TokenizationDiagram', 'TokenProbabilityDiagram', 'LLMPretrainingOverview', 'LLMSingleRoundTrainingDemo', 'LLMMultiRoundTrainingDemo', 'HoverGardenDemo', 'Achievement', 'AchievementOption'] as const;
+export const supportedComponents = ['Callout', 'JimmyNote', 'JimmyNoteAnchor', 'KeyTakeaway', 'ResourceDisks', 'VocabularyCard', 'WechatQrLink', 'WechatQrCode', 'Chat', 'ChatMessage', 'ChatThinking', 'ChatToolCall', 'InlineCitation', 'ChatMessageSequence', 'ChatEditMessageDemo', 'SelectionFeedbackDemo', 'XEmbed', 'YouTube', 'WebsitePreview', 'ImageCompare', 'XProfile', 'XProfiles', 'UpdateChannels', 'Steps', 'Step', 'LLMGenerationDemo', 'MenuComparisonDemo', 'NewtonSecondLawDemo', 'AnimationDemo', 'FrontendLayersDemo', 'FrontendInspectorDemo', 'FrontendInspectorPractice', 'TokenizationDiagram', 'TokenProbabilityDiagram', 'LLMPretrainingOverview', 'LLMSingleRoundTrainingDemo', 'LLMMultiRoundTrainingDemo', 'HoverGardenDemo', 'Achievement', 'AchievementOption'] as const;
 type Element = {
   name: string; attributes: { type: string; name: string; value: unknown }[];
   children: { type: string; value?: string; name?: string; children?: Element['children'] }[];
@@ -68,12 +68,32 @@ export function inspectMarkdown(body: string, file: string, lineOffset = 0) {
         if (element.children.some((child) => child.type !== 'text' || child.value?.trim())) fail('AnimationDemo does not accept children');
         if (element.attributes.length !== 1 || element.attributes[0].name !== 'type' || !['stagger', 'spring', 'skeleton', 'count-up', 'typewriter', 'marquee'].includes(element.attributes[0].value as string)) fail('AnimationDemo requires one static type: stagger, spring, skeleton, count-up, typewriter, or marquee');
       }
-      if (['ChatMessageSequence', 'ChatEditMessageDemo', 'LLMPretrainingOverview', 'LLMSingleRoundTrainingDemo', 'LLMMultiRoundTrainingDemo', 'TokenProbabilityDiagram', 'NewtonSecondLawDemo', 'FrontendLayersDemo', 'FrontendInspectorDemo', 'FrontendInspectorPractice', 'HoverGardenDemo'].includes(element.name)) {
+      if (['WechatQrCode', 'ChatMessageSequence', 'ChatEditMessageDemo', 'SelectionFeedbackDemo', 'LLMPretrainingOverview', 'LLMSingleRoundTrainingDemo', 'LLMMultiRoundTrainingDemo', 'TokenProbabilityDiagram', 'NewtonSecondLawDemo', 'FrontendLayersDemo', 'FrontendInspectorDemo', 'FrontendInspectorPractice', 'HoverGardenDemo'].includes(element.name)) {
         if (element.attributes.length) fail(`${element.name} does not accept attributes`);
         if (node.type !== 'mdxJsxFlowElement') fail(`${element.name} must be a standalone block`);
         if (element.children.some((child) => child.type !== 'text' || child.value?.trim())) fail(`${element.name} does not accept children`);
       }
-      if (['KeyTakeaway', 'XProfiles'].includes(element.name) && element.attributes.length) fail(`${element.name} does not accept attributes`);
+      if (['KeyTakeaway', 'XProfiles', 'WechatQrLink', 'UpdateChannels'].includes(element.name) && element.attributes.length) fail(`${element.name} does not accept attributes`);
+      if (element.name === 'UpdateChannels') {
+        const list = element.children.at(-1);
+        if (node.type !== 'mdxJsxFlowElement' || list?.type !== 'list' || element.children.slice(0, -1).some(child => child.type !== 'paragraph')) {
+          fail('UpdateChannels requires optional introductory paragraphs followed by a Markdown list');
+        }
+        const items = list?.children ?? [];
+        if (items.length < 2) fail('UpdateChannels requires at least one link and a final WechatQrLink');
+        items.forEach((item, index) => {
+          const [paragraph] = item.children ?? [];
+          const [link, ...details] = paragraph?.children ?? [];
+          if (item.children?.length !== 1 || paragraph.type !== 'paragraph') fail('Each channel requires a single paragraph');
+          if (index === items.length - 1) {
+            if (link?.name !== 'WechatQrLink' || details.length) fail('The last channel must contain only a WechatQrLink');
+          } else if (link?.type !== 'link' || details.some(child => child.type !== 'text')) fail('Each channel requires a link followed by optional plain text');
+        });
+      }
+      if (element.name === 'WechatQrLink') {
+        if (node.type !== 'mdxJsxTextElement') fail('WechatQrLink must be inline');
+        if (!toString(node).trim() || element.children.some(child => child.type !== 'text')) fail('WechatQrLink requires a plain text label');
+      }
       if (element.name === 'XProfiles') {
         if (node.type !== 'mdxJsxFlowElement') fail('XProfiles must be a standalone block');
         const profiles = element.children.filter(child => child.type !== 'text' || child.value?.trim());

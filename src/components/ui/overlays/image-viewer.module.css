@@ -1,0 +1,50 @@
+.viewer {
+  --image-width: calc(100vw - 32px);
+  --image-height: calc(100dvh - 112px);
+  inset: 0;
+  z-index: 81;
+  width: fit-content;
+  height: fit-content;
+  max-height: none;
+  margin: auto;
+  translate: none;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.controls {
+  position: fixed;
+  top: max(6px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+  display: flex;
+  flex-direction: row-reverse;
+  gap: 4px;
+  color: white;
+}
+
+.controls > * { width: 44px; height: 44px; border-radius: 50%; cursor: pointer; }
+.controls > *:hover { background: #ffffff26; }
+.controls > *:focus-visible { outline: 2px solid white; outline-offset: -2px; }
+
+.viewport {
+  max-width: var(--image-width);
+  max-height: var(--image-height);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: 2px;
+}
+
+.image { display: block; width: max-content; cursor: zoom-in; }
+.image:focus-visible { outline: 3px solid var(--color-brand); outline-offset: -3px; }
+.image img { width: auto; height: auto; max-width: var(--image-width); max-height: min(48rem, var(--image-height)); }
+.image[aria-pressed=true] { cursor: zoom-out; }
+.image[aria-pressed=true]:active { cursor: grabbing; }
+.image[aria-pressed=true] img { max-width: none; max-height: none; }
+
+@media (max-height: 30rem) and (orientation: landscape) {
+  .viewer { --image-width: calc(100vw - 120px); --image-height: calc(100dvh - 32px); }
+  .controls { flex-direction: column; right: max(8px, env(safe-area-inset-right)); }
+}

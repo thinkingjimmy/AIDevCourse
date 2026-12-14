@@ -1,0 +1,42 @@
+@reference 'tailwindcss/theme.css';
+@reference '../../../styles/tokens.css';
+
+.scene {
+  @apply pointer-events-none pt-20 pb-24 text-center text-xl leading-copy text-reading;
+}
+
+.menu {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  translate: -50%;
+  display: flex;
+  transform-origin: bottom;
+}
+
+.menu[data-active=question] [data-action=question],
+.menu[data-active=correction] [data-action=correction] {
+  background: var(--color-accent);
+}
+
+.cursor {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  color: var(--color-foreground);
+  filter: drop-shadow(1px 1px 0 white) drop-shadow(-1px -1px 0 white);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-playing=true] .cursor { transition: transform 50ms linear; }
+}
+
+@container (max-width: 519px) {
+  .scene { @apply pb-36 text-base; }
+}
+
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .scene { @apply pb-24; }
+  .cursor { display: none; }
+}

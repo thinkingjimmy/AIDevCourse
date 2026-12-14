@@ -31,7 +31,7 @@ for (const scenario of [
       const intermediate = catalog.getByRole('region', { name: '中级', exact: true });
       const card = beginner.getByRole('link', { name: title, exact: true });
       await expect(card).toHaveAttribute('href', url);
-      await expect(card.locator('.disk-meta')).toHaveText('起步6 课');
+      await expect(card.locator('.disk-meta')).toHaveText('起步5 课');
       await expect(page.locator('[data-slot="hero-primary-action"]')).toHaveAttribute('href', url);
       await expect(catalog.getByRole('heading', { level: 2 })).toHaveText(['入门', '中级']);
       await expect(beginner.getByRole('heading', { level: 3 })).toHaveText([title, 'LLM 101', 'DeepSeek 101', '设计 101', '动效 101']);
@@ -59,12 +59,12 @@ for (const scenario of [
       await expect(page.getByRole('link', { name: '1.3 致谢与参考资料', exact: true })).toHaveAttribute('href', acknowledgementsUrl);
       await expect(page.locator('.course-directory').getByRole('link', { name: /更新日志/ })).toHaveCount(0);
       await expect(page.getByRole('link', { name: '2.1 AI 时代，我们到底要学什么?', exact: true })).toHaveAttribute('href', `${url}/what-to-learn-in-the-ai-era`);
-      await expect(page.getByRole('link', { name: '2.2 很焦虑怎么办？', exact: true })).toHaveAttribute('href', `${url}/what-to-do-when-anxious`);
-      await expect(page.getByRole('link', { name: `2.3 ${programmingTitle}`, exact: true })).toHaveAttribute('href', programmingUrl);
+      const programming = page.getByRole('link', { name: `2.2 ${programmingTitle}`, exact: true });
+      await expect(programming).toHaveAttribute('href', programmingUrl);
       await expect(page.locator('[role="tablist"]')).toHaveCount(0);
       await expect(page.getByRole('heading', { name: /你将学会|适合谁学/ })).toHaveCount(0);
       await testInfo.attach('Independent course directory', { body: await page.screenshot({ fullPage: true }), contentType: 'image/png' });
-      await page.getByRole('link', { name: `2.3 ${programmingTitle}`, exact: true }).click();
+      await programming.click();
       await expect(page).toHaveURL(programmingUrl);
       await expect(page.locator('article h1')).toHaveText(programmingTitle);
       await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -86,7 +86,7 @@ for (const scenario of [
         await expect(sidebar.locator('.course-navigation > ul > li > p')).toHaveText(['01 学前必看', '02 我的一些碎碎念']);
       }
       await expect(sidebar.locator('[data-sidebar="menu-sub-button"]')).toHaveText([
-        '1.1 关于这门课', '1.2 常见问题（FAQ）', '1.3 致谢与参考资料', '2.1 AI 时代，我们到底要学什么?', '2.2 很焦虑怎么办？', `2.3 ${programmingTitle}`,
+        '1.1 关于这门课', '1.2 常见问题（FAQ）', '1.3 致谢与参考资料', '2.1 AI 时代，我们到底要学什么?', `2.2 ${programmingTitle}`,
       ]);
       await expect(sidebar.locator('a[aria-current="page"]')).toHaveText('1.1 关于这门课');
       await testInfo.attach('Reordered course navigation', { body: await sidebar.screenshot({ animations: 'disabled' }), contentType: 'image/png' });
@@ -116,7 +116,7 @@ test('untranslated introduction courses stay out of the catalog', async ({ page 
 
 test('renamed introduction redirects saved links and restores completion', async ({ page, request }, testInfo) => {
   const evidence = [];
-  for (const suffix of ['', '/what-to-learn-in-the-ai-era', '/what-to-do-when-anxious', '/about-this-course']) {
+  for (const suffix of ['', '/what-to-learn-in-the-ai-era', '/about-this-course']) {
     const source = `/zh/courses/ai-coding${suffix}`;
     const destination = `${url}${suffix}`;
     const response = await request.get(source, { maxRedirects: 0 });
@@ -135,6 +135,18 @@ test('renamed introduction redirects saved links and restores completion', async
   expect(await page.evaluate(key => localStorage.getItem(key), key)).toBe(value);
   await testInfo.attach('Redirected course links', { body: JSON.stringify(evidence, null, 2), contentType: 'application/json' });
   await testInfo.attach('Restored lesson completion', { body: await page.screenshot(), contentType: 'image/png' });
+});
+
+test('retired lesson bookmarks go directly to the course directory', async ({ request }) => {
+  const slug = 'what-to-do-when-anxious';
+  for (const course of ['ai-coding', 'getting-started']) {
+    const response = await request.get(`/zh/courses/${course}/${slug}`, { maxRedirects: 0 });
+    expect(response.status()).toBe(308);
+    expect(response.headers().location).toBe(url);
+  }
+  const sitemap = await (await request.get('/sitemap.xml')).text();
+  expect(sitemap).not.toContain(slug);
+  expect(sitemap).toContain(programmingUrl);
 });
 
 test('changelog lives outside courses at /zh/changelog and redirects the legacy course URL', async ({ page, request, baseURL }, testInfo) => {

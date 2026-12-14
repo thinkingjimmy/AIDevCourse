@@ -16,13 +16,19 @@ export function AuthorBrandIcon({ brand, className }: {
   </span>;
 }
 
+export function AuthorButton({ children, className }: { children: ReactNode; className?: string }) {
+  return <Button asChild variant="brand-outline" size="sm"
+    className={cn('author-window-action h-auto min-h-11 min-w-11 flex-nowrap gap-1.5 px-3 py-2 text-xs leading-snug whitespace-normal', className)}>
+    {children}
+  </Button>;
+}
+
 export function AuthorAction({ href, label, className, children }: {
   href: string; label: string; className?: string; children: ReactNode;
 }) {
-  return <Button asChild variant="brand-outline" size="sm" aria-label={label} title={label}
-    className={cn('author-window-action h-auto min-h-11 min-w-11 flex-nowrap gap-1.5 px-3 py-2 text-xs leading-snug whitespace-normal', className)}>
-    <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>
-  </Button>;
+  return <AuthorButton className={className}>
+    <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={label}>{children}</a>
+  </AuthorButton>;
 }
 
 export function AuthorSupportActions({ className, stacked = false }: { className?: string; stacked?: boolean }) {

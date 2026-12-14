@@ -25,7 +25,7 @@
 }
 ```
 
-导读课程可在 frontmatter 中设置 `section: introduction`，首页会将其放入难度分组之前的「开始之前」。`level` 仍表示课程难度；未设置 `section` 的课程继续按难度分组。当前中文导读课程「从想法到作品」位于 `content/zh/getting-started/`，卡片和总览复用首页电脑拆解动图；「学前必看」下的 1.1「关于这门课」位于 `before-you-start/about-this-course.mdx`；1.2「常见问题（FAQ）」位于 `before-you-start/faq.mdx`，记录写作原因、是否推出付费教程等常见问题；1.3「致谢与参考资料」位于 `before-you-start/acknowledgements.mdx`，记录读者反馈与写作时参考的教程资料。「我的一些碎碎念」的三课位于 `musings/`，由该目录的 `meta.json` 排序；2.3「既然 AI 都能写好代码了，为何还要学习编程？」位于 `why-learn-programming-with-ai.mdx`，正文待补充。课程根目录只放介绍和模块顺序，课时放入对应模块。公开路径使用 `getting-started`，稳定标识 `courseId: ai-coding` 用于关联已有学习记录，旧课程地址通过 `config/content/redirects.json` 跳转。更新日志（Changelog）为与 `courses` 平级的独立页面，位于 `content/zh/changelog.mdx`，使用 `pageId: changelog` 与 `sourceLocale: zh`，公开路径为 `/zh/changelog`，旧地址 `/zh/courses/getting-started/changelog` 通过 `config/content/redirects.json` 永久跳转。
+导读课程可在 frontmatter 中设置 `section: introduction`，首页会将其放入难度分组之前的「开始之前」。`level` 仍表示课程难度；未设置 `section` 的课程继续按难度分组。当前中文导读课程「从想法到作品」位于 `content/zh/getting-started/`，卡片和总览复用首页电脑拆解动图；「学前必看」下的 1.1「关于这门课」位于 `before-you-start/about-this-course.mdx`；1.2「常见问题（FAQ）」位于 `before-you-start/faq.mdx`，记录写作原因、是否推出付费教程等常见问题；1.3「致谢与参考资料」位于 `before-you-start/acknowledgements.mdx`，记录读者反馈与写作时参考的教程资料。「我的一些碎碎念」的两课位于 `musings/`，由该目录的 `meta.json` 排序。2.2「既然 AI 都能写好代码了，为何还要学习编程？」位于 `why-learn-programming-with-ai.mdx`，正文待补充。课程根目录只放介绍和模块顺序，课时放入对应模块。公开路径使用 `getting-started`，稳定标识 `courseId: ai-coding` 用于关联已有学习记录，旧课程地址通过 `config/content/redirects.json` 跳转。更新日志（Changelog）为与 `courses` 平级的独立页面，位于 `content/zh/changelog.mdx`，使用 `pageId: changelog` 与 `sourceLocale: zh`，公开路径为 `/zh/changelog`，旧地址 `/zh/courses/getting-started/changelog` 通过 `config/content/redirects.json` 永久跳转。
 
 课程介绍不计入课时数量。课程可以先发布介绍，再逐步添加课时。没有课时的课程保留首页卡片和总览，显示「内容更新中」，不显示开始第一课或课时统计。完全没有课程的语言会显示本地化空状态。
 
@@ -108,7 +108,11 @@ Use `XProfile` for a reusable X recommendation card. Required attributes are sta
 </XProfiles>
 ```
 
-标题从 frontmatter 渲染为唯一 h1，正文从 `##` 开始。支持普通 Markdown、表格、围栏代码、图片，以及 `Callout`、`JimmyNote`、`JimmyNoteAnchor`、`KeyTakeaway`、`ResourceDisks`、`VocabularyCard`、`Chat`、`ChatMessage`、`ChatThinking`、`ChatToolCall`、`InlineCitation`、`ChatMessageSequence`、`ChatEditMessageDemo`、`XEmbed`、`YouTube`、`WebsitePreview`、`XProfile`、`XProfiles`、`Steps`、`Step`、`LLMGenerationDemo`、`MenuComparisonDemo`、`AnimationDemo`、`FrontendLayersDemo`、`FrontendInspectorDemo`、`FrontendInspectorPractice`、`TokenizationDiagram`、`TokenProbabilityDiagram`、`LLMPretrainingOverview`、`LLMSingleRoundTrainingDemo`、`LLMMultiRoundTrainingDemo`、`HoverGardenDemo`、`Achievement`、`AchievementOption`。`.md` 与 `.mdx` 均通过统一 MDX 管线，同路径只能保留一种扩展名。
+标题从 frontmatter 渲染为唯一 h1，正文从 `##` 开始。支持普通 Markdown、表格、围栏代码、图片，以及 `Callout`、`JimmyNote`、`JimmyNoteAnchor`、`KeyTakeaway`、`ResourceDisks`、`VocabularyCard`、`WechatQrLink`、`WechatQrCode`、`UpdateChannels`、`Chat`、`ChatMessage`、`ChatThinking`、`ChatToolCall`、`InlineCitation`、`ChatMessageSequence`、`ChatEditMessageDemo`、`XEmbed`、`YouTube`、`WebsitePreview`、`XProfile`、`XProfiles`、`Steps`、`Step`、`LLMGenerationDemo`、`MenuComparisonDemo`、`AnimationDemo`、`FrontendLayersDemo`、`FrontendInspectorDemo`、`FrontendInspectorPractice`、`TokenizationDiagram`、`TokenProbabilityDiagram`、`LLMPretrainingOverview`、`LLMSingleRoundTrainingDemo`、`LLMMultiRoundTrainingDemo`、`HoverGardenDemo`、`Achievement`、`AchievementOption`。`.md` 与 `.mdx` 均通过统一 MDX 管线，同路径只能保留一种扩展名。
+
+Use `<WechatQrCode />` on its own line to display the scannable code, or an inline `<WechatQrLink>` with a plain text label and no attributes for a text link. Both open the original QR image in the same viewer as the author card. Without JavaScript, the link opens the PNG directly.
+
+Wrap the introduction and channel list in `<UpdateChannels>` without attributes. Use one Markdown link per list item, optionally followed by plain text. Place the author's website immediately before the final `<WechatQrLink>`. This places the WeChat button next to the website button. The WeChat button shows a QR code in a popover. Select the code to view or save the original image.
 
 Markdown 表格的单元格不支持 HTML 或组件，但行尾留空的单元格会自动并入前一个单元格，用来表达跨列合并。表格的列数由表头决定；一行只写两列内容的三列表格，其第二个单元格会横跨后两列。纵向合并（rowspan）暂不支持，需要纵向合并时请拆成多行或改用正文说明。
 

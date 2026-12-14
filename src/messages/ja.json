@@ -9,6 +9,9 @@
     "collapseSidebar": "サイドバーを折りたたむ",
     "expandSidebar": "サイドバーを開く",
     "close": "閉じる",
+    "actualImageSize": "実際のサイズで表示",
+    "fitImage": "ウィンドウに合わせる",
+    "saveImage": "画像を保存",
     "toc": "このページの内容",
     "markComplete": "完了にする",
     "nextChapter": "次の章へ",
@@ -202,9 +205,7 @@
     "wechatTitle": "WeChat でもつながりましょう",
     "wechatPrompt": "スキャンして公式アカウントをフォロー",
     "wechatNote": "自分のペースで学びましょう。",
-    "wechatQrAlt": "Jimmy の WeChat 公式アカウントの QR コード",
-    "qrPlaceholder": "QR 準備中",
-    "qrPlaceholderLabel": "WeChat QR コードの仮表示。まだスキャンできません"
+    "wechatQrAlt": "Jimmy の WeChat 公式アカウントの QR コード"
   },
   "Generation": {
     "label": "文章の続きを生成するデモ",
