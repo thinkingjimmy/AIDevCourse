@@ -1,6 +1,8 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import type { KeyboardEvent, MouseEvent } from 'react';
+import { CaretLeftIcon } from '@phosphor-icons/react/dist/ssr/CaretLeft';
+import { CaretRightIcon } from '@phosphor-icons/react/dist/ssr/CaretRight';
 import type { Locale } from '@/lib/i18n/config';
 import { homePath, type GalleryView } from '@/lib/i18n/routing';
 import { Macintosh } from './macintosh';
@@ -17,8 +19,8 @@ export const playStationArtwork = '/images/home/pixel-playstation.webp';
 const galleryViews = ['courses', 'resources', 'dictionaries'] as const satisfies readonly GalleryView[];
 const fullTurn = 2 * Math.PI;
 const step = fullTurn / galleryViews.length;
-// Stage-width (cqi) ring. The tilt puts the left rear slot nearer than the right one, so the three rest at distinct depths.
-const ring = { spreadLeft: 32, spreadRight: 40, lift: 34, shrink: .5, fade: .5, tilt: .3, booksSpread: .68, booksLift: .7 };
+// Stage-width (cqi) tilted 3-tier ring: front (center 1.00x), mid (left 0.77x), back (right 0.62x).
+const ring = { spreadLeft: 31, spreadRight: 36, lift: 26, shrink: .41, veil: .42, tilt: .28, booksSpread: .66, booksLift: .86 };
 
 export function adjacentView(view: GalleryView, direction: SwitchDirection) {
   return galleryViews[(galleryViews.indexOf(view) + direction + galleryViews.length) % galleryViews.length];
@@ -31,24 +33,37 @@ function smoothstep(from: number, to: number, value: number) {
   return t * t * (3 - 2 * t);
 }
 
-function deviceFrame(device: GalleryView, angle: number) {
+function veilFilter(haze: number, animated = false) {
+  if (haze <= .001) return animated ? 'contrast(1) brightness(1)' : 'none';
+  // Solid atmospheric veil (opacity stays 1) so rear hardware never ghosts through overlapping devices.
+  const alpha = 1 - ring.veil * haze;
+  const bright = 1 + (1 - alpha) * .94;
+  const contrast = alpha / bright;
+  return `contrast(${contrast.toFixed(4)}) brightness(${bright.toFixed(4)})`;
+}
+
+function deviceFrame(device: GalleryView, angle: number, animated = false) {
   const phase = angle - restAngle(device);
   const side = Math.sin(phase);
   const distance = (1 - Math.cos(phase)) / 2 * (1 + ring.tilt * side);
-  // The low book stack hides less of the rear devices, so the ring tightens as it comes forward.
-  const booksFront = smoothstep(-.5, 1, Math.cos(angle - restAngle('dictionaries')));
+  // The low book stack sits ahead of both tall devices, so the rear pair tightens into a solid 3-tier overlap.
+  const booksFront = smoothstep(.15, 1, Math.cos(angle - restAngle('dictionaries')));
   const x = side * (side < 0 ? ring.spreadLeft : ring.spreadRight) * (1 - (1 - ring.booksSpread) * booksFront);
   const lift = ring.lift * (1 - (1 - ring.booksLift) * booksFront);
-  // Fade only toward the back so crossing devices stay opaque instead of ghosting through each other.
-  const haze = smoothstep(.2, 1, distance);
+  const haze = smoothstep(.15, 1, distance);
   return {
     transform: `translate(calc(-50% + ${x.toFixed(3)}cqi), ${(-lift * distance).toFixed(3)}cqi) scale(${(1 - ring.shrink * distance).toFixed(4)})`,
-    opacity: Number((1 - ring.fade * haze).toFixed(3)),
+    filter: veilFilter(haze, animated),
     zIndex: 1 + Math.round((1.2 - distance) * 50),
   };
 }
 
-function motionFrame(element: Element) {
+function deviceMotionFrame(element: Element) {
+  const { transform, filter, zIndex } = getComputedStyle(element);
+  return { transform, filter: filter === 'none' ? 'contrast(1) brightness(1)' : filter, zIndex };
+}
+
+function deckMotionFrame(element: Element) {
   const { transform, opacity, visibility, zIndex } = getComputedStyle(element);
   return { transform, opacity, visibility, zIndex };
 }
@@ -64,8 +79,8 @@ export function orbitDevices(home: HTMLElement, from: GalleryView, to: GalleryVi
   const timing: KeyframeAnimationOptions = { duration, easing: 'cubic-bezier(.45,0,.15,1)', fill: 'both' };
   const frames = [...home.querySelectorAll<HTMLElement>('[data-home-device]')].map(device => {
     const view = device.dataset.homeDevice as GalleryView;
-    const poses: Keyframe[] = Array.from({ length: 21 }, (_, frame) => deviceFrame(view, start + (end - start) * frame / 20));
-    if (previous) poses[0] = motionFrame(device);
+    const poses: Keyframe[] = Array.from({ length: 21 }, (_, frame) => deviceFrame(view, start + (end - start) * frame / 20, true));
+    if (previous) poses[0] = deviceMotionFrame(device);
     return { element: device, poses };
   });
   const offset = Math.min(32, home.clientWidth * .07) * direction;
@@ -75,12 +90,12 @@ export function orbitDevices(home: HTMLElement, from: GalleryView, to: GalleryVi
   const outgoing = home.querySelector<HTMLElement>(`[data-gallery-view="${from}"]`);
   const incoming = home.querySelector<HTMLElement>(`[data-gallery-view="${to}"]`);
   if (outgoing) {
-    const start = previous ? motionFrame(outgoing) : resting;
+    const start = previous ? deckMotionFrame(outgoing) : resting;
     const end = slide(-offset);
     frames.push({ element: outgoing, poses: [start, { ...end, offset: handoff }, end] });
   }
   if (incoming) {
-    const start = previous ? motionFrame(incoming) : slide(offset);
+    const start = previous ? deckMotionFrame(incoming) : slide(offset);
     frames.push({ element: incoming, poses: [start, { ...start, offset: handoff }, resting] });
   }
   previous?.animations.forEach(animation => animation.cancel());
@@ -114,7 +129,7 @@ export function HomeDeviceStage({ view, title, status, locale, labels, onSwitch,
   };
   return <div data-slot="home-hero-art" className="gallery-computer" role="group" aria-label={labels.switchView} onKeyDown={onKeyDown}>
     <Link className="gallery-view-arrow" data-direction="previous" href={homePath(locale, previous)} aria-label={labels.switchTo[previous].previous}
-      scroll={false} prefetch={false} onClick={event => onSwitch(event, previous, -1)}><span aria-hidden>&lt;</span></Link>
+      scroll={false} prefetch={false} onClick={event => onSwitch(event, previous, -1)}><CaretLeftIcon size={18} aria-hidden /></Link>
     <div className="gallery-device-stage">
       {galleryViews.map(device => {
         const active = device === view;
@@ -130,6 +145,6 @@ export function HomeDeviceStage({ view, title, status, locale, labels, onSwitch,
       })}
     </div>
     <Link className="gallery-view-arrow" data-direction="next" href={homePath(locale, next)} aria-label={labels.switchTo[next].next}
-      scroll={false} prefetch={false} onClick={event => onSwitch(event, next, 1)}><span aria-hidden>&gt;</span></Link>
+      scroll={false} prefetch={false} onClick={event => onSwitch(event, next, 1)}><CaretRightIcon size={18} aria-hidden /></Link>
   </div>;
 }

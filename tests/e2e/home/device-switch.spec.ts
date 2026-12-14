@@ -246,6 +246,7 @@ test('left and right arrows cycle through all three devices on the same stage', 
   const gallery = page.locator('.home-gallery');
   const stage = await page.locator('.gallery-device-stage').elementHandle();
   const arrows = page.locator('.gallery-view-arrow');
+  const order = ['courses', 'resources', 'dictionaries'] as const;
   const views = {
     courses: { url: '/zh', panel: 'courses' },
     resources: { url: '/zh?view=resources', panel: 'resources' },
@@ -264,6 +265,29 @@ test('left and right arrows cycle through all three devices on the same stage', 
     await expect(gallery.locator('[data-home-device][data-front]')).toHaveAttribute('data-home-device', view);
     await expect(gallery.locator('[data-gallery-view]:visible')).toHaveAttribute('data-gallery-view', panel);
     expect(await stage!.evaluate(element => element.isConnected)).toBe(true);
+    const index = order.indexOf(view);
+    const tiers = await gallery.locator('[data-home-device]').evaluateAll(elements => Object.fromEntries(
+      elements.map(element => {
+        const rect = element.getBoundingClientRect();
+        const style = getComputedStyle(element);
+        return [element.getAttribute('data-home-device')!, {
+          centerX: rect.left + rect.width / 2, left: rect.left, right: rect.right, bottom: rect.bottom,
+          opacity: style.opacity, filter: style.filter, zIndex: Number(style.zIndex),
+        }];
+      }),
+    ));
+    const front = tiers[view], mid = tiers[order[(index + 1) % 3]], back = tiers[order[(index + 2) % 3]];
+    expect([front.opacity, mid.opacity, back.opacity]).toEqual(['1', '1', '1']);
+    expect(front.filter).toBe('none');
+    expect(mid.filter).not.toBe('none');
+    expect(back.filter).not.toBe('none');
+    expect(front.zIndex).toBeGreaterThan(mid.zIndex);
+    expect(mid.zIndex).toBeGreaterThan(back.zIndex);
+    expect(mid.centerX).toBeLessThan(front.centerX);
+    expect(front.centerX).toBeLessThan(back.centerX);
+    expect(front.bottom).toBeGreaterThan(mid.bottom);
+    expect(mid.bottom).toBeGreaterThan(back.bottom);
+    if (view === 'dictionaries') expect(mid.right).toBeGreaterThan(back.left);
     if (view === 'dictionaries' && direction === 'next') {
       await testInfo.attach('Books in the foreground', { body: await page.screenshot(), contentType: 'image/png' });
     }
