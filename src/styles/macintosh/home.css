@@ -11,17 +11,15 @@
   .gallery-masthead { position: sticky; top: 0; z-index: 40; isolation: isolate; }
   .gallery-masthead::before { content: ''; position: absolute; z-index: -1; inset: 0 calc((100% - 100vw) / 2); background: var(--color-background); }
   .gallery-hero {
-    --gallery-art-width: clamp(280px, 52.5svh, 472px);
+    --gallery-art-width: clamp(280px, 62svh, 472px);
     --gallery-arrow-size: 44px;
     --gallery-arrow-gap: 5px;
     --site-logo-mark-size: 40px;
     --site-logo-wordmark-height: 27px;
-    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 24px; padding: 20px 0;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 24px; padding: 32px 0 24px;
   }
   .gallery-copy {
     grid-column: 1; grid-row: 1; min-width: 0;
-    /* Align the visible logo with the device stack after accounting for the logo's tap target. */
-    margin-block-start: max(0px, (min(100%, var(--gallery-art-width)) - 2 * (var(--gallery-arrow-size) + var(--gallery-arrow-gap))) * .06 - (2.75rem - var(--site-logo-mark-size)) / 2);
   }
   .gallery-heading { container-type: inline-size; }
   .gallery-heading > .site-header-logo { margin-bottom: 10px; }
@@ -190,7 +188,7 @@
     .disk-grid { grid-template-columns: repeat(2,minmax(0,136px)); gap: 22px 12px; }
   }
   @media (max-height: 600px) and (min-width: 722px) {
-    .gallery-hero { --gallery-art-width: max(226px, 50svh); --site-logo-mark-size: 36px; --site-logo-wordmark-height: 22px; padding-top: 4px; padding-bottom: 12px; gap: 0 24px; }
+    .gallery-hero { --gallery-art-width: max(256px, 58svh); --site-logo-mark-size: 36px; --site-logo-wordmark-height: 22px; padding-top: 4px; padding-bottom: 12px; gap: 0 24px; }
     .gallery-heading > .site-header-logo { margin-bottom: 4px; }
     .gallery-title { --gallery-title-size: 1.75rem; }
     .gallery-actions { margin-top: 12px; }

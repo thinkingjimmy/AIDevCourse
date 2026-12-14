@@ -14,7 +14,7 @@
     grid-area: 1 / 2;
     position: relative;
     isolation: isolate;
-    aspect-ratio: 100 / 96;
+    aspect-ratio: 100 / 77;
   }
   .gallery-device {
     position: absolute;
@@ -144,7 +144,7 @@
   }
   @media (max-width: 721px) {
     .gallery-computer {
-      --gallery-stack-space: 24px;
+      --gallery-stack-space: 8px;
       width: 100%;
       grid-template-columns: repeat(2, var(--gallery-arrow-size));
       justify-content: space-between;

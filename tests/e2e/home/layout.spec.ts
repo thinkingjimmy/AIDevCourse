@@ -39,14 +39,26 @@ for (const scenario of [
           const hero = element.getBoundingClientRect();
           const logo = element.querySelector('.site-header-logo')!.getBoundingClientRect();
           const title = element.querySelector('h1')!.getBoundingClientRect();
+          const copy = element.querySelector('.gallery-copy')!.getBoundingClientRect();
+          const heading = element.querySelector('.gallery-heading')!.getBoundingClientRect();
+          const art = element.querySelector('[data-slot="home-hero-art"]')!.getBoundingClientRect();
+          const stage = element.querySelector('.gallery-device-stage')!.getBoundingClientRect();
+          const front = element.querySelector('[data-home-device][data-front]')!.getBoundingClientRect();
+          const leftGroup = copy.width > 0 ? copy : heading;
           return { width: hero.width, viewportWidth: document.documentElement.clientWidth, logoLeft: logo.left, contentLeft: hero.left,
-            logoTitleGap: title.top - logo.bottom, overflow: document.documentElement.scrollWidth > innerWidth };
+            logoTitleGap: title.top - logo.bottom, leftGroupRight: leftGroup.right, artLeft: art.left,
+            centerOffset: Math.abs((leftGroup.top + leftGroup.bottom) / 2 - (art.top + art.bottom) / 2),
+            stageTopSlack: front.top - stage.top, overflow: document.documentElement.scrollWidth > innerWidth };
         });
         const padding = scenario.width < 359 ? 32 : scenario.width <= 721 ? 40 : 56;
         expect(metrics.width).toBeCloseTo(Math.min(1024, metrics.viewportWidth) - padding, 1);
         expect(metrics.logoLeft).toBeCloseTo(metrics.contentLeft, 1);
         expect(metrics.logoTitleGap).toBeGreaterThanOrEqual(8);
         expect(metrics.logoTitleGap).toBeLessThanOrEqual(14);
+        expect(metrics.leftGroupRight).toBeLessThan(metrics.artLeft);
+        expect(metrics.centerOffset).toBeLessThanOrEqual(2);
+        expect(metrics.stageTopSlack).toBeGreaterThanOrEqual(-1);
+        expect(metrics.stageTopSlack).toBeLessThanOrEqual(4);
         expect(metrics.overflow).toBe(false);
         // WebKit can exclude the scrollbar gutter when it evaluates width queries.
         const columns = await page.evaluate(() => matchMedia('(max-width: 721px)').matches ? 2
