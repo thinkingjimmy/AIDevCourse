@@ -5,6 +5,10 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 
+const lessonPath = process.env.CONTENT_TEST === '1'
+  ? '/zh/courses/ai-coding/verify-results'
+  : '/zh/courses/llm-101/how-models-calculate-token-probabilities';
+
 for (const scenario of [
   { name: 'desktop', width: 1280, height: 960, javaScriptEnabled: true },
   { name: 'narrow', width: 320, height: 844, javaScriptEnabled: true },
@@ -87,13 +91,13 @@ for (const scenario of [
       await preview.screenshot({ path: screenshot, animations: 'disabled', style: 'header { visibility: hidden; }' });
       await test.info().attach('Math preview', { path: screenshot, contentType: 'image/png' });
       await test.info().attach('Formula evidence', { body: JSON.stringify({ scenario, annotations, geometry, fonts }, null, 2), contentType: 'application/json' });
-      expect((await page.goto('/zh/courses/llm-101/how-models-calculate-token-probabilities'))?.status()).toBe(200);
-      const published = page.locator('.course-prose .katex-display');
-      await expect(published).toHaveCount(1);
-      await expect(published.locator('annotation')).toHaveText('y = ax + b');
+      expect((await page.goto(lessonPath))?.status()).toBe(200);
+      const lessonFormula = page.locator('.course-prose .katex-display');
+      await expect(lessonFormula).toHaveCount(1);
+      await expect(lessonFormula.locator('annotation')).toHaveText('y = ax + b');
       const lessonScreenshot = test.info().outputPath(`formula-lesson-${scenario.name}.png`);
-      await published.screenshot({ path: lessonScreenshot });
-      await test.info().attach('Published formula', { path: lessonScreenshot, contentType: 'image/png' });
+      await lessonFormula.screenshot({ path: lessonScreenshot });
+      await test.info().attach('Lesson formula', { path: lessonScreenshot, contentType: 'image/png' });
     } finally { await context.close(); }
   });
 }
