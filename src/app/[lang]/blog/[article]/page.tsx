@@ -22,7 +22,7 @@ export default async function BlogArticlePage({ params, searchParams }: Props) {
   const { lang, article } = await params;
   if (!isLocale(lang)) notFound();
   setRequestLocale(lang);
-  return <main className="@container/reader flex min-h-0 min-w-0 flex-1 flex-col">
+  return <main className="@container/reader flex min-h-0 min-w-0 flex-1 flex-col [&_pre[data-language=text]]:w-full [&_pre[data-language=text]]:wrap-anywhere [&_pre[data-language=text]]:whitespace-pre-wrap">
     <LessonPage locale={lang} course={blogSlug} lesson={[article]} searchParams={searchParams} />
   </main>;
 }

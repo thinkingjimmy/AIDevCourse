@@ -41,10 +41,14 @@ const lessons = [
 ];
 const comparison = {
   slug: 'gpt-6-2-vs-opus-5-5',
-  title: 'GPT6.2 评测：对比 Opus 5.5',
+  title: 'GPT Sol 6.2 评测：对比 Opus 5.5',
   description: '内容待补充。',
 };
-const catalogSlugs = [...lessons.map(lesson => lesson.slug), 'ai-era-saas', comparison.slug];
+const prompts = {
+  slug: 'claude-codebase-prompts',
+  title: '10 条能让 Claude 自动清理和优化项目的 Prompt',
+};
+const catalogSlugs = [...lessons.map(lesson => lesson.slug), 'ai-era-saas', comparison.slug, prompts.slug];
 const digest = (body: Buffer) => createHash('sha256').update(body).digest('hex');
 
 for (const scenario of [
@@ -120,7 +124,7 @@ for (const scenario of [
         await page.waitForFunction(() => document.documentElement.style.getPropertyValue('--home-masthead-height'));
         await cards.first().focus();
         const screen = page.locator('[data-slot="playstation-screen"]');
-        await expect(screen.locator('.pixel-screen-title')).toHaveText(comparison.title);
+        await expect(screen.locator('.pixel-screen-title')).toHaveText(prompts.title);
         expect(await screen.evaluate(element => {
           const screen = element.getBoundingClientRect();
           const title = element.querySelector('.pixel-screen-title')!.getBoundingClientRect();
@@ -245,6 +249,35 @@ for (const scenario of [
     } finally { await context.close(); }
   });
 }
+
+test('bilingual prompts wrap on a narrow phone and copy without changing the text', async ({ page }, testInfo) => {
+  const source = readFileSync(`content/zh/blog/${prompts.slug}.mdx`, 'utf8');
+  const snippets = [...source.matchAll(/```text title="(中文版|英文原版)"\n([\s\S]*?)\n```/g)];
+  expect(snippets).toHaveLength(20);
+  await page.setViewportSize({ width: 320, height: 900 });
+  await page.route('https://platform.twitter.com/widgets.js', route => route.abort());
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'clipboard', { value: {
+      writeText: async (text: string) => { document.documentElement.dataset.copiedCode = text; },
+    } });
+  });
+  await page.goto(`${course}/${prompts.slug}`);
+  await expect(page.locator('article h1')).toHaveText(prompts.title);
+  const blocks = page.locator('article [data-component="code-block"]');
+  await expect(blocks).toHaveCount(snippets.length);
+  await expect(page.locator('article a[href^="https://x.com/theo/status/"]')).toHaveCount(10);
+  await expect(page.locator('article a[href="https://x.com/thinkingjimmy/status/2136337642577093021"]')).toBeVisible();
+  await page.getByRole('link', { name: '直达 10 条中英文提示词' }).click();
+  await expect(page.locator('article h2').last()).toBeInViewport();
+  await testInfo.attach('Bilingual prompt on a phone', { body: await page.screenshot(), contentType: 'image/png' });
+  for (const [index, [, label, text]] of snippets.entries()) {
+    const block = blocks.nth(index);
+    const viewport = block.getByRole('region', { name: label });
+    expect(await viewport.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
+    await block.locator('.copy-button').click();
+    await expect.poll(() => page.evaluate(() => document.documentElement.dataset.copiedCode)).toBe(text);
+  }
+});
 
 test('old blog indexes redirect to the PS2 list and articles keep their routes', async ({ page, request, baseURL }, testInfo) => {
   const paths = catalogSlugs.map(slug => `${course}/${slug}`);

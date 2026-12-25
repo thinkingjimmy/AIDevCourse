@@ -24,6 +24,10 @@
     "destination": "/zh/blog/ai-era-saas"
   },
   {
+    "source": "/zh/courses/blog/claude-codebase-prompts",
+    "destination": "/zh/blog/claude-codebase-prompts"
+  },
+  {
     "source": "/zh/courses/llm-101/what-can-you-do-with-ai-chat",
     "destination": "/zh/courses/deepseek-101/ai-chat-advice"
   },

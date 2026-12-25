@@ -26,6 +26,7 @@ const discPrints = new Map([
   ['no-loyalty-to-ai-coding-tools', ['100% 100%', '#103846']],
   ['ai-era-saas', ['100% 0%', '#24473f']],
   ['gpt-6-2-vs-opus-5-5', ['0% 100%', '#30245d']],
+  ['claude-codebase-prompts', ['100% 100%', '#103846']],
 ]);
 function opticalDiscPrint(id: string) {
   const [position, color] = discPrints.get(id) ?? [];
