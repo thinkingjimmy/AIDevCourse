@@ -37,8 +37,9 @@ for (const scenario of [
       await expect(beginner.getByRole('heading', { level: 3 })).toHaveText([title, 'LLM 101', 'DeepSeek 101', '设计 101', '动效 101']);
       await expect(intermediate.getByRole('heading', { level: 3 })).toHaveText(['Coding 101', 'Agent 101']);
       await expect(intermediate.getByRole('link', { name: 'Coding 101', exact: true }).locator('.disk-level')).toHaveText('中级');
-      await expect(catalog.locator('[data-slot="course-update-stamp"]')).toHaveCount(3);
-      for (const name of ['设计 101', 'Coding 101', 'Agent 101']) {
+      const updatingCourses = ['DeepSeek 101', '设计 101', '动效 101', 'Coding 101', 'Agent 101'];
+      await expect(catalog.locator('[data-slot="course-update-stamp"]')).toHaveCount(updatingCourses.length);
+      for (const name of updatingCourses) {
         const updatingCourse = catalog.getByRole('link', { name, exact: true });
         const stamp = updatingCourse.locator('[data-slot="course-update-stamp"]');
         await expect(stamp).toHaveText('更新中');
