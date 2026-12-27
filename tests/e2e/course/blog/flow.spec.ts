@@ -41,9 +41,9 @@ const lessons = [
   },
 ];
 const comparison = {
-  slug: 'gpt-6-2-vs-opus-5-5',
-  title: 'GPT Sol 6.2 评测：对比 Opus 5.5',
-  description: '内容待补充。',
+  slug: 'no-more-slop-01',
+  title: 'No More Slop #01 · 2026：平静湖面下的湍急漩涡',
+  description: '2026 年表面风平浪静，水面下却转起了湍急的漩涡：从硅谷一线的「时间错位」、成本与权限门槛、订阅软件双账单，聊到 2027 年普通人为什么不能信「大睡理论」。',
 };
 const prompts = {
   slug: 'claude-codebase-prompts',

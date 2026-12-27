@@ -26,7 +26,7 @@ const discPrints = new Map([
   ['enterprise-ai-adoption-roi', [discSprite('0% 0%'), '#422436']],
   ['no-loyalty-to-ai-coding-tools', [discSprite('100% 100%'), '#103846']],
   ['ai-era-saas', [discSprite('100% 0%'), '#24473f']],
-  ['gpt-6-2-vs-opus-5-5', [discSprite('0% 100%'), '#30245d']],
+  ['no-more-slop-01', [discSprite('0% 100%'), '#30245d']],
   ['claude-codebase-prompts', ['url("/images/home/discs/claude-codebase-prompts.avif") center / cover', '#fc935b']],
 ]);
 function opticalDiscPrint(id: string) {

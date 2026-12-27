@@ -83,7 +83,7 @@ for (const [input, width] of [['mouse', 1440], ['touch', 320]] as const) {
       await page.goto('/zh?view=resources');
       await page.waitForFunction(() => document.documentElement.style.getPropertyValue('--home-masthead-height'));
       await page.locator('[data-slot="home-playstation"] img').evaluate(image => (image as HTMLImageElement).decode());
-      const articleCase = page.locator('[data-blog-article="gpt-6-2-vs-opus-5-5"] [data-slot="ps2-case"]');
+      const articleCase = page.locator('[data-blog-article="no-more-slop-01"] [data-slot="ps2-case"]');
       await articleCase.scrollIntoViewIfNeeded();
 
       const insertion = articleCase.evaluate(box => {
@@ -151,7 +151,7 @@ for (const [input, width] of [['mouse', 1440], ['touch', 320]] as const) {
       expect(retracted.bottom).toBeLessThan(seated.bottom / 2);
       expect(retracted.height).toBeCloseTo(seated.height, 0);
       expect(retracted.opacity).toBe('1');
-      await expect(page).toHaveURL('/zh/blog/gpt-6-2-vs-opus-5-5');
+      await expect(page).toHaveURL('/zh/blog/no-more-slop-01');
       await expect(page.locator('html')).not.toHaveAttribute('data-course-zoom');
     } finally {
       await context.close();

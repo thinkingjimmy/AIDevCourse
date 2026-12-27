@@ -16,8 +16,16 @@
     "destination": "/zh/blog/enterprise-ai-adoption-roi"
   },
   {
+    "source": "/zh/courses/blog/no-more-slop-01",
+    "destination": "/zh/blog/no-more-slop-01"
+  },
+  {
+    "source": "/zh/blog/gpt-6-2-vs-opus-5-5",
+    "destination": "/zh/blog/no-more-slop-01"
+  },
+  {
     "source": "/zh/courses/blog/gpt-6-2-vs-opus-5-5",
-    "destination": "/zh/blog/gpt-6-2-vs-opus-5-5"
+    "destination": "/zh/blog/no-more-slop-01"
   },
   {
     "source": "/zh/courses/blog/ai-era-saas",
