@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { mockEmbeds } from '../../mdx/embeds/fixtures';
 
 test.skip(process.env.CONTENT_TEST === '1', 'Uses the published blog course.');
 
@@ -85,6 +86,11 @@ for (const scenario of [
         await expect(card.locator('[data-slot="ps2-case-lid"]')).toHaveCSS('transform', 'none');
         await expect(card.locator('[data-slot="ps2-case"]')).toHaveText('');
       }
+      const covers = await cards.locator('.ps2-case-art').evaluateAll(elements => elements.map(element => {
+        const { backgroundImage, backgroundPosition } = getComputedStyle(element, '::before');
+        return `${backgroundImage} ${backgroundPosition}`;
+      }));
+      expect(new Set(covers).size).toBe(newestFirst.length);
       await expect.poll(() => cards.first().locator('.ps2-case svg use').evaluateAll(elements =>
         elements.map(element => (element as SVGUseElement).getBBox().width > 0))).toEqual([true, true, true]);
       for (const lesson of lessons) {
@@ -250,6 +256,52 @@ for (const scenario of [
   });
 }
 
+test('blog outline links to all four methods and ten prompts under their sections', async ({ page }, testInfo) => {
+  await page.setViewportSize({ width: 1440, height: 800 });
+  await mockEmbeds(page);
+  await page.goto(`${course}/${prompts.slug}`);
+  const article = page.locator('article > .prose');
+  const toc = page.locator('[data-slot="lesson-toc"]');
+  const links = toc.getByRole('link');
+  const numbers = [4, 10].flatMap((count, section) =>
+    Array.from({ length: count }, (_, index) => `${section + 1}.${index + 1}`));
+  await expect(article.locator('h3')).toHaveCount(numbers.length);
+  expect((await article.locator('h3').allTextContents()).map(title => title.split(' ')[0])).toEqual(numbers);
+  await expect(links).toHaveCount(16);
+  expect(await links.evaluateAll(items => items.map(item => item.getAttribute('href'))))
+    .toEqual(await article.locator('h2, h3').evaluateAll(headings => headings.map(heading => `#${heading.id}`)));
+
+  const anchor = article.locator('[data-jimmy-note-anchor="theo-thread"]');
+  await expect(anchor).toHaveText('最近 Theo 发了一串能帮助大家快速消耗 Opus token 的 prompt。');
+  await expect(article.locator('[data-embed="x"]')).toHaveCount(0);
+  const post = page.locator('[data-jimmy-note-card="theo-thread"] [data-note-variant="embed"] iframe');
+  await expect(post).toBeVisible();
+  await expect(post).toHaveAttribute('src', /id=2136193752117252340/);
+  const outline = (await toc.boundingBox())!;
+  expect(outline.x + outline.width).toBeLessThan((await article.boundingBox())!.x);
+  await testInfo.attach('Blog outline and source note', { body: await page.screenshot(), contentType: 'image/png' });
+
+  const method = toc.getByRole('link', { name: '1.1 对抗式分工：别让同一个 Agent 既当运动员又当裁判', exact: true });
+  const label = '[data-slot="lesson-toc-label"]';
+  expect((await method.locator(label).boundingBox())!.x).toBeGreaterThan((await links.first().locator(label).boundingBox())!.x);
+  await method.click();
+  await expect(article.locator('h3:target')).toBeInViewport();
+  await expect(method).toHaveAttribute('aria-current', 'location');
+  await testInfo.attach('Blog outline', { body: await page.screenshot(), contentType: 'image/png' });
+
+  await page.setViewportSize({ width: 1440, height: 480 });
+  await article.locator('h3').last().evaluate(heading => heading.scrollIntoView());
+  await expect(links.last()).toHaveAttribute('aria-current', 'location');
+  await expect(links.last()).toBeInViewport();
+
+  await page.setViewportSize({ width: 1100, height: 700 });
+  await method.focus();
+  await expect(page.getByRole('tooltip')).toHaveText((await method.textContent())!);
+  await method.press('Enter');
+  await expect(method).toHaveAttribute('aria-current', 'location');
+  await expect(article.locator('h3').first()).toBeInViewport();
+});
+
 test('bilingual prompts wrap on a narrow phone and copy without changing the text', async ({ page }, testInfo) => {
   const source = readFileSync(`content/zh/blog/${prompts.slug}.mdx`, 'utf8');
   const snippets = [...source.matchAll(/```text title="(中文版|英文原版)"\n([\s\S]*?)\n```/g)];
@@ -266,9 +318,13 @@ test('bilingual prompts wrap on a narrow phone and copy without changing the tex
   const blocks = page.locator('article [data-component="code-block"]');
   await expect(blocks).toHaveCount(snippets.length);
   await expect(page.locator('article a[href^="https://x.com/theo/status/"]')).toHaveCount(10);
-  await expect(page.locator('article a[href="https://x.com/thinkingjimmy/status/2136337642577093021"]')).toBeVisible();
-  await page.getByRole('link', { name: '直达 10 条中英文提示词' }).click();
-  await expect(page.locator('article h2').last()).toBeInViewport();
+  await expect(page.getByRole('link', { name: /直达 10 条中英文提示词|在 X 上讨论/ })).toHaveCount(0);
+  await page.locator('[data-note-trigger-for="theo-thread"]').click();
+  const sourceLink = page.locator('[data-slot="jimmy-note-popover"] [data-embed="x"] a');
+  await expect(sourceLink).toBeVisible();
+  await expect(sourceLink).toHaveAttribute('href', 'https://x.com/i/status/2136193752117252340');
+  await page.keyboard.press('Escape');
+  await page.locator('article h2').last().scrollIntoViewIfNeeded();
   await testInfo.attach('Bilingual prompt on a phone', { body: await page.screenshot(), contentType: 'image/png' });
   for (const [index, [, label, text]] of snippets.entries()) {
     const block = blocks.nth(index);

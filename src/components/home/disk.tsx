@@ -20,18 +20,19 @@ const materials = new Map<string, typeof variants[number]>([
   ['design-101', 'index'], ['motion-101', 'plum'], ['agent-101', 'cobalt'], ['vocabulary', 'amber'], ['animation-vocabulary', 'plum'],
   ['programming-vocabulary', 'brick'],
 ]);
+const discSprite = (position: string) => `url("${opticalDiscArtwork}") ${position} / 200% 200%`;
 const discPrints = new Map([
-  [blogCourseId, ['0% 0%', '#422436']],
-  ['enterprise-ai-adoption-roi', ['0% 0%', '#422436']],
-  ['no-loyalty-to-ai-coding-tools', ['100% 100%', '#103846']],
-  ['ai-era-saas', ['100% 0%', '#24473f']],
-  ['gpt-6-2-vs-opus-5-5', ['0% 100%', '#30245d']],
-  ['claude-codebase-prompts', ['100% 100%', '#103846']],
+  [blogCourseId, [discSprite('0% 0%'), '#422436']],
+  ['enterprise-ai-adoption-roi', [discSprite('0% 0%'), '#422436']],
+  ['no-loyalty-to-ai-coding-tools', [discSprite('100% 100%'), '#103846']],
+  ['ai-era-saas', [discSprite('100% 0%'), '#24473f']],
+  ['gpt-6-2-vs-opus-5-5', [discSprite('0% 100%'), '#30245d']],
+  ['claude-codebase-prompts', ['url("/images/home/discs/claude-codebase-prompts.avif") center / cover', '#fc935b']],
 ]);
 function opticalDiscPrint(id: string) {
-  const [position, color] = discPrints.get(id) ?? [];
+  const [artwork, color] = discPrints.get(id) ?? [];
   return {
-    '--disc-print': position ? `${color} url("${opticalDiscArtwork}") ${position} / 200% 200% no-repeat` : undefined,
+    '--disc-print': artwork && `${color} ${artwork} no-repeat`,
     '--disc-print-color': color ?? '#103846',
   } as CSSProperties;
 }

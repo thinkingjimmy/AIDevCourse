@@ -5,64 +5,64 @@ title: "10 条能让 Claude 自动清理和优化项目的 Prompt"
 description: "让一个 Agent 找出多余的代码，再让另一个证明它不能删。"
 ---
 
-最近 Theo 发了一串能帮助大家快速消耗 Opus token 的 prompt。
+<JimmyNoteAnchor id="theo-thread">最近 Theo 发了一串能帮助大家快速消耗 Opus token 的 prompt。</JimmyNoteAnchor>
+
+<JimmyNote anchor="theo-thread">
+  <XEmbed url="https://x.com/theo/status/2136193752117252340" title="Theo 的 Claude 提示词原串" />
+</JimmyNote>
 
 逐条 prompt 看完，并且测试了下，的确很好用。总结并抽象整理了几个关键方法论，希望对大家有帮助。
 
-[直达 10 条中英文提示词](#二完整清单theo-的-10-条-prompt解释--中英文对照) · [在 X 上讨论](https://x.com/thinkingjimmy/status/2136337642577093021)
-
-<XEmbed url="https://x.com/theo/status/2136193752117252340" title="Theo 的 Claude 提示词原串" />
-
 ## 一、可复用的 4 个方法论
 
-### 1. 对抗式分工：别让同一个 Agent 既当运动员又当裁判
+### 1.1 对抗式分工：别让同一个 Agent 既当运动员又当裁判
 
 只派一个 Agent 去「找问题」，它很容易为了交差把有用代码当垃圾删掉，或者硬凑一堆经不起推敲的优化建议。
 
 Theo 的做法是强制拆出对立角色：
 
-- 在「审计垃圾代码」（[第 06 条](#06全量审计代码库里的-ai-垃圾代码slop-audit)）里，把每条疑似问题交给第二个 Agent，专门证明这段代码其实必须保留，逼它去查配置文件、入口点、构建脚本和动态加载；
-- 在「降本提速」（[第 07 条](#07排查高开销与慢路径省钱并提升应用性能)）里，动手改代码前先让独立 Agent 逐条证伪想法。
+- 在「审计垃圾代码」（[第 06 条](#26-全量审计代码库里的-ai-垃圾代码slop-audit)）里，把每条疑似问题交给第二个 Agent，专门证明这段代码其实必须保留，逼它去查配置文件、入口点、构建脚本和动态加载；
+- 在「降本提速」（[第 07 条](#27-排查高开销与慢路径省钱并提升应用性能)）里，动手改代码前先让独立 Agent 逐条证伪想法。
 
 **如何复用**：做架构评审、文章改稿、需求评估或竞品分析时，与其让同一个会话「再自查一遍」，不如另起一个独立会话专门唱反调、找反例。
 
-### 2. 数据先于猜想：先拿现状基线，再谈改什么
+### 1.2 数据先于猜想：先拿现状基线，再谈改什么
 
 不设置数据门槛，Agent 很容易凭直觉优化一个看起来很聪明、实际没人感知得到的细节。
 
 Theo 在多条 Prompt 里都会把「先测试」作为硬性条件：
 
-- 性能优化（[第 04 条](#04另开-opus-线程持续深挖-10-倍性能提升灵感来自-tobi)）要求「先测出现状，没数据就别提猜想」，改动后还要测超大账号、慢速网络、老旧设备、断连等恶劣条件；
-- 清理单元测试（[第 09 条](#09清理慢且不稳定的无用单元测试)）先连跑 10 遍摸出偶发失败，再翻过去 30 天真实 PR 与本地 Agent 的失败记录，标出真正拦过错的 "good tests"；
-- CI 提速（[第 10 条](#10把-ci-速度提到-24-倍并压缩成本)）要求每个 PR 顶部直接算清单次提速和 30 天省下的时间与费用。
+- 性能优化（[第 04 条](#24-另开-opus-线程持续深挖-10-倍性能提升灵感来自-tobi)）要求「先测出现状，没数据就别提猜想」，改动后还要测超大账号、慢速网络、老旧设备、断连等恶劣条件；
+- 清理单元测试（[第 09 条](#29-清理慢且不稳定的无用单元测试)）先连跑 10 遍摸出偶发失败，再翻过去 30 天真实 PR 与本地 Agent 的失败记录，标出真正拦过错的 "good tests"；
+- CI 提速（[第 10 条](#210-把-ci-速度提到-24-倍并压缩成本)）要求每个 PR 顶部直接算清单次提速和 30 天省下的时间与费用。
 
 **如何复用**：任何优化任务（SEO、页面加载、运营转化、工作流提效），先要求 Agent 拉出真实日志或现状数字建基线，再按预期收益排序决定先后。
 
-### 3. 写死授权红线和交付格式
+### 1.3 写死授权红线和交付格式
 
 很多人不敢让 Agent 在后台跑长程任务，是因为只笼统嘱咐了一句「小心点」，其实这样并不安全。
 
 Theo 的做法：
 
-- 垃圾代码审计（[第 06 条](#06全量审计代码库里的-ai-垃圾代码slop-audit)）明确「现在先不要改任何代码」，只交清单和风险评估；
-- 降本提速（[第 07 条](#07排查高开销与慢路径省钱并提升应用性能)）写明「简单且没有副作用的优化自己直接合并，涉及计费、鉴权、迁移或删除数据的必须等我确认」；
-- 清理 PR 和 Issue（[第 08 条](#08批量清理积压的无用-pr-和-issue)）设了三道保险——最近 7 天有维护者动过的跳过、关闭前先看总数与 20 个示例（含最拿不准的）及 3 条评论示例、获批后真正关闭前还要再复查一次新动态；其余优化类任务统一要求提 PR、在顶部打固定标签（"COMPUTE WINS"、"TOOL CALL WINS"、"10WH (10x Win Hunt)"、"CI Win"）并按收益与风险排序。
+- 垃圾代码审计（[第 06 条](#26-全量审计代码库里的-ai-垃圾代码slop-audit)）明确「现在先不要改任何代码」，只交清单和风险评估；
+- 降本提速（[第 07 条](#27-排查高开销与慢路径省钱并提升应用性能)）写明「简单且没有副作用的优化自己直接合并，涉及计费、鉴权、迁移或删除数据的必须等我确认」；
+- 清理 PR 和 Issue（[第 08 条](#28-批量清理积压的无用-pr-和-issue)）设了三道保险——最近 7 天有维护者动过的跳过、关闭前先看总数与 20 个示例（含最拿不准的）及 3 条评论示例、获批后真正关闭前还要再复查一次新动态；其余优化类任务统一要求提 PR、在顶部打固定标签（"COMPUTE WINS"、"TOOL CALL WINS"、"10WH (10x Win Hunt)"、"CI Win"）并按收益与风险排序。
 
 **如何复用**：给 Agent 派批量或定时任务时，定如下规则：**哪些事允许直接做、碰到哪些对象必须停下来问、最终按什么格式汇总以便你可以几分钟内做决定**。
 
-### 4. 把历史记录变成复利
+### 1.4 把历史记录变成复利
 
 Theo 的做法是：
 
-- 先确保机器的 Agent 历史留足 6 个月（[第 01 条](#01保留-agent-历史记录至少-6-个月)），
-- 再用历史记录反查问题，比如：算力瓶颈（[第 02 条](#02审计算力瓶颈帮-agent-提升并行能力)）和慢工具调用（[第 03 条](#03排查慢工具调用争取-10-倍提速)）；
-- 最后是[第 05 条](#05把历史失败案例变成评测集并迭代拉高分数)——把反复出现的失败案例抽成一套自有评测（eval），把 skills、工具、系统提示词和配置都放进可编辑环境，先确认复现真实失败，再迭代把评测分拉高。
+- 先确保机器的 Agent 历史留足 6 个月（[第 01 条](#21-保留-agent-历史记录至少-6-个月)），
+- 再用历史记录反查问题，比如：算力瓶颈（[第 02 条](#22-审计算力瓶颈帮-agent-提升并行能力)）和慢工具调用（[第 03 条](#23-排查慢工具调用争取-10-倍提速)）；
+- 最后是[第 05 条](#25-把历史失败案例变成评测集并迭代拉高分数)——把反复出现的失败案例抽成一套自有评测（eval），把 skills、工具、系统提示词和配置都放进可编辑环境，先确认复现真实失败，再迭代把评测分拉高。
 
 **如何复用**：只要你在任何工作流里重复纠正过 AI 两次以上（比如固定格式、术语边界、检查遗漏），就把「原始任务 + 你的纠正」留下来，专门用来验证新提示词或新模型到底有没有真正改掉老毛病。
 
 ## 二、完整清单：Theo 的 10 条 Prompt（解释 + 中英文对照）
 
-### 01｜保留 Agent 历史记录（至少 6 个月）
+### 2.1 保留 Agent 历史记录（至少 6 个月）
 
 最轻量的前置一步，为后面第 02、03、05 条积累分析素材。对应**方法论 4（把历史记录变成复利）**。
 
@@ -78,7 +78,7 @@ This one is light, but it's an easy W that helps the others in the future:
 Go through all the agent configs on all my machines for the code agents I use, such as Claude Code, Codex, Antigravity etc. Make sure they all preserve history for at least 6 months.
 ```
 
-### 02｜审计算力瓶颈，帮 Agent 提升并行能力
+### 2.2 审计算力瓶颈，帮 Agent 提升并行能力
 
 Theo 建议先做这一条：同时跑多个 Agent 时如果频繁卡在 CPU 或内存上，后面所有并行任务都会拖慢。对应**方法论 2 + 3 + 4**。
 
@@ -94,7 +94,7 @@ Do this one first, it will help your agents do more in parallel:
 Audit my history using agents in this codebase and find places where we were bottlenecked by CPU, RAM and compute availability. How can we optimize our codebase and our workflows to use less compute? Open PRs for all the wins you find, and rank them by size of win and level of risk (high, medium and low). Label them all "COMPUTE WINS" at the top of the description.
 ```
 
-### 03｜排查慢工具调用，争取 10 倍提速
+### 2.3 排查慢工具调用，争取 10 倍提速
 
 从过往会话里算出 Agent 有多少时间浪费在等待工具调用上，专门找能提速 10 倍的卡点。对应**方法论 2 + 3 + 4**。
 
@@ -110,7 +110,7 @@ Improve tooling for your agents:
 Audit my history using agents in this codebase and find places where tool calls were slow. How much time is spent waiting on things? What things can we speed up by 10x? Open PRs for all the wins you find, and rank them by size of win and level of risk (high, medium and low). Label them all "TOOL CALL WINS" at the top of the description.
 ```
 
-### 04｜另开 Opus 线程持续深挖 10 倍性能提升（灵感来自 @tobi）
+### 2.4 另开 Opus 线程持续深挖 10 倍性能提升（灵感来自 @tobi）
 
 用一个「假定藏着 10 倍优化」的叙事推动新线程持续深挖，并每 1–2 小时巡检催促、把非低风险 PR 的风险往下压。对应**方法论 2（没数据不提猜想 + 恶劣场景复测）+ 3**。
 
@@ -158,7 +158,7 @@ Periodically check in on the thread (every 1-2 hours) and if it's stalled out, s
 'these are all impressive wins, but my friend said none of them are the one they found. Keep hunting. If any PRs aren't already at "low risk", tell the agent that owns them to fix the risks where possible. I want as many low risk, high win PRs as possible'
 ```
 
-### 05｜把历史失败案例变成评测集，并迭代拉高分数
+### 2.5 把历史失败案例变成评测集，并迭代拉高分数
 
 把所有机器里反复出现的 Agent 失败案例抽出来做成可编辑测试环境，先确认复现真实失败，再围绕系统提示词、skills 和工具持续迭代。对应**方法论 2 + 4**。
 
@@ -182,7 +182,7 @@ Once you have stripped these use cases out and turned them into an eval, confirm
 Make sure you actually use Claude Code directly in this eval because I want to take advantage of my subsidized tokens through my subscription. It resets in 4 hours, so do as much of this as you can until then and parallelize heavily.
 ```
 
-### 06｜全量审计代码库里的 AI 垃圾代码（SLOP AUDIT）
+### 2.6 全量审计代码库里的 AI 垃圾代码（SLOP AUDIT）
 
 先联网整理 LLM 常见垃圾代码清单，再不抽样通读每个源码和测试文件，并把每条发现交给第二个 Agent 证明代码其实必须保留，最后合并去重。对应**方法论 1（对抗式分工）+ 3（只读红线）**。
 
@@ -212,7 +212,7 @@ I'm sending you deep on a SLOP AUDIT. Use a workflow with tons of subagents. Lea
 Don't change any code yet. Come back with the types of slop, where they are, how many lines can go, how risky each group is and any real bugs you found along the way.
 ```
 
-### 07｜排查高开销与慢路径，省钱并提升应用性能
+### 2.7 排查高开销与慢路径，省钱并提升应用性能
 
 同时盯住「花钱」或「让用户等待」两个方向，动手前先让独立 Agent 逐条证伪想法，并设了「连续两轮找不到值得上线的内容就停」的收敛机制。对应**方法论 1 + 2 + 3**。
 
@@ -244,7 +244,7 @@ Merge the easy wins with no downside yourself. Anything that touches billing, au
 When you run out of ideas, ask a fresh subagent "how else can we trim database trips?" and go again. Stop when two rounds in a row find nothing worth shipping.
 ```
 
-### 08｜批量清理积压的无用 PR 和 Issue
+### 2.8 批量清理积压的无用 PR 和 Issue
 
 用工作流按约 30 个 Agent 的并发度全量审查每个未关闭条目，控制机器资源并尽量少占用 GitHub 请求配额。对应**方法论 3（多层审批红线）**。
 
@@ -280,7 +280,7 @@ Before you close anything, show me the totals, 20 examples including the ones yo
 Once I approve, recheck each one for new activity right before closing it. Leave a short reason, and say it was an automated pass and we'll reopen it if we got it wrong. Try to be efficient with GitHub rate limits (look at T3 Code's repo if you want help being more efficient with them). Finish with the open items I should look at first.
 ```
 
-### 09｜清理慢且不稳定的无用单元测试
+### 2.9 清理慢且不稳定的无用单元测试
 
 先跑 10 遍摸出偶发失败、再翻 30 天真实 PR 和本地 Agent 失败记录圈出真正拦过错的 "good tests"，最后调度一群小而便宜的 Agent 把剩余测试标为保留、精简或删除。对应**方法论 2（数据先于猜想）**。
 
@@ -312,7 +312,7 @@ Then use a workflow with a swarm of small, cheap agents to mark remaining tests 
 Don't come back until you have one PR with before and after numbers. If CI wall time didn't drop, find out what's holding it up and fix that too.
 ```
 
-### 10｜把 CI 速度提到 2–4 倍并压缩成本
+### 2.10 把 CI 速度提到 2–4 倍并压缩成本
 
 寻找可拆分并行的环节（参考 GitHub 上 T3 Code 仓库 10 分钟内完成六个平台构建的做法），并评估 Blacksmith、Depot 等更快平台。对应**方法论 2 + 3**。
 

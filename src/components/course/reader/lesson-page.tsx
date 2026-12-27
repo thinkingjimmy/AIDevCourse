@@ -3,6 +3,7 @@ import { getTranslations } from 'next-intl/server';
 import { getLesson, getPage } from '@/lib/content/source';
 import { identity, type ContentDocument } from '@/lib/content/model';
 import type { Locale } from '@/lib/i18n/config';
+import { blogSlug } from '@/lib/i18n/routing';
 import { pageMetadata } from '@/lib/metadata';
 import { LessonToc } from '../outline/lesson-toc';
 import { LessonRegion } from '../course-layout';
@@ -28,7 +29,7 @@ async function DocumentReaderPage({ doc, locale, searchParams }: {
   const [{ content, toc: headings }, reading] = await Promise.all([
     loadLessonContent(doc), loadReadingPanes(search, doc.url, locale),
   ]);
-  const toc = (headings ?? []).filter(item => item.depth === 2);
+  const toc = (headings ?? []).filter(item => item.depth === 2 || (doc.courseSlug === blogSlug && item.depth === 3));
   const hasToc = toc.length > 0;
   return <LessonReader source={doc.url} {...reading}>
     {hasToc && <LessonToc items={toc} label={t('onThisPage')} hasNotes={doc.hasJimmyNotes} />}

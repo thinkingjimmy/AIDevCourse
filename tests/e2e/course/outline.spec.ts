@@ -294,15 +294,26 @@ test('lesson outline shows wide titles and native anchors without JavaScript', a
   } finally { await context.close(); }
 });
 
+test('reader leaves no empty columns on a page without headings or notes', async ({ page }) => {
+  await page.setViewportSize({ width: 1920, height: 960 });
+  await page.goto('/zh/changelog');
+  await expect(page.locator('article > .prose :is(h2, h3, [data-jimmy-note-anchor])')).toHaveCount(0);
+  await expect(page.locator('[data-slot="lesson-aside"], [data-slot="lesson-rail"]')).toHaveCount(0);
+  expect((await page.locator('article').boundingBox())!.width).toBeCloseTo(816, 0);
+  expect((await page.locator('[data-slot="lesson-reading-group"]').boundingBox())!.width).toBeCloseTo(816, 0);
+  await capture(page, 'lesson-outline-no-headings');
+});
+
 for (const locale of ['en', 'ja', 'fr', 'es'] as const) {
-  test(`lesson outline leaves no empty columns on the ${locale} lesson without headings`, async ({ page }) => {
+  test(`${locale} course outline lists only level-two headings even when there are subsections`, async ({ page }) => {
     await page.setViewportSize({ width: 1920, height: 960 });
-    await page.goto(localePath(locale, '/courses/llm-101/what-a-language-model-does'));
+    await page.goto(localePath(locale, '/courses/llm-101/what-is-a-tool'));
     const messages = JSON.parse(readFileSync(`src/messages/${locale}.json`, 'utf8'));
-    await expect(page.getByRole('navigation', { name: messages.Course.onThisPage, exact: true })).toHaveCount(0);
-    await expect(page.locator('[data-slot="lesson-aside"], [data-slot="lesson-rail"]')).toHaveCount(0);
-    expect((await page.locator('article').boundingBox())!.width).toBeCloseTo(816, 0);
-    expect((await page.locator('[data-slot="lesson-reading-group"]').boundingBox())!.width).toBeCloseTo(816, 0);
-    await capture(page, `lesson-outline-no-headings-${locale}`);
+    const toc = page.getByRole('navigation', { name: messages.Course.onThisPage, exact: true });
+    await expect(toc).toBeVisible();
+    await expect(page.locator('article > .prose > h3').first()).toBeVisible();
+    expect(await toc.locator('a').evaluateAll(links => links.map(link => link.getAttribute('href'))))
+      .toEqual(await page.locator('article > .prose > h2').evaluateAll(headings => headings.map(heading => `#${heading.id}`)));
+    await capture(page, `lesson-outline-sections-${locale}`);
   });
 }
