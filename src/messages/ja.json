@@ -135,6 +135,13 @@
     "achievementsTab": "実績",
     "updating": "コンテンツを更新中",
     "updatingStamp": "更新中",
+    "updateNotice": {
+      "author": "コース著者",
+      "title": "このコースは更新中です。",
+      "message": "新しいレッスンを公開したら、こちらでお知らせします。ぜひフォローしてください。",
+      "wechat": "WeChat",
+      "bilibili": "Bilibili"
+    },
     "updatingBody": "新しいレッスンを準備しています。公開後、ここに表示されます。",
     "achievementCount": "{count} 件の実績を解除",
     "achievementsTitle": "実績",

@@ -12,7 +12,7 @@ for (const scenario of [
   { name: 'narrow phone', width: 320, javaScriptEnabled: true },
   { name: 'without JavaScript', width: 320, javaScriptEnabled: false },
 ]) {
-  test(`design course keeps its disk and opens its introduction on ${scenario.name}`, async ({ browser, baseURL }, testInfo) => {
+  test(`design course shows an update notice and keeps its introduction link working on ${scenario.name}`, async ({ browser, baseURL }, testInfo) => {
     const context = await browser.newContext({ baseURL, viewport: { width: scenario.width, height: 960 },
       javaScriptEnabled: scenario.javaScriptEnabled, reducedMotion: 'reduce' });
     try {
@@ -24,7 +24,7 @@ for (const scenario of [
       const card = courses.getByRole('link', { name: '设计 101', exact: true });
       await expect(card).toHaveAttribute('href', course);
       await expect(card.locator('.disk-level')).toHaveText('入门');
-      await expect(card).toContainText('1 课');
+      await expect(card.locator('[data-slot="course-update-stamp"]')).toHaveText('更新中');
       await expect(card.locator('[data-slot="course-card-image"], img')).toHaveCount(0);
       await expect(card).toHaveAccessibleDescription(/不需要设计基础/);
       await testInfo.attach('Design course card', { body: await card.screenshot(), contentType: 'image/png' });
@@ -32,18 +32,10 @@ for (const scenario of [
       await card.press('Enter');
       await expect(page).toHaveURL(course);
       await expect(page.getByRole('heading', { level: 1 })).toHaveText('设计 101');
-      await expect(page.locator('main [data-slot="course-card-image"], main img')).toHaveCount(0);
-      await expect(page.locator('[data-slot="course-empty"]')).toHaveCount(0);
-      const entries = page.locator('section[aria-labelledby="course-catalog"] li a');
-      await expect(entries).toHaveCount(1);
-      await expect(entries.first()).toContainText('1.1关于本课程');
-      await expect(entries.first()).toHaveAttribute('href', lesson);
-      await expect(page.locator('main')).toContainText('入门');
-      await expect(page.locator('main')).toContainText('1 课');
-      const start = page.getByRole('link', { name: '开始第一课', exact: true });
-      await expect(start).toHaveAttribute('href', lesson);
-      await expect(page.locator('.course-disk-cover .disk-title')).toHaveText('设计 101');
-      await expect(page.locator('.course-disk-cover [data-slot="course-update-stamp"]')).toHaveText('更新中');
+      await expect(page.getByRole('banner').locator('.mac-window-heading')).toHaveText('设计 101');
+      await expect(page.locator('main [data-slot="course-update"]')).toContainText('这门课还在更新。');
+      await expect(page.locator('#course-catalog, [data-slot="course-hero"], [data-slot="hero-primary-action"]')).toHaveCount(0);
+      await expect(page.getByRole('contentinfo')).toBeInViewport();
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
       if (scenario.javaScriptEnabled) {
         const accessibility = await new AxeBuilder({ page }).include('main').withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
@@ -51,7 +43,7 @@ for (const scenario of [
       }
       await testInfo.attach('Design course overview', { body: await page.screenshot({ fullPage: true, animations: 'disabled' }), contentType: 'image/png' });
 
-      await start.click();
+      await page.goto(lesson);
       await expect(page).toHaveURL(lesson);
       await expect(page.locator('article h1')).toHaveText('关于本课程');
       await expect(page.locator('article > .prose')).toContainText('设计判断力');

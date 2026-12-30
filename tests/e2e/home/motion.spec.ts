@@ -171,7 +171,7 @@ for (const interruption of ['viewport', 'motion preference'] as const) {
 }
 
 test('invalid or out-of-range catalog pages stay within the published catalog', async ({ page }, testInfo) => {
-  const courses = readCatalog().courses.filter(course => course.locale === 'zh' && course.id !== 'musings');
+  const courses = readCatalog().courses.filter(course => course.locale === 'zh' && !['musings', 'motion-101'].includes(course.id));
   const diskCount = courses.length;
   const pageSize = 12;
   const lastPageNumber = Math.ceil(diskCount / pageSize);

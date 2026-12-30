@@ -128,7 +128,11 @@ test('disk styles are distinct and stay consistent from the catalog to each cour
   expect(new Set(catalog.map(course => course.artwork)).size).toBe(catalog.length);
   for (const course of catalog) {
     await page.goto(course.href);
-    await expect(page.locator('.course-disk-cover .course-disk')).toHaveCSS('border-image-source', course.artwork);
+    const disk = page.locator('.course-disk-cover .course-disk');
+    if (['/zh/courses/design-101', '/zh/courses/agent-101'].includes(course.href)) {
+      await expect(disk).toHaveCount(0);
+      await expect(page.locator('main [data-slot="course-update"]')).toBeVisible();
+    } else await expect(disk).toHaveCSS('border-image-source', course.artwork);
   }
   await page.goto('/zh');
   expect(await page.locator('[data-course-disk] .course-disk').evaluateAll(disks => disks.map(disk => getComputedStyle(disk).borderImageSource)))

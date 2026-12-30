@@ -34,10 +34,11 @@ for (const scenario of [
       await expect(card.locator('.disk-meta')).toHaveText('起步5 课');
       await expect(page.locator('[data-slot="hero-primary-action"]')).toHaveAttribute('href', url);
       await expect(catalog.getByRole('heading', { level: 2 })).toHaveText(['入门', '中级']);
-      await expect(beginner.getByRole('heading', { level: 3 })).toHaveText([title, 'LLM 101', 'DeepSeek 101', '设计 101', '动效 101']);
+      await expect(beginner.getByRole('heading', { level: 3 })).toHaveText([title, 'LLM 101', 'DeepSeek 101', '设计 101']);
+      await expect(catalog.locator('[data-course-disk="motion-101"]')).toHaveCount(0);
       await expect(intermediate.getByRole('heading', { level: 3 })).toHaveText(['Coding 101', 'Agent 101']);
       await expect(intermediate.getByRole('link', { name: 'Coding 101', exact: true }).locator('.disk-level')).toHaveText('中级');
-      const updatingCourses = ['DeepSeek 101', '设计 101', '动效 101', 'Coding 101', 'Agent 101'];
+      const updatingCourses = ['DeepSeek 101', '设计 101', 'Coding 101', 'Agent 101'];
       await expect(catalog.locator('[data-slot="course-update-stamp"]')).toHaveCount(updatingCourses.length);
       for (const name of updatingCourses) {
         const updatingCourse = catalog.getByRole('link', { name, exact: true });

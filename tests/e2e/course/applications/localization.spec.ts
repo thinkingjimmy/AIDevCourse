@@ -126,8 +126,8 @@ test.describe('Localized AI applications', () => {
             await expect(page.locator('article a[href="/zh/courses/coding-101"]')).toContainText(languageNames.zh);
             await page.locator('article a[href="/zh/courses/agent-101"]').last().click();
             await expect(page).toHaveURL('/zh/courses/agent-101');
-            await expect(page.locator('[data-slot="course-empty"]')).toHaveCount(0);
-            await expect(page.getByRole('link', { name: '开始第一课', exact: true })).toBeVisible();
+            await expect(page.locator('main [data-slot="course-update"]')).toContainText('这门课还在更新。');
+            await expect(page.locator('#course-catalog, [data-slot="hero-primary-action"]')).toHaveCount(0);
             await page.goBack();
             await expect(page).toHaveURL(path(locale, slug));
           }

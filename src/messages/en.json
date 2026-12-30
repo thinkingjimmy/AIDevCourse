@@ -135,6 +135,13 @@
     "achievementsTab": "Awards",
     "updating": "Content is being updated",
     "updatingStamp": "Updating",
+    "updateNotice": {
+      "author": "Course author",
+      "title": "More lessons are on the way.",
+      "message": "Follow me on any of these platforms to hear when I publish a new lesson.",
+      "wechat": "WeChat",
+      "bilibili": "Bilibili"
+    },
     "updatingBody": "New lessons are being prepared. They will appear here when published.",
     "achievementCount": "{count, plural, one {# achievement unlocked} other {# achievements unlocked}}",
     "achievementsTitle": "My achievements",

@@ -58,9 +58,15 @@ export function hasDocumentPage(document: ContentDocument) {
   return document.data.kind !== 'course' || document.courseSlug !== blogSlug;
 }
 
+// These courses keep their lesson URLs while their overviews show only the update notice.
+export function isUpdateOnlyCourse(id: string, updating?: boolean) {
+  return updating === true && (id === 'design-101' || id === 'agent-101');
+}
+
 export function renderedAnchors(document: ContentDocument) {
   if (!hasDocumentPage(document)) return [];
-  return document.data.kind === 'course' ? ['course-catalog'] : document.headings.map((heading) => heading.id);
+  if (document.data.kind !== 'course') return document.headings.map((heading) => heading.id);
+  return isUpdateOnlyCourse(document.data.courseId, document.data.updating) ? [] : ['course-catalog'];
 }
 
 export function groupModules(lessons: LessonSummary[]) {

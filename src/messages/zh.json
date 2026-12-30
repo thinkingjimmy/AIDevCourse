@@ -135,6 +135,13 @@
     "achievementsTab": "成就",
     "updating": "内容更新中",
     "updatingStamp": "更新中",
+    "updateNotice": {
+      "author": "课程作者",
+      "title": "这门课还在更新。",
+      "message": "新课上线时，我会在这些平台告诉你，欢迎关注。",
+      "wechat": "微信公众号",
+      "bilibili": "B 站"
+    },
     "updatingBody": "新的课文正在准备中，发布后会显示在这里。",
     "achievementCount": "已解锁 {count} 项成就",
     "achievementsTitle": "我的成就",

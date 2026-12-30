@@ -1,11 +1,22 @@
 import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
 import { ArrowRightIcon } from '@phosphor-icons/react/dist/ssr/ArrowRight';
-import { groupModules, type CourseManifest } from '@/lib/content/model';
+import { groupModules, isUpdateOnlyCourse, type CourseManifest } from '@/lib/content/model';
 import { HeroPrimaryAction } from '@/components/layout/page-primitives';
 import { CourseDisk } from '../course-card';
+import { CourseUpdateNotice } from './course-update-notice';
 
 export async function CourseOverview({ course, reference = false }: { course: CourseManifest; reference?: boolean }) {
+  const Root = reference ? 'section' : 'main';
+  const Title = reference ? 'h2' : 'h1';
+  const titleClass = reference ? 'm-0 mb-4 font-pixel text-title leading-heading font-normal text-brand' : undefined;
+  const rootId = reference ? undefined : 'main-content';
+  if (isUpdateOnlyCourse(course.id, course.updating)) {
+    return <Root id={rootId} className="course-overview course-update-only" tabIndex={-1}>
+      <Title className={titleClass ?? 'sr-only'}>{course.title}</Title>
+      <CourseUpdateNotice locale={course.locale} reference={reference} />
+    </Root>;
+  }
   const t = await getTranslations({ locale: course.locale, namespace: 'Course' });
   const ui = await getTranslations({ locale: course.locale, namespace: 'Ui' });
   const home = await getTranslations({ locale: course.locale, namespace: 'Home' });
@@ -14,16 +25,14 @@ export async function CourseOverview({ course, reference = false }: { course: Co
   const level = course.section === 'introduction' ? home('gettingStarted') : ui(course.level);
   const count = ui('lessonCount', { count: course.lessons.length });
   const stamp = course.updating ? t('updatingStamp') : undefined;
-  const Root = reference ? 'section' : 'main';
-  const Title = reference ? 'h2' : 'h1';
   const catalogId = reference ? `reading-${course.locale}-${course.slug}-catalog` : 'course-catalog';
-  return <Root id={reference ? undefined : 'main-content'} className="course-overview" tabIndex={-1}>
+  return <Root id={rootId} className="course-overview" tabIndex={-1}>
     <section data-slot="course-hero" className="course-overview-hero">
       <div>
         <p className="course-overview-meta"><span>{level}</span><span aria-hidden>·</span><span>{t('free')}</span><span aria-hidden>·</span><span>{count}</span>
           {stamp && <span className="sr-only">{stamp}</span>}
         </p>
-        <Title className={reference ? 'm-0 mb-4 font-pixel text-title leading-heading font-normal text-brand' : undefined}>{course.title}</Title>
+        <Title className={titleClass}>{course.title}</Title>
         <p className="course-overview-description">{course.description}</p>
         {first && <HeroPrimaryAction href={first.url}>{t('startFirst')}</HeroPrimaryAction>}
       </div>
@@ -46,5 +55,6 @@ export async function CourseOverview({ course, reference = false }: { course: Co
         <p className="m-0 mt-2 text-ui text-muted-foreground">{t('updatingBody')}</p>
       </div>}
     </section>
+    {course.updating && first && <CourseUpdateNotice locale={course.locale} reference={reference} />}
   </Root>;
 }

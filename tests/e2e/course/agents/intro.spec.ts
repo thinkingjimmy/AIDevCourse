@@ -26,17 +26,14 @@ for (const viewport of [{ name: 'desktop', width: 1440, height: 960 }, { name: '
     await card.press('Enter');
     await expect(page).toHaveURL(course);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Agent 101');
-    await expect(page.locator('main')).toContainText('中级');
-    await expect(page.locator('[data-slot="course-empty"]')).toHaveCount(0);
-    const catalogEntries = page.locator('section[aria-labelledby="course-catalog"] li a');
-    await expect(catalogEntries).toHaveCount(1);
-    await expect(catalogEntries.first()).toContainText('关于这门课');
-    const start = page.getByRole('link', { name: '开始第一课', exact: true });
-    await expect(start).toHaveAttribute('href', `${course}/about-this-course`);
+    await expect(page.getByRole('banner').locator('.mac-window-heading')).toHaveText('Agent 101');
+    await expect(page.locator('main [data-slot="course-update"]')).toContainText('这门课还在更新。');
+    await expect(page.locator('#course-catalog, [data-slot="course-hero"], [data-slot="hero-primary-action"]')).toHaveCount(0);
+    await expect(page.getByRole('contentinfo')).toBeInViewport();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await testInfo.attach(`agent-overview-${viewport.name}`, { body: await page.screenshot({ fullPage: true, animations: 'disabled' }), contentType: 'image/png' });
 
-    await start.click();
+    await page.goto(`${course}/about-this-course`);
     await expect(page).toHaveURL(`${course}/about-this-course`);
     await expect(page.locator('article h1')).toHaveText('关于这门课');
     await expect(page.locator('article > .prose')).toContainText('为什么还要学 Agent');
@@ -63,6 +60,8 @@ for (const viewport of [{ name: 'desktop', width: 1440, height: 960 }, { name: '
     await page.locator('article > .prose').getByRole('link', { name: 'Agent 101', exact: true }).last().click();
     await expect(page).toHaveURL(`${lesson}?${new URLSearchParams({ read: course })}`);
     await expect(page.locator('[data-slot="reading-pane"]').getByRole('heading', { name: 'Agent 101', exact: true })).toBeVisible();
+    await expect(page.locator('[data-slot="reading-pane"] [data-slot="course-update"]')).toBeVisible();
+    await expect(page.locator('[data-slot="reading-pane"] .course-directory')).toHaveCount(0);
     expect(errors).toEqual([]);
   });
 }
@@ -98,10 +97,10 @@ test('read the introduction and open the course on a narrow screen without JavaS
     await testInfo.attach('agent-intro-narrow-no-js', { body: await page.screenshot({ fullPage: true }), contentType: 'image/png' });
     await page.locator('article > .prose').getByRole('link', { name: 'Agent 101', exact: true }).last().click();
     await expect(page).toHaveURL(course);
-    await expect(page.locator('[data-slot="course-empty"]')).toHaveCount(0);
-    const agentStart = page.getByRole('link', { name: '开始第一课', exact: true });
-    await expect(agentStart).toHaveAttribute('href', `${course}/about-this-course`);
-    await agentStart.click();
+    await expect(page.locator('main [data-slot="course-update"]')).toContainText('这门课还在更新。');
+    await expect(page.locator('#course-catalog, [data-slot="hero-primary-action"]')).toHaveCount(0);
+    await expect(page.getByRole('link', { name: '微信公众号' })).toHaveAttribute('href', '/images/social/wechat-qr.png');
+    await page.goto(`${course}/about-this-course`);
     await expect(page).toHaveURL(`${course}/about-this-course`);
     await expect(page.locator('article h1')).toHaveText('关于这门课');
     await expect(page.locator('article > .prose')).toBeVisible();

@@ -135,6 +135,13 @@
     "achievementsTab": "Logros",
     "updating": "Contenido en actualización",
     "updatingStamp": "En curso",
+    "updateNotice": {
+      "author": "Autor del curso",
+      "title": "Estoy preparando más lecciones.",
+      "message": "Sígueme en estas plataformas para enterarte cuando publique una nueva lección.",
+      "wechat": "WeChat",
+      "bilibili": "Bilibili"
+    },
     "updatingBody": "Se están preparando nuevas lecciones. Aparecerán aquí cuando se publiquen.",
     "achievementCount": "{count, plural, one {# logro desbloqueado} other {# logros desbloqueados}}",
     "achievementsTitle": "Mis logros",

@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { connection } from 'next/server';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { EmptyCourses } from '@/components/course/empty-courses';
-import { getGalleryHeroContent } from '@/components/home/catalog/hero-content';
+import { getGalleryHeroContent, isHomeCourse } from '@/components/home/catalog/hero-content';
 import { HomeGallery } from '@/components/home/home-gallery';
 import { getCourseDisks } from '@/components/home/resources';
 import { DictionaryShelf } from '@/components/vocabulary/dictionary-shelf';
@@ -18,13 +18,14 @@ export default async function GalleryLayout({ children, params }: { children: Re
   // The gallery uses the current URL to render the correct deck for native links and reloads.
   await connection();
   setRequestLocale(lang);
-  const [home, ui, { courses: disks }, hero, books] = await Promise.all([
+  const [home, ui, { courses }, hero, books] = await Promise.all([
     getTranslations({ locale: lang, namespace: 'Home' }),
     getTranslations({ locale: lang, namespace: 'Ui' }),
     getCourseDisks(lang),
     getGalleryHeroContent(lang),
     getDictionaryBooks(lang),
   ]);
+  const disks = courses.filter(isHomeCourse);
   const blogCourse = getCourses(lang).find(item => item.id === blogCourseId);
   const blog = blogCourse && {
     title: blogCourse.title,

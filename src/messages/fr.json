@@ -135,6 +135,13 @@
     "achievementsTab": "Succès",
     "updating": "Contenu en cours de mise à jour",
     "updatingStamp": "En cours",
+    "updateNotice": {
+      "author": "Auteur du cours",
+      "title": "D’autres leçons arrivent bientôt.",
+      "message": "Suivez-moi sur ces plateformes pour savoir quand je publie une nouvelle leçon.",
+      "wechat": "WeChat",
+      "bilibili": "Bilibili"
+    },
     "updatingBody": "De nouvelles leçons sont en préparation. Elles apparaîtront ici une fois publiées.",
     "achievementCount": "{count, plural, one {# accomplissement débloqué} other {# accomplissements débloqués}}",
     "achievementsTitle": "Mes accomplissements",
