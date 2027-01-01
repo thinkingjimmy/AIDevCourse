@@ -27,7 +27,7 @@ async function sampleCss(demo: Locator, time: number) {
   }, time);
 }
 
-test('discover the new lesson and copy all six complete prompts', async ({ page }, testInfo) => {
+test('the hidden animation lesson stays available by direct link with six copyable prompts', async ({ page, request }, testInfo) => {
   await page.addInitScript(() => {
     Object.defineProperty(navigator, 'clipboard', {
       configurable: true,
@@ -35,10 +35,15 @@ test('discover the new lesson and copy all six complete prompts', async ({ page 
     });
   });
   await page.goto(course);
-  await expect(page.locator('#course-catalog').locator('..').getByRole('listitem')).toHaveCount(29);
-  await expect(page.locator(`#course-catalog`).locator('..').getByRole('link', { name: /让 AI 做出动效/ })).toHaveAttribute('href', lesson);
-  await page.goto(`${course}/call-ai-with-json`);
-  await page.getByRole('button', { name: '标记为已完成', exact: true }).click();
+  const catalog = page.locator('#course-catalog').locator('..');
+  await expect(catalog.getByRole('listitem')).toHaveCount(4);
+  await expect(catalog.locator(`a[href="${lesson}"]`)).toHaveCount(0);
+  const search = await request.get('/api/search/zh');
+  expect(search.ok()).toBe(true);
+  const index = await search.text();
+  expect(index).toContain(`${course}/frameworks-components-and-tailwindcss`);
+  expect(index).not.toContain(lesson);
+  await page.goto(lesson);
   await expect(page).toHaveURL(lesson);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('02 让 AI 做出动效，先把名字报对');
   await expect(page.locator('[data-animation-demo]')).toHaveCount(6);
@@ -52,13 +57,6 @@ test('discover the new lesson and copy all six complete prompts', async ({ page 
     expect(expected).toMatch(/reduced motion/);
     copied.push(expected);
   }
-  await page.goto('/zh');
-  await page.keyboard.press('Control+k');
-  await page.getByRole('textbox', { name: '搜索课时' }).fill('Stagger');
-  const result = page.locator(`.search-result[href="${lesson}"]`).first();
-  await expect(result).toBeVisible();
-  await result.click();
-  await expect(page).toHaveURL(lesson);
   const accessibility = await new AxeBuilder({ page }).include('article').withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
   expect(accessibility.violations).toEqual([]);
   await testInfo.attach('animation-prompts', { body: JSON.stringify({ copied, accessibilityViolations: accessibility.violations }, null, 2), contentType: 'application/json' });

@@ -1,0 +1,79 @@
+@reference 'tailwindcss/theme.css';
+@reference '../../../styles/tokens.css';
+
+.book {
+  @apply my-8 min-w-0 text-reading;
+  container: book / inline-size;
+}
+
+.book + .book { @apply border-t border-border pt-8; }
+
+.layout {
+  display: grid;
+  grid-template-columns: clamp(4.5rem, 27%, 7rem) minmax(0, 1fr);
+  gap: 1rem clamp(1rem, 4cqi, 2rem);
+  align-items: center;
+  overflow-wrap: anywhere;
+}
+
+.cover {
+  position: relative;
+  border-radius: 3% 1% 1% 3% / 2% 1% 1% 2%;
+  box-shadow: 0 1px 3px #14274629, 2px 5px 8px #1427461f, 6px 12px 18px -8px #14274633;
+}
+
+.cover img { display: block; width: 100%; height: auto; border-radius: inherit; }
+
+.cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(90deg, #111d3230, #fff2 2%, #111d3226 4%, #fff2 6%, transparent 9%);
+  box-shadow: inset 0 0 0 1px #111d3212;
+}
+
+.layout > h3 { @apply m-0 pr-2.5 text-xl leading-tight font-semibold tracking-tight text-balance text-brand; }
+
+.layout > h3 > :first-child { min-width: 0; }
+.layout > h3 em:first-child { @apply font-pixel text-lg font-normal not-italic tabular-nums; }
+.layout > h3 em:not(:first-child, :last-child) { @apply whitespace-nowrap not-italic; }
+.layout > h3 em:last-child {
+  @apply mt-1.5 block text-base leading-snug font-normal tracking-normal text-balance text-muted-foreground;
+  font-family: Georgia, 'Times New Roman', serif;
+  margin-inline-start: -.5em;
+}
+
+.layout > p { @apply col-span-full m-0 text-sm leading-body text-muted-foreground; }
+.layout > p:has([data-jimmy-note-anchor]) { @apply pr-2.5; }
+.layout > p > strong:first-child { @apply font-medium text-inherit; }
+.review { @apply col-span-full min-w-0; }
+.review > p { @apply m-0 text-pretty; }
+.review > p + p { @apply mt-3; }
+.review > p > strong { @apply font-semibold; }
+.layout > p a, .review > p a { @apply text-brand underline underline-offset-4; }
+
+@container book (width < 26rem) {
+  .layout > h3 { @apply relative block pr-0 text-lg text-pretty; }
+  .layout > h3 > button { @apply absolute -top-0.5 right-2.5; }
+  .layout > h3 em:first-child { @apply mb-1.5 flex items-center gap-2 text-base; }
+  .layout > h3 em:first-child::after { content: ''; width: 1.5rem; height: 1px; background: var(--color-border); }
+  .layout > h3 em:last-child { margin-inline-start: 0; text-indent: -.5em; }
+}
+
+@container book (min-width: 26rem) {
+  .layout { align-items: start; grid-template-rows: auto 1fr; gap: .75rem 1.25rem; }
+  .cover { grid-row: 1 / 3; }
+  .layout > p { grid-column: 2; }
+  .review { margin-top: .5rem; }
+}
+
+@container book (min-width: 34rem) {
+  .layout { grid-template-columns: min(23%, 11rem) minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: 4cqi; }
+  .cover { position: sticky; top: 1rem; grid-row: 1 / 4; }
+  .layout > h3 { @apply text-2xl; }
+  .layout > h3 em:first-child { @apply text-xl; }
+  .layout > h3 em:last-child { @apply text-lg leading-snug; }
+  .review { grid-column: 2; }
+}

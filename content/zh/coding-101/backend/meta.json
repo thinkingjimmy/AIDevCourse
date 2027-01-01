@@ -1,9 +1,0 @@
-{
-  "title": "后端：接住读者的一票",
-  "pages": [
-    "http-api-and-json",
-    "build-a-vote-api",
-    "validate-input-and-handle-errors",
-    "environment-variables-and-secrets"
-  ]
-}

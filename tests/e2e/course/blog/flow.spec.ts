@@ -49,7 +49,15 @@ const prompts = {
   slug: 'claude-codebase-prompts',
   title: '10 条能让 Claude 自动清理和优化项目的 Prompt',
 };
-const catalogSlugs = [...lessons.map(lesson => lesson.slug), 'ai-era-saas', comparison.slug, prompts.slug];
+const chineseModels = {
+  slug: 'why-i-unsubscribed-chinese-models',
+  title: '翻完 2026 年账单后，我退订了所有中国大模型',
+};
+const readingList = {
+  slug: 'ai-reading-list-2026',
+  title: '换了模型也不过时：2026 年底的 10 本 AI 时代书单',
+};
+const catalogSlugs = [...lessons.map(lesson => lesson.slug), 'ai-era-saas', comparison.slug, prompts.slug, readingList.slug];
 const digest = (body: Buffer) => createHash('sha256').update(body).digest('hex');
 
 for (const scenario of [
@@ -91,6 +99,7 @@ for (const scenario of [
         return `${backgroundImage} ${backgroundPosition}`;
       }));
       expect(new Set(covers).size).toBe(newestFirst.length);
+      expect(covers[newestFirst.indexOf(readingList.slug)]).toContain(`/images/home/discs/${readingList.slug}.avif`);
       await expect.poll(() => cards.first().locator('.ps2-case svg use').evaluateAll(elements =>
         elements.map(element => (element as SVGUseElement).getBBox().width > 0))).toEqual([true, true, true]);
       for (const lesson of lessons) {
@@ -130,7 +139,7 @@ for (const scenario of [
         await page.waitForFunction(() => document.documentElement.style.getPropertyValue('--home-masthead-height'));
         await cards.first().focus();
         const screen = page.locator('[data-slot="playstation-screen"]');
-        await expect(screen.locator('.pixel-screen-title')).toHaveText(prompts.title);
+        await expect(screen.locator('.pixel-screen-title')).toHaveText(readingList.title);
         expect(await screen.evaluate(element => {
           const screen = element.getBoundingClientRect();
           const title = element.querySelector('.pixel-screen-title')!.getBoundingClientRect();
@@ -234,18 +243,20 @@ for (const scenario of [
         await capture(lesson.slug);
         evidence.push({ url: page.url(), title: lesson.title, headings: 5, notes: lesson.notes, images: lesson.images });
 
-        if (scenario.javaScriptEnabled) {
-          await page.locator('[data-slot="lesson-completion"] button').click();
-        } else if (index === 0) {
+        await expect(page.locator('[data-slot="lesson-completion"]')).toHaveCount(0);
+        if (index === 0) {
           await homeLink.press('Enter');
           await expect(page).toHaveURL(blogList);
           await blog.locator(`[data-blog-article="${lessons[1].slug}"]`).click();
         }
       }
-      if (scenario.javaScriptEnabled) await expect(page).toHaveURL(`${course}/ai-era-saas`);
       await page.goto(`${course}/${comparison.slug}`);
       await expect(page.locator('article h1')).toHaveText(comparison.title);
-      await expect(page.locator('article > .prose p').first()).not.toBeEmpty();
+      const paragraphs = page.locator('article > .prose > p');
+      const podcastImage = paragraphs.first().getByRole('img', { name: /小宇宙收听二维码/ });
+      await expect(podcastImage).toBeVisible();
+      await expect.poll(() => podcastImage.evaluate(image => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+      await expect(paragraphs.nth(1)).toContainText('2023 年有 ChatGPT');
       await homeLink.press('Enter');
       await expect(page).toHaveURL(blogList);
       await expect(blog).toBeVisible();
@@ -255,6 +266,133 @@ for (const scenario of [
     } finally { await context.close(); }
   });
 }
+
+test('reading list covers ten books in four sections and ends with the last review', async ({ page }) => {
+  await page.goto(`${course}/${readingList.slug}`);
+  const article = page.locator('article');
+  await expect(article.locator('h1')).toHaveText(readingList.title);
+  await expect(article.locator('[data-slot="lesson-completion"]')).toHaveCount(0);
+  const titles = (await article.locator('h3').allTextContents()).map(title => title.match(/《.+?》/)?.[0]);
+  expect(titles).toHaveLength(10);
+  await expect(article.locator('h2')).toHaveCount(4);
+  await expect(article.locator('table, [data-component="key-takeaway"]')).toHaveCount(0);
+  await expect(article.locator('.prose > [data-component="book-review"]:last-child h3')).toContainText('《共智时代》');
+  const reviews = article.locator('[data-component="book-review"]');
+  await expect(reviews).toHaveCount(titles.length);
+  expect(await reviews.locator('img').evaluateAll(images => images.map(image => image.getAttribute('alt')?.match(/《.+?》/)?.[0]))).toEqual(titles);
+  const outline = page.locator('[data-slot="lesson-toc"] a');
+  expect(await outline.evaluateAll(links => links.map(link => link.getAttribute('href'))))
+    .toEqual(await article.locator('h2, h3').evaluateAll(headings => headings.map(heading => `#${heading.id}`)));
+  for (const review of await reviews.all()) {
+    const cover = review.getByRole('img');
+    await cover.scrollIntoViewIfNeeded();
+    await expect.poll(() => cover.evaluate(image => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  }
+  for (const id of ['35351678', '36432977', '36152133']) {
+    await expect(article.locator(`a[href="https://book.douban.com/subject/${id}/"]`)).toBeVisible();
+  }
+});
+
+test('book covers stay beside the title and let the review use the full width on phones', async ({ page }, testInfo) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(`${course}/${readingList.slug}`);
+  const books = page.locator('article [data-component="book-review"]');
+  const outline = page.locator('[data-slot="lesson-toc"]');
+  await outline.getByRole('link', { name: /^3\.1 / }).click();
+  await expect(books.nth(6).locator('h3:target')).toBeInViewport();
+  await page.evaluate(() => document.fonts.ready);
+  await books.nth(6).locator('img').evaluate(image => (image as HTMLImageElement).decode());
+  await testInfo.attach('Book and review', { body: await page.screenshot(), contentType: 'image/png' });
+  await outline.getByRole('link', { name: /^2\.3 / }).click();
+  await expect(page.locator('[data-jimmy-note-card="mom-test-edition"]')).toBeInViewport();
+  for (const width of [1440, 520, 390, 320]) {
+    await page.setViewportSize({ width, height: 900 });
+    const longTitle = books.nth(7);
+    await longTitle.evaluate(element => element.scrollIntoView({ block: 'start' }));
+    await longTitle.locator('img').evaluate(image => (image as HTMLImageElement).decode());
+    const layout = await books.evaluateAll(entries => entries.map(entry => {
+      const image = entry.querySelector('img')!.getBoundingClientRect();
+      const title = entry.querySelector('h3')!.getBoundingClientRect();
+      const text = entry.querySelector('p:last-child')!.getBoundingClientRect();
+      return { coverLeft: image.right < title.left, textRight: image.right < text.left, overflow: entry.scrollWidth - entry.clientWidth };
+    }));
+    expect(layout, `Books at ${width}`).toEqual(Array.from({ length: 10 }, () => ({ coverLeft: true, textRight: width === 1440, overflow: 0 })));
+    await testInfo.attach(`Book at ${width}`, { body: await page.screenshot(), contentType: 'image/png' });
+  }
+  await books.nth(5).locator('[data-note-trigger-for="mom-test-edition"]').click();
+  await expect(page.locator('[data-slot="jimmy-note-popover"]')).toContainText('没有官方简体中文版');
+});
+
+test('blog outline resizes independently of courses, then returns to automatic layout', async ({ page }, testInfo) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(`${course}/${readingList.slug}`);
+  const rail = page.locator('[data-slot="lesson-aside"]');
+  const handle = rail.getByRole('separator', { name: '调整侧栏宽度' });
+  const width = () => rail.evaluate(element => element.getBoundingClientRect().width);
+  await expect(handle).toHaveAttribute('aria-valuenow', '224');
+  const box = (await handle.boundingBox())!;
+  const x = box.x + box.width / 2;
+  const y = box.y + box.height / 2;
+  const line = () => handle.evaluate(el => getComputedStyle(el, '::after').backgroundColor);
+  const transparent = 'rgba(0, 0, 0, 0)';
+  await expect.poll(line).toBe(transparent);
+  await page.mouse.move(x, y);
+  await expect.poll(line).not.toBe(transparent);
+  expect(await handle.evaluate(el => getComputedStyle(el, '::after').width)).toBe('2px');
+  await page.mouse.move(x + 48, y);
+  await expect.poll(line).toBe(transparent);
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x + 100, y, { steps: 6 });
+  await page.mouse.up();
+  await expect.poll(width).toBe(324);
+  await page.mouse.move(x + 160, y);
+  await expect.poll(line).toBe(transparent);
+  expect(await page.evaluate(() => localStorage.getItem('aidevcourse:sidebar-width'))).toBeNull();
+  await page.reload();
+  await expect.poll(width).toBe(324);
+  await handle.press('ArrowLeft');
+  await expect.poll(width).toBe(308);
+  await handle.press('End');
+  await expect.poll(width).toBe(480);
+  await page.setViewportSize({ width: 961, height: 800 });
+  expect(await width()).toBeLessThanOrEqual(433);
+  const article = page.locator('article');
+  expect((await rail.boundingBox())!.x + await width()).toBeLessThan((await article.boundingBox())!.x);
+  await expect(page.locator('[data-slot="lesson-rail"]')).toBeHidden();
+  await page.setViewportSize({ width: 960, height: 800 });
+  await expect(rail).toBeHidden();
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await expect.poll(width).toBe(480);
+  await handle.press('Home');
+  await expect.poll(width).toBe(220);
+  await handle.dblclick();
+  await expect.poll(width).toBe(224);
+  await expect(page.locator('[data-slot="lesson-rail"]')).toBeVisible();
+  await page.mouse.move(x + 48, y);
+  await expect.poll(line).toBe(transparent);
+  await handle.hover();
+  await expect.poll(line).not.toBe(transparent);
+  await expect(handle).toHaveCSS('outline-style', 'none');
+  await testInfo.attach('Blog outline hover', { body: await page.screenshot({ animations: 'disabled' }), contentType: 'image/png' });
+  await page.reload();
+  await expect.poll(width).toBe(224);
+  await page.setViewportSize({ width: 1100, height: 800 });
+  await expect.poll(width).toBe(64);
+  await handle.press('ArrowLeft');
+  await expect.poll(width).toBe(64);
+  await handle.press('ArrowRight');
+  await expect.poll(width).toBe(220);
+  await handle.dblclick();
+  await expect.poll(width).toBe(64);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await expect.poll(width).toBe(224);
+  await article.getByRole('link', { name: /No More Slop #01/ }).click();
+  await expect(page.locator('[data-slot="reading-pane"]')).toBeVisible();
+  await expect(handle).toBeHidden();
+  await page.keyboard.press('Escape');
+  await expect(handle).toBeVisible();
+});
 
 test('blog outline links to all four methods and ten prompts under their sections', async ({ page }, testInfo) => {
   await page.setViewportSize({ width: 1440, height: 800 });
@@ -336,7 +474,8 @@ test('bilingual prompts wrap on a narrow phone and copy without changing the tex
 });
 
 test('old blog indexes redirect to the PS2 list and articles keep their routes', async ({ page, request, baseURL }, testInfo) => {
-  const paths = catalogSlugs.map(slug => `${course}/${slug}`);
+  const hiddenPath = `${course}/${chineseModels.slug}`;
+  const paths = [...catalogSlugs.map(slug => `${course}/${slug}`), hiddenPath];
   const sitemap = await (await request.get('/sitemap.xml')).text();
   const evidence = [];
   for (const path of [course, '/zh/courses/blog']) {
@@ -359,7 +498,12 @@ test('old blog indexes redirect to the PS2 list and articles keep their routes',
     expect((await page.goto(path))?.status()).toBe(200);
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', new RegExp(`${path}$`));
     await expect(page.locator('link[hreflang="zh-Hans"]')).toHaveAttribute('href', new RegExp(`${path}$`));
-    expect(sitemap).toMatch(new RegExp(`<loc>[^<]+${path}</loc>`));
+    if (path === hiddenPath) {
+      await expect(page.locator('article h1')).toHaveText(chineseModels.title);
+      expect(sitemap).not.toContain(hiddenPath);
+    } else {
+      expect(sitemap).toMatch(new RegExp(`<loc>[^<]+${path}</loc>`));
+    }
     expect(sitemap).not.toContain(legacyPath);
     evidence.push({ legacyPath, path, redirectStatus: redirect.status() });
   }

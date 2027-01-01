@@ -15,10 +15,10 @@ import { isEmbedOnlyNote } from './note-numbers';
 import { validateCodeFolds } from './code-folds';
 import { parseResourceDiskIds } from './resource-disks';
 import { isDictionaryTerm } from '../vocabulary/collections';
-export const supportedComponents = ['Callout', 'JimmyNote', 'JimmyNoteAnchor', 'KeyTakeaway', 'ResourceDisks', 'VocabularyCard', 'WechatQrLink', 'WechatQrCode', 'Chat', 'ChatMessage', 'ChatThinking', 'ChatToolCall', 'InlineCitation', 'ChatMessageSequence', 'ChatEditMessageDemo', 'SelectionFeedbackDemo', 'XEmbed', 'YouTube', 'WebsitePreview', 'ImageCompare', 'XProfile', 'XProfiles', 'UpdateChannels', 'Steps', 'Step', 'LLMGenerationDemo', 'MenuComparisonDemo', 'NewtonSecondLawDemo', 'AnimationDemo', 'FrontendLayersDemo', 'FrontendInspectorDemo', 'FrontendInspectorPractice', 'TokenizationDiagram', 'TokenProbabilityDiagram', 'LLMPretrainingOverview', 'LLMSingleRoundTrainingDemo', 'LLMMultiRoundTrainingDemo', 'HoverGardenDemo', 'Achievement', 'AchievementOption'] as const;
+export const supportedComponents = ['Callout', 'JimmyNote', 'JimmyNoteAnchor', 'KeyTakeaway', 'ResourceDisks', 'VocabularyCard', 'WechatQrLink', 'WechatQrCode', 'Chat', 'ChatMessage', 'ChatThinking', 'ChatToolCall', 'InlineCitation', 'ChatMessageSequence', 'ChatEditMessageDemo', 'SelectionFeedbackDemo', 'XEmbed', 'YouTube', 'WebsitePreview', 'ImageCompare', 'BookReview', 'XProfile', 'XProfiles', 'UpdateChannels', 'Steps', 'Step', 'LLMGenerationDemo', 'MenuComparisonDemo', 'NewtonSecondLawDemo', 'AnimationDemo', 'FrontendLayersDemo', 'FrontendInspectorDemo', 'FrontendInspectorPractice', 'TailwindCssCompare', 'ComponentLibraryCompare', 'TokenizationDiagram', 'TokenProbabilityDiagram', 'LLMPretrainingOverview', 'LLMSingleRoundTrainingDemo', 'LLMMultiRoundTrainingDemo', 'HoverGardenDemo', 'Achievement', 'AchievementOption'] as const;
 type Element = {
   name: string; attributes: { type: string; name: string; value: unknown }[];
-  children: { type: string; value?: string; name?: string; children?: Element['children'] }[];
+  children: { type: string; value?: string; name?: string; depth?: number; children?: Element['children'] }[];
 };
 const achievementFields = ['id', 'title', 'question', 'answer', 'explanation', 'takeaway'] as const;
 const stableId = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -68,12 +68,21 @@ export function inspectMarkdown(body: string, file: string, lineOffset = 0) {
         if (element.children.some((child) => child.type !== 'text' || child.value?.trim())) fail('AnimationDemo does not accept children');
         if (element.attributes.length !== 1 || element.attributes[0].name !== 'type' || !['stagger', 'spring', 'skeleton', 'count-up', 'typewriter', 'marquee'].includes(element.attributes[0].value as string)) fail('AnimationDemo requires one static type: stagger, spring, skeleton, count-up, typewriter, or marquee');
       }
-      if (['WechatQrCode', 'ChatMessageSequence', 'ChatEditMessageDemo', 'SelectionFeedbackDemo', 'LLMPretrainingOverview', 'LLMSingleRoundTrainingDemo', 'LLMMultiRoundTrainingDemo', 'TokenProbabilityDiagram', 'NewtonSecondLawDemo', 'FrontendLayersDemo', 'FrontendInspectorDemo', 'FrontendInspectorPractice', 'HoverGardenDemo'].includes(element.name)) {
+      if (['WechatQrCode', 'ChatMessageSequence', 'ChatEditMessageDemo', 'SelectionFeedbackDemo', 'LLMPretrainingOverview', 'LLMSingleRoundTrainingDemo', 'LLMMultiRoundTrainingDemo', 'TokenProbabilityDiagram', 'NewtonSecondLawDemo', 'FrontendLayersDemo', 'FrontendInspectorDemo', 'FrontendInspectorPractice', 'TailwindCssCompare', 'ComponentLibraryCompare', 'HoverGardenDemo'].includes(element.name)) {
         if (element.attributes.length) fail(`${element.name} does not accept attributes`);
         if (node.type !== 'mdxJsxFlowElement') fail(`${element.name} must be a standalone block`);
         if (element.children.some((child) => child.type !== 'text' || child.value?.trim())) fail(`${element.name} does not accept children`);
       }
-      if (['KeyTakeaway', 'XProfiles', 'WechatQrLink', 'UpdateChannels'].includes(element.name) && element.attributes.length) fail(`${element.name} does not accept attributes`);
+      if (['KeyTakeaway', 'BookReview', 'XProfiles', 'WechatQrLink', 'UpdateChannels'].includes(element.name) && element.attributes.length) fail(`${element.name} does not accept attributes`);
+      if (element.name === 'BookReview') {
+        const [cover, heading, edition, ...body] = element.children;
+        if (node.type !== 'mdxJsxFlowElement' || cover?.type !== 'paragraph' || cover.children?.length !== 1 || cover.children[0].type !== 'image') {
+          fail('BookReview must start with a standalone Markdown cover image');
+        }
+        if (heading?.type !== 'heading' || heading.depth !== 3 || edition?.type !== 'paragraph' || !body.length) {
+          fail('BookReview requires a level-three heading, edition paragraph and review');
+        }
+      }
       if (element.name === 'UpdateChannels') {
         const list = element.children.at(-1);
         if (node.type !== 'mdxJsxFlowElement' || list?.type !== 'list' || element.children.slice(0, -1).some(child => child.type !== 'paragraph')) {

@@ -15,6 +15,8 @@ export const AnimationDemo = mdxDemo(dynamic(() => import('../motion/demo').then
 export const FrontendLayersDemo = mdxDemo(dynamic(() => import('../frontend/layers').then(module => module.FrontendLayersDemo)));
 export const FrontendInspectorDemo = mdxDemo(dynamic(() => import('../frontend/inspector').then(module => module.FrontendInspectorDemo)));
 export const FrontendInspectorPractice = mdxDemo(dynamic(() => import('../frontend/practice').then(module => module.FrontendInspectorPractice)));
+export const TailwindCssCompare = mdxDemo(dynamic(() => import('../frontend/tailwind-compare').then(module => module.TailwindCssCompare)));
+export const ComponentLibraryCompare = mdxDemo(dynamic(() => import('../frontend/component-libraries').then(module => module.ComponentLibraryCompare)));
 export const HoverGardenDemo = mdxDemo(dynamic(() => import('../hover-garden').then(module => module.HoverGardenDemo)));
 export const LLMSingleRoundTrainingDemo = mdxDemo(dynamic(() => import('../llm-training/single-round').then(module => module.LLMSingleRoundTrainingDemo)));
 export const LLMMultiRoundTrainingDemo = mdxDemo(dynamic(() => import('../llm-training/multi-round').then(module => module.LLMMultiRoundTrainingDemo)));

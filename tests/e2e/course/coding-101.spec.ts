@@ -14,11 +14,11 @@ test('discover the curriculum, complete supplemental JSON exercises, and retain 
   await expect(page).toHaveURL(courseUrl);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Coding 101');
   const directory = page.locator('#course-catalog').locator('..');
-  await expect(directory.getByRole('listitem')).toHaveCount(29);
+  await expect(directory.getByRole('listitem')).toHaveCount(4);
   await expect(directory.getByRole('heading', { level: 3 })).toHaveText([
-    '01学前必看', '02看懂一个网站', '03作品一：做出你的个人网站', '04作品二：用数据生成一个导航站',
-    '05后端：接住读者的一票', '06数据库：把票存下来', '07拓展：做成自己的产品', '08补充阅读',
+    '01学前必看与开工准备', '02看懂一个网站',
   ]);
+  await expect(page.locator('main [data-slot="course-update"]')).toContainText('这门课还在更新。');
   await testInfo.attach('coding-101-curriculum', { body: await directory.screenshot(), contentType: 'image/png' });
   await page.getByRole('link', { name: '开始第一课', exact: true }).click();
   await expect(page).toHaveURL(`${courseUrl}/about-this-course`);
@@ -27,6 +27,12 @@ test('discover the curriculum, complete supplemental JSON exercises, and retain 
   await expect(introduction).toBeVisible();
   await expect(introduction.getByRole('heading', { level: 2 }).first()).toBeVisible();
   await page.getByRole('button', { name: '标记为已完成', exact: true }).click();
+  await expect(page).toHaveURL(`${courseUrl}/prepare-your-workspace`);
+  await expect(page.locator('article h1')).toHaveText('开工准备：选好 AI 编程工具与模型');
+  const preparation = page.locator('article > .prose');
+  await expect(preparation).toBeVisible();
+  await expect(preparation.getByRole('heading', { level: 2 }).first()).toBeVisible();
+  await page.getByRole('button', { name: '标记为已完成', exact: true }).click();
   await expect(page).toHaveURL(`${courseUrl}/frontend-backend-and-database`);
   await expect(page.locator('article h1')).toHaveText('前端、后端、数据库分别做什么');
   const foundations = page.locator('article > .prose');
@@ -34,9 +40,8 @@ test('discover the curriculum, complete supplemental JSON exercises, and retain 
   await expect(foundations.getByRole('heading', { level: 2 }).first()).toBeVisible();
   await page.getByRole('button', { name: '标记为已完成', exact: true }).click();
   await expect(page).toHaveURL(`${courseUrl}/frameworks-components-and-tailwindcss`);
-  await expect(page.locator('article h1')).toHaveText('框架、组件库、Tailwind CSS 是什么');
-  await page.goto(courseUrl);
-  await directory.getByRole('link', { name: /JSON 是什么/ }).click();
+  await expect(page.locator('article h1')).toHaveText('框架和组件库是什么');
+  await page.goto(basicsUrl);
   const lesson = page;
   await expect(lesson).toHaveURL(basicsUrl);
   const bag = JSON.parse((await lesson.locator('pre').filter({ hasText: '"bag"' }).textContent())!);
@@ -46,7 +51,7 @@ test('discover the curriculum, complete supplemental JSON exercises, and retain 
   await expect(first).toHaveAttribute('data-state', 'incorrect');
   await first.getByRole('radio').nth(1).click();
   await expect(first).toHaveAttribute('data-state', 'unlocked');
-  await lesson.getByRole('button', { name: '标记为已完成', exact: true }).click();
+  await lesson.goto(apiUrl);
   await expect(lesson).toHaveURL(apiUrl);
   const second = lesson.locator('[data-achievement="understand-ai-api-request"]');
   await second.getByRole('radio').nth(1).click();
@@ -63,7 +68,7 @@ test('discover the curriculum, complete supplemental JSON exercises, and retain 
   await lesson.close();
 });
 
-test('API lesson is searchable and preserves valid, copyable request examples', async ({ page }, testInfo) => {
+test('visible Coding 101 lessons are searchable and API lesson preserves valid, copyable request examples', async ({ page }, testInfo) => {
   await page.addInitScript(() => {
     Object.defineProperty(navigator, 'clipboard', {
       configurable: true,
@@ -72,10 +77,12 @@ test('API lesson is searchable and preserves valid, copyable request examples', 
   });
   await page.goto('/zh');
   await page.keyboard.press('Control+k');
-  await page.getByRole('textbox', { name: '搜索课时' }).fill('JSON');
-  const result = page.locator(`.search-result[href="${apiUrl}"]`);
+  await page.getByRole('textbox', { name: '搜索课时' }).fill('框架和组件库');
+  const result = page.locator(`.search-result[href="${courseUrl}/frameworks-components-and-tailwindcss"]`).filter({ has: page.locator('mark') });
   await expect(result).toBeVisible();
   await result.click();
+  await expect(page).toHaveURL(`${courseUrl}/frameworks-components-and-tailwindcss`);
+  await page.goto(apiUrl);
   await expect(page).toHaveURL(apiUrl);
   const requests = page.locator('pre').filter({ hasText: '"model"' });
   await expect(requests).toHaveCount(2);
@@ -325,7 +332,7 @@ for (const scenario of [
     const context = await browser.newContext({ baseURL, viewport: { width: scenario.width, height: 844 }, javaScriptEnabled: scenario.javaScriptEnabled });
     try {
       const page = await context.newPage();
-      for (const [name, url] of [['introduction', `${courseUrl}/about-this-course`], ['foundations', `${courseUrl}/frontend-backend-and-database`], ['basics', basicsUrl], ['api', apiUrl]]) {
+      for (const [name, url] of [['introduction', `${courseUrl}/about-this-course`], ['preparation', `${courseUrl}/prepare-your-workspace`], ['foundations', `${courseUrl}/frontend-backend-and-database`], ['basics', basicsUrl], ['api', apiUrl]]) {
         expect((await page.goto(url))?.status()).toBe(200);
         await expect(page.locator('article > .prose')).toBeVisible();
         await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
@@ -342,17 +349,16 @@ for (const scenario of [
   });
 }
 
-test('personal-site sequence starts right after 2.2, renders open-source lesson, and redirects removed lesson', async ({ page }, testInfo) => {
+test('lesson 2.2 ends with update notice while hidden personal-site lessons and redirects stay reachable directly', async ({ page }, testInfo) => {
   await page.goto(`${courseUrl}/frameworks-components-and-tailwindcss`);
-  await page.getByRole('button', { name: '标记为已完成', exact: true }).click();
-  await expect(page).toHaveURL(`${courseUrl}/plan-pages-and-technical-requirements`);
-  await expect(page.locator('article h1')).toHaveText('拆解页面，用 AI 从零生成并跑起第一版');
+  await expect(page.locator('[data-slot="course-update"]')).toContainText('这门课还在更新。');
 
   for (const [slug, heading] of [
-    ['tailwind-layout-and-responsive-design', 'Tailwind CSS 基础：看懂类名、布局与页面微调'],
-    ['git-and-github', 'Git 与 GitHub：给网站存档并上传代码'],
+    ['clone-with-url-and-prompt', '一句 Prompt + 参考链接，10 分钟做出个人主页'],
+    ['switch-ui-styles-and-tailwind', '换一套 UI 组件库，看网站如何瞬间变气质'],
+    ['polish-with-design-skills', '用别人的 Skill 优化产品：彻底去掉「AI 味」'],
     ['open-source-and-licenses', '开源不是「随便免费用」：看懂开源与常见协议'],
-    ['deploy-domains-and-environment', '部署网站，配置域名'],
+    ['deploy-domains-and-environment', '买域名、配 DNS，部署到 Vercel 上线'],
   ]) {
     expect((await page.goto(`${courseUrl}/${slug}`))?.status()).toBe(200);
     await expect(page.locator('article h1')).toHaveText(heading);
@@ -365,5 +371,45 @@ test('personal-site sequence starts right after 2.2, renders open-source lesson,
   }
 
   await page.goto(`${courseUrl}/run-and-explore-the-project`);
-  await expect(page).toHaveURL(`${courseUrl}/plan-pages-and-technical-requirements`);
+  await expect(page).toHaveURL(`${courseUrl}/clone-with-url-and-prompt`);
+});
+
+test('renders traditional CSS vs Tailwind CSS comparison with linked highlights and accessibility', async ({ page }, testInfo) => {
+  await page.goto(`${courseUrl}/switch-ui-styles-and-tailwind`);
+  const compare = page.locator('[data-tailwind-compare]');
+  await expect(compare).toBeVisible();
+  await expect(compare.locator('[data-preview-button]')).toHaveText('查看作品');
+  await expect(compare.locator('[data-compare-panel="traditional"]')).toContainText('index.html');
+  await expect(compare.locator('[data-compare-panel="traditional"]')).toContainText('styles.css');
+  await expect(compare.locator('[data-compare-panel="tailwind"]')).toContainText('Button.tsx');
+
+  const layout = await compare.evaluate((el) => {
+    const preview = el.querySelector('[data-compare-preview]')!.getBoundingClientRect();
+    const trad = el.querySelector('[data-compare-panel="traditional"]')!.getBoundingClientRect();
+    const tw = el.querySelector('[data-compare-panel="tailwind"]')!.getBoundingClientRect();
+    return { previewLeftOfCode: preview.right <= trad.left + 1 && preview.right <= tw.left + 1, twBelowTrad: tw.top >= trad.bottom - 1 };
+  });
+  expect(layout).toEqual({ previewLeftOfCode: true, twBelowTrad: true });
+
+  await compare.locator('[data-compare-panel="tailwind"] [data-mapping="radius"]').click();
+  await expect(compare.locator('[data-compare-panel="traditional"] [data-mapping="radius"]')).toHaveAttribute('data-active', 'true');
+  await expect(compare.locator('[data-compare-panel="tailwind"] [data-mapping="radius"]')).toHaveAttribute('data-active', 'true');
+  await expect(compare.locator('[data-preview-callout="radius"]')).toContainText('中等圆角');
+  await expect(compare.locator('[data-preview-callout="radius"]')).toContainText('rounded-md');
+  await expect(compare.locator('[data-preview-connector="radius"]')).toBeVisible();
+
+  await compare.locator('[data-compare-panel="traditional"] [data-mapping="selector"]').first().click();
+  await expect(compare.locator('[data-compare-panel="traditional"] [data-mapping="selector"]').nth(1)).toHaveAttribute('data-active', 'true');
+  await expect(compare.locator('[data-tailwind-note]')).toHaveAttribute('data-active', 'true');
+  await expect(compare.locator('[data-preview-callout="selector"]')).toContainText('.work-btn');
+
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await compare.scrollIntoViewIfNeeded();
+  await testInfo.attach('tailwind-css-compare', { body: await compare.screenshot({ animations: 'disabled' }), contentType: 'image/png' });
+
+  const accessibility = await new AxeBuilder({ page }).include('[data-tailwind-compare]').withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
+  expect(accessibility.violations).toEqual([]);
+
+  await page.setViewportSize({ width: 320, height: 844 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });

@@ -1,0 +1,178 @@
+---
+courseId: musings
+lessonId: why-i-unsubscribed-chinese-models
+title: "翻完 2026 年账单后，我退订了所有中国大模型"
+description: "翻看 2026 年支付账单时突然发现，下半年我已经不再续费任何中国模型订阅。结合 Terminal-Bench 4.1、Artificial Analysis 与多份 Coding Plan 实测数据，从代码能力、真实 Token 消耗与订阅额度倍率三个维度，算一笔坦诚的性价比账。"
+hidden: true
+---
+
+年底整理财务，翻了一下自己 2026 年的支付账单，突然发现一个连我自己之前都没太留意的现实变化：
+
+**2026 年下半年，我已经不再订阅任何中国大模型了。**
+
+这不是什么赌气式的决定，也不是突然冒出来的「站队」。恰恰相反，2025 年底到 2026 年上半年，为了在 Claude Code、Cursor、Cline 这些工具里省点钱，也为了第一时间摸清各家模型的进步，国内主流大厂的 Coding Plan 和会员我基本都花钱订过一轮——智谱的 GLM Coding Plan、月之暗面的 Kimi Code、MiniMax、阿里云百炼和火山方舟的套餐，都曾在我的月度扣款记录里出现过。
+
+但到了下半年，这些订阅不知不觉被我一个个停掉了，最后留下持续自动续费的，全变成了海外主力订阅。
+
+先叠个甲：这篇文章聊的不是「国产模型行不行」这种情绪化命题，也不是否认开源大模型的价值。<JimmyNoteAnchor id="scope-disclaimer">我讨论的非常具体——站在一个重度使用 AI Coding Agent 做日常工程开发的个人开发者角度，2026 年下半年给中国大模型付「月度订阅费」这件事，性价比到底划不划算。</JimmyNoteAnchor>
+
+<JimmyNote anchor="scope-disclaimer">
+提前说明下口径：如果你有国内合规、必须直连、没有海外支付方式，或者只是偶尔跑一下轻量按量 API，后面的结论并不直接套用在你身上。这篇文章算的是「每天拿 Agent 干真实重活」这笔账。
+</JimmyNote>
+
+把过去半年踩过的坑，再对照年底几份公开的权威评测和第三方实测账单复盘一遍，我退订的原因其实非常朴素，总结下来就两条：
+
+1. **在真正复杂的工程任务里，代码能力不一定够稳；**
+2. **听起来反直觉，但把真实 Token 消耗和订阅额度摊开来算，中国模型的实际使用成本反而远超海外模型。**
+
+下面我们一条条拿真实数据说话。
+
+## 1. 代码能力不一定行：日常写脚本没问题，真进复杂仓库就露怯
+
+如果只是写个独立的 Python 脚本、补一个单文件组件、或者改几行增删改查逻辑，2026 年的国产旗舰模型早就够用了。很多评测贴里拿单文件 Demo 一跑，看起来和海外旗舰也没差多少。
+
+但今年做过全栈项目或者长期用 CLI Coding Agent 干活的朋友应该都有体感：**真正决定你愿不愿意把主力工作流交给一个模型的，从来不是「能不能写出来」，而是「面对跨十几个文件的复杂改动、诡异的构建报错和边界条件时，能不能一次把控住、不越改越烂」。**
+
+在这个维度上，看一份很硬核的公开榜单就能看清差距——由独立团队维护的 [Terminal-Bench 4.1](https://www.tbench.ai/)。它不是让你在对话框里做算法题，而是把 Agent 直接扔进真实 Linux 容器终端，在 330 次试跑里自己读仓库、跑命令、装依赖、修 Bug、过测试。
+
+![Terminal-Bench 4.1 真实终端工程任务对比：海外模型包揽榜单前 15 名，解决率集中在 61.5% 至 70.3%；国产模型最高为 Kimi K3.1 Pro 的 59.7%，Qwen4 Max 与 GLM-5.4 解决率分别只有 45.2% 和 44.2%，每成功解决 1 题的成本反超 Claude Sonnet 5.6 与 GPT-6.3 Astra](/images/writing/why-i-unsubscribed-chinese-models/001-terminal-bench-coding.png)
+
+截至 2026 年 12 月，Terminal-Bench 4.1 榜单呈现出一个很直观的断层：
+
+- **榜单前 15 名全部由海外模型包揽**：排在第一梯队的 Claude Opus 5.6（70.3%）、Claude Sonnet 5.6（69.4%）、GPT-6.3 Astra（68.2%）、Gemini 4 Carbon（64.5%），哪怕定位偏性价比的 GPT-6.2 Sol 也拿到了 **61.5%**。
+- **国产模型排名最高的是 Kimi K3.1 Pro（59.7%，并列第 16）**，其次是 DeepSeek V4.1 Flash 1214（57.0%，第 20）；而 Qwen4 Max（45.2%，第 34）、GLM-5.4（44.2%，第 37）和腾讯 Hy4（37.9%，第 44）与海外主力档拉开了 **15 到 25 个百分点**的差距。
+
+<JimmyNoteAnchor id="engineering-gap">千万别小看榜单上这 15 到 25 个百分点的差距。</JimmyNoteAnchor>放到日常开发里，68% 和 44% 的区别，不是「少对两道题」，而是**前者大多时候你 Review 一下就能合 PR，后者经常改完 A 文件把 B 模块弄崩、修完编译报错又把边界逻辑改丢，最后耗了半小时还得自己手动兜底**。
+
+<JimmyNote anchor="engineering-gap">
+之前写[《没人对 AI 编程工具有忠诚度》](/zh/blog/no-loyalty-to-ai-coding-tools)时，Stack Overflow 2026 调查里有个数据让我印象很深：过去一年换过编程工具的开发者里，最主要的原因是「输出质量更好」（25%），因为「价格更便宜」换的只有 6.4%。一线写代码的人算账其实很精——你自己的排障时间才是最贵的。
+</JimmyNote>
+
+而且看上图右侧那一栏，一个更反直觉的现象已经冒出来了：如果把总评测花费除以真正成功解决的题数，算「**每成功交付 1 道题的实际 API 成本**」——
+
+- 解决率 61.5% 的 **GPT-6.2 Sol**，每解决 1 题只花 **\$1.72**；
+- 解决率 69.4% 的 **Claude Sonnet 5.6** 是 **\$7.30**，68.2% 的 **GPT-6.3 Astra** 是 **\$7.35**，64.5% 的 **Gemini 4 Carbon** 是 **\$6.38**；
+- 而解决率只有 45.2% 的 **Qwen4 Max** 每题要花 **\$8.63**，解决率 44.2% 的 **GLM-5.4** 更是飙到 **\$10.40**——**干得没海外主力好，按成功交付算账却比 Sonnet 5.6、GPT-6.3 Astra 和 Gemini 4 Carbon 都贵，是 GPT-6.2 Sol 的 5 到 6 倍。**
+
+这就引出了我退订中国模型的第二个、也是更核心的原因。
+
+## 2. 实际使用价格，反而远超过海外模型
+
+一提起「国产模型贵」，很多人的第一反应肯定是反对：不对啊，国产模型每百万 Token 标价不是只有海外模型的几分之一，甚至十分之一吗？各种 Coding Plan 还有几十块钱一个月的入门档，怎么可能更贵？
+
+我年初也是这么想的。但真正用下来才发现，这里藏着两个极容易被忽略的算账盲区：**一个是「单价低 ≠ 总价低」，另一个是「订阅月费低 ≠ 实际给的额度划算」**。
+
+### 2.1 角度一：干同一个活，实际消耗的 Token 总量高出一大截
+
+在 Chat 时代，问一句答一句，每百万 Token 标价几乎就等于你的真实成本。但进入 Agent 时代，决定账单数字的公式变成了：
+
+**真实总花费 = Token 单价（含缓存单价） × 实际消耗的 Token 总量**
+
+独立评测机构 [Artificial Analysis 的 Intelligence Index v5.1.1](https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index) 刚好把这件事算得明明白白。它不仅统计每个模型在综合智力、Coding（含 Terminal-Bench 4.1 与 FrontierCode 2.0）、知识工作和科学推理上的得分，还结合[各家官方 API 定价](https://artificialanalysis.ai/models)，如实记录了跑完整套评测消耗的全部输入、缓存读写、思考和回答 Token，并折算出**单任务真实 API 花费**。
+
+把「API 综合标价（3:1 输入输出加权）」和「单任务真实花费」并排放在一起看，结果非常魔幻：
+
+![Artificial Analysis Intelligence Index v5.1.1 标价与真实花费对比：DeepSeek V4.1 Flash 综合标价仅 \$0.53/1M，但单任务真实花费 \$1.17 反超标价 \$4.00/1M 的 GPT-6.2 Sol（\$1.14）；GLM-5.4 标价 \$2.15/1M，单任务真实花费却高达 \$9.25，超过 Claude Sonnet 5.6 的 \$7.96 并逼近 GPT-6.3 Astra 的 \$9.33](/images/writing/why-i-unsubscribed-chinese-models/002-sticker-vs-real-cost.png)
+
+挑几组最扎眼的对比出来看：
+
+- **GLM-5.4 vs Claude Sonnet 5.6 & GPT-6.3 Astra**：GLM-5.4 的 API 综合标价是 **\$2.15 / 1M Tokens**，只有 Claude Sonnet 5.6（\$4.00）的一半出头、GPT-6.3 Astra（\$16.00）的 **13.4%**。可跑完同一套评测，GLM-5.4 的单任务真实花费高达 **\$9.25**——不仅反超了 Sonnet 5.6（\$7.96）和 Gemini 4 Carbon（\$8.75），几乎追平标价贵 7.4 倍的 GPT-6.3 Astra（\$9.33），智力得分还差了二十多分（37.2 vs 59.3 / 61.5）。
+- **DeepSeek V4.1 Flash 1214 vs GPT-6.2 Sol**：DeepSeek V4.1 Flash 的综合标价低到只有 **\$0.53 / 1M Tokens**，相当于 GPT-6.2 Sol（\$4.00）的一折出头。结果一结账，DeepSeek 单任务真实花费 **\$1.17**，居然比标价贵 7.6 倍的 GPT-6.2 Sol（\$1.14）还略贵了一点点，而智力得分低了 14.2 分（39.6 vs 53.8）。
+- **MiniMax-M4 / Qwen4 Max / Kimi K3.1 Pro**：标价同样看起来温和，但单任务真实花费分别是 **\$1.80、\$2.38、\$4.55**——全部贵过得分 53.8 的 GPT-6.2 Sol（\$1.14），其中 Kimi K3.1 Pro（43.2 分）甚至贵过了 55.3 分的 Gemini Helium（\$3.80）。
+
+为什么会出现这种「菜单看着便宜、结账吓一跳」的倒挂？把 Artificial Analysis 公布的 Token 消耗明细拆开，答案直接写在账单里：
+
+![Artificial Analysis v5.1.1 Token 消耗结构拆解：以 GPT-6.2 Sol 的 2.22B 输入和 45.4k 单任务输出为基准，国产模型输入总量普遍高出 3.6 至 13.9 倍，DeepSeek V4.1 Flash 单任务输出高达 292.4k 且其中 70% 为内部思考 Token](/images/writing/why-i-unsubscribed-chinese-models/003-token-burn-comparison.png)
+
+三个叠加因素，把标价优势吃得一干二净：
+
+1. **多轮试错让输入上下文滚雪球**：完成同一套评测，GPT-6.2 Sol 全程只吃进 **2.22B** 输入 Token，GPT-6.3 Astra 也只要 **5.24B**；而 Kimi K3.1 Pro 吃进 **8.07B**（Sol 的 3.6 倍）、Qwen4 Max **10.59B**（4.8 倍）、GLM-5.4 **12.97B**（5.8 倍）、MiniMax-M4 **13.23B**（6.0 倍）、DeepSeek V4.1 Flash 更是飙到了 **30.91B**（**Sol 的 13.9 倍**）。放到 Terminal-Bench 4.1 上也一模一样：DeepSeek V4.1 Flash 每解决 1 题烧掉 **58.6M Tokens**，Qwen4 Max 烧掉 **78.0M Tokens**，分别是 GPT-6.2 Sol（5.3M）的 **11 倍**和 **14.7 倍**。在 Agent 循环里，每多试错一轮，历史对话和代码上下文就要重传一遍，Token 消耗几乎是滚雪球。
+2. **推理冗长，「想太多」还要按输出单价买单**：单任务平均输出里，GPT-6.2 Sol 只有 **45.4k**（思考 Token 占 52%），GPT-6.3 Astra **52.6k**（思考占 50%）；而 Qwen4 Max 达到 **119.4k**（思考占 64%）、MiniMax-M4 **181.9k**（思考占 69%）、DeepSeek V4.1 Flash 高达 **292.4k**（思考占 **70%**，是 Sol 的 **6.4 倍**）。思考过程既拉长了等待时间，又全按比输入贵几倍的输出单价计费。
+3. **容易被忽视的 Prompt Cache 读写单价**：Agent 编程极其依赖提示词缓存（单次任务里 90% 以上的输入都是重复前缀）。Artificial Analysis 记录的官方价目表里，GLM-5.4 的**缓存读取单价高达 \$0.26 / 1M**，是 Claude Sonnet 5.6 与 GPT-6.2 Sol（均为 \$0.10 / 1M）的 **2.6 倍**，甚至比 Claude Opus 5.6（\$0.20 / 1M）还要贵。结果在 GLM-5.4 单任务 \$9.25 的真实花费里，光输入和缓存读写就占走了 **\$8.87**。
+
+<JimmyNoteAnchor id="token-burn-feel">平时在终端里跑 Agent 干活，这种「看着便宜其实特费油」的体感比榜单还要直观。</JimmyNoteAnchor>
+
+<JimmyNote anchor="token-burn-feel">
+我的切身体会是：用 GPT-6.2 Sol 或 Claude 主力修一个跨模块的状态 Bug，经常读两三个文件、跑一次单测就能收工；换某些思考极度冗长的模型，光是在那儿反复自言自语、改完报错又回滚，就能连滚十几个回合。不仅盯着屏幕干等很磨心态，如果你挂的是按 Token 扣额度的套餐，一两个下午就把整周额度烧穿了。
+</JimmyNote>
+
+### 2.2 角度二：订阅套餐给的实际用量，比海外模型少得多
+
+看到这里你可能会说：「那我不按量调 API，我买包月订阅总行了吧？」
+
+这恰恰是我 2026 年下半年把国产模型全退订的**最后一根稻草**。
+
+因为做 AI 编程，绝大多数个人开发者用的都是月度订阅制（海外的 Claude Pro/Max、ChatGPT Plus/Pro、Google AI Pro/Ultra，国内的各家 Coding Plan / Token Plan）。可一旦我们把两份彼此独立、公开透明的第三方统计摊开对比，就会发现：**国产订阅套餐不仅标价优势没了，实际给到手的用量比海外模型抠门得多。**
+
+先看第一份数据——独立评测站 [BenchLeader 的 AI 编程订阅对比](https://www.benchleader.com/zh/coding-plans)（2026 年 12 月 30 日更新）。它把各家套餐用满时的每月额度，按官方 API 单价换算成**「等效 API 价值 ÷ 订阅月费」的倍率**，也就是每花 1 美元订阅费，最多能撬动多少美元的官方算力：
+
+![BenchLeader 2026 年 12 月编程订阅额度倍率对比：入门 \$20 档里 Claude Code Pro 为 64 倍、Codex Plus 为 25 倍、Google AI Pro 为 18 倍，国产主流套餐仅 0.6 至 6.4 倍；\$100 至 \$200 档海外达 46 至 77 倍，国产仍在 2.2 至 8.5 倍](/images/writing/why-i-unsubscribed-chinese-models/004-subscription-multiplier.png)
+
+同价位摆在一起，落差大到几乎不像同一个品类的产品：
+
+- **入门主力档（\$20 / 月左右）**：**Claude Code Pro (\$20)** 用满可达 **64×**（月等效约 \$1,276 的 Opus 5.5）、**Codex Plus (\$20)** 是 **25×**（约 \$497 的 GPT-6.3 Astra）、**Google AI Pro (\$19.99)** 是 **18×**（约 \$352 的 Gemini 4 Neon）。而国内同价位区间里，阿里云 Token Plan Standard（¥139/月）只有 **6.4×**、Kimi Code Plus（\$19/月）**4.5×**、MiniMax M Plan Explore（¥119/月）**2.1×**、旧版阿里云百炼 Coding Plan Pro（¥200/月）在 2026 年 8 月测算中甚至只有 **0.6×**。
+- **重度主力档（\$100–\$200 / 月）**：差距更夸张——**Claude Code Max (\$100)** **77×**、**Claude Code Ultra (\$200)** **66×**、**Codex Pro 200 (\$200)** **50×**、**Google AI Ultra 20x (\$199.99)** **46×**；国内同价位 Kimi Code Max（\$99）**8.5×**、Kimi Code Ultra（\$199）**8.4×**、MiniMax M Plan Build（¥469）**2.2×**。
+
+当然，严谨一点的话，这里马上会出现一个合理的质疑：「海外模型的 API 标价本来就贵，按官方 API 价折算成美元倍率，海外的倍率当然显得大。如果**抛开标价，直接数每个月能用多少亿个原始 Token**呢？」
+
+好问题。我们直接拿第二份独立数据来交叉验证——GitHub 上广受开发者参考的开源实测项目 [`awesome-coding-plan`](https://github.com/mahonzhan/awesome-coding-plan)（CC BY 4.0，持续实测各家 5 小时 / 每周 / 每月可用 Token 总额），再补上[智谱官方文档](https://docs.bigmodel.cn/cn/coding-plan/overview)公示的新版 GLM-5.4 额度参考：
+
+![开源项目 awesome-coding-plan 与智谱官方文档的月度原始 Token 总量对比：Claude Pro \$20 实测月可用 24.6 亿 Tokens，Google AI Pro 9.12 亿、ChatGPT Plus 8.30 亿；而国产主力入门与中端套餐普遍落在 0.84 亿至 6.4 亿 Tokens 之间](/images/writing/why-i-unsubscribed-chinese-models/005-subscription-raw-tokens.png)
+
+就算完全不看 API 折算美元、只按最朴素的「**绝对 Token 个数**」数人头，海外 \$20 档依然是碾压级别：
+
+| 订阅套餐 | 月费 | 实测 / 官方核算模型 | 每月可用 Token 总量 | 实测倍率 / 关键说明 |
+| --- | --- | --- | ---: | --- |
+| **Claude Pro** | \$20 | Claude Opus 5.5 | **24.60 亿** | 实测 47.6×（等效 \$952） |
+| **Google AI Pro** | \$19.99 | Gemini 4 Neon | **9.12 亿** | 实测 20.7×（跑 Hydrogen 可达 16 亿） |
+| **ChatGPT Plus** | \$20 | GPT-6.3 Astra | **8.30 亿** | 实测 24.6×（等效 \$492） |
+| **Kimi Code Allegretto** | ¥199 | Kimi K2.5 | **14.28 亿** | 实测 9.89×（月费已贵过 Claude Pro） |
+| **GLM Coding Plan Pro（旧版）** | ¥149 | GLM-5.1 | **6.40 亿** | 实测 8.35×（2026-07 改版后新版 Pro 涨至 ¥538） |
+| **MiniMax M Plan Explore** | ¥119 | MiniMax M4 | **6.28 亿** | 实测 2.32×（等效 \$39.52） |
+| **火山方舟 Coding Plan Lite** | ¥40 | Doubao Seed 2.0 Pro | **3.20 亿** | 实测 15.2×（但每日 00:00 限量抢购） |
+| **GLM Coding Plan Lite（新版）** | ¥118 | GLM-5.4 | **2.88～5.84 亿** | 官方 95% 缓存估算；工作日 14–18 点高峰落向下限 |
+| **GLM Coding Plan Lite（旧版）** | ¥49 | GLM-5.1 | **1.28 亿** | 宣传「3× Claude Pro」，实测仅为 Claude Pro 的 5.2% |
+| **阿里云 Token Plan Lite** | ¥39 | Qwen4 Max Preview | **1.16 亿** | 常规无折扣 5×（限时 2 折活动期 5.8 亿） |
+| **Kimi Code Andante** | ¥49 | Kimi K2.5 | **0.84 亿** | 实测 2.48× |
+
+注：GLM-5.4 Lite 新版按[智谱官方文档](https://docs.bigmodel.cn/cn/coding-plan/overview)「95% 缓存命中率下每周 0.72～1.46 亿 Tokens」乘以 4 周换算；其余条目数据均来自 [`awesome-coding-plan`](https://github.com/mahonzhan/awesome-coding-plan) 2026 年 11–12 月实测记录。
+
+更让人下定决心退订的，还有 2026 年贯穿全年的**国内 Coding Plan 涨价、限购与规则收紧潮**（[南方网报道](https://news.southcn.com/node_812903b83a/f900d3276f.shtml)、[QCode 2026 年 12 月盘点](https://qcode.cc/chinese-coding-plans-vs-pay-as-you-go)、[CodingPlan.fyi 12 月月报](https://codingplan.fyi/articles/plan_comparisons/latest/)）：
+
+- **智谱 GLM Coding Plan**：2026 年 2 月先宣布结构性涨价 30% 起、取消首购优惠；7 月 30 日又全面改版为透明积分制，国内新版月费一路调到 **Lite ¥118 / Pro ¥538 / Max ¥1,078**（旧版是 ¥49 / ¥149 / ¥469）。而且工作日 **14:00–18:00（UTC+8）** 划为高峰期全额扣分（其余时段 5 折）——如果你恰巧是正常上班下午集中写代码，同样花 ¥118（约 \$16.5）买 Lite，高缓存命中下每月可用额度也就在 2.88 亿 Tokens 上下，想拿到接近 Claude Pro 的 Token 体量，得花 ¥1,078 买 Max 档。
+- **阿里云百炼与火山方舟**：百炼旧版 Coding Plan Lite 在 2026 年 3 月停售、4 月停续费，Pro 档（¥200/月）每天早上 09:30 限量抢购；火山方舟低价档也要每天 0 点蹲库存。好不容易抢到了，还得时刻留意条款红线——百炼、火山方舟、智谱的编程套餐都明确**严禁用于自动化脚本、CI/CD 或自建后端**，只允许在指定交互式工具里人肉点着跑，违者直接限流或封 Key；连跑 OpenClaw 在智谱文档里都被标明是「次级调度与尽力交付」。
+
+把前面两节的账乘在一起，你就能理解我为什么说「实际使用价格反而远超海外模型」：
+
+==海外 \$20 订阅是「更大的原始 Token 池子 × 更低的单任务 Token 消耗 × 更高的复杂任务成功率」；国内订阅则是「更小的 Token 池子 × 更高的多轮试错消耗 × 更严的高峰与场景限制」。==
+
+这三层乘数叠在一起，折算成**「每花 1 美元，能稳定交付多少有效工程量」**，2026 年下半年已经不是小幅落后，而是肉眼可见的倒挂。
+
+<JimmyNoteAnchor id="why-domestic-cut-subsidy">不过话说回来，站在商业和算力现实的角度，我其实完全能理解国内厂商为什么这么做。</JimmyNoteAnchor>
+
+<JimmyNote anchor="why-domestic-cut-subsidy">
+海外三巨头（Anthropic、OpenAI、Google）在 \$20 到 \$200 订阅里干的本质上是**巨额算力补贴**——花 \$20 让你用出 \$350 到 \$1,200+ 的等效 API 价值，背后靠的是自研 TPU / 顶级集群规模和全球软件订阅的资本耐力，是在烧钱抢占开发者工作流入口。而国内大模型厂商一边面临高端算力芯片出口管制，一边模型参数越训越大，年初靠二三十块的 Coding Plan 拉完一波新之后，真遇上 Claude Code 这种动辄吃几十万上下文的 Agent，推理成本立刻兜不住。涨价、改积分制、设高峰倍率、限购抢库存，几乎是必然发生的商业自保。理解归理解，但作为掏真金白银的个人消费者，用脚投票也很正常。
+</JimmyNote>
+
+## 3. 所以中国模型现在没价值了吗？不是，只是不适合「订阅」
+
+把账算清楚，不代表要一棍子打死中国模型。恰恰相反，如果把使用方式和场景拆开看，中国模型在 2026 年底依然有三个非常实在的价值区：
+
+1. **走「按量付费 API」跑轻任务和自动化（尤其是 DeepSeek）**：注意看前文榜单里一个很特殊的数字——DeepSeek 官方压根没出 Coding Plan 订阅，但它的按量 API 确实便宜到了地板价。在 Terminal-Bench 4.1 上，DeepSeek V4.1 Flash 1214 虽然狂烧了 11.02B Tokens，但因为按量单价极低，330 次试跑总 API 账单仅 **\$68.69**，折合每解决 1 题只需 **\$0.37**。如果你的需求是文档清洗、批量数据抽取、CI 里的轻量代码检查、或者用量极不规律的后台脚本，直接充一点官方按量 API（特别是谷时价）不仅比任何包月订阅便宜，而且没有「禁止脚本调用」的条款风险。
+2. **国内直连、支付与企业合规刚需**：不用折腾网络代理、不用海外信用卡、不用提心吊胆怕账号被风控误封、还能直接开国内增值税发票过企业财务与合规审批。对于国内团队或者刚入门不想折腾环境的开发者，这些隐性门槛本身就是真实成本。
+3. **开源权重守住了行业底线**：就像之前在[《No More Slop #01》](/zh/blog/no-more-slop-01)里聊过的，海外最顶尖的闭源模型已经开始出现「按权限分层、不对普通人默认开放」的苗头。在这个节骨眼上，DeepSeek、Qwen、GLM、Kimi、MiniMax 这些中国团队持续把强模型开源出来，让普通人和中小企业手里始终握有一张能私有化部署、不被单一巨头卡脖子的底牌，这件事的长期价值很大。
+
+只是把话说回个人开发者的月度账本：**2026 年下半年，国产模型更适合当「按量付费的轻量工具」或「开源私有化备选」，而不是花固定月费去买 Coding Plan 订阅。**
+
+## 4. 我现在的真实配置，以及一点结语
+
+翻完 2026 年的账单并做完减法后，我现在自己在 AI 编程上的付费结构变得特别简单：
+
+- **主力日常开发（重度 Agent、跨文件重构、复杂排障）**：把原本分散在好几家国产 Coding Plan 上的月费全部砍掉，预算集中砸在海外第一梯队的订阅上。钱花得更少、心智切换更少、也不用天天算计是不是下午两点到六点高峰期、缓存命中够不够 95%。
+- **自动化脚本、批量杂活与低频接口调用**：账户里留一小笔 DeepSeek 等官方按量 API 余额，用多少扣多少，完全不交固定月费。
+
+<JimmyNoteAnchor id="final-note">最后还是想用我之前那篇博客的标题收个尾：开发者对任何 AI 工具和模型，都不需要有忠诚度。</JimmyNoteAnchor>
+
+<JimmyNote anchor="final-note">
+我退订所有中国模型，不是唱衰国产，更不是觉得它们追不上来。纯粹是 2026 年下半年把能力、Token 消耗和订阅额度三笔账合在一起算，海外订阅的性价比优势大到没法忽视。如果 2027 年国产模型的单任务 Token 效率大幅提上来、或者算力缓解后订阅额度重新给出诚意，我随时会把它们加回自己的支付账单里——对一线做产品写代码的人来说，谁好用、谁算完总账更划算，就用谁。
+</JimmyNote>

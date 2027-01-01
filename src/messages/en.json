@@ -8,6 +8,7 @@
     "menu": "Course navigation",
     "collapseSidebar": "Collapse sidebar",
     "expandSidebar": "Expand sidebar",
+    "resizeSidebar": "Resize sidebar",
     "close": "Close",
     "actualImageSize": "View at actual size",
     "fitImage": "Fit to window",

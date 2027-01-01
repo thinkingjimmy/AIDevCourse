@@ -56,6 +56,7 @@ export function CourseOverviewLink({ className }: { className?: string }) {
 
 export function ModuleTree({ staticMode = false, showOverview = true }: { staticMode?: boolean; showOverview?: boolean }) {
   const ui = useTranslations('Ui');
+  const courseText = useTranslations('Course');
   const { course, learning } = useLearning();
   const pathname = canonicalPath(usePathname());
   const groups = groupModules(course.lessons);
@@ -92,6 +93,11 @@ export function ModuleTree({ staticMode = false, showOverview = true }: { static
         </SidebarMenu>;
       })}
     </DirectoryNavigation>
+    {course.updating && (
+      <p data-slot="sidebar-course-update" className="m-0 mt-3 border-t border-border/70 px-2 pt-3 min-[961px]:pl-5 text-xs leading-copy text-muted-foreground">
+        {courseText('updateNotice.title')}
+      </p>
+    )}
   </SidebarGroup>;
 }
 

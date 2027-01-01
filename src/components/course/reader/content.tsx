@@ -9,12 +9,14 @@ import { getArticle } from '@/lib/content/source/articles';
 import { getCatalog, getCourse } from '@/lib/content/source';
 import { hasDocumentPage, type ContentDocument } from '@/lib/content/model';
 import type { Locale } from '@/lib/i18n/config';
+import { blogSlug } from '@/lib/i18n/routing';
 import { site } from '@/lib/site-config';
 import { cn } from '@/lib/utils';
 import { scopeVocabularyMessages } from '@/lib/vocabulary/messages';
 import { LessonArticle } from '../feedback/lesson-article';
 import { LessonCompletion } from '../lesson-completion';
 import { CourseOverview } from '../overview/course-overview';
+import { CourseUpdateNotice } from '../overview/course-update-notice';
 import { ReadingFailure } from './reader';
 import { readingPaths, readingPrefix, type ReadingPane, type ReadingSearch } from './model';
 
@@ -23,20 +25,27 @@ export async function loadLessonContent(doc: ContentDocument, reference = false)
   if (!article || doc.data.kind === 'course') throw new Error('Lesson unavailable');
   const { body: Body, toc } = await article.load();
   const scope = reference ? { prefix: readingPrefix(doc.url), pageUrl: doc.url } : undefined;
+  const isBlog = doc.courseSlug === blogSlug;
+  const course = doc.data.kind === 'lesson' && !reference ? getCourse(doc.locale, doc.courseSlug) : undefined;
+  const showUpdateNotice = Boolean(course?.updating && doc.data.kind === 'lesson' && course.lessons.at(-1)?.id === doc.data.lessonId);
+  const articleBody = <LessonArticle title={doc.data.title} pageUrl={new URL(doc.url, site.origin).href} primary={!reference}>
+    {reference ? <h2 tabIndex={-1} className="m-0 mb-3 text-3xl leading-heading font-semibold tracking-heading text-brand">{doc.data.title}</h2>
+      : <PageTitle variant="lesson" className={isBlog ? 'text-balance' : undefined}>{doc.data.title}</PageTitle>}
+    {doc.data.description ? <p className="m-0 mb-5 max-w-none text-base leading-body text-muted-foreground">{doc.data.description}</p> : null}
+    <div className="prose course-prose"><Body components={getMDXComponents(doc.achievements, scope)} /></div>
+    {doc.data.kind === 'lesson' && <>
+      <LessonVisit lessonId={doc.data.lessonId} />
+      {!reference && !isBlog && <LessonCompletion lessonId={doc.data.lessonId} />}
+    </>}
+  </LessonArticle>;
   const group = <NoteScope data-slot="lesson-reading-group" className={cn(
     'mx-auto grid w-full max-w-[51rem] min-w-0 grid-cols-[minmax(0,1fr)] items-start',
     doc.hasJimmyNotes && '@[64rem]/lesson:max-w-[74rem] @[64rem]/lesson:grid-cols-[minmax(0,1fr)_23rem]',
   )}>
-    <LessonArticle title={doc.data.title} pageUrl={new URL(doc.url, site.origin).href} primary={!reference}>
-      {reference ? <h2 tabIndex={-1} className="m-0 mb-3 text-3xl leading-heading font-semibold tracking-heading text-brand">{doc.data.title}</h2>
-        : <PageTitle variant="lesson">{doc.data.title}</PageTitle>}
-      {doc.data.description ? <p className="m-0 mb-5 max-w-none text-base leading-body text-muted-foreground">{doc.data.description}</p> : null}
-      <div className="prose course-prose"><Body components={getMDXComponents(doc.achievements, scope)} /></div>
-      {doc.data.kind === 'lesson' && <>
-        <LessonVisit lessonId={doc.data.lessonId} />
-        {!reference && <LessonCompletion lessonId={doc.data.lessonId} />}
-      </>}
-    </LessonArticle>
+    {showUpdateNotice ? <div className="min-w-0">
+      {articleBody}
+      <div className="-mt-10 pb-20 max-[961px]:-mt-8 max-[961px]:pb-[72px]"><CourseUpdateNotice locale={doc.locale} reference={false} /></div>
+    </div> : articleBody}
     {doc.hasJimmyNotes && <NoteRail className="ml-8" />}
   </NoteScope>;
   let content = group;

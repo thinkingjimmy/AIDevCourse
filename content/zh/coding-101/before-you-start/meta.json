@@ -1,4 +1,7 @@
 {
-  "title": "学前必看",
-  "pages": ["about-this-course"]
+  "title": "学前必看与开工准备",
+  "pages": [
+    "about-this-course",
+    "prepare-your-workspace"
+  ]
 }

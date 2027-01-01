@@ -1,5 +1,6 @@
 {
   "title": "补充阅读",
+  "hidden": true,
   "pages": [
     "what-is-json",
     "call-ai-with-json",

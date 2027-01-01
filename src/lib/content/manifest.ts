@@ -15,7 +15,7 @@ export function readCatalog(options: { root?: string; publicRoot?: string; inspe
     if (document.data.kind !== 'course') continue;
     const course = document.data;
     const localOrder = scan.order.get(document.locale) ?? [];
-    const lessons = visible.filter((doc) => doc.data.kind === 'lesson' && doc.locale === document.locale && doc.data.courseId === course.courseId)
+    const lessons = visible.filter((doc) => doc.data.kind === 'lesson' && !doc.hidden && doc.locale === document.locale && doc.data.courseId === course.courseId)
       .sort((a, b) => localOrder.indexOf(a.file) - localOrder.indexOf(b.file))
       .map((doc): LessonSummary => {
         if (doc.data.kind !== 'lesson') throw new Error('Expected lesson');

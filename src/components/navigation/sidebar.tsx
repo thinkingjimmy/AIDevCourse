@@ -1,5 +1,8 @@
 'use client';
-import { createContext, useCallback, useContext, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore, type ComponentProps } from 'react';
+import {
+  createContext, useCallback, useContext, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore,
+  type ComponentProps, type CSSProperties,
+} from 'react';
 import { usePathname } from 'next/navigation';
 import { SidebarSimpleIcon } from '@phosphor-icons/react/dist/ssr/SidebarSimple';
 import { XIcon } from '@phosphor-icons/react/dist/ssr/X';
@@ -8,6 +11,8 @@ import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTitle } from '@/components/ui/overlays/sheet';
 import { cn } from '@/lib/utils';
 import { canonicalPath } from '@/lib/i18n/routing';
+import { SidebarResizeHandle } from './sidebar-resize-handle';
+import { sidebarWidth } from './sidebar-width';
 
 const desktopQuery = '(min-width: 961px)';
 
@@ -16,6 +21,8 @@ type SidebarState = {
   isMobile: boolean;
   openMobile: boolean;
   mobileDialogId: string;
+  resizing: boolean;
+  setResizing: (resizing: boolean) => void;
   setOpenMobile: (open: boolean) => void;
   toggleSidebar: () => void;
 };
@@ -30,6 +37,7 @@ export function SidebarProvider({ open, onOpenChange, className, style, children
   open: boolean; onOpenChange: (open: boolean) => void;
 }) {
   const [mobilePath, setMobilePath] = useState<string | null>(null);
+  const [resizing, setResizing] = useState(false);
   const mobileDialogId = useId();
   const subscribeViewport = useCallback((listener: () => void) => {
     const media = window.matchMedia(desktopQuery);
@@ -38,6 +46,7 @@ export function SidebarProvider({ open, onOpenChange, className, style, children
     return () => media.removeEventListener('change', change);
   }, []);
   const isMobile = useSyncExternalStore(subscribeViewport, () => !window.matchMedia(desktopQuery).matches, () => false);
+  const width = useSyncExternalStore(sidebarWidth.subscribe, sidebarWidth.read, () => null);
   const pathname = canonicalPath(usePathname());
   // A sheet belongs to the route that opened it; navigation closes it without an extra render effect.
   const openMobile = isMobile && mobilePath === pathname;
@@ -52,7 +61,7 @@ export function SidebarProvider({ open, onOpenChange, className, style, children
       if (event.defaultPrevented || event.isComposing || event.key.toLowerCase() !== 'b' || !(event.metaKey || event.ctrlKey)) return;
       if (event.target instanceof HTMLElement && (event.target.isContentEditable || event.target.closest('input, textarea, select'))) return;
       event.preventDefault();
-      const sidebar = document.activeElement?.closest('[data-slot="sidebar-inner"]');
+      const sidebar = document.activeElement?.closest('[data-slot="sidebar-container"]');
       if (!isMobile && open && sidebar) sidebar.querySelector<HTMLButtonElement>('[data-sidebar="trigger"]')?.focus();
       toggleSidebar();
     };
@@ -60,15 +69,34 @@ export function SidebarProvider({ open, onOpenChange, className, style, children
     return () => window.removeEventListener('keydown', handle);
   }, [isMobile, open, toggleSidebar]);
 
-  const value = useMemo(() => ({ open, isMobile, openMobile, mobileDialogId, setOpenMobile, toggleSidebar }), [open, isMobile, openMobile, mobileDialogId, setOpenMobile, toggleSidebar]);
+  const wrapperStyle = useMemo<CSSProperties | undefined>(() => {
+    if (width === null) return style;
+    return { '--sidebar-width': `${width}px`, ...style } as CSSProperties;
+  }, [style, width]);
+
+  const value = useMemo(
+    () => ({ open, isMobile, openMobile, mobileDialogId, resizing, setResizing, setOpenMobile, toggleSidebar }),
+    [open, isMobile, openMobile, mobileDialogId, resizing, setOpenMobile, toggleSidebar],
+  );
   return <SidebarContext.Provider value={value}>
-    <div {...props} data-slot="sidebar-wrapper" style={style} className={cn('group/sidebar-wrapper flex min-h-0 w-full flex-1 [--sidebar-width:17rem] [--sidebar-width-icon:3rem]', className)}>{children}</div>
+    <div {...props} data-slot="sidebar-wrapper" data-resizing={resizing ? 'true' : undefined} style={wrapperStyle}
+      className={cn(
+        'group/sidebar-wrapper flex min-h-0 w-full flex-1 [--sidebar-width:17rem] [--sidebar-min-width:220px] [--sidebar-max-width:480px] [--sidebar-width-icon:3rem]',
+        'data-[resizing=true]:cursor-col-resize data-[resizing=true]:select-none data-[resizing=true]:[&_[data-slot=sidebar-inner]]:pointer-events-none data-[resizing=true]:[&_[data-slot=sidebar-inset]]:pointer-events-none',
+        className,
+      )}>{children}</div>
   </SidebarContext.Provider>;
 }
 
-export function Sidebar({ label, className, children, ...props }: ComponentProps<'div'> & { label: string }) {
-  const { isMobile, open, openMobile, mobileDialogId, setOpenMobile } = useSidebar();
+export function Sidebar({ label, className, children, ref, ...props }: ComponentProps<'div'> & { label: string }) {
+  const { isMobile, open, openMobile, mobileDialogId, setOpenMobile, resizing, setResizing } = useSidebar();
   const mobileTrigger = useRef<HTMLElement | null>(null);
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const setContainerRef = useCallback((node: HTMLDivElement | null) => {
+    containerRef.current = node;
+    if (typeof ref === 'function') ref(node);
+    else if (ref) ref.current = node;
+  }, [ref]);
   if (isMobile) return <Sheet open={openMobile} onOpenChange={setOpenMobile}>
     <SheetContent side="bottom" id={mobileDialogId} data-sidebar="sidebar" data-slot="sidebar" data-mobile="true" aria-describedby={undefined}
       overlayClassName="bg-black/25 backdrop-blur-[3px]"
@@ -93,8 +121,9 @@ export function Sidebar({ label, className, children, ...props }: ComponentProps
     </SheetContent>
   </Sheet>;
   return <div className="group hidden shrink-0 text-sidebar-foreground min-[961px]:flex" data-state={open ? 'expanded' : 'collapsed'} data-collapsible={open ? '' : 'icon'} data-slot="sidebar">
-    <div {...props} data-slot="sidebar-container" className={cn('flex w-(--sidebar-width) border-r border-sidebar-border bg-background group-data-[collapsible=icon]:w-(--sidebar-width-icon)', className)}>
-      <div data-sidebar="sidebar" data-slot="sidebar-inner" className="flex w-full flex-col bg-background text-foreground">{children}</div>
+    <div {...props} ref={setContainerRef} data-slot="sidebar-container" className={cn('relative flex w-[clamp(var(--sidebar-min-width),var(--sidebar-width),min(var(--sidebar-max-width),45vw))] border-r border-sidebar-border bg-background group-data-[collapsible=icon]:w-(--sidebar-width-icon)', className)}>
+      <div data-sidebar="sidebar" data-slot="sidebar-inner" className="flex w-full min-w-0 flex-col bg-background text-foreground">{children}</div>
+      {open && <SidebarResizeHandle containerRef={containerRef} resizing={resizing} setResizing={setResizing} setWidth={sidebarWidth.write} />}
     </div>
   </div>;
 }

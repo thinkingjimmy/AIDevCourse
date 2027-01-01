@@ -14,6 +14,7 @@ export function LessonCompletion({ lessonId }: { lessonId: string }) {
   const [celebratingLesson, setCelebratingLesson] = useState<string>();
   const [pending, startTransition] = useTransition();
   const index = course.lessons.findIndex((lesson) => lesson.id === lessonId);
+  if (index < 0) return null;
   const next = course.lessons[index + 1]?.url ?? course.url;
   const isComplete = Object.hasOwn(learning.completed, lessonId);
   const isFinalLesson = index >= 0 && index === course.lessons.length - 1;

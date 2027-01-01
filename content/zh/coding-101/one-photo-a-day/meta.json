@@ -1,0 +1,11 @@
+{
+  "title": "作品二：One Photo a Day 浏览器拍立得",
+  "hidden": true,
+  "pages": [
+    "prd-and-spec-review",
+    "design-before-code-with-open-artifact",
+    "camera-polaroid-and-storage",
+    "auth-with-mcp-and-sharing",
+    "pr-and-independent-review"
+  ]
+}

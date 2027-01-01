@@ -29,11 +29,12 @@ async function DocumentReaderPage({ doc, locale, searchParams }: {
   const [{ content, toc: headings }, reading] = await Promise.all([
     loadLessonContent(doc), loadReadingPanes(search, doc.url, locale),
   ]);
-  const toc = (headings ?? []).filter(item => item.depth === 2 || (doc.courseSlug === blogSlug && item.depth === 3));
+  const isBlog = doc.courseSlug === blogSlug;
+  const toc = (headings ?? []).filter(item => item.depth === 2 || (isBlog && item.depth === 3));
   const hasToc = toc.length > 0;
   return <LessonReader source={doc.url} {...reading}>
-    {hasToc && <LessonToc items={toc} label={t('onThisPage')} hasNotes={doc.hasJimmyNotes} />}
-    <LessonRegion key={doc.url} title={doc.data.title} hasToc={hasToc}>{content}</LessonRegion>
+    {hasToc && <LessonToc items={toc} label={t('onThisPage')} hasNotes={doc.hasJimmyNotes} resizable={isBlog} />}
+    <LessonRegion key={doc.url} title={doc.data.title} hasToc={hasToc && !isBlog}>{content}</LessonRegion>
   </LessonReader>;
 }
 

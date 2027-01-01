@@ -234,3 +234,88 @@ test('responsive bottom navigation and sheet fit enlarged text', async ({ page }
   expect(numberPositions.lesson).toBeCloseTo(numberPositions.module, 1);
   await capture(page, 'mobile-sidebar-enlarged-text');
 });
+
+async function dragResizeHandle(page: Page, deltaX: number) {
+  const handle = page.locator('[data-slot="sidebar-resize-handle"]');
+  const box = (await handle.boundingBox())!;
+  const startX = box.x + box.width / 2;
+  const startY = box.y + box.height / 2;
+  await page.mouse.move(startX, startY);
+  await page.mouse.down();
+  await page.mouse.move(startX + deltaX, startY, { steps: 8 });
+  await page.mouse.up();
+}
+
+test('tutorial and dictionary sidebars support drag resizing with min/max limits and persistence', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 960 });
+  await page.goto(lesson);
+
+  const container = page.locator('[data-slot="sidebar-container"]');
+  const handle = page.locator('[data-slot="sidebar-resize-handle"]');
+  await expect(handle).toBeVisible();
+  await expect(handle).toHaveAttribute('role', 'separator');
+  await expect(handle).toHaveAttribute('aria-label', copy.Ui.resizeSidebar);
+
+  const initialWidth = (await container.boundingBox())!.width;
+  expect(initialWidth).toBeCloseTo(272, 0);
+
+  await dragResizeHandle(page, 90);
+  const widenedWidth = (await container.boundingBox())!.width;
+  expect(widenedWidth).toBeCloseTo(362, 1);
+  expect(await page.evaluate(() => localStorage.getItem('aidevcourse:sidebar-width'))).toBe('362');
+
+  await page.reload();
+  await expect.poll(async () => (await container.boundingBox())!.width).toBeCloseTo(362, 1);
+
+  await dragResizeHandle(page, -400);
+  expect((await container.boundingBox())!.width).toBeCloseTo(220, 0);
+  expect(await page.evaluate(() => localStorage.getItem('aidevcourse:sidebar-width'))).toBe('220');
+
+  await dragResizeHandle(page, 500);
+  expect((await container.boundingBox())!.width).toBeCloseTo(480, 0);
+  expect(await page.evaluate(() => localStorage.getItem('aidevcourse:sidebar-width'))).toBe('480');
+
+  // Collapse hides the resize handle; expand restores the remembered width.
+  const trigger = container.locator('[data-sidebar="trigger"]');
+  await trigger.click();
+  await expect(handle).toHaveCount(0);
+  expect((await container.boundingBox())!.width).toBe(48);
+  await trigger.click();
+  await expect(handle).toBeVisible();
+  expect((await container.boundingBox())!.width).toBeCloseTo(480, 0);
+
+  // Saved max width remains overflow-free on the narrowest desktop viewport.
+  await page.setViewportSize({ width: 961, height: 900 });
+  expect((await container.boundingBox())!.width).toBeLessThanOrEqual(433);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.setViewportSize({ width: 1440, height: 960 });
+
+  // Dictionary detail pages inherit and persist drag-resized widths as well.
+  await page.goto('/zh/animation-vocabulary/entrances-and-exits');
+  await expect.poll(async () => (await container.boundingBox())!.width).toBeCloseTo(480, 0);
+  await dragResizeHandle(page, -140);
+  expect((await container.boundingBox())!.width).toBeCloseTo(340, 1);
+  expect(await page.evaluate(() => localStorage.getItem('aidevcourse:sidebar-width'))).toBe('340');
+  await page.reload();
+  await expect.poll(async () => (await container.boundingBox())!.width).toBeCloseTo(340, 1);
+
+  // Programming dictionary detail page also shares the resized sidebar.
+  await page.goto('/zh/programming-vocabulary/static-website');
+  await expect.poll(async () => (await container.boundingBox())!.width).toBeCloseTo(340, 1);
+
+  // Keyboard resizing and double-click reset work and stay accessible.
+  await handle.focus();
+  await page.keyboard.press('ArrowRight');
+  expect((await container.boundingBox())!.width).toBeCloseTo(356, 1);
+  await page.keyboard.press('Home');
+  expect((await container.boundingBox())!.width).toBeCloseTo(220, 0);
+  await page.keyboard.press('End');
+  expect((await container.boundingBox())!.width).toBeCloseTo(480, 0);
+
+  const accessibility = await new AxeBuilder({ page }).include('[data-slot="sidebar-container"]').withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
+  expect(accessibility.violations).toEqual([]);
+
+  await handle.dblclick();
+  expect((await container.boundingBox())!.width).toBeCloseTo(272, 0);
+  expect(await page.evaluate(() => localStorage.getItem('aidevcourse:sidebar-width'))).toBeNull();
+});

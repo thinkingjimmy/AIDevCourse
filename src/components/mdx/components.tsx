@@ -11,7 +11,7 @@ import { MermaidDiagram } from './mermaid-diagram';
 import {
   AnimationDemo, ChatEditMessageDemo, ChatMessageSequence, FrontendInspectorDemo, FrontendInspectorPractice,
   FrontendLayersDemo, HoverGardenDemo, LLMGenerationDemo, LLMMultiRoundTrainingDemo,
-  LLMPretrainingOverview, LLMSingleRoundTrainingDemo, MenuComparisonDemo, NewtonSecondLawDemo, SelectionFeedbackDemo,
+  LLMPretrainingOverview, LLMSingleRoundTrainingDemo, MenuComparisonDemo, NewtonSecondLawDemo, SelectionFeedbackDemo, TailwindCssCompare, ComponentLibraryCompare,
 } from './demos/interactive';
 import { Heading } from './heading';
 import { JimmyNote } from './notes/jimmy-note';
@@ -27,6 +27,7 @@ import { XEmbed } from './embeds/x-embed';
 import { YouTube } from './embeds/youtube';
 import { WebsitePreview } from './embeds/website-preview';
 import { ImageCompare } from './image-compare/image-compare';
+import { BookReview } from './books/book-review';
 import { XProfile, XProfiles } from './profiles/x-profile';
 import { UpdateChannels } from './profiles/update-channels';
 import { getAchievementComponents } from './achievement/components';
@@ -102,10 +103,10 @@ export function getMDXComponents(achievements: readonly AchievementDefinition[] 
   return {
     ...defaults, Steps, Step, Callout, JimmyNote, JimmyNoteAnchor, KeyTakeaway, ResourceDisks, VocabularyCard, WechatQrLink, WechatQrCode,
     Chat, ChatMessage, ChatThinking, ChatToolCall, InlineCitation, ChatMessageSequence, ChatEditMessageDemo,
-    XEmbed, YouTube, WebsitePreview, ImageCompare, XProfile, XProfiles, UpdateChannels, TokenizationDiagram, TokenProbabilityDiagram, MermaidDiagram,
+    XEmbed, YouTube, WebsitePreview, ImageCompare, BookReview, XProfile, XProfiles, UpdateChannels, TokenizationDiagram, TokenProbabilityDiagram, MermaidDiagram,
     AnimationDemo, FrontendInspectorDemo, FrontendInspectorPractice, FrontendLayersDemo, HoverGardenDemo,
     LLMGenerationDemo, LLMMultiRoundTrainingDemo, LLMPretrainingOverview, LLMSingleRoundTrainingDemo,
-    MenuComparisonDemo, NewtonSecondLawDemo, SelectionFeedbackDemo, ...getAchievementComponents(achievements, scope?.prefix),
+    MenuComparisonDemo, NewtonSecondLawDemo, SelectionFeedbackDemo, TailwindCssCompare, ComponentLibraryCompare, ...getAchievementComponents(achievements, scope?.prefix),
     pre: LocalizedCodeBlock,
     a: scope ? props => <LinkPreview {...props} href={props.href?.startsWith('#') ? `${scope.pageUrl}${props.href}` : props.href} /> : LinkPreview,
     ...(scope ? {

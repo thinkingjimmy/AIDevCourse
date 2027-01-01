@@ -1,13 +1,31 @@
 'use client';
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import * as Tooltip from 'radix-ui/tooltip';
+import { SidebarResizeHandle } from '@/components/navigation/sidebar-resize-handle';
+import { blogSidebarWidth } from '@/components/navigation/sidebar-width';
 import { cn } from '@/lib/utils';
 import { useActiveHeading } from './use-active-heading';
 
 const markerWidths = [52, 40, 28, 20, 12];
 
-export function LessonToc({ items, label, hasNotes = false }: {
-  items: { title: ReactNode; url: string; depth?: number }[]; label: string; hasNotes?: boolean;
+function BlogOutline({ children, hasNotes }: { children: ReactNode; hasNotes: boolean }) {
+  const aside = useRef<HTMLElement>(null);
+  const [resizing, setResizing] = useState(false);
+  const width = useSyncExternalStore(blogSidebarWidth.subscribe, blogSidebarWidth.read, () => null);
+  return <aside ref={aside} data-slot="lesson-aside" data-resizable data-resizing={resizing || undefined}
+    style={width === null ? undefined : { width }}
+    className={cn(
+      '@container/toc relative z-20 my-2 ml-2 hidden w-16 max-w-[45vw] shrink-0 flex-col justify-center pr-1 min-[961px]:flex',
+      hasNotes ? '@[83rem]/reader:w-56' : '@[79rem]/reader:w-56',
+      'data-[resizing]:select-none data-[resizing]:[&_nav]:pointer-events-none',
+    )}>
+    {children}
+    <SidebarResizeHandle variant="outline" containerRef={aside} resizing={resizing} setResizing={setResizing} setWidth={blogSidebarWidth.write} />
+  </aside>;
+}
+
+export function LessonToc({ items, label, hasNotes = false, resizable = false }: {
+  items: { title: ReactNode; url: string; depth?: number }[]; label: string; hasNotes?: boolean; resizable?: boolean;
 }) {
   const nav = useRef<HTMLElement>(null);
   const [previewIndex, setPreviewIndex] = useState<number | null>(null);
@@ -36,13 +54,7 @@ export function LessonToc({ items, label, hasNotes = false }: {
     return () => { window.cancelAnimationFrame(frame); observer.disconnect(); };
   }, [activeUrl]);
 
-  return <aside data-slot="lesson-aside" className={cn(
-    '@container/toc pointer-events-none absolute inset-y-2 left-2 z-20 hidden w-16 flex-col justify-center min-[961px]:flex',
-    // The reader width includes the article's 5rem left gutter and 2rem right padding.
-    hasNotes ? '@[102rem]/reader:w-56' : '@[79rem]/reader:w-56',
-    // Leave a 1rem gap after the outline when the 64rem article and note rail still fit.
-    hasNotes && hasSubsections && '@[83rem]/reader:w-56 @[83rem]/reader:[&+[data-slot=lesson-region]]:pl-62',
-  )}>
+  const outline = (
     <Tooltip.Provider delayDuration={0} skipDelayDuration={0} disableHoverableContent>
       <nav ref={nav} data-slot="lesson-toc" aria-label={label}
         className="pointer-events-auto min-h-0 overflow-x-hidden overflow-y-auto overscroll-contain py-1 pl-1 [--toc-expanded:0] [--scrollbar-size:8px] @[10rem]/toc:[--toc-expanded:1]">
@@ -80,5 +92,11 @@ export function LessonToc({ items, label, hasNotes = false }: {
         })}
       </nav>
     </Tooltip.Provider>
-  </aside>;
+  );
+  if (resizable) return <BlogOutline hasNotes={hasNotes}>{outline}</BlogOutline>;
+  return <aside data-slot="lesson-aside" className={cn(
+    '@container/toc pointer-events-none absolute inset-y-2 left-2 z-20 hidden w-16 flex-col justify-center min-[961px]:flex',
+    // The reader width includes the article's 5rem left gutter and 2rem right padding.
+    hasNotes ? '@[102rem]/reader:w-56' : '@[79rem]/reader:w-56',
+  )}>{outline}</aside>;
 }

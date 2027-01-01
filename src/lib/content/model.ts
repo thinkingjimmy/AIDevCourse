@@ -15,6 +15,7 @@ export type ContentDocument = {
   data: DocumentData; headings: { id: string; title: string; depth: number }[];
   links: { url: string; image: boolean; label: string }[];
   sourceUrl: string; achievements: AchievementDefinition[]; hasJimmyNotes: boolean;
+  hidden?: boolean;
   resourceDiskIds?: string[];
   vocabularyTerms?: Record<'design' | 'animation', string[]>;
 };

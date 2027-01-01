@@ -25,6 +25,22 @@ describe('publication catalog', () => {
     expect(lesson?.url).toBe('/zh/courses/ai-coding/first-change');
     expect(lesson?.module).toBe('foundations');
   });
+  it('hides hidden modules and lessons from course lists while keeping direct documents valid', () => {
+    const root = fixture();
+    const extra = join(root, 'zh/ai-coding/upcoming');
+    mkdirSync(extra);
+    writeFileSync(join(extra, 'meta.json'), `${JSON.stringify({ title: 'Upcoming', hidden: true, pages: ['next-step'] }, null, 2)}\n`);
+    writeFileSync(join(extra, 'next-step.mdx'), readFileSync(join(root, `zh/${first}`), 'utf8').replace('lessonId: first-change', 'lessonId: next-step'));
+    edit(root, 'zh/ai-coding/meta.json', (value) => value.replace('"foundations"', '"foundations",\n    "upcoming"'));
+    edit(root, 'zh/ai-coding/foundations/verify-results.mdx', (value) => value.replace('lessonId: verify-results', 'lessonId: verify-results\nhidden: true'));
+    const catalog = readCatalog({ root });
+    const course = catalog.courses.find((item) => item.locale === 'zh' && item.id === 'ai-coding')!;
+    expect(course.lessons.map((lesson) => lesson.id)).toEqual(['first-change', 'useful-context']);
+    const hiddenModuleDoc = catalog.documents.find((doc) => doc.locale === 'zh' && doc.data.kind === 'lesson' && doc.data.lessonId === 'next-step');
+    const hiddenLessonDoc = catalog.documents.find((doc) => doc.locale === 'zh' && doc.data.kind === 'lesson' && doc.data.lessonId === 'verify-results');
+    expect(hiddenModuleDoc?.hidden).toBe(true);
+    expect(hiddenLessonDoc?.hidden).toBe(true);
+  });
   it('rejects two lessons that share a slug inside one course', () => {
     const root = fixture();
     const extra = join(root, 'zh/ai-coding/extra');
@@ -67,6 +83,18 @@ describe('publication catalog', () => {
   });
   it('does not treat JSX in fenced examples as executable components', () => {
     expect(() => inspectMarkdown('```tsx\n<Quiz onClick={() => eval("x")} />\n```', 'example.mdx')).not.toThrow();
+  });
+
+  it('keeps book headings and cover images in the catalog and rejects missing parts', () => {
+    const inspect = (cover: string, title: string, body: string) =>
+      inspectMarkdown(`<BookReview>\n\n${cover}\n\n${title}\n\nEdition\n\n${body}\n\n</BookReview>`, 'books.mdx');
+    const cover = '![Book cover](/images/book.jpg)';
+    const review = inspect(cover, '### Title', 'My review');
+    expect(review.links).toEqual([{ label: 'Book cover', url: '/images/book.jpg', image: true }]);
+    expect(review.headings).toEqual([{ title: 'Title', depth: 3, id: 'title' }]);
+    expect(() => inspect('Cover', '### Title', 'Review')).toThrow('cover image');
+    expect(() => inspect(cover, '## Title', 'Review')).toThrow('heading');
+    expect(() => inspect(cover, '### Title', '')).toThrow('review');
   });
 
   it('keeps update links in the catalog and rejects unsupported channel content', () => {

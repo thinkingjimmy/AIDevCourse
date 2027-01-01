@@ -7,7 +7,7 @@ import { Providers } from '@/components/layout/providers';
 import { SiteFrame } from '@/components/layout/site-frame';
 import { MissingPage } from '@/components/layout/missing-page';
 import { HomeFooter, HomeHeader } from '@/components/layout/home-header';
-import { getAchievementCourses, getCatalog, getCourses } from '@/lib/content/source';
+import { getAchievementCourses, getCatalog } from '@/lib/content/source';
 import { AchievementProvider } from '@/components/progress/achievement-provider';
 import { CourseTransitionProvider } from '@/components/home/course-transition';
 import { SearchShortcut } from '@/components/search/search-shortcut';
@@ -21,13 +21,11 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   const messages = await getMessages({ locale: lang });
   const ui = await getTranslations({ locale: lang, namespace: 'Ui' });
   const clientMessages = Object.fromEntries(['Ui', 'Language', 'Search', 'Course', 'Achievement', 'Author', 'Generation', 'MenuComparison', 'Training', 'Pretraining', 'ChatSequence', 'Newton'].map((namespace) => [namespace, messages[namespace]]));
-  const courses = getCourses(lang);
   const catalog = getCatalog();
   const shortcut = <SearchShortcut locale={lang} version={catalog.version} lessons={lessonIndex(catalog, lang)} />;
-  const lessonPaths = [
-    ...courses.flatMap((course) => course.lessons.map((lesson) => lesson.url)),
-    ...catalog.documents.filter((doc) => doc.locale === lang && doc.data.kind === 'page').map((doc) => doc.url),
-  ];
+  const lessonPaths = catalog.documents
+    .filter((doc) => doc.locale === lang && (doc.data.kind === 'lesson' || doc.data.kind === 'page'))
+    .map((doc) => doc.url);
   // Translation extensions can add root attributes before React hydrates.
   return <html lang={htmlLanguages[lang]} className="light" suppressHydrationWarning><body>
     <Providers locale={lang} messages={clientMessages} translations={fumadocsMessages(messages.Ui as Record<string, string>)}>

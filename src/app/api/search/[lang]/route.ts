@@ -9,7 +9,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ lan
   const { lang } = await params;
   if (!isLocale(lang)) return new Response('Not found', { status: 404 });
   const catalog = getCatalog();
-  const indexes = await Promise.all(catalog.documents.filter((doc) => doc.locale === lang).map(async (doc) => {
+  const indexes = await Promise.all(catalog.documents.filter((doc) => doc.locale === lang && !doc.hidden).map(async (doc) => {
     const article = getArticle(doc);
     if (!article) throw new Error(`Missing compiled article: ${doc.url}`);
     const data = doc.data;

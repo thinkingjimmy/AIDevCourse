@@ -1,9 +1,0 @@
-{
-  "title": "数据库：把票存下来",
-  "pages": [
-    "design-a-vote-table",
-    "insert-update-and-aggregate",
-    "anonymous-identity-and-rate-limiting",
-    "ship-with-separate-environments"
-  ]
-}

@@ -1,6 +1,15 @@
 .stage { overflow-x: hidden; }
 .stage[data-open] .primary { flex: 1 0 50%; }
 
+/* A resized blog outline takes up its own column. Course outlines stay in the article gutter. */
+.primary:has(> [data-resizable]) { flex-direction: row; }
+.primary > [data-resizing] + [data-slot="lesson-region"] { pointer-events: none; user-select: none; }
+@media (min-width: 961px) {
+  .primary > [data-resizable] + [data-slot="lesson-region"] { padding-left: 1rem; }
+  .stage[data-open] .primary > [data-resizable] { max-width: 4rem; }
+  .stage[data-open] .primary > [data-resizable] [data-slot="sidebar-resize-handle"] { display: none; }
+}
+
 .pane {
   position: relative;
   display: flex;

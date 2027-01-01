@@ -28,6 +28,8 @@ const discPrints = new Map([
   ['ai-era-saas', [discSprite('100% 0%'), '#24473f']],
   ['no-more-slop-01', ['url("/images/home/discs/no-more-slop-01.avif") center / cover', '#062657']],
   ['claude-codebase-prompts', ['url("/images/home/discs/claude-codebase-prompts.avif") center / cover', '#fc935b']],
+  ['why-i-unsubscribed-chinese-models', ['url("/images/home/discs/why-i-unsubscribed-chinese-models.avif") center / cover', '#142238']],
+  ['ai-reading-list-2026', ['url("/images/home/discs/ai-reading-list-2026.avif") 40% 36% / 118%', '#07194f']],
 ]);
 function opticalDiscPrint(id: string) {
   const [artwork, color] = discPrints.get(id) ?? [];

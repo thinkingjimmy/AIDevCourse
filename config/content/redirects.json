@@ -36,6 +36,14 @@
     "destination": "/zh/blog/claude-codebase-prompts"
   },
   {
+    "source": "/zh/courses/blog/why-i-unsubscribed-chinese-models",
+    "destination": "/zh/blog/why-i-unsubscribed-chinese-models"
+  },
+  {
+    "source": "/zh/courses/blog/ai-reading-list-2026",
+    "destination": "/zh/blog/ai-reading-list-2026"
+  },
+  {
     "source": "/zh/courses/llm-101/what-can-you-do-with-ai-chat",
     "destination": "/zh/courses/deepseek-101/ai-chat-advice"
   },
@@ -109,23 +117,23 @@
   },
   {
     "source": "/zh/courses/coding-101/build-a-submission-api",
-    "destination": "/zh/courses/coding-101/build-a-vote-api"
+    "destination": "/zh/courses/coding-101/camera-polaroid-and-storage"
   },
   {
     "source": "/zh/courses/coding-101/model-resources-categories-and-submissions",
-    "destination": "/zh/courses/coding-101/design-a-vote-table"
+    "destination": "/zh/courses/coding-101/camera-polaroid-and-storage"
   },
   {
     "source": "/zh/courses/coding-101/create-read-update-and-delete",
-    "destination": "/zh/courses/coding-101/insert-update-and-aggregate"
+    "destination": "/zh/courses/coding-101/camera-polaroid-and-storage"
   },
   {
     "source": "/zh/courses/coding-101/authentication-permissions-and-moderation",
-    "destination": "/zh/courses/coding-101/anonymous-identity-and-rate-limiting"
+    "destination": "/zh/courses/coding-101/auth-with-mcp-and-sharing"
   },
   {
     "source": "/zh/courses/coding-101/migrate-content-to-a-database",
-    "destination": "/zh/courses/coding-101/ship-with-separate-environments"
+    "destination": "/zh/courses/coding-101/pr-and-independent-review"
   },
   {
     "source": "/zh/courses/coding-101/favorites-and-personal-spaces",
@@ -133,10 +141,94 @@
   },
   {
     "source": "/zh/courses/coding-101/localization-and-model-rankings",
-    "destination": "/zh/courses/coding-101/content-theme-and-bilingual"
+    "destination": "/zh/courses/coding-101/switch-ui-styles-and-tailwind"
   },
   {
     "source": "/zh/courses/coding-101/run-and-explore-the-project",
-    "destination": "/zh/courses/coding-101/plan-pages-and-technical-requirements"
+    "destination": "/zh/courses/coding-101/clone-with-url-and-prompt"
+  },
+  {
+    "source": "/zh/courses/coding-101/plan-pages-and-technical-requirements",
+    "destination": "/zh/courses/coding-101/clone-with-url-and-prompt"
+  },
+  {
+    "source": "/zh/courses/coding-101/tailwind-layout-and-responsive-design",
+    "destination": "/zh/courses/coding-101/switch-ui-styles-and-tailwind"
+  },
+  {
+    "source": "/zh/courses/coding-101/content-theme-and-bilingual",
+    "destination": "/zh/courses/coding-101/switch-ui-styles-and-tailwind"
+  },
+  {
+    "source": "/zh/courses/coding-101/debug-with-screenshots-logs-and-requests",
+    "destination": "/zh/courses/coding-101/pr-and-independent-review"
+  },
+  {
+    "source": "/zh/courses/coding-101/git-and-github",
+    "destination": "/zh/courses/coding-101/deploy-domains-and-environment"
+  },
+  {
+    "source": "/zh/courses/coding-101/data-driven-pages",
+    "destination": "/zh/courses/coding-101/prd-and-spec-review"
+  },
+  {
+    "source": "/zh/courses/coding-101/assemble-ui-components",
+    "destination": "/zh/courses/coding-101/design-before-code-with-open-artifact"
+  },
+  {
+    "source": "/zh/courses/coding-101/validate-content-before-shipping",
+    "destination": "/zh/courses/coding-101/pr-and-independent-review"
+  },
+  {
+    "source": "/zh/courses/coding-101/verify-workflows-with-playwright",
+    "destination": "/zh/courses/coding-101/pr-and-independent-review"
+  },
+  {
+    "source": "/zh/courses/coding-101/iterate-with-git-branches",
+    "destination": "/zh/courses/coding-101/pr-and-independent-review"
+  },
+  {
+    "source": "/zh/courses/coding-101/http-api-and-json",
+    "destination": "/zh/courses/coding-101/camera-polaroid-and-storage"
+  },
+  {
+    "source": "/zh/courses/coding-101/build-a-vote-api",
+    "destination": "/zh/courses/coding-101/camera-polaroid-and-storage"
+  },
+  {
+    "source": "/zh/courses/coding-101/validate-input-and-handle-errors",
+    "destination": "/zh/courses/coding-101/camera-polaroid-and-storage"
+  },
+  {
+    "source": "/zh/courses/coding-101/environment-variables-and-secrets",
+    "destination": "/zh/courses/coding-101/camera-polaroid-and-storage"
+  },
+  {
+    "source": "/zh/courses/coding-101/design-a-vote-table",
+    "destination": "/zh/courses/coding-101/camera-polaroid-and-storage"
+  },
+  {
+    "source": "/zh/courses/coding-101/insert-update-and-aggregate",
+    "destination": "/zh/courses/coding-101/camera-polaroid-and-storage"
+  },
+  {
+    "source": "/zh/courses/coding-101/anonymous-identity-and-rate-limiting",
+    "destination": "/zh/courses/coding-101/auth-with-mcp-and-sharing"
+  },
+  {
+    "source": "/zh/courses/coding-101/ship-with-separate-environments",
+    "destination": "/zh/courses/coding-101/pr-and-independent-review"
+  },
+  {
+    "source": "/zh/courses/coding-101/build-your-own-directory",
+    "destination": "/zh/courses/coding-101/build-tools-for-yourself"
+  },
+  {
+    "source": "/zh/courses/coding-101/ai-assisted-summaries-and-categories",
+    "destination": "/zh/courses/coding-101/call-ai-with-json"
+  },
+  {
+    "source": "/zh/courses/coding-101/case-study-shareyourbestof",
+    "destination": "/zh/courses/coding-101/build-tools-for-yourself"
   }
 ]

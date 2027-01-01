@@ -14,6 +14,7 @@ export const courseSchema = z.object({
 }).strict().transform((data) => ({ ...data, kind: 'course' as const }));
 export const lessonSchema = z.object({
   ...common, lessonId: id,
+  hidden: z.boolean().optional(),
 }).strict().transform((data) => ({ ...data, kind: 'lesson' as const }));
 export const pageSchema = z.object({
   pageId: id, sourceLocale: z.enum(locales), title: text, description: text,
@@ -21,5 +22,6 @@ export const pageSchema = z.object({
 export const documentSchema = z.union([courseSchema, lessonSchema, pageSchema]);
 export const metaSchema = z.object({
   title: text, pages: z.array(z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)),
+  hidden: z.boolean().optional(),
 }).strict();
 export type DocumentData = z.infer<typeof documentSchema>;

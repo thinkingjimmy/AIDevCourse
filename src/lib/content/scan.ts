@@ -22,13 +22,14 @@ export function scanContent(root: string, inspections?: InspectionCache) {
   const documents: SourceDocument[] = [];
   const order = new Map<Locale, string[]>();
   const labels = new Map<string, string>();
-  function walk(dir: string, locale: Locale, ordered = true) {
+  function walk(dir: string, locale: Locale, ordered = true, inheritedHidden = false) {
     const entries = readdirSync(dir, { withFileTypes: true });
     const metaFile = join(dir, 'meta.json');
     if (!existsSync(metaFile)) throw new Error(`${dir}: missing meta.json`);
     const parsedMeta = metaSchema.safeParse(JSON.parse(readFileSync(metaFile, 'utf8')));
     if (!parsedMeta.success) throw new Error(`${metaFile}: ${parsedMeta.error.message}`);
     const meta = parsedMeta.data;
+    const dirHidden = inheritedHidden || meta.hidden === true;
     if (new Set(meta.pages).size !== meta.pages.length) throw new Error(`${metaFile}: duplicate directory entry`);
     labels.set(relativePath(root, dir), meta.title);
     const contentEntries = entries.filter((entry) => entry.isDirectory() || /\.(md|mdx)$/.test(entry.name) && entry.name !== 'README.md');
@@ -66,14 +67,15 @@ export function scanContent(root: string, inspections?: InspectionCache) {
       const result = cached?.body === parsed.content && cached.offset === offset
         ? cached.result : inspectMarkdown(parsed.content, file, offset);
       inspections?.set(path, { body: parsed.content, offset, result });
-      documents.push({ file: path, locale, courseSlug: isPage ? '' : parts[1], slug, url, data, body: parsed.content, ...result, sourceUrl: '' });
+      const docHidden = dirHidden || (data.kind === 'lesson' && data.hidden === true);
+      documents.push({ file: path, locale, courseSlug: isPage ? '' : parts[1], slug, url, data, body: parsed.content, ...result, ...(docHidden ? { hidden: true } : {}), sourceUrl: '' });
     }
     for (const page of meta.pages) {
       const entry = byName.get(page)!;
-      if (entry.isDirectory()) walk(join(dir, entry.name), locale, ordered);
+      if (entry.isDirectory()) walk(join(dir, entry.name), locale, ordered, dirHidden);
       else if (ordered) order.get(locale)!.push(relativePath(root, join(dir, entry.name)));
     }
-    for (const [name, entry] of byName) if (entry.isDirectory() && !meta.pages.includes(name)) walk(join(dir, entry.name), locale, false);
+    for (const [name, entry] of byName) if (entry.isDirectory() && !meta.pages.includes(name)) walk(join(dir, entry.name), locale, false, dirHidden);
   }
   for (const entry of readdirSync(root, { withFileTypes: true })) {
     if (!entry.isDirectory()) continue;

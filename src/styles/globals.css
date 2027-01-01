@@ -69,7 +69,7 @@
   svg { @apply shrink-0; }
   h1, h2, h3, p { @apply wrap-break-word; }
   @media (scripting: none) {
-    .copy-button, .mobile-course-bar > button, [data-toc-popover], .prose button { @apply hidden!; }
+    .copy-button, .mobile-course-bar > button, [data-toc-popover], .prose button, [data-slot='sidebar-resize-handle'] { @apply hidden!; }
   }
   @media (max-width: 639px) { :root { --header-height: 56px; } }
   @media (prefers-reduced-motion: reduce) {
