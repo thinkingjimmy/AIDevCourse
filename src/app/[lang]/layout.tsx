@@ -27,17 +27,27 @@ export default async function LocaleLayout({ children, params }: { children: Rea
     .filter((doc) => doc.locale === lang && (doc.data.kind === 'lesson' || doc.data.kind === 'page'))
     .map((doc) => doc.url);
   // Translation extensions can add root attributes before React hydrates.
-  return <html lang={htmlLanguages[lang]} className="light" suppressHydrationWarning><body>
-    <Providers locale={lang} messages={clientMessages} translations={fumadocsMessages(messages.Ui as Record<string, string>)}>
-      <AchievementProvider courses={getAchievementCourses(lang)}>
-        <a href="#main-content" className="fixed -top-[100px] left-4 z-[100] bg-foreground px-[18px] py-3 text-white focus:top-3">{ui('skip')}</a>
-        <CourseTransitionProvider>
-          <SiteFrame lessonPaths={lessonPaths} header={<HomeHeader locale={lang} />} shortcut={shortcut} footer={<HomeFooter locale={lang} />} errorPage={<MissingPage locale={lang} />}>
-            <noscript><p className="nojs-notice relative z-[2] border-b border-border bg-surface px-6 py-2 text-center text-sm">{ui('noJs')}</p></noscript>
-            {children}
-          </SiteFrame>
-        </CourseTransitionProvider>
-      </AchievementProvider>
-    </Providers>
-  </body></html>;
+  return <html lang={htmlLanguages[lang]} className="light" suppressHydrationWarning>
+    {process.env.VERCEL_ENV === 'production' && <head>
+      <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZ7LCN34" />
+      <script>{`
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+      `}</script>
+    </head>}
+    <body>
+      <Providers locale={lang} messages={clientMessages} translations={fumadocsMessages(messages.Ui as Record<string, string>)}>
+        <AchievementProvider courses={getAchievementCourses(lang)}>
+          <a href="#main-content" className="fixed -top-[100px] left-4 z-[100] bg-foreground px-[18px] py-3 text-white focus:top-3">{ui('skip')}</a>
+          <CourseTransitionProvider>
+            <SiteFrame lessonPaths={lessonPaths} header={<HomeHeader locale={lang} />} shortcut={shortcut} footer={<HomeFooter locale={lang} />} errorPage={<MissingPage locale={lang} />}>
+              <noscript><p className="nojs-notice relative z-[2] border-b border-border bg-surface px-6 py-2 text-center text-sm">{ui('noJs')}</p></noscript>
+              {children}
+            </SiteFrame>
+          </CourseTransitionProvider>
+        </AchievementProvider>
+      </Providers>
+    </body>
+  </html>;
 }
