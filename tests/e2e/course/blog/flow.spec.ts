@@ -279,6 +279,8 @@ test('reading list covers ten books in four sections and ends with the last revi
   await expect(article.locator('.prose > [data-component="book-review"]:last-child h3')).toContainText('《共智时代》');
   const reviews = article.locator('[data-component="book-review"]');
   await expect(reviews).toHaveCount(titles.length);
+  await expect(reviews.last().locator('strong').filter({ hasText: '锯齿状前沿' })).toHaveText('锯齿状前沿（Jagged Frontier）');
+  await expect(article.locator('.course-prose')).not.toContainText('**');
   expect(await reviews.locator('img').evaluateAll(images => images.map(image => image.getAttribute('alt')?.match(/《.+?》/)?.[0]))).toEqual(titles);
   const outline = page.locator('[data-slot="lesson-toc"] a');
   expect(await outline.evaluateAll(links => links.map(link => link.getAttribute('href'))))
