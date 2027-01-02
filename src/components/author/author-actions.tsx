@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl';
 import { Button } from '@/components/ui/button';
 import { author } from '@/lib/site-config';
 import { cn } from '@/lib/utils';
+import { WechatQrLink } from './wechat-qr';
 
 export function AuthorBrandIcon({ brand, className }: {
   brand: 'github' | 'x' | 'xiaohongshu' | 'bilibili' | 'wechat'; className?: string;
@@ -39,5 +40,20 @@ export function AuthorSupportActions({ className, stacked = false }: { className
     <AuthorAction href={author.xiaohongshuUrl} label={t('followXiaohongshu')} className={socialClass}><AuthorBrandIcon brand="xiaohongshu" /></AuthorAction>
     <AuthorAction href={author.xUrl} label={t('followX')} className={socialClass}><AuthorBrandIcon brand="x" /></AuthorAction>
     <AuthorAction href={author.bilibiliUrl} label={t('followBilibili')} className={socialClass}><AuthorBrandIcon brand="bilibili" /></AuthorAction>
+  </div>;
+}
+
+export function BlogFollowActions({ rail = false }: { rail?: boolean }) {
+  const t = useTranslations('Author');
+  return <div data-slot="author-actions" className={cn('grid gap-2', rail ? 'mt-2 grid-cols-4 [&>a]:min-h-9' : 'mt-4 grid-cols-[minmax(0,1fr)_3.5rem_3rem]')}>
+    <AuthorAction href={author.xUrl} label={t('followOnX')} className={rail ? undefined : 'author-window-primary px-1'}>
+      <AuthorBrandIcon brand="x" />
+      {!rail && <span className="min-w-0 wrap-anywhere">{t('followOnX')}</span>}
+    </AuthorAction>
+    {rail && <AuthorButton className="cursor-zoom-in">
+      <WechatQrLink aria-label={t('openWechatQr')} title={t('openWechatQr')}><AuthorBrandIcon brand="wechat" /></WechatQrLink>
+    </AuthorButton>}
+    <AuthorAction href={author.xiaohongshuUrl} label={t('followXiaohongshu')}><AuthorBrandIcon brand="xiaohongshu" /></AuthorAction>
+    <AuthorAction href={author.bilibiliUrl} label={t('followBilibili')}><AuthorBrandIcon brand="bilibili" /></AuthorAction>
   </div>;
 }

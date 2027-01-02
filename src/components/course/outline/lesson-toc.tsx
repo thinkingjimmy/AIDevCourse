@@ -8,7 +8,7 @@ import { useActiveHeading } from './use-active-heading';
 
 const markerWidths = [52, 40, 28, 20, 12];
 
-function BlogOutline({ children, hasNotes }: { children: ReactNode; hasNotes: boolean }) {
+function BlogOutline({ children }: { children: ReactNode }) {
   const aside = useRef<HTMLElement>(null);
   const [resizing, setResizing] = useState(false);
   const width = useSyncExternalStore(blogSidebarWidth.subscribe, blogSidebarWidth.read, () => null);
@@ -16,7 +16,7 @@ function BlogOutline({ children, hasNotes }: { children: ReactNode; hasNotes: bo
     style={width === null ? undefined : { width }}
     className={cn(
       '@container/toc relative z-20 my-2 ml-2 hidden w-16 max-w-[45vw] shrink-0 flex-col justify-center pr-1 min-[961px]:flex',
-      hasNotes ? '@[83rem]/reader:w-56' : '@[79rem]/reader:w-56',
+      '@[83rem]/reader:w-56',
       'data-[resizing]:select-none data-[resizing]:[&_nav]:pointer-events-none',
     )}>
     {children}
@@ -93,7 +93,7 @@ export function LessonToc({ items, label, hasNotes = false, resizable = false }:
       </nav>
     </Tooltip.Provider>
   );
-  if (resizable) return <BlogOutline hasNotes={hasNotes}>{outline}</BlogOutline>;
+  if (resizable) return <BlogOutline>{outline}</BlogOutline>;
   return <aside data-slot="lesson-aside" className={cn(
     '@container/toc pointer-events-none absolute inset-y-2 left-2 z-20 hidden w-16 flex-col justify-center min-[961px]:flex',
     // The reader width includes the article's 5rem left gutter and 2rem right padding.

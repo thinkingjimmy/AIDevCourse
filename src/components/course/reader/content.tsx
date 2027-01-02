@@ -1,4 +1,5 @@
 import { getMessages } from 'next-intl/server';
+import { BlogAuthorFooter, BlogAuthorRail, BlogByline } from '@/components/author/blog-author';
 import { PageTitle } from '@/components/layout/page-primitives';
 import { PageMessages } from '@/components/layout/providers';
 import { getMDXComponents } from '@/components/mdx/components';
@@ -26,13 +27,17 @@ export async function loadLessonContent(doc: ContentDocument, reference = false)
   const { body: Body, toc } = await article.load();
   const scope = reference ? { prefix: readingPrefix(doc.url), pageUrl: doc.url } : undefined;
   const isBlog = doc.courseSlug === blogSlug;
+  const blogArticle = isBlog && !reference;
+  const hasRail = doc.hasJimmyNotes || blogArticle;
   const course = doc.data.kind === 'lesson' && !reference ? getCourse(doc.locale, doc.courseSlug) : undefined;
   const showUpdateNotice = Boolean(course?.updating && doc.data.kind === 'lesson' && course.lessons.at(-1)?.id === doc.data.lessonId);
   const articleBody = <LessonArticle title={doc.data.title} pageUrl={new URL(doc.url, site.origin).href} primary={!reference}>
     {reference ? <h2 tabIndex={-1} className="m-0 mb-3 text-3xl leading-heading font-semibold tracking-heading text-brand">{doc.data.title}</h2>
       : <PageTitle variant="lesson" className={isBlog ? 'text-balance' : undefined}>{doc.data.title}</PageTitle>}
+    {blogArticle && <BlogByline />}
     {doc.data.description ? <p className="m-0 mb-5 max-w-none text-base leading-body text-muted-foreground">{doc.data.description}</p> : null}
     <div className="prose course-prose"><Body components={getMDXComponents(doc.achievements, scope)} /></div>
+    {blogArticle && <BlogAuthorFooter />}
     {doc.data.kind === 'lesson' && <>
       <LessonVisit lessonId={doc.data.lessonId} />
       {!reference && !isBlog && <LessonCompletion lessonId={doc.data.lessonId} />}
@@ -40,13 +45,15 @@ export async function loadLessonContent(doc: ContentDocument, reference = false)
   </LessonArticle>;
   const group = <NoteScope data-slot="lesson-reading-group" className={cn(
     'mx-auto grid w-full max-w-[51rem] min-w-0 grid-cols-[minmax(0,1fr)] items-start',
-    doc.hasJimmyNotes && '@[64rem]/lesson:max-w-[74rem] @[64rem]/lesson:grid-cols-[minmax(0,1fr)_23rem]',
+    hasRail && '@[64rem]/lesson:max-w-[74rem] @[64rem]/lesson:grid-cols-[minmax(0,1fr)_23rem]',
   )}>
     {showUpdateNotice ? <div className="min-w-0">
       {articleBody}
       <div className="-mt-10 pb-20 max-[961px]:-mt-8 max-[961px]:pb-[72px]"><CourseUpdateNotice locale={doc.locale} reference={false} /></div>
     </div> : articleBody}
-    {doc.hasJimmyNotes && <NoteRail className="ml-8" />}
+    {hasRail && <NoteRail className="ml-8" notes={doc.hasJimmyNotes}>
+      {blogArticle && <BlogAuthorRail />}
+    </NoteRail>}
   </NoteScope>;
   let content = group;
   if (doc.vocabularyTerms) {

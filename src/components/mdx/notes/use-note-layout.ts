@@ -50,8 +50,10 @@ export function useNoteLayout(root: RefObject<HTMLDivElement | null>, close: () 
     const host = scope.querySelector<HTMLElement>('[data-slot="jimmy-note-rail"]');
     if (!host) return;
     const column = host.parentElement!;
+    const header = column.querySelector<HTMLElement>('[data-slot="rail-header"]');
     const article = scope.querySelector('article');
-    const scroller = scope.closest('[data-slot="lesson-region"]') ?? window;
+    const pane = scope.closest('[data-slot="lesson-region"]');
+    const scroller = pane ?? window;
     let currentRail: HTMLElement | null = null;
     let frame = 0;
     let disposed = false;
@@ -71,6 +73,8 @@ export function useNoteLayout(root: RefObject<HTMLDivElement | null>, close: () 
 
       const railBounds = nextRail.getBoundingClientRect();
       const origin = railBounds.top;
+      const viewport = header && pane?.getBoundingClientRect();
+      let firstVisibleTop: number | null = null;
       const gutterX = Math.min(-4, (article?.getBoundingClientRect().right ?? railBounds.left - 32) - railBounds.left + 8);
       let bottom = 0;
       const positions: { card: HTMLElement; top: number; path: string; startX: number; startY: number; strokeWidth: number }[] = [];
@@ -98,10 +102,19 @@ export function useNoteLayout(root: RefObject<HTMLDivElement | null>, close: () 
           path = `M ${startX} ${startY} L ${Math.min(gutterX, leadX)} ${lineY} H ${gutterX} L -4 ${endY} H ${endX}`;
         }
         bottom = top + height;
+        if (viewport && firstVisibleTop === null && origin + top < viewport.bottom && origin + bottom > viewport.top) {
+          firstVisibleTop = top;
+        }
         positions.push({ card, top, path, startX, startY, strokeWidth });
       }
 
       // Keep layout reads together before writing card positions and connectors.
+      if (header) {
+        // End the sticky header's track above the first visible note, leaving its anchor intact.
+        header.toggleAttribute('data-note-visible', firstVisibleTop !== null);
+        const limit = firstVisibleTop === null ? '' : `${Math.floor(firstVisibleTop)}px`;
+        if (header.style.maxHeight !== limit) header.style.maxHeight = limit;
+      }
       for (const { card, top, path, startX, startY, strokeWidth } of positions) {
         card.style.transform = `translateY(${top}px)`;
         card.style.visibility = 'visible';

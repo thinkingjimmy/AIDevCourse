@@ -46,8 +46,9 @@ export function NoteScope({ children, ...props }: ComponentProps<'div'>) {
   </Context.Provider>;
 }
 
-export function NoteRail({ className, ...props }: Omit<ComponentProps<'div'>, 'children'>) {
+export function NoteRail({ className, children, notes = true, ...props }: ComponentProps<'div'> & { notes?: boolean }) {
   return <div {...props} data-slot="lesson-rail" className={cn('relative hidden min-w-0 self-stretch @[64rem]/lesson:block', className)}>
-    <div data-slot="jimmy-note-rail" className="absolute inset-x-0 top-0" />
+    {children && <div data-slot="rail-header" className="group/rail absolute inset-0 pb-4">{children}</div>}
+    {notes && <div data-slot="jimmy-note-rail" className="absolute inset-x-0 top-0" />}
   </div>;
 }
